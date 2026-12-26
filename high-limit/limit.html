@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>维数增加时，长方体的保证范围怎样变？</title>
+<style>
+:root{--ink:#153936;--teal:#007264;--rust:#a2491e;--line:#d6e1da;--gray:#4d6662}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+main{width:min(1110px,94%);margin:26px auto}
+nav,footer,.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+nav{font-size:14px;margin-bottom:20px}a{color:var(--teal);text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.5vw,40px);line-height:1.3;margin-bottom:9px}
+h2{font-size:19px;line-height:1.4}h3{font-size:16px}p,figcaption{color:var(--gray)}header p{max-width:920px}
+.tag{font-weight:650;letter-spacing:.09em;color:var(--teal)}.small,figcaption,footer{font-size:14px}
+section,aside,details{padding:clamp(16px,2.1vw,24px);border-radius:16px;background:white;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin:22px 0 16px}
+.buttons{gap:5px;justify-content:flex-start}
+button{border:1px solid #b5cdc3;cursor:pointer;border-radius:8px;padding:8px 12px;background:white;font:600 14px/1.45 system-ui,sans-serif;color:var(--ink);min-height:38px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #c37920;outline-offset:3px}
+svg{display:block;width:100%;margin:10px 0 0;cursor:crosshair}
+.slider{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+input{margin:2px 0;width:100%;height:36px;accent-color:var(--teal);cursor:pointer}
+output,.number{font-family:Consolas,ui-monospace,monospace;font-weight:600;font-variant-numeric:tabular-nums}
+output{color:var(--teal);font-size:18px}label{font-weight:600}#presets button{flex:auto}
+aside{display:flex;flex-direction:column;gap:15px}
+.result{border-radius:12px;background:#103f3b;color:white;padding:18px}
+.result .number{display:block;font-size:clamp(20px,2.3vw,29px);color:#a5efe0;margin:3px 0}
+.result p{font-size:14px;color:#e0f0ed}
+.cut{border-bottom:1px solid var(--line);padding-bottom:13px}.cut .number{color:var(--teal)}
+.limit{padding:15px 16px;background:#fdf2e3;border-radius:12px}
+.limit .number{font-size:clamp(15px,1.5vw,20px);color:var(--rust);display:block;margin:4px 0}
+.limit p{font-size:14px;color:#6c4424}
+.legend{display:flex;align-items:center;gap:3px 14px;flex-wrap:wrap;margin:0 0 6px;color:var(--gray);font-size:13px}
+.legend[hidden]{display:none}.legend i{display:inline-block;width:20px;vertical-align:middle;margin-right:5px;border-top:3px solid var(--teal)}
+.legend .upper{border-color:var(--rust);border-top-style:dashed}.legend .lower{border-color:#3f5b9a}
+details{padding-block:15px}summary{cursor:pointer;font-weight:650}details p{font-size:15px;margin-top:10px}
+.math{background:#f3f6f2;padding:10px 14px;border-radius:8px;overflow-wrap:anywhere}
+footer{justify-content:flex-start;gap:8px 22px;margin:17px 0 25px}
+@media(max-width:860px){main{max-width:650px}.grid{grid-template-columns:1fr}aside{gap:12px}.result .number{font-size:25px}}
+@media(max-width:500px){button{font-size:13px;padding:7px 9px}main{margin-top:15px}.small,figcaption{font-size:13px}h2{font-size:17px}#presets button{padding-inline:7px}.result .number{font-size:21px}.limit .number{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="tag">加权等周　/　高维极限</span><a href="README.md">返回研究入口</a></nav>
+<header>
+  <h1>维数越高，长方体的保证范围会缩到哪里？</h1>
+  <p>真实临界指数 <strong>p<sub>n</sub> 随维数增加不升，且有极限</strong>。熵估计给出全维度下界，矩形台阶给出逐维上界。两者把真实极限夹在 <strong>3.551322 与 5.074943</strong> 之间（向外取整）。</p>
+</header>
+<div class="grid">
+  <section>
+    <div class="row"><h2 id="chartHeading">矩形台阶上界 R<sub>n</sub></h2>
+      <div class="buttons" role="group" aria-label="纵轴显示">
+        <button type="button" id="normal" aria-pressed="true">看上界</button>
+        <button type="button" id="detail" aria-pressed="false">放大与极限的差</button>
+      </div>
+    </div>
+    <figure>
+      <svg id="graph" role="img" aria-labelledby="plotDescription">
+        <desc id="plotDescription"></desc><g id="content"></g>
+      </svg>
+      <div class="legend" id="legend">
+        <span><i></i>有限维上界 R<sub>n</sub></span>
+        <span><i class="upper"></i>上界极限 ≈ 5.07494</span>
+        <span><i class="lower"></i>熵下界 ≈ 3.55132</span>
+      </div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <div class="slider">
+      <div class="row"><label for="dimension">选择维数 n</label><output id="dimText" for="dimension"></output></div>
+      <input type="range" id="dimension" min="0" max="29" value="7" step="1">
+      <div class="buttons" id="presets" role="group" aria-label="常用维数">
+        <button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
+        <button type="button" data-n="10">10</button><button type="button" data-n="100">100</button>
+        <button type="button" data-n="1000">千维</button><button type="button" data-n="1000000">百万维</button>
+      </div>
+    </div>
+  </section>
+  <aside aria-live="polite">
+    <div class="result">
+      <h2 id="selected"></h2>
+      <span class="number" id="price"></span><p id="meaning"></p>
+    </div>
+    <div class="cut">
+      <div class="row"><b>上界距自身极限</b><span class="number" id="gap"></span></div>
+      <p class="small" id="hint"></p>
+    </div>
+    <div class="limit">
+      <h3>真实极限被夹在哪里？</h3>
+      <span class="number">p<sub>ent</sub> ≤ lim p<sub>n</sub> ≤ R<sub>∞</sub></span>
+      <p>熵下界 p<sub>ent</sub> ≈ 3.5513222211459043 对每一维都成立。上界极限 R<sub>∞</sub> ≈ 5.0749425176690577 只来自矩形台阶。真实极限是否等于某个端点，尚未证明。</p>
+    </div>
+    <div><h3>为什么只画一条曲线？</h3>
+      <p class="small">三维时正反两边都已证完，p₃ = R₃。更高维只画出可证的界，不用插值虚构 p<sub>n</sub>。点击图上任意位置，或用滑杆切换已验算的 30 个维数。</p>
+    </div>
+  </aside>
+</div>
+<details>
+  <summary>什么叫“有保证”？矩形台阶上界怎么算？</summary>
+  <p>各方向的位置价格是带严格正系数的对角加权 ℓ<sup>p</sup> 范数，边界按各坐标投影面积收费。指数 p 不超过 p<sub>n</sub> 时，对每一组系数，总有某个轴平行长方体能在所有同体积形状中最省。超过 p<sub>n</sub> 时，存在一组系数会让所有盒子都输；不是每一组都会失败。</p>
+  <p>矩形台阶只试一类反例。设 m = n − 1，α 是外侧条带宽度，0 &lt; α ≤ 1。R<sub>n</sub> 是对所有 α 都满足 h<sub>p</sub>(α) ≤ B<sub>m</sub>(α) 的最大指数，其中：</p>
+  <p class="math">h<sub>p</sub>(α) = (1 − 1/p) (1 − α) [1 − (1 − α)<sup>p</sup>] / α<br>
+    α ≤ 2<sup>2−m</sup> 时，B<sub>m</sub>(α) = m (4/α)<sup>1/m</sup> − (m + 1)；<br>
+    α ≥ 2<sup>2−m</sup> 时，B<sub>m</sub>(α) = (m − 1) [(2/α)<sup>1/(m−1)</sup> − 1]。</p>
+  <p>固定宽度，B<sub>m</sub>(α) 趋向 ln(2/α)。这个极限判据首次接触的宽度约为 0.10949004447234。R<sub>n</sub> − R<sub>∞</sub> 的首项是 7.523120425 / (n − 2)，因此维数大时两者在普通坐标下很难分开。</p>
+  <p>数据来自同目录的 rect_limit.py。各维数取区间中点近似，屏幕舍入、图线和差值只作展示。图中折线连接离散样本，不用于证明单调性或极限。复算请看下方推导与区间程序。</p>
+</details>
+<footer><a href="threshold.md">真实临界值为何收敛</a><a href="entropy-limit.md">熵下界的证明</a><a href="rect-limit.md">矩形台阶极限的证明</a><a href="README.md">研究入口与复验材料</a></footer>
+</main>
+<script>
+"use strict";
+// Rounded midpoints from the rational brackets in rect_limit.py. These are not p_n.
+const data=[
+ [3,32.033015280611],[4,13.076255689741],[5,9.410891279547],[6,7.916330326733],
+ [7,7.140519780256],[8,6.696415687857],[9,6.409294991568],[10,6.208481361336],
+ [11,6.060166483355],[12,5.946152905985],[14,5.782386305974],[16,5.670431334828],
+ [20,5.527254320214],[24,5.439575688892],[32,5.337700674507],[40,5.280318505643],
+ [50,5.236276699148],[64,5.199024145819],[80,5.173116825195],[100,5.152797353938],
+ [128,5.135306168361],[160,5.122973709550],[200,5.113202839654],[256,5.104721749641],
+ [400,5.093910135520],[500,5.090090868538],[750,5.085018625178],[1000,5.082491079670],
+ [10000,5.075695083359],[1000000,5.074950040815]
+];
+const limit=5.0749425176690577,entropy=3.5513222211459043;
+const el=id=>document.getElementById(id), put=(id,text)=>el(id).textContent=text;
+const selector=el("dimension"),graph=el("graph");
+selector.max=data.length-1;
+let detail=false,positions=[];
+const readable=n=>n.toLocaleString("en-US");
+function draw(){
+  const compact=graph.clientWidth<475, W=compact?356:620, H=compact?288:340;
+  const left=compact?48:58,right=W-20,top=25,bottom=H-54;
+  graph.setAttribute("viewBox","0 0 "+W+" "+H);
+  const x=n=>left+(right-left)*Math.log(n-2)/Math.log(1000000-2);
+  const y=v=>top+(bottom-top)*(detail?(1.65-Math.log10(v-limit))/7.25:(35-v)/33);
+  const line=(x1,y1,x2,y2,style)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+style+'/>';
+  const text=(x,y,t,anchor="middle",color="#49615d",size=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="'+size+'" font-family="system-ui,sans-serif">'+t+'</text>';
+  const index=Number(selector.value), [n,r]=data[index];
+  const palette="#006e60";
+  let svg='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'" fill="#f5f8f4"/>';
+  for(const tick of (detail?[10,1,.1,.01,.001,.0001,.00001]:[10,15,20,25,30,35])){
+    const at=y(detail?limit+tick:tick);
+    svg+=line(left,at,right,at,'stroke="#d7e2d8"')+text(left-7,at+4,tick<.001?(tick===.0001?"10⁻⁴":"10⁻⁵"):String(tick),"end");
+  }
+  for(const t of [3,10,100,1000,10000,1000000]){
+    const label=t===1000000?"百万":t===10000?"万":String(t);
+    svg+=line(x(t),top,x(t),bottom,'stroke="#d7e2d8" stroke-dasharray="2 4"')+text(x(t),bottom+19,label);
+  }
+  svg+=text((left+right)/2,H-7,"维数 n（按 n − 2 的对数排布）");
+  svg+=text(left,15,detail?"Rₙ − R∞（对数轴）":"矩形台阶上界 Rₙ","start","#214e47");
+  if(!detail){
+    const l=y(limit);
+    svg+='<rect x="'+left+'" y="'+l+'" width="'+(right-left)+'" height="'+(y(entropy)-l)+'" fill="#e1e5f7"/>';
+    svg+=line(left,y(entropy),right,y(entropy),'stroke="#3f5b9a" stroke-width="2"');
+    svg+=line(left,l,right,l,'stroke="#a2491e" stroke-dasharray="6 4" stroke-width="2"');
+    svg+=text(left-7,l+4,"R∞","end","#9e4520",14);
+    svg+=text(right-5,l-16,"上界的极限 ≈ 5.07494","end","#9e4520",13);
+  }
+  positions=data.map(([d])=>x(d));
+  const points=data.map(([d,v])=>x(d).toFixed(3)+","+y(v).toFixed(3)).join(" ");
+  svg+=line(x(n),top,x(n),bottom,'stroke="#143935" stroke-dasharray="4 4" stroke-width="1.4"');
+  svg+='<polyline fill="none" stroke="'+palette+'" stroke-linejoin="round" stroke-width="2.7" points="'+points+'"/>';
+  for(const [d,v] of data)svg+='<circle cx="'+x(d)+'" cy="'+y(v)+'" r="2.6" fill="'+palette+'"/>';
+  svg+='<circle cx="'+x(n)+'" cy="'+y(r)+'" r="6.5" fill="'+palette+'" stroke="white" stroke-width="2"/>';
+  if(!detail){
+    svg+=text(x(3)+14,y(data[0][1])+4,"3 维：真值 = 上界","start",palette,13);
+  }
+  const title="n = "+readable(n);
+  const tagX=Math.min(right-57,Math.max(left+57,x(n))), tagY=y(r)<top+65?top+95:y(r)-40;
+  svg+='<rect x="'+(tagX-54)+'" y="'+(tagY-14)+'" width="108" height="26" rx="6" fill="#103f3b"/>';
+  svg+=text(tagX,tagY+4,title,"middle","#fff",13);
+  el("content").innerHTML=svg;
+  put("plotDescription",title+"，矩形台阶上界约 "+r.toFixed(9)+"，与其极限相差约 "+(r-limit).toFixed(9));
+}
+function render(){
+  const [n,r]=data[Number(selector.value)];
+  put("dimText",readable(n)+" 维");selector.setAttribute("aria-valuetext",readable(n)+" 维");
+  put("selected",readable(n)+" 维 · "+(n===3?"已知真实临界值":"已知上界"));
+  put("price",(n===3?"p₃ = R₃":"Rₙ")+" ≈ "+r.toFixed(9));
+  put("meaning",n===3?"这是已证明相等的情形：直到临界指数都保证有最优盒，再高就能构造反例。":"熵下界 ≤ pₙ ≤ Rₙ。不高于熵下界时保证有最优盒，超过上界可构造反例。两界之间仅凭此图无法判定。");
+  put("gap",(r-limit).toFixed(10));
+  put("hint",n>=100?"切换到差值图，能看清普通坐标里几乎重合的高维样本。":"这是两条上界读数之差，不是对真实临界值的误差估计。");
+  el("legend").hidden=detail;
+  put("caption",detail?"纵轴每下降一格，差距缩小为十分之一。这张图只看上界的收敛速度，不表示真实极限的位置。":"浅蓝带夹住的是真实极限，不是每一维的临界值。有限维的上界要看绿色点。");
+  el("normal").setAttribute("aria-pressed",String(!detail));el("detail").setAttribute("aria-pressed",String(detail));
+  document.querySelectorAll("button[data-n]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.n)===n)));
+  draw();
+}
+selector.oninput=render;
+document.querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>{selector.value=data.findIndex(([n])=>n===Number(b.dataset.n));render()});
+el("normal").onclick=()=>{detail=false;render()};
+el("detail").onclick=()=>{detail=true;render()};
+graph.onclick=e=>{
+  const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse()).x;
+  selector.value=positions.reduce((best,x,i)=>Math.abs(a-x)<Math.abs(a-positions[best])?i:best,0);render();
+};
+window.addEventListener("resize",draw);
+render();
+</script>
+</body>
+</html>

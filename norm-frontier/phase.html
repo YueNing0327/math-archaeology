@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 和 33 之间，长方体失去了什么？</title>
+<style>
+:root{--ink:#153735;--teal:#07695d;--rust:#a63c1d;--line:#d7e0d9;--soft:#526863}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f5f5ef}
+main{width:min(1120px,94%);margin:34px auto}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(25px,4vw,41px);line-height:1.35;letter-spacing:-.025em;margin:6px 0}
+h2{font-size:19px;line-height:1.48}p,figcaption{color:var(--soft)}.label{color:var(--teal);font:650 14px/1.5 system-ui;letter-spacing:.1em}
+header p{max-width:920px}strong{color:var(--ink)}a{color:var(--teal);text-underline-offset:4px}
+.controls,section,aside,details{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,26px)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin:20px 0 16px;padding-block:16px}
+.slider{flex:1 1 300px;min-width:0}.preset,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;background:#fff;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:9px 14px;border-radius:8px;border:1px solid #b5ccc2;min-height:40px}
+button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}button:hover{box-shadow:0 0 0 2px #9acfc6}
+input{width:100%;height:30px;margin:0;display:block;accent-color:var(--teal);cursor:pointer}
+:focus-visible{outline:3px solid #d08a22;outline-offset:3px}output,.number{font:600 16px/1.45 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+output{color:var(--teal)}label{font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:16px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#plot{margin:10px 0 0}
+.value{background:#edf5f0;border-radius:10px;padding:13px 15px;margin-top:12px}
+.value.loss{background:#fcf0e8}.value.loss .number{color:var(--rust)}
+.value .number{font-size:21px;color:var(--teal)}
+.value p{font-size:14px}
+figcaption,.note,footer{font-size:14px}
+.verdict{padding:15px 19px;background:#103f3c;border-radius:12px;color:#fff}
+.verdict.loss{background:#77351e}
+.verdict p{font-size:15px;color:#f1f8f7;line-height:1.67;margin-top:5px}.verdict .label{color:#ffdc94;margin-bottom:4px}
+.terrace{margin:18px 0 6px}.terrace svg{max-width:395px;margin:auto}
+aside h2.diagram{margin:18px 0 0;font-size:17px}
+details{margin-top:16px;padding-block:16px}
+summary{cursor:pointer;font-weight:650}details p{margin-top:11px;font-size:15px}
+.math{padding:11px 15px;background:#f5f7f4;overflow-wrap:anywhere;border-radius:8px}
+footer{justify-content:flex-start;gap:9px 20px;margin:18px 0 26px}
+@media(max-width:820px){main{max-width:610px}.grid{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.preset button{flex:auto}}
+@media(max-width:510px){main{margin:20px auto}.preset{gap:5px}.preset button{padding:7px 8px;font-size:14px}.note,figcaption,.value p{font-size:13px}.row{gap:4px}output{font-size:14px}h2{font-size:17px}#plot{margin-top:12px}.value{padding:10px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="label">三维加权等周　/　指数分界</div>
+  <h1>32 和 33 之间，长方体失去了什么？</h1>
+  <p>每小片表面按三个方向的投影面积分别计费，单价由所在位置决定。只调整位置权的指数 <i>p</i>，就能从<strong>每组价格都有最优长方体</strong>，变成<strong>某些价格下，所有长方体都输给薄台阶</strong>。临界指数 p<sub>∗</sub> ≈ 32.033015280611198。</p>
+</header>
+<div class="controls">
+  <div class="slider">
+    <div class="row"><label for="power">位置指数 p</label><output id="powerText" for="power"></output></div>
+    <input type="range" id="power" min="1" max="40" step="0.001" value="33">
+  </div>
+  <div class="preset" role="group" aria-label="选择指数">
+    <button type="button" data-p="2">2</button>
+    <button type="button" data-p="32">32</button>
+    <button type="button" data-p="32.033">32.033</button>
+    <button type="button" data-p="critical">临界 p<sub>∗</sub></button>
+    <button type="button" data-p="32.034">32.034</button>
+    <button type="button" data-p="33">33</button>
+    <button type="button" data-p="34">34</button>
+  </div>
+</div>
+<div class="grid">
+  <section>
+    <h2>危险的条带有多宽？</h2>
+    <p class="note">横轴是条带宽度 α，纵轴是 G<sub>p</sub>(α) / √α。除以正数不改符号，还能避免 α 趋零造成的假象。</p>
+    <figure>
+      <svg id="plot" role="img" aria-labelledby="graphTitle graphText">
+        <title id="graphTitle">临界条带宽度附近的局部曲线</title>
+        <desc id="graphText"></desc><g id="chart"></g>
+      </svg>
+      <figcaption id="zoom"></figcaption>
+    </figure>
+    <div id="sample" class="value" aria-live="polite">
+      <div class="row"><b>在临界宽度处</b><span class="number" id="readout"></span></div>
+      <p id="sampleText"></p>
+    </div>
+    <p class="note" style="margin-top:13px">虚线固定在 α<sub>∗</sub> ≈ 0.04447191045760494，临界时 β<sub>∗</sub> = √α<sub>∗</sub> ≈ 0.210883642。换了 p，这条虚线不一定经过极小点。</p>
+  </section>
+  <aside>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <div class="label" id="side"></div><h2 id="statement"></h2><p id="scope"></p>
+    </div>
+    <h2 class="diagram">如何用一座薄台阶打破保证？</h2>
+    <figure class="terrace">
+      <svg viewBox="0 0 360 220" role="img" aria-label="长方体顶面左右两侧各长出一个橙色窄条，下方有两条镜像台阶。用正视剖面展示底面结构。">
+        <defs>
+          <g id="step">
+            <path d="M0 0h17l-26 22h-17Z" fill="#ffd091"/>
+            <path d="M-26 22h17v10h-17Z" fill="#d36b38"/>
+            <path d="M17 0v10l-26 22V22Z" fill="#ee995f"/>
+          </g>
+        </defs>
+        <g stroke="#346c62" stroke-linejoin="round" stroke-width="1.4">
+          <path d="M103 37H316L246 96H33Z" fill="#e1eee5"/>
+          <path d="M33 96H246V156H33Z" fill="#bcded4"/>
+          <path d="M316 37V97L246 156V96Z" fill="#8dc1b6"/>
+          <path d="M68 66.5H281M139.5 96L209.5 37" stroke-dasharray="4 4" stroke="#6f958d"/>
+        </g>
+        <g fill="none" stroke="#a84c26" stroke-linejoin="round" stroke-width="1.3">
+          <use href="#step" x="81" y="45.5"/><use href="#step" x="277" y="45.5"/>
+          <path d="M82 41L96 17h63M288 43l9-17h34"/>
+        </g>
+        <g font-size="13" fill="#824122">
+          <text x="103" y="12">外侧两条带</text><text x="305" y="20">宽 α</text>
+          <text x="190" y="126" fill="#194c44">原盒</text>
+          <text x="217" y="188" fill="#365952">正中剖面</text>
+          <text x="217" y="205" fill="#365952">底面镜像</text>
+        </g>
+        <path d="M42 179H196V201H42Z" fill="#c7e2d8" stroke="#346c62"/>
+        <path d="M42 174h13v5H42zM183 174h13v5h-13zM42 201h13v5H42zM183 201h13v5h-13z" fill="#ed9356" stroke="#a84c26"/>
+        <path d="M119 167v45" stroke="#577c73" stroke-dasharray="3 3"/>
+      </svg>
+      <figcaption>取原盒半边长为 1。每条带沿 x 轴宽 α，沿 y 轴总长 2β，β = √α。橙色台阶的宽度和高度均夸张显示，不按比例。</figcaption>
+    </figure>
+    <p class="note">负值说明可以安排价格，让新增体积的收益超过新墙和顶面的成本。p = 33 的实际反例取 α = 16/361、β = 4/19、高度 1/3750。它不要求刚好取临界宽度。</p>
+  </aside>
+</div>
+<details>
+  <summary>判据、量词和图形的适用范围</summary>
+  <p>输入任意逐项严格为正的 3 × 3 系数矩阵 A。第 i 个方向的费率为 wᵢ(x) = (∑ⱼ Aᵢⱼ |xⱼ|<sup>p</sup>)<sup>1/p</sup>。每块边界按投影面积分别收费，即 ∑ᵢ wᵢ(x)|νᵢ| dS，其中 ν 是欧氏单位外法向。比较同体积的有限周长集合，盒子限定为轴平行长方体。</p>
+  <p class="math">G<sub>p</sub>(α) = 4√α − 3α − (1 − 1/p)(1 − α)[1 − (1 − α)<sup>p</sup>]，0 &lt; α ≤ 1。</p>
+  <p><strong>普遍保证：</strong>每个 A 都有一个最优盒，当且仅当所有 α 都使 G<sub>p</sub>(α) ≥ 0。临界点属于有保证的一侧。给定体积下，最优盒居中、唯一到零测集，边长比随 A 变化。</p>
+  <p><strong>失去保证：</strong>只需要一个 α 使 G<sub>p</sub>(α) &lt; 0，就能为该 p 构造某个 A 和一座胜过所有盒子的台阶。不是随便选 A 都会失效，也不是同一个 A 对所有 p 同时有效。</p>
+  <p>图中只绘临界宽度附近的一小段。临界预设依据数学定义取 p<sub>∗</sub>，不是把滑杆的三位小数当作临界值。曲线由浮点采样绘制，接触零线及全区间的符号以解析推导和有理区间为准。</p>
+</details>
+<footer><a href="README.md">研究总览</a><a href="box-phase.md">分界定理</a><a href="first-failure.md">33 次反例</a><a href="critical-exponent.md">临界值证明</a><a href="critical_exponent.py">临界指数验算</a><a href="terrace.md">台阶构造</a><a href="terrace.py">有理数算例</a><a href="counterexample.md">另一类削角反例</a></footer>
+</main>
+<script>
+"use strict";
+const alphaStar=0.04447191045760494, critical=32.033015280611198;
+const el=id=>document.getElementById(id), put=(id,text)=>el(id).textContent=text;
+const buttons=[...document.querySelectorAll("button[data-p]")];
+let p=33,symbolic=false;
+function score(alpha,exponent){
+  const root=Math.sqrt(alpha);
+  return 4-3*root+(1-1/exponent)*(1-alpha)/root*Math.expm1(exponent*Math.log1p(-alpha));
+}
+function signed(v){
+  if(Math.abs(v)<2e-14)return "0";
+  return (v<0?"−":"+")+Math.abs(v).toFixed(9);
+}
+function plot(){
+  const small=el("plot").clientWidth<430,W=small?365:560,H=small?278:306;
+  el("plot").setAttribute("viewBox","0 0 "+W+" "+H);
+  const left=small?80:90,right=W-14,top=28,bottom=H-42;
+  const near=Math.abs(p-critical);
+  const radius=!symbolic&&near<.02?Math.max(.00012,Math.sqrt(near)*.019):near<2.5?.0052:.018;
+  const lo=alphaStar-radius,hi=alphaStar+radius;
+  const samples=Array.from({length:641},(_,i)=>{
+    const a=alphaStar+(i-320)*radius/320;
+    return [a,symbolic&&i===320?0:score(a,p)];
+  });
+  const ys=samples.map(q=>q[1]);
+  const min=Math.min(0,...ys),max=Math.max(0,...ys),range=max-min;
+  const base=min-.125*range,ceiling=max+.105*range;
+  const x=a=>left+(a-lo)/(hi-lo)*(right-left);
+  const y=v=>bottom-(v-base)/(ceiling-base)*(bottom-top);
+  const y0=y(0),xc=x(alphaStar),v=symbolic?0:score(alphaStar,p);
+  const color=v<0?"#ac351b":"#006a60";
+  const precision=Math.max(2,Math.min(8,Math.ceil(-Math.log10(range))+1));
+  const text=(a,b,t,align="middle",fill="#47625e",size=13)=>'<text x="'+a+'" y="'+b+'" fill="'+fill+'" text-anchor="'+align+'" font-family="system-ui,sans-serif" font-size="'+size+'">'+t+'</text>';
+  const line=(x1,y1,x2,y2,style)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+style+'/>';
+  let svg='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(y0-top)+'" fill="#eff6f1"/><rect x="'+left+'" y="'+y0+'" width="'+(right-left)+'" height="'+(bottom-y0)+'" fill="#fff0e9"/>';
+  svg+=text(left,16,"Gₚ(α) / √α","start","#143c38",14);
+  svg+=text(right,16,symbolic?"临界接触":v<0?"负值区出现":"临界宽度处为正","end",color,13);
+  for(let i=0;i<=4;i++){
+    const t=base+(ceiling-base)*i/4;
+    if(Math.abs(y(t)-y0)<18)continue;
+    svg+=line(left,y(t),right,y(t),'stroke="#ccdcd4" stroke-width="1"');
+    svg+=text(left-7,y(t)+4,t.toFixed(precision),"end","#546d67",small?12:13);
+  }
+  svg+=line(left,y0,right,y0,'stroke="#223d37" stroke-width="1.6"')+text(left-7,y0+4,"0","end","#173e38",14);
+  svg+=line(xc,top,xc,bottom,'stroke="#537a70" stroke-width="1.3" stroke-dasharray="4 4"');
+  svg+=text(left,bottom+19,lo.toFixed(5),"start")+text(xc,bottom+19,"α∗")+text(right,bottom+19,hi.toFixed(5),"end");
+  svg+=text((left+right)/2,H-3,"条带宽度 α","middle","#153b36",13);
+  const pts=samples.map(q=>x(q[0]).toFixed(3)+","+y(q[1]).toFixed(3)).join(" ");
+  svg+='<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.8"/>';
+  svg+='<circle cx="'+xc+'" cy="'+y(v)+'" r="4.8" stroke="white" stroke-width="1.7" fill="'+color+'"/>';
+  el("chart").innerHTML=svg;
+  put("graphText","临界宽度处读数 "+signed(v)+"，横轴从 "+lo.toFixed(6)+" 到 "+hi.toFixed(6));
+  put("zoom","横纵轴随指数自动缩放。黑线是零线，浅橙色表示负区间。曲线仅作浮点示意。");
+}
+function render(){
+  const loss=!symbolic&&p>critical;
+  const label=symbolic?"p∗ ≈ 32.03301528":String(p);
+  put("powerText",label);el("power").setAttribute("aria-valuetext",label);
+  for(const button of buttons)button.setAttribute("aria-pressed",String(symbolic?button.dataset.p==="critical":Number(button.dataset.p)===p));
+  el("sample").classList.toggle("loss",loss);el("verdict").classList.toggle("loss",loss);
+  put("side",symbolic?"p = p∗":loss?"p > p∗":"p < p∗");
+  put("statement",symbolic?"临界点仍保证长方体最优":loss?"存在能击败所有盒子的价格":"每组价格都有最优长方体");
+  put("scope",loss?"对这个 p，可以挑出一组严格正的方向系数，让一座薄台阶比所有轴平行长方体都便宜。其他系数仍可能有盒子最优。":
+    "对每一组严格正的方向系数，都能找到一个居中的轴平行长方体，在所有同体积形状中最省。它不一定是立方体。");
+  put("readout",symbolic?"0（按定义）":"≈ "+signed(score(alphaStar,p)));
+  put("sampleText",symbolic?"曲线在 α∗ 处恰好接触零线，没有穿过。":loss?
+    "这里已经低于零线。找到一个负值足以否定对所有系数的保证。":
+    "此处为正。要保证所有系数都成立，还需对整个宽度区间证明非负。");
+  plot();
+}
+for(const button of buttons)button.onclick=()=>{
+  symbolic=button.dataset.p==="critical";p=symbolic?critical:Number(button.dataset.p);
+  el("power").value=String(p);render();
+};
+el("power").oninput=()=>{symbolic=false;p=Number(el("power").value);render()};
+window.addEventListener("resize",plot);render();
+</script>
+</body>
+</html>
