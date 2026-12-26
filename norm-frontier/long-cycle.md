@@ -16,7 +16,7 @@
 仍按[三维问题](box-phase.md)的方式计费。令 $`n=m+1`$，$`m\ge2`$，把各坐标的绝对值写作 $`z,x_1,\ldots,x_m`$。先取可退化的单价
 ```math
 v_z=(z^p+\lambda x_1^p)^{1/p},\qquad
-v_j=2e x_{j+1}\ (1\le j<m),\qquad v_m=2e z ,
+v_j=2e x_{j+1}\ (1\le j\lt m),\qquad v_m=2e z ,
 ```
 其中 $`p\gt1,\ \lambda\gt0`$。定义
 ```math

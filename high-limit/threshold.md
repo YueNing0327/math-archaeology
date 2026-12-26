@@ -39,7 +39,7 @@ C(w)=\inf_{B\text{ 为轴平行盒}} J_w(B).
 因此存在 $`p_n\in[1,\infty]`$，普遍成立的指数恰为 $`[1,p_n]`$，且
 
 ```math
-p_2=\infty,\qquad 32.03301528061119<p_3<32.03301528061120,\qquad
+p_2=\infty,\qquad 32.03301528061119\lt p_3<32.03301528061120,\qquad
 p_2\ge p_3\ge p_4\ge\cdots,\qquad
 p_{\mathrm{ent}}\le p_{\mathrm{lim}}:=\lim_{n\to\infty}p_n\le p_{\mathrm{rect}} .
 ```
@@ -192,7 +192,7 @@ P_w(E_R)\le P_w(E)+L R\,\mathcal H^{n-1}(E\cap\partial B_R),
 为说明上界，取
 ```math
 h_p(r)=(1-1/p)\frac{1-r}{r}\big[1-(1-r)^p\big],\qquad
-p_{\mathrm{rect}}=\sup\{p\ge1:\ h_p(r)\le\log(2/r)\ \text{对所有 }0<r\le1\}.
+p_{\mathrm{rect}}=\sup\{p\ge1:\ h_p(r)\le\log(2/r)\ \text{对所有 }0\lt r\le1\}.
 ```
 [长环台阶 §4](../norm-frontier/long-cycle.md)证明：若有 $`r`$ 严格违反此条件，某个有限维度已有严格反例；故 $`p_{\mathrm{lim}}\le p_{\mathrm{rect}}`$。对固定 $`0\lt r\lt1`$，$`h_p(r)`$ 对 $`p`$ 连续严格递增，成立集合闭；长环的有理检验给 $`5\le p_{\mathrm{rect}}\lt6`$，更精细的数值见[矩形台阶的极限](rect-limit.md)。这个下端 **5 只约束矩形台阶判据**，并不证明 $`p_{\mathrm{lim}}\ge5`$。确定极限还需独立正面或更强反例。
 

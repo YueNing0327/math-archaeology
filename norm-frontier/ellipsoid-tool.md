@@ -102,7 +102,7 @@ F(se^v)-F(s)\ge\sum_{i\ne j}q_{ij}\big(e^{v_j-v_i}-1\big).
 令 $`b=\min_{i\ne j} q_{ij}\gt0`$。把每项流量拆成 $`b`$ 与 $`q_{ij}-b`$。后者使用 $`e^x-1\ge x`$，前者两两配对，使用 $`e^x+e^{-x}-2\ge x^2`$。因此
 
 ```math
-F(se^v)-F(s)\ge g\cdot v+b\sum_{i<j}(v_i-v_j)^2
+F(se^v)-F(s)\ge g\cdot v+b\sum_{i\lt j}(v_i-v_j)^2
 =g\cdot v+3b\|v\|_2^2 .
 ```
 

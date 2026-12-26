@@ -63,7 +63,7 @@ h'(t)=\frac{(2t-1)^2(t+1)}{3t^3}.
 取 $`s=2/3`$，
 
 ```math
-E=\{|z|<1,\ |x|<s,\ |y|<s,\ |x|+|y|<1\}.
+E=\{|z|<1,\ |x|\lt s,\ |y|\lt s,\ |x|+|y|<1\}.
 ```
 
 正八分体中底面占据的面积为 $`A=s^2-(2s-1)^2/2=7/18`$，故 $`V=8A=28/9`$。顶面和底面都在平价区，竖壁的 $`\nu_3`$ 为零，所以 $`P_3/V=225`$。
@@ -89,7 +89,7 @@ E=\{|z|<1,\ |x|<s,\ |y|<s,\ |x|+|y|<1\}.
 记 $`s_i(p)`$ 为穿过 $`p`$ 的第 $`i`$ 方向截线总长度的一半。猜想之一是
 
 ```math
-\frac{P_3(E)}V\ \stackrel{?}{\ge}\
+\frac{P_3(E)}V\ \stackrel{?}{\ge}\;
 \frac1V\int_E
 \frac{\mathbb E\,w_3(s_1(p)U,s_2(p)W,s_3(p))}{s_3(p)}\,dp.
 ```
@@ -150,7 +150,7 @@ python -B counterexample.py
 **去掉下闭性，哪怕对角欧氏权也可能失效。** 取 $`\varepsilon=1/100`$，
 
 ```math
-E=\{|y|,|z|<1,\ |x|<r(y)\},\qquad
+E=\{|y|,|z|<1,\ |x|\lt r(y)\},\qquad
 r(y)=
 \begin{cases}\varepsilon,& |y|\le1/4,\\1,&1/4<|y|<1,\end{cases}
 \quad w_1=\sqrt{x^2+\varepsilon^2 y^2+\varepsilon^4 z^2}.

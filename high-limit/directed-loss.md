@@ -21,7 +21,7 @@ H_p(x)=\frac{x(1-x^p)}{1-x},\qquad H_p(1)=p,\qquad k_p(x)=H_p'(x).
 对 $`0\le f\le1`$，定义沿第 $`j`$ 轴的定向损失
 
 ```math
-J_j^+(f)=\int_{(0,1)^{m-1}} \int_{0<x<z<1}
+J_j^+(f)=\int_{(0,1)^{m-1}} \int_{0\lt x\lt z<1}
 k_p(x)\,[f(x,y_{\widehat j})-f(z,y_{\widehat j})]_+
 \,dx\,dz\,dy_{\widehat j}.
 ```

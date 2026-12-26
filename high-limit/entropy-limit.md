@@ -7,11 +7,11 @@
 令
 ```math
 h_p(v)=\left(1-\frac1p\right)\frac{1-v}{v}\,[1-(1-v)^p],\qquad
-p_{\mathrm{ent}}=\sup\{p\ge1:\ h_p(v)\le-\log v\quad (0<v\le1)\}.
+p_{\mathrm{ent}}=\sup\{p\ge1:\ h_p(v)\le-\log v\quad (0\lt v\le1)\}.
 ```
 有
 ```math
-\boxed{3.5513222211459043<p_{\mathrm{ent}}<3.5513222211459044.}
+\boxed{3.5513222211459043\lt p_{\mathrm{ent}}<3.5513222211459044.}
 ```
 这个数是**普通截长熵的单行不等式**在所有正系数、所有维数和所有有界形状上成立的精确上端。单行成立足以推出整体成立，所以
 ```math
@@ -55,7 +55,7 @@ w(z,x)=(z^p+\lambda x^p)^{1/p},\qquad \lambda>0.
 设 $`F=\int_0^1 w(1,x)\,dx`$，$`q=\int_0^1 x\partial_x w(1,x)\,dx\gt0`$，
 $`D(x)=\partial_z w(1,x)`$。由 Euler 公式 $`\bar D=\int_0^1 D=F-q`$。对 $`0\lt v\lt1`$ 在单位正方形上加一条薄带：
 ```math
-H_d=(0,1)^2\ \cup\ \{1<z<1+d,\ 1-v<x<1\}.
+H_d=(0,1)^2\ \cup\ \{1\lt z<1+d,\ 1-v\lt x<1\}.
 ```
 按[单行定理 §1](row-entropy.md)的记号，考察
 ```math

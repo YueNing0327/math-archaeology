@@ -10,7 +10,7 @@
 
 ```math
 v_z(z,x)=(z^p+\lambda x_1^p)^{1/p},\qquad
-v_j=2e x_{j+1}\ (j<m),\qquad v_m=2e z,
+v_j=2e x_{j+1}\ (j\lt m),\qquad v_m=2e z,
 ```
 
 其余象限按各坐标绝对值延拓。这里 $`p\gt1,\ \lambda\gt0`$，
@@ -61,7 +61,7 @@ m(4/\alpha)^{1/m}-(m+1),&\alpha\le 2^{2-m},\\
 除以 $`e`$ 后的第 $`j`$ 向侧壁费为
 
 ```math
-P_j=2\int x_{j+1} N_j\,dx_{-j}\quad(j<m),\qquad
+P_j=2\int x_{j+1} N_j\,dx_{-j}\quad(j\lt m),\qquad
 P_m=2\int N_m\,dx_{-m}.
 ```
 
@@ -117,7 +117,7 @@ d(2/l)^{1/d},& l\le 2^{1-d},\\
 由同一计算，
 
 ```math
-B_m(\alpha)=\min_{0<l\le1}
+B_m(\alpha)=\min_{0\lt l\le1}
 \left\{\frac{2l}{\alpha}+g_{m-1}(l)-(m+1)\right\}.
 \qquad (6)
 ```
@@ -138,7 +138,7 @@ B_m(\alpha)=\min_{0<l\le1}
 写 $`q(x)=\ell_2(x)/L`$，以及
 
 ```math
-\Phi(q)=q\,[m+1-g_{m-1}(Lq)]\quad(0<q\le1),\qquad \Phi(0)=0 .
+\Phi(q)=q\,[m+1-g_{m-1}(Lq)]\quad(0\lt q\le1),\qquad \Phi(0)=0 .
 ```
 
 由式 (5) 有：

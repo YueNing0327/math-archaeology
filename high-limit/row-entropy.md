@@ -4,7 +4,7 @@
 ```math
 \boxed{\displaystyle
 h_p(v)=\left(1-\frac1p\right)\frac{1-v}{v}\,[1-(1-v)^p]\le-\log v
-\quad\text{对所有 }0<v\le1 .}
+\quad\text{对所有 }0\lt v\le1 .}
 \qquad (H)
 ```
 例如 $`1\le p\le2`$ 整段都满足该条件，包括各行分别给定的加权欧氏范数。
@@ -65,7 +65,7 @@ F=\mathbb E\, w(U),\qquad q_j=\mathbb E[U_j\partial_j w(U)]\quad (j\ne i),\qquad
 
 令 $`m=n-1`$，在单位面上用 $`y`$ 表示除 $`i`$ 外的坐标。记 $`g(y)=\partial_i w(1,y)`$，$`\bar g=F-Q`$（Euler 公式），以及
 ```math
-h_p(v)=\left(1-\frac1p\right)\frac{1-v}{v}[1-(1-v)^p],\quad 0<v\le1 .
+h_p(v)=\left(1-\frac1p\right)\frac{1-v}{v}[1-(1-v)^p],\quad 0\lt v\le1 .
 ```
 对任意可测 $`S\subset(0,1)^m`$，令 $`v_j`$ 是它在 $`j`$ 方向的截长。则
 ```math
@@ -83,7 +83,7 @@ b(y)=c-g(y)=c\Big[1-\Big(1+\sum_{j\ne i}\lambda_j y_j^p\Big)^{-\xi}\Big].
 ```
 这是非减凹函数作用在非负坐标贡献之和上，因此有递减差分。用独立均匀变量 $`U_j`$，
 ```math
-\int_N b(y)\,dy\ \ge\
+\int_N b(y)\,dy\ \ge\;
 \int_N\mathbb E\,b\big((U_jl_j(y_{\widehat j}))_{j\ne i}\big)\,dy .
 ```
 理由是逐个用 $`U_jl_j`$ 替换第 $`j`$ 个输入。固定其他原始坐标和先前抽到的均匀数，$`y_j`$ 在长度 $`l_j`$ 的初始区间内均匀。已经替换的其他输入随 $`y_j`$ 非增，尚未替换的固定不动。把两个独立的 $`y_j`$ 样本交换配对，递减差分说明原配对的和不小于交换后的和。取平均即可。所有 $`l_j`$ 均在原始下集上计算。
@@ -122,7 +122,7 @@ h_p(v)\le(p-1)(1-v)\le-\log v .
 **切向面 $`x_k=t,\ k\ne i`$。** 用 $`u`$ 表示去掉 $`i,k`$ 后缩放的 $`n-2`$ 个坐标。在该面上记
 ```math
 r(u)=\min\big(1,f(y_k=t,y_{\widehat k}=tu)/t\big),
-\qquad B=\{(z,u):0<z<r(u)\}.
+\qquad B=\{(z,u):0\lt z\lt r(u)\}.
 ```
 这里 $`z`$ 是缩放后的 $`i`$ 坐标，$`B`$ 视作 $`n-1`$ 维下图。此面 $`\mathcal A_i`$ 的导数贡献除以 $`t^m`$ 恰为 $`\int_{\{r\gt0\}}w(r,1,u)`$，坐标按 $`i,k,`$ 其余的顺序书写。对 $`j\ne k`$，$`\mathcal L_j`$ 的相应贡献为 $`|B|\log t+\mathcal L_j(B)`$。对 $`j=k`$，增长截线处的长度至多 $`t`$，故其熵导数贡献**至多** $`(1+\log t)|B|`$，乘以 $`-q_k`$ 后给出下界。体积项贡献 $`-F|B|`$。所有 $`\log t`$ 项抵消，故切向面的差值贡献除以 $`t^m`$ 后至少为
 ```math

@@ -7,7 +7,7 @@
 按最优盒缩放后，记第 $`k`$ 行权
 ```math
 w_k(x)=\left(\sum_\ell a_{k\ell}|x_\ell|^p\right)^{1/p},
-\qquad a_{k\ell}>0,\quad 1<p<\infty .
+\qquad a_{k\ell}>0,\quad 1\lt p<\infty .
 ```
 在 $`x_k=1`$ 固定除 $`x_i=t`$ 外的所有坐标，写
 ```math
@@ -37,8 +37,8 @@ R_p(\alpha)=\left(1-\frac1p\right)\frac{(1-\alpha)-(1-\alpha)^{p+1}}{\alpha}.
 =\int_0^1\psi(t)tW'(t)\,dt,\qquad
 \psi(t)=
 \begin{cases}
--2,&0<t<b,\\
-(b/\alpha)(2-1/t),&b<t<1 .
+-2,&0\lt t\lt b,\\
+(b/\alpha)(2-1/t),&b\lt t<1 .
 \end{cases}
 ```
 当 $`0\lt b\lt1`$，$`\psi`$ 在 $`b`$ 跳升 $`1/\alpha`$，之后严格递增。对于 $`\alpha=1`$ 取 $`\psi=0`$。而

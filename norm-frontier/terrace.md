@@ -22,7 +22,7 @@ J_w(E)=P_w(E)/|E|.
 在单位盒 $`Q=[-1,1]^3`$ 外增添台阶：
 ```math
 E=Q\ \cup\ \{1\le z\le 1+h,\quad a\le x\le 1,\quad 0\le y\le s\},
-\quad t=1-a,\quad 0<a,s<1,\quad h>0 .
+\quad t=1-a,\quad 0\lt a,s<1,\quad h>0 .
 ```
 边界面积按外露的面计算，等价于取该闭集合的内部。台阶只沿顶面的两个外条带长出，并在下方作镜像；对 $`1\lt z\lt1+h`$，有些截线是中间缺一段的两个区间。故即使 $`E`$ 对每个坐标反射不变，也不能套用要求正象限为下集的定理。
 
@@ -118,7 +118,7 @@ I_4(z,b)\le\int_b^1 g(z,x)\,dx\le I_5(z,b).
 另有
 ```math
 D=\int_0^1\lambda q^p(1+\lambda q^p)^{\beta-1}\,dq,\qquad
-e<D_3\le D\le D_4.
+e\lt D_3\le D\le D_4.
 ```
 第二个级数从常数项起交错，$`\beta-1\in(-1,0)`$，过一项后项的绝对值比例不超过 $`\lambda`$。其中 $`e\lt D_3`$ 直接用有理数比较。
 

@@ -126,7 +126,7 @@ D_m=\sum_{j=0}^m\binom{\beta-1}{j}\frac{\lambda^{j+1}}{1+p(j+1)}.
 
 ```math
 I_6(z,b)\le\int_b^1g(z,x)\,dx\le I_7(z,b),\qquad
-0<D_3\le D\le D_4.
+0\lt D_3\le D\le D_4.
 ```
 
 取

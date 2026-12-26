@@ -82,7 +82,7 @@ L_j^i(y_{\widehat j})=|\{u>0:(y_{\widehat j},u)\in D_i\}|,
 此处 $`y_{\widehat j}`$ 指删去原始编号 $`i,j`$ 后的坐标，$`u`$ 放回原第 $`j`$ 位。$`L_j^i`$ 不依赖 $`x_i,x_j`$，对其余坐标非增。对几乎每个 $`x\in H`$，
 
 ```math
-0<s_j(x_{\widehat j})\le L_j^i(x_{\widehat {i,j}}).
+0\lt s_j(x_{\widehat j})\le L_j^i(x_{\widehat {i,j}}).
 ```
 
 为了简明，下面将各 $`s_i,L_j^i`$ 也写成 $`s_i(x),L_j^i(x)`$。下文中同一个点的所有截长都在其所在象限中取，**不是**取整条直线上的总长度。
@@ -98,7 +98,7 @@ P_i^H=\int_{D_i} w_i(s_i(y),y)\,dy.
 我们先证
 
 ```math
-P_i^H\ \ge\
+P_i^H\ \ge\;
 \int_{D_i}\mathbb E\,w_i\left(s_i(y)e_i+
 \sum_{j\ne i} U_j L_j^i(y_{\widehat j})e_j\right)dy . \qquad (3)
 ```
