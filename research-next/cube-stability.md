@@ -45,7 +45,7 @@ c=\frac{w(1,\ldots,1)}n,\qquad p=\frac{n-1}n .
 
 ```math
 c x_i\ \le\ X_i(x)\ \le\ w(x)-c(M(x)-x_i).
-\tag{1}
+\qquad (1)
 ```
 
 对非负向量 $y$，平均其所有排列并用凸性，得到 $`w(y)\ge c\sum_i y_i`$。若 $y$ 已按降序排列，取一个对偶范数为 1 的支撑向量 $b$，即 $b\cdot y=w(y)$。对偶范数有同样对称性，将 $b$ 取绝对值再降序排列，配对值只增不减，因此仍为支撑向量。于是 $`b_1\ge c`$，因为 $`w(y)\le b_1\sum_i y_i`$（这里只用非零 $y$）。
@@ -107,7 +107,7 @@ A_k\le (w(x)-cM(x))
 \boxed{\displaystyle
 P_M(E)=V+\int_0^\infty
 \big[\mathcal P(E\cup Q_t)-\mathcal P(Q_t)\big]\,dt .}
-\tag{2}
+\qquad (2)
 ```
 
 注意前面多出的 $V$：填入中心立方体时，落在 $E$ 内的那部分立方体表面不再是新边界。
@@ -117,7 +117,7 @@ P_M(E)=V+\int_0^\infty
 ```math
 \mathcal P(E\cup Q_t)-\mathcal P(Q_t)
 =\mathcal P(E;\{M\gt t\})-\int_{\partial Q_t}\mathbf1_E\,d\mathcal H^{n-1}.
-\tag{3}
+\qquad (3)
 ```
 
 为看清迹的含义，固定 $`\chi=\mathbf1_E`$ 的一个 Borel 代表。对几乎处处的 $t$，$`\sum_i|D_i\chi|`$ 不赋质量给 $`\{M=t\}`$，因为这些面两两不交。用 $`H_\varepsilon(s)=\min(1,\max(0,s/\varepsilon))`$，则 $`1-(1-\chi)H_\varepsilon(M-t)`$ 在局部 $L^1$ 中趋于 $`\mathbf1_{E\cup Q_t}`$。其分布导数为
@@ -135,7 +135,7 @@ H_\varepsilon(M-t)D\chi
 
 ```math
 \mathcal P(A)\ge 2n |A|^p .
-\tag{4}
+\qquad (4)
 ```
 
 简证如下。记 $`B_i`$ 为去掉第 $i$ 坐标后，对应直线与 $A$ 的交集有正一维测度的基点集合。沿该坐标切片得 $`|D_i\mathbf1_A|(\mathbb R^n)\ge2|B_i|`$：例如将 $`\mathbf1_A`$ 用非负光滑核逼近，沿一列使全空间 $L^1$ 误差可求和，则几乎每条切片上也有 $L^1$ 收敛。凡截长正且有限，光滑切片的上确界趋于 1，而两侧有趋于 0 的点列，故其全变差下极限至少为 2。用 Fatou 引理和卷积不增加方向总变差即可。

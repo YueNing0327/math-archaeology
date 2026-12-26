@@ -26,7 +26,7 @@ C(1,1)=\sqrt2+\mathrm{arsinh}(1)=2.29558714939\ldots .
 \begin{aligned}
 |f_x(x,y)-f_x(x,0)-cy|&\le U r,\\[2pt]
 |f_y(x,y)-f_y(0,y)-dx|&\le V r,\qquad r=\sqrt{x^2+y^2}.
-\end{aligned}\tag{1}
+\end{aligned}\qquad (1)
 ```
 
 **拟合问题**只要求式 1；**真值问题**还要求 $`\partial_y(f_x)(0,0)=c`$、$`\partial_x(f_y)(0,0)=d`$，均为通常迭代偏导。式 1 不是说每个样本有一个固定绝对误差，半径愈小允许的余量也要按比例变小。
@@ -82,7 +82,7 @@ f(x,y)=
 \begin{cases}
 cxy-U\displaystyle\int_0^x\sqrt{s^2+y^2}\,ds,&x\le Ty,\\[2mm]
 dxy+V\displaystyle\int_0^y\sqrt{x^2+s^2}\,ds,&x\ge Ty .
-\end{cases}\tag{2}
+\end{cases}\qquad (2)
 ```
 
 将坐标轴上的值设为零，分别对 $x,y$ 作奇延拓。两支之差为 $xy[C-UH(x/y)-VH(y/x)]$，在接线处方括号及对比例的导数都为零，所以函数值和一阶导数都匹配。
@@ -125,7 +125,7 @@ J'(z)=\frac{Vz+U}{\sqrt{1+z^2}}-C\le\sqrt{V^2+U^2}-C\lt0 .
 第一象限中，在缩放后的函数上加
 
 ```math
-\lambda U y^2\eta(x/y)-\lambda V x^2\eta(y/x),\tag{3}
+\lambda U y^2\eta(x/y)-\lambda V x^2\eta(y/x),\qquad (3)
 ```
 
 两轴仍取零并作同样的奇延拓。两项的非零角区不相交。第一项所在的角区 $`z=x/y\lt\delta`$，横向误差从 $-\lambda U r$ 变成
