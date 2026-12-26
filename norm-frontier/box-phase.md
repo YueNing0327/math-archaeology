@@ -159,14 +159,18 @@ $`\eta_j`$ 同理。这里没有假定两个方向的独立损失都能同时达
 - $`i\to j\to i`$：边价之和至少 $`\beta/\alpha+\alpha/\beta-2\ge0`$。
 - $`k\to i\to k`$：边价之和 $`2m_i/\alpha-2-\eta_i`$。若 $`m_i=1`$ 为非负；若为 2，用 $`h_p(\alpha)\le(1-\alpha)/\alpha`$ 即可。交换 $`i,j`$ 也成立。
 - $`k\to i\to j\to k`$：边价之和为
-  ```math
-  m_i\beta/\alpha+2m_j/\beta-3-\eta_i.
-  ```
-  若 $`m_i=1`$，用 $`\alpha,\beta\le1`$ 得下界 $`\beta+2/\beta-3\ge0`$。若 $`m_i=2`$，用算术几何平均，得到
-  ```math
-  4/\sqrt{\alpha}-3-h_p(\alpha)=G_p(\alpha)/\alpha.
-  ```
-  方向相反的三环同理。
+
+```math
+m_i\beta/\alpha+2m_j/\beta-3-\eta_i.
+```
+
+若 $`m_i=1`$，用 $`\alpha,\beta\le1`$ 得下界 $`\beta+2/\beta-3\ge0`$。若 $`m_i=2`$，用算术几何平均，得到
+
+```math
+4/\sqrt{\alpha}-3-h_p(\alpha)=G_p(\alpha)/\alpha.
+```
+
+方向相反的三环同理。
 
 只要 $`G_p`$ 非负，便证得 (1)。由面到体的步骤不把竞争者预先限制成长方体。特别地，常用的 $`p=2`$ 不依赖临界值的数值核验：$`h_2(\alpha)\le 1-\alpha`$，而 $`4/\sqrt{\alpha}-3\ge1`$。
 
