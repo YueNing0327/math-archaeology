@@ -33,7 +33,7 @@ python -B teichmuller/lab/mixed_check.py 1 1 2.29 0
 python -B teichmuller/lab/mixed_check.py 1 1 2.30 0
 ```
 
-第一组应返回两次 YES，第二组应返回两次 NO。两个误差系数都为 1 时，分界为 $\sqrt2+\operatorname{arsinh}(1)$。这是在指定的**整个邻域误差包络**下判断存在性，不是从几个带噪样本恢复函数。
+第一组应返回两次 YES，第二组应返回两次 NO。两个误差系数都为 1 时，分界为 $`\sqrt2+\mathrm{arsinh}(1)`$。这是在指定的**整个邻域误差包络**下判断存在性，不是从几个带噪样本恢复函数。
 
 ### 怎么读
 

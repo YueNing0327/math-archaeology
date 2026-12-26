@@ -21,13 +21,13 @@
 
 ## 3. 两个容易误判新颖性的地方
 
-1. **两个方向扭转可以同价。** 交换盘内 $\pm a$ 时，提升到条带后端圈相对扭转为奇数。剪切量 $\pi/L_a$ 与 $-\pi/L_a$ 的最大奇异值相同，下降的映射不同。因而“在给定相对同痕类中唯一”与“在所有标记匹配映射中唯一”必须分开。应报告求解器返回哪个类、是否排除了所有其他类。若一个点本就不动，还要和穿孔盘单点位移比较，见[关于平移映射及 Kra 距离的定义，第 3 页](https://projecteuclid.org/journals/journal-of-mathematics-of-kyoto-university/volume-43/issue-1/Some-notes-on-Teichm%C3%BCller-shift-mappings-and-the-Teichm%C3%BCller-density/10.1215/kjm/1250283748.pdf#page=3)。
-2. **残差两侧乘除不是独立新原理。** 设参照边值问题的最优值是 $\kappa$，可逆校正映射的畸变至多 $K_c$，且正反复合确实在两个完整可行集中互换。由畸变次乘性直接有 $\kappa/K_c\le K_*\le\kappa K_c$。所以要和已有工作比较的是 [对称情形的推导 §5](../symmetric/README.md) 中能否显式构造校正、验证它单叶且可下降、证明参照问题跨类仍最优，以及能否对**端圈全域**严控误差。尚未找到相同实现，不作优先权结论。
+1. **两个方向扭转可以同价。** 交换盘内 $\pm a$ 时，提升到条带后端圈相对扭转为奇数。剪切量 $`\pi/L_a`$ 与 $`-\pi/L_a`$ 的最大奇异值相同，下降的映射不同。因而“在给定相对同痕类中唯一”与“在所有标记匹配映射中唯一”必须分开。应报告求解器返回哪个类、是否排除了所有其他类。若一个点本就不动，还要和穿孔盘单点位移比较，见[关于平移映射及 Kra 距离的定义，第 3 页](https://projecteuclid.org/journals/journal-of-mathematics-of-kyoto-university/volume-43/issue-1/Some-notes-on-Teichm%C3%BCller-shift-mappings-and-the-Teichm%C3%BCller-density/10.1215/kjm/1250283748.pdf#page=3)。
+2. **残差两侧乘除不是独立新原理。** 设参照边值问题的最优值是 $\kappa$，可逆校正映射的畸变至多 $`K_c`$，且正反复合确实在两个完整可行集中互换。由畸变次乘性直接有 $`\kappa/K_c\le K_*\le\kappa K_c`$。所以要和已有工作比较的是 [对称情形的推导 §5](../symmetric/README.md) 中能否显式构造校正、验证它单叶且可下降、证明参照问题跨类仍最优，以及能否对**端圈全域**严控误差。尚未找到相同实现，不作优先权结论。
 
 ## 4. 建议的反证试验
 
-- 先对同一对源、靶同时做非平凡圆盘自同构，再对换源靶取逆。理论 $K_*$ 完全不变，可抓出错误的边界归一化；但它只是控制实验，不算真正异构迁移。
+- 先对同一对源、靶同时做非平凡圆盘自同构，再对换源靶取逆。理论 $`K_*`$ 完全不变，可抓出错误的边界归一化；但它只是控制实验，不算真正异构迁移。
 - 真正破坏原有对称性：把 $(-1/4,1/4)$ 送到 $(-1/2,1/3+i/5)$。分别归一化后，圆周的给定映射一般不再是恒等。再在圆柱端坐标中计算右端 $h(t)$、左端 $-h(-t)$，不要将其错误假设为同一函数。在标签保持的归一化下对整数扭转分支用平均导数下界筛除，不能只试零扭转。若证明只能处理一个类，结果必须标作条件结论。
-- 在相同输入和同类条件下对比已有 QC 迭代、模量下界、单点界与双侧证书。标明 $K$ 与 $k=\|\mu\|_\infty$ 的换算 $K=(1+k)/(1-k)$。有证书时比宽度、时间、失败率；没有证书时报告无证书，不将网格最大值当作连续上界。本次未复现外部算法，未证明性能领先。
+- 在相同输入和同类条件下对比已有 QC 迭代、模量下界、单点界与双侧证书。标明 $K$ 与 $`k=\|\mu\|_\infty`$ 的换算 $K=(1+k)/(1-k)$。有证书时比宽度、时间、失败率；没有证书时报告无证书，不将网格最大值当作连续上界。本次未复现外部算法，未证明性能领先。
 
 **检索边界。** 公开 web 与 arXiv 文献检索；核查上述论文正文相应段落、作者版和历史扫描。实际查询词组包括 “Teichmüller” “Bruns” “1938”、 “Teichmüller shift” “punctured”、 “identity boundary values” “extremal” “two points”、 “prescribed” “interior points” “extremal quasiconformal”、 “Teichmüller” “landmark” “boundary”、 “spiral-stretch maps” “homotopy”、 “Reich-Strebel inequality” “extremal dilatation”、 “Teichmüller” “interval arithmetic”、 “Randwerte” “extremale” quasikonforme Abbildung zwei innere Punkte、 “单位圆盘” “恒等边界值” “位移”。未做全部非数字化原刊、付费数据库和各语种穷尽检索。证据足以排除“问题没人研究”，不足以判定具体实现的首创性。
