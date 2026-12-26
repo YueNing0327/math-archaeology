@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>近点放大镜 · 两层标记的最小畸变</title>
+<style>
+:root{--ink:#162e35;--quiet:#4f6467;--soft:#dee5de;--bg:#f5f5ee;--sky:#00688b;--teal:#036961;--orange:#b34b1b;--paper:#fff;--width:1100px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.62 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
+main{width:min(calc(100% - 38px),var(--width));margin:36px auto 28px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.28}
+h2{font-size:1.13rem}
+h3{font-size:1rem}
+.kicker{letter-spacing:.12em;font-size:.82rem;font-weight:700;color:var(--teal)}
+.muted,.sub{color:var(--quiet)}
+header p{max-width:760px;margin-top:8px}
+nav{margin:18px 0;display:flex;gap:7px;flex-wrap:wrap}
+button{border:1px solid #c5d6ce;border-radius:10px;background:white;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink);font-weight:600}
+button:hover{background:#e8f1eb}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d18735;outline-offset:3px}
+.workspace{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.22fr);gap:16px;align-items:start}
+.card,details{min-width:0;background:var(--paper);border:1px solid var(--soft);border-radius:18px;padding:clamp(17px,2.2vw,25px)}
+.stack{min-width:0;display:grid;gap:14px}
+.pair, .values,.row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{margin-top:10px}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.91rem}
+output,.num,.formula{font-variant-numeric:tabular-nums;font-family:Consolas,"SFMono-Regular",monospace}
+output{border-radius:6px;padding:0 8px;background:#e8f3eb;font-weight:bold;color:var(--teal);min-width:61px;text-align:center}
+input[type=range]{display:block;accent-color:var(--teal);width:100%;height:30px;margin:0 0 4px;cursor:pointer}
+hr{border:0;border-top:1px solid var(--soft);margin:14px 0}
+.sub{font-size:.85rem}
+.radii{font-size:.88rem;color:var(--quiet);display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between}
+.radii b{color:var(--ink);font-weight:600}
+.pair{margin-bottom:8px}
+.dot{display:inline-block;height:.69em;width:.69em;border-radius:50%;margin-right:6px;background:var(--teal)}
+.inner .dot{border-radius:1px;transform:rotate(45deg);background:var(--orange)}
+.inner input[type=range]{accent-color:var(--orange)}
+.inner output{color:#9a3b12;background:#fcf0e8}
+.result{background:#163a3c;color:white;border:none}
+.result .sub{color:#bcded7}
+.result h2{font-size:1rem;font-weight:500;color:#ccf0e5}
+#interval{font-size:clamp(20px,2.72vw,32px);font-weight:600;line-height:1.3;display:flex;gap:.35em;flex-wrap:wrap;margin:6px 0 10px;color:#fff4c7}
+.result p{font-size:.93rem}
+.result .fine{font-size:.79rem;line-height:1.5;color:#cae4df;margin-top:8px}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.layer{border:1px solid #507174;border-radius:12px;background:#204346;padding:11px;min-width:0}
+.layer span{font-size:.83rem;color:#c9e2de}
+.layer b{display:block;font-weight:600;line-height:1.5;font-size:1.02rem}
+.layer small{font-size:.8rem;color:#dbebe7}
+.layer.active{border-color:#a7d5b5;background:#24524c}
+.layer .num{font-size:.94rem}
+.legend{display:flex;gap:6px 15px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--quiet);margin:9px 0 0}
+.legend i{width:18px;height:0;display:inline-block;vertical-align:middle;margin-right:5px;border-top:3px solid var(--sky)}
+i.top{border-color:var(--teal)}i.limit{border-color:var(--orange);border-top-style:dashed}
+svg{display:block;width:100%;margin:6px 0}
+.readouts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:4px 0 8px;font-size:.88rem}
+.values{font-size:.84rem;color:#c9e2de}
+.values .num{color:#fff}
+#limitValue{color:var(--orange);font-weight:600}
+details{margin-top:16px;padding-top:16px;padding-bottom:16px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;font-size:.92rem}
+.formula{overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:10px}
+a{color:var(--teal);text-underline-offset:3px}
+footer{font-size:.83rem;color:var(--quiet);margin-top:14px}
+@media(max-width:830px){main{margin-top:22px}.workspace{grid-template-columns:1fr}.pair{margin-bottom:6px}#interval{font-size:clamp(20px,4vw,30px)}}
+@media(max-width:480px){main{width:calc(100% - 20px)}.card,details{padding:15px}.layers{gap:8px}.layer{padding:9px}.layer b{font-size:.89rem}.layer .num{font-size:.81rem}.layer small{font-size:.76rem}button{padding:8px 10px;font-size:.82rem}#interval{font-size:clamp(16px,5.25vw,23px)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">泰希米勒 · 论文 23 与 31 的延伸实验</div>
+  <h1>近点放大镜</h1>
+  <p class="muted">把单位圆的圆周和圆心钉住，原本在同一条射线上的两点分别旋转、缩放。它们越靠近圆心，变形就越容易吗？</p>
+</header>
+<nav aria-label="预设旋转与缩放，保留当前深度">
+  <button type="button" data-preset="opposite" aria-pressed="true">相反转向</button>
+  <button type="button" data-preset="same" aria-pressed="false">同一倍率与转角</button>
+  <button type="button" data-preset="cross" aria-pressed="false">跨过 ±180°</button>
+  <button type="button" data-preset="identity" aria-pressed="false">都不动</button>
+  <button type="button" id="reset">恢复默认</button>
+</nav>
+<noscript>需要启用本地 JavaScript 才能交互计算；页面不依赖网络资源。</noscript>
+<div class="workspace">
+  <section class="card" aria-label="两层参数">
+    <div class="pair"><h2>两个不同尺度的标记</h2></div>
+    <label for="depth">靠近圆心的深度 T <output id="depthV" for="depth">6</output></label>
+    <input type="range" id="depth" min="3" max="40" value="6" step="1">
+    <p class="radii"><span>外点 ρ₁ = e<sup>−T</sup> ≈ <b id="r1" class="num"></b></span><span>内点 ρ₂ = e<sup>−2T</sup> ≈ <b id="r2" class="num"></b></span></p>
+    <hr>
+    <div>
+      <div class="pair"><h3><span class="dot"></span>外点 · λ₁</h3><span class="sub">相对原位置</span></div>
+      <label for="a1">旋转角度<output id="a1V" for="a1">90°</output></label>
+      <input type="range" id="a1" min="-180" max="180" step="1" value="90">
+      <label for="m1">缩放倍数<output id="m1V" for="m1">1.00×</output></label>
+      <input type="range" id="m1" min="0.5" max="2" step="0.01" value="1">
+    </div>
+    <hr>
+    <div class="inner">
+      <div class="pair"><h3><span class="dot"></span>内点 · λ₂</h3><span class="sub">相对原位置</span></div>
+      <label for="a2">旋转角度<output id="a2V" for="a2">−90°</output></label>
+      <input type="range" id="a2" min="-180" max="180" step="1" value="-90">
+      <label for="m2">缩放倍数<output id="m2V" for="m2">1.00×</output></label>
+      <input type="range" id="m2" min="0.5" max="2" step="0.01" value="1">
+    </div>
+    <hr>
+    <p class="sub">两点都绕圆心旋转，正角为逆时针。比较的是相邻两层的相对变化：外点与圆周比，内点与外点比。只指定终点，不指定转几圈。</p>
+  </section>
+  <div class="stack">
+    <section class="card result" aria-live="polite" aria-atomic="true">
+      <h2>只约束两个标点 · 最小畸变 K<sub>∗</sub> 的估计</h2>
+      <div id="interval" class="num"></div>
+      <p id="explain"></p>
+      <div class="layers">
+        <div class="layer" id="layer1"><small>第 1 层 · 圆周 → 外点</small><b id="jump1" class="num"></b><small id="cost1"></small></div>
+        <div class="layer" id="layer2"><small>第 2 层 · 外点 → 内点</small><b id="jump2" class="num"></b><small id="cost2"></small></div>
+      </div>
+      <div class="row values"><span>若两条标记圆整圈都按对应倍率运动，最优 K 约为</span><strong class="num" id="rings"></strong></div>
+      <p class="fine">K 是最坏处的局部长短轴比，越接近 1 越好。整圈条件更强，其精确公式给出只约束标点时的上界。上方区间按浮点结果往外保留六位，仅供估计。</p>
+    </section>
+    <figure class="card">
+      <h2>放大消失中的差异</h2>
+      <p class="sub">固定两个复乘数，只改变 T。纵轴是 T × ln K<sub>∗</sub>，不是 K 本身。</p>
+      <div class="legend"><span><i></i>放大后的下界</span><span><i class="top"></i>放大后的上界</span><span><i class="limit"></i>极限</span></div>
+      <svg id="plot" viewBox="0 0 520 225" role="img" aria-label="随深度增大，放大后的上下界趋向同一极限"></svg>
+      <div class="readouts"><span>当前范围 <b id="scaled" class="num"></b></span><span>极限 <b id="limitValue" class="num"></b></span></div>
+      <figcaption class="sub" id="caption"></figcaption>
+    </figure>
+  </div>
+</div>
+<details>
+  <summary>怎样复算？推广有什么限制？</summary>
+  <p>考虑保向拟共形自同胚，整条单位圆周逐点固定，且 f(0) = 0。两个原标点位于正实轴，目标为 f(ρⱼ) = λⱼρⱼ。取 λ₀ = 1，ρ₀ = 1。相邻半径的对数间隔都是 T。此处 T ≥ 3，任一相邻缩放比至多为 4，变化后的半径仍严格由外向内递减。</p>
+  <p class="formula">sⱼ = ln |λⱼ / λⱼ₋₁|，θⱼ = Arg(λⱼ / λⱼ₋₁)（弧度，取最短角）<br>
+    qⱼ = √(sⱼ² + θⱼ²)<br>
+    Dⱼ(L) = 2 asinh(qⱼ / (2√(L(L − sⱼ))))<br>
+    C = Γ(1/4)⁴ / (4π²) ≈ 4.376879230452953<br>
+    maxⱼ Dⱼ(T + C) ≤ ln K<sub>∗</sub> ≤ maxⱼ Dⱼ(T)<br>
+    lim<sub>T→∞</sub> T ln K<sub>∗</sub> = maxⱼ qⱼ</p>
+  <p>下界来自相邻两点相对于中心的比值和 Hempel 估计。上界来自每个圆环上按对数半径线性插值的旋转与伸缩，最内盘直接做相似变换。如果标记圆上每个点都要求乘以同一个对应的 λⱼ，展开圆环后的平均导数给出相同下界，上界才在此强约束下成为精确解。</p>
+  <p>不同尺度不是同一尺度内任意多点：这里两点半径之比为 e<sup>−T</sup>，也随 T 改变。不要把这个结论直接套给同一半径上互不相容的位移。横跨 ±180° 时只取主辐角，例如 179° 到 −179° 的最短转角是 2°，不是 358°。</p>
+  <p>示意曲线按公式在 T ∈ [3,40] 采样。屏幕值为浮点近似，非严格向外舍入的区间证书。数学来源：<a href="scale-laws.md">本地推导与适用条件</a> · <a href="https://www.acadsci.fi/mathematica/Vol40/vol40pp875-887.pdf#page=2" rel="noreferrer">Kim、Ma、Ma (2015)，式 (1.2) 与 Hempel 估计</a>（外部链接）。</p>
+</details>
+<footer>离线实验 · 图中为理论界的数值示意，不是测得的精确最优解。点击预设会保留当前深度 T。</footer>
+</main>
+<script>
+"use strict";
+const C=4.376879230452953;
+const presets={opposite:[90,1,-90,1],same:[90,1.5,90,1.5],cross:[179,1,-179,1],identity:[0,1,0,1]};
+function jump(deg,ratio){
+  const principal=((deg+180)%360+360)%360-180;
+  const angle=principal*Math.PI/180, s=Math.log(ratio);
+  return {degrees:principal,ratio,s,q:Math.hypot(s,angle)};
+}
+function layers(a1,m1,a2,m2){return [jump(a1,m1),jump(a2-a1,m2/m1)]}
+function cost(L,j){return 2*Math.asinh(j.q/(2*Math.sqrt(L*(L-j.s))))}
+function estimate(T,J){
+  const lo=J.map(j=>cost(T+C,j)),hi=J.map(j=>cost(T,j));
+  const lower=Math.max(...lo),upper=Math.max(...hi),limit=Math.max(...J.map(j=>j.q));
+  return {lo,hi,lower,upper,limit};
+}
+const element=id=>document.getElementById(id);
+const label=(id,value)=>{element(id).textContent=value};
+const fmt=(n,k=5)=>n.toFixed(k).replace("-","−");
+const signed=n=>n>0?"+"+n:String(n).replace("-","−");
+function leader(pair){
+  if(Math.abs(pair[0]-pair[1])<1e-13)return "两层并列";
+  return pair[0]>pair[1]?"第 1 层":"第 2 层";
+}
+function draw(T,J,E){
+  const x=t=>53+(t-3)*445/37;
+  const samples=[];
+  for(let i=0;i<=148;i++){
+    const t=3+i/4,e=estimate(t,J);
+    samples.push([t,t*e.lower,t*e.upper]);
+  }
+  const top=E.limit===0?1:1.10*Math.max(E.limit,...samples.map(p=>p[2]));
+  const y=v=>184-v/top*162;
+  const line=(x1,y1,x2,y2,color,extra="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+extra+'/>';
+  const text=(x,y,s,anchor="middle",color="#4f6467")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="14" font-family="Consolas,monospace">'+s+'</text>';
+  const points=(idx,reverse=false)=>(reverse?samples.slice().reverse():samples).map(p=>x(p[0])+","+y(p[idx])).join(" ");
+  let svg="";
+  for(let i=0;i<=4;i++){
+    const v=i*top/4;
+    svg+=line(53,y(v),498,y(v),"#e0e9e6")+text(46,y(v)+5,i===0?"0":fmt(v,top<.1?3:2),"end");
+  }
+  for(const t of [3,10,20,30,40])svg+=text(x(t),207,t);
+  svg+=text(516,207,"T","end");
+  svg+='<polygon points="'+points(1)+" "+points(2,true)+'" fill="#e2f2ec"/>';
+  for(const i of [1,2])svg+='<polyline points="'+points(i)+'" fill="none" stroke="'+(i===1?"#00688b":"#036961")+'" stroke-width="2.6" stroke-linejoin="round"/>';
+  svg+=line(53,y(E.limit),498,y(E.limit),"#b34b1b",'stroke-dasharray="6 5" stroke-width="2"');
+  svg+=line(x(T),18,x(T),184,"#536c6d",'stroke-dasharray="2 4"')+text(x(T),14,"T="+T,T<5?"start":T>37?"end":"middle");
+  for(const [v,c] of [[T*E.lower,"#00688b"],[T*E.upper,"#036961"]])svg+='<circle cx="'+x(T)+'" cy="'+y(v)+'" r="4.5" fill="'+c+'" stroke="white" stroke-width="1.3"/>';
+  element("plot").innerHTML=svg;
+  element("plot").setAttribute("aria-label","深度 "+T+"，放大后的下界 "+fmt(T*E.lower)+"，上界 "+fmt(T*E.upper)+"，极限 "+fmt(E.limit));
+}
+const keys=["a1","m1","a2","m2"];
+function render(){
+  const T=Number(element("depth").value),values=keys.map(k=>Number(element(k).value));
+  const J=layers(...values),E=estimate(T,J);
+  label("depthV",T);
+  label("r1",Math.exp(-T).toExponential(2));
+  label("r2",Math.exp(-2*T).toExponential(2));
+  keys.forEach((k,i)=>label(k+"V",i%2?fmt(values[i],2)+"×":signed(values[i])+"°"));
+  for(const b of document.querySelectorAll("[data-preset]"))
+    b.setAttribute("aria-pressed",String(presets[b.dataset.preset].every((v,i)=>v===values[i])));
+  const halves=[leader(E.lo),leader(E.hi)];
+  label("interval",E.limit===0?"K∗ = 1":fmt(Math.floor(Math.exp(E.lower)*1e6)/1e6,6)+" ≤ K∗ ≤ "+fmt(Math.ceil(Math.exp(E.upper)*1e6)/1e6,6));
+  label("explain",E.limit===0?"所有约束都由恒等映射满足。":halves[0]===halves[1]?
+    (halves[0]==="两层并列"?"两层对上下界的贡献相同。":halves[0]+"同时决定这里的上下界。"):"下界："+halves[0]+"；上界："+halves[1]+"。");
+  for(let i=0;i<2;i++){
+    const j=J[i];
+    label("jump"+(i+1),Math.abs(j.degrees)+"° · "+fmt(j.ratio,3)+"×");
+    label("cost"+(i+1),"相对变化量 q = "+fmt(j.q,4));
+    element("layer"+(i+1)).classList.toggle("active",E.limit>0 && Math.abs(E.hi[i]-E.upper)<1e-13);
+  }
+  label("rings",fmt(Math.exp(E.upper),6));
+  label("scaled",fmt(T*E.lower,4)+" – "+fmt(T*E.upper,4));
+  label("limitValue",fmt(E.limit,5));
+  label("caption",E.limit===0?"两层都没有变化，放大后仍然是零。":"当 T 增大时，K∗ 趋近 1，但 ln K∗ 的首项是 "+fmt(E.limit,5)+" / T。点的位移虽已微小，相邻层的相对变化仍决定它趋近的速度。");
+  draw(T,J,E);
+}
+function applyPreset(name){
+  keys.forEach((key,i)=>{element(key).value=presets[name][i]});
+  render();
+}
+for(const key of [...keys,"depth"])element(key).addEventListener("input",render);
+for(const b of document.querySelectorAll("[data-preset]"))b.addEventListener("click",()=>applyPreset(b.dataset.preset));
+element("reset").addEventListener("click",()=>{element("depth").value=6;applyPreset("opposite")});
+render();
+</script>
+</body>
+</html>

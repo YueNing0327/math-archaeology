@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个常数，两种极值 · 斜率相容性与最省的围线</title>
+<style>
+:root{--ink:#153a38;--green:#096c59;--light:#e5f2e9;--muted:#526964;--warm:#9f4224;--line:#cee0d8;--number:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}body{margin:0;font:16px/1.63 "Microsoft YaHei",system-ui,sans-serif;background:#f5f5ee;color:var(--ink)}
+main{max-width:1130px;width:calc(100% - 38px);margin:42px auto}p,h1,h2,h3,figure{margin:0}p{color:var(--muted)}h1{font:700 clamp(1.65rem,4vw,2.6rem)/1.35 "Microsoft YaHei",system-ui,sans-serif;margin:5px 0 8px}h2{font-size:1.22rem}h3{font-size:1rem}
+.label{font:600 13px/1.5 var(--number);color:var(--green);letter-spacing:.12em}.intro{max-width:50em}
+button,input{font:inherit;color:inherit;min-width:0}button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 13px;font-size:.93rem;font-weight:600}button:hover{background:var(--light)}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}:focus-visible{outline:3px solid #dd9325;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:18px;margin:24px 0 18px}.panel,details{background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(17px,2.5vw,28px)}
+.examples,.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.examples{margin:14px 0 18px}.flex{justify-content:space-between}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;font-weight:600;font-size:.94rem}input[type=range]{display:block;width:100%;accent-color:var(--green);height:30px;margin:5px 0 12px}
+input[type=number],.symbol{width:100%;background:#f6f9f6;border:1px solid var(--line);border-radius:9px;padding:6px 9px;display:block;font:1.1rem/1.45 var(--number);margin-top:5px}output,.num{font-family:var(--number);font-variant-numeric:tabular-nums}output{color:var(--green)}
+[hidden]{display:none!important}.symbol{background:var(--light);color:var(--green);font-weight:bold}.hint{font-size:.86rem;line-height:1.65}.box{padding:16px 17px;margin:19px 0 14px;border-radius:13px;background:var(--ink);color:white}
+.box .hint,.box p{color:#d4e9e1}.big{font:600 clamp(1.65rem,3.4vw,2.4rem)/1.4 var(--number);color:#ffe3a1;letter-spacing:-.025em}.box p:last-child{margin-top:4px;font-size:.95rem}
+.judgement{padding:10px 0 12px;border-bottom:1px solid var(--line)}.badge{font-weight:700;color:var(--green);background:var(--light);font-size:.91rem;padding:2px 10px;border-radius:7px}.no{color:var(--warm);background:#f9e9e3}.unknown{color:#745014;background:#fcf3d7}.small{font-size:.91rem}.judgement p{margin-top:4px}.note{margin-top:11px}
+figure{background:#f3f7f2;border-radius:13px;margin:16px 0 13px;padding:8px}svg{display:block;width:100%;max-height:273px}figcaption{text-align:center;color:var(--muted);font-size:.86rem;margin:5px auto}
+.line{display:inline-block;vertical-align:middle;border-bottom:3px solid #b65b33;width:23px;margin-right:5px}.best{border-bottom:3px dashed var(--green);margin-left:12px}
+.numbers{display:grid;gap:10px;grid-template-columns:1fr 1fr}.numbers div{border-top:1px solid var(--line);padding:10px 0;font-size:.89rem}.numbers strong{display:block;font:600 clamp(1.04rem,2.3vw,1.45rem)/1.55 var(--number)}
+.formula{font:1rem/1.9 var(--number);background:#f3f7f2;color:var(--ink);padding:10px 12px;border-radius:10px;overflow-wrap:anywhere}
+details{padding-block:16px}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}footer{margin:18px 0;font-size:.89rem;color:var(--muted)}a{color:var(--green);text-underline-offset:3px}footer a{display:inline-block;margin-right:15px}code{overflow-wrap:anywhere}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}main{margin:24px auto;width:calc(100% - 24px)}.examples button{padding:6px 10px}.grid{margin-top:16px}.formula{font-size:.91rem}}
+@media(max-width:420px){.duo{gap:10px}.examples{gap:5px}label{font-size:.87rem}.panel,details{padding:15px}.box{padding:14px}.numbers strong{font-size:1.05rem}.hint{font-size:.83rem}button{font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="label">TEICHMÜLLER / 16 · 21 · 26 &nbsp; 有限误差实验</div>
+  <h1>同一个常数，两种极值</h1>
+  <p class="intro">两个方向测出的斜率差多少，才不可能来自同一张曲面？换个问法，围出相同的面积，横向和纵向代价不同时，怎样走最省？这两个问题的分界恰好是同一个数。</p>
+</header>
+<noscript>本页需要在浏览器中启用本地 JavaScript，不访问网络。</noscript>
+<div class="grid">
+  <section class="panel">
+    <h2>01　两组斜率相容吗？</h2>
+    <div class="examples" aria-label="切换示例">
+      <button id="over" type="button" aria-pressed="true">差 2.30</button>
+      <button id="inside" type="button" aria-pressed="false">差 2.29</button>
+      <button id="equal" type="button" aria-pressed="false">恰在分界</button>
+      <button id="unequal" type="button" aria-pressed="false">不同预算</button>
+    </div>
+    <div class="duo">
+      <label><span class="flex">横向预算 U <output id="uOut" for="u"></output></span><input type="range" id="u" min=".1" max="5" step=".05" value="1"></label>
+      <label><span class="flex">纵向预算 V <output id="vOut" for="v"></output></span><input type="range" id="v" min=".1" max="5" step=".05" value="1"></label>
+      <label>斜率 c <input id="c" type="number" value="2.30" step="any" inputmode="decimal"><span class="symbol" id="literal" hidden>d + C(U,V)</span></label>
+      <label>斜率 d <input id="d" type="number" value="0" step="any" inputmode="decimal"></label>
+    </div>
+    <div class="flex note" id="unlockRow" hidden><p class="hint">已锁定 c − d = C，调整预算后仍保持相等。</p><button type="button" id="unlock">改填数字</button></div>
+    <div aria-live="polite">
+      <div class="box">
+        <p class="hint">共同分界　C(U,V) = min F(t)</p>
+        <div class="big" id="bound"></div>
+        <p id="diff"></p>
+      </div>
+      <div class="judgement">
+        <div class="flex"><h3>只当作拟合斜率</h3><span id="fit" class="badge"></span></div>
+        <p class="small">只需满足误差模型。允许取等：|c − d| ≤ C。</p>
+      </div>
+      <div class="judgement">
+        <div class="flex"><h3>还要求是真实混合偏导</h3><span id="actual" class="badge"></span></div>
+        <p class="small">原点还要有 ∂ᵧ(fₓ) = c、∂ₓ(fᵧ) = d。必须严格小于 C。</p>
+      </div>
+    </div>
+    <p class="hint note">“可实现”只表示存在满足模型的函数，不是从有限采样点反推整张曲面。本页 U、V 都大于零。</p>
+  </section>
+  <section class="panel">
+    <h2>02　最省的矩形有多宽？</h2>
+    <p class="small note">每一步都按到原点的距离加权。试着改变矩形宽高比 t，看看每单位面积的围线代价能降到多少。</p>
+    <figure>
+      <svg viewBox="0 0 418 252" role="img" aria-labelledby="shapeLabel">
+        <title id="shapeLabel">相同面积的当前矩形与最优矩形</title>
+        <defs><pattern id="mesh" width="21" height="21" patternUnits="userSpaceOnUse" x="209" y="126"><path d="M 0 21 V0 H21" fill="none" stroke="#d9e4dc" stroke-width="1"/></pattern></defs>
+        <rect width="418" height="252" fill="url(#mesh)"/>
+        <path d="M 6 126 H410 M209 5 V246" fill="none" stroke="#8ba69d" stroke-width="1.3"/>
+        <rect id="chosen" fill="#d0773926" stroke="#b65b33" stroke-width="3"/>
+        <rect id="optimal" fill="none" stroke="#086353" stroke-width="3" stroke-dasharray="8 5"/>
+        <circle cx="209" cy="126" r="3.8" fill="#173e3a"/>
+        <g font-size="14" font-family="Georgia,serif" font-style="italic" fill="#41615a"><text x="397" y="117">x</text><text x="217" y="16">y</text><text x="216" y="144">O</text></g>
+      </svg>
+      <figcaption><span class="line"></span>当前　t = <span class="num" id="chosenRatio"></span><span class="line best"></span>最优　T ≈ <span class="num" id="bestRatio"></span></figcaption>
+    </figure>
+    <div class="flex"><label for="shape">宽高比 t（对数刻度）</label><button type="button" id="snap">贴合最优形状</button></div>
+    <input type="range" id="shape" min="-3" max="3" step="any" value="1">
+    <div class="numbers" aria-live="polite">
+      <div>当前代价 F(t)<strong id="cost"></strong></div>
+      <div>比最低值多<strong id="extra"></strong></div>
+    </div>
+    <p class="small" id="why"></p>
+    <p class="hint note">图中两矩形同中心、同面积、共用比例尺。换成任意可求长的简单闭曲线，单位面积代价也不会低于 C。</p>
+  </section>
+</div>
+<details>
+  <summary>模型、计算公式和证明入口</summary>
+  <p>取 r = √(x² + y²)。要求同一实函数 f 在原点某开圆盘内处处有通常偏导，且每一点都满足：</p>
+  <div class="formula">| fₓ(x,y) − fₓ(x,0) − cy | ≤ U r<br>| fᵧ(x,y) − fᵧ(0,y) − dx | ≤ V r</div>
+  <p>这里 dx 是 d 乘 x，不是微分。两方向的误差容许量随半径一起缩小。矩形两条路径给出 |c − d| ≤ F(t)，最强的限制来自最优比例 T。</p>
+  <div class="formula">H(t) = ∫₀¹ √(1+t²s²) ds = [√(1+t²) + asinh(t)/t] / 2<br>F(t) = U H(t) + V H(1/t)<br>C(U,V) = F(T) = min F(t)，t &gt; 0</div>
+  <p>每条简单闭曲线 Γ 围出正面积 S，横纵代价之和满足 ∮<sub>Γ</sub> r (U|dx| + V|dy|) ≥ C(U,V) S。这里 dx、dy 是位移微元。原点为中心、边平行于坐标轴且宽高比 T 的矩形达到最低值。U = V = 1 时，T = 1，C = √2 + asinh(1)。</p>
+  <p>页面通过二分 tF′(t) 的零点估算 T。数值判断只作浮点演示，临界示例直接以符号定义，不能用四舍五入判断取等。近分界的数字输入请在本目录用 Python 3.11+ 标准库验证：</p>
+  <p><code id="cli">python -B mixed_check.py 1 1 2.30 0</code></p>
+</details>
+<footer>
+  <a href="mixed-partials.md">斜率分界与构造证明</a>
+  <a href="weighted-area.md">围线代价的证明</a>
+  <a href="mixed_check.py" download>保存有理区间验证脚本</a>
+  <p class="hint note">离线实验 · 源自第 16、21 篇的有限误差推广，第 26 篇为勘误。区间验证与网页浮点演示分开，未认定首创。</p>
+</footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const write = (id,text) => {el(id).textContent = text};
+const examples = ["over","inside","equal","unequal"];
+const H = t => (Math.hypot(1,t)+Math.asinh(t)/t)/2;
+function solve(U,V){
+  let lo = -5, hi = 5;
+  const slope = t => Math.hypot(1,t)-H(t);
+  for(let i=0;i<64;++i){
+    const z = (lo+hi)/2, t = Math.exp(z);
+    if(U*slope(t) < V*slope(1/t)) lo=z;
+    else hi=z;
+  }
+  const T=U===V?1:Math.exp((lo+hi)/2);
+  return {T,C:U*H(T)+V*H(1/T)};
+}
+let symbolic=false, follow=false;
+function pressed(name){
+  for(const id of examples)el(id).setAttribute("aria-pressed",String(id===name));
+}
+function outcome(id,state){
+  el(id).className="badge "+(state<0?"no":state===0?"unknown":"");
+  write(id,state>0?"可实现":state<0?"不可实现":"待核验");
+}
+function draw(id,t,k){
+  const w=k*Math.sqrt(t),h=k/Math.sqrt(t);
+  const box=el(id);
+  box.setAttribute("x",209-w/2);box.setAttribute("width",w);
+  box.setAttribute("y",126-h/2);box.setAttribute("height",h);
+}
+function render(){
+  const U=+el("u").value,V=+el("v").value;
+  const {T,C}=solve(U,V);
+  write("uOut",U.toFixed(2));write("vOut",V.toFixed(2));
+  el("literal").hidden=el("unlockRow").hidden=!symbolic;el("c").hidden=symbolic;
+  write("bound","≈ "+C.toFixed(9));
+  const c=el("c").valueAsNumber,d=el("d").valueAsNumber;
+  const valid=Number.isFinite(d)&&(symbolic||Number.isFinite(c));
+  const gap=symbolic?C:Math.abs(c-d);
+  const margin=1e-11*Math.max(1,C,Math.abs(c)||0,Math.abs(d)||0);
+  let mode=0,comparison;
+  if(!valid||!Number.isFinite(gap)){
+    comparison="请输入有限的斜率数值。";
+  }else if(symbolic){
+    comparison="|c − d| = C（按定义取等）";
+  }else if(Math.abs(gap-C)<=margin){
+    comparison="差值太靠近分界，请用区间脚本核验。";
+  }else{
+    mode=gap<C?1:-1;
+    const fmt=n=>n>=1e7 || (n>0 && n<1e-6)?n.toExponential(5):n.toFixed(7);
+    comparison="差值 "+fmt(gap)+(mode>0?"，低于":"，高于")+"分界 "+fmt(Math.abs(C-gap))+"。";
+  }
+  write("diff",comparison);
+  outcome("fit",symbolic&&valid?1:mode);
+  outcome("actual",symbolic&&valid?-1:mode);
+  write("cli",symbolic?"符号取等直接按定理判断，不将 C 的小数近似送入脚本。":valid?"python -B mixed_check.py "+[el("u").value,el("v").value,el("c").value,el("d").value].join(" "):"请先填写有效数字。");
+  if(follow)el("shape").value=String(Math.log2(T));
+  const t=follow?T:2**(+el("shape").value);
+  const cost=U*H(t)+V*H(1/t),k=Math.min(368/Math.sqrt(Math.max(t,T)),213*Math.sqrt(Math.min(t,T)));
+  draw("chosen",t,k);draw("optimal",T,k);
+  write("chosenRatio",t.toFixed(3));write("bestRatio",T.toFixed(3));
+  write("cost","≈ "+cost.toFixed(6));write("extra","≈ "+Math.max(0,cost-C).toFixed(6));
+  el("shape").setAttribute("aria-valuetext",t.toFixed(4));
+  write("shapeLabel","当前宽高比 "+t.toFixed(4)+"，最优宽高比约 "+T.toFixed(4));
+  write("why",U===V?"横纵预算相等，最省的矩形是正方形。":U>V?"横向代价更重，最省的矩形更窄、更高。":"纵向代价更重，最省的矩形更宽、更矮。");
+}
+function preset(id){
+  symbolic=id==="equal";follow=false;
+  el("u").value=id==="unequal"?"3":"1";el("v").value="1";
+  el("c").value=id==="inside"?"2.29":id==="unequal"?"4.4":"2.30";el("d").value="0";
+  el("shape").value=id==="unequal"?"0":"1";
+  pressed(id);render();
+}
+for(const id of examples)el(id).addEventListener("click",()=>preset(id));
+for(const id of ["u","v","c","d"])el(id).addEventListener("input",()=>{pressed(symbolic?"equal":"");render()});
+el("unlock").addEventListener("click",()=>{
+  const d=el("d").valueAsNumber;
+  el("c").value=Number.isFinite(d)?(d+solve(+el("u").value,+el("v").value).C).toFixed(12):"";
+  symbolic=false;pressed("");render();el("c").focus();
+});
+el("shape").addEventListener("input",()=>{follow=false;render()});
+el("snap").addEventListener("click",()=>{follow=true;render()});
+preset("over");
+</script>
+</body>
+</html>
