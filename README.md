@@ -14,7 +14,9 @@
 把边界刷上不同的漆：每个坐标方向按投影面积收费，各自的位置单价由一组严格正的系数和同一个幂指数决定。这个指数多大时，还能保证每组价格都有一个全局最优的轴平行长方体？
 
 - **三维有精确分界。** 临界指数约为 32.03301528。取 32 仍有保证；取 33，已经能构造出某一组价格，使一座薄台阶比任何长方体都省。不是说每一组价格都会失败。
-- **高维分界。** 真实临界指数随维数不升。仓库里的[首轮上下界证明](high-limit/README.md)将极限夹在 3.551322 与 5.074943 之间，单凭其中的矩形台阶反例不能断定上界就是真值。
+- **高维极限。** 从[最初的上下界](high-limit/README.md)和[错位费估计](wall-prices/README.md)出发，研究手稿得到 $`p_n`$ 的极限为 $`5.074942517669\ldots`$，与矩形台阶阈值的极限一致；差距是 $`1/n`$ 量级。有限维的精确首项系数仍未知。[极限证明](limit-closure/README.md) · [收敛阶与有限维分界](finite-threshold/README.md)
+- **四维还差哪一步？** 对一般正系数表，经过所检验面法向的方向环和二点环已能逐一处理。绕开法向的切向三角环，只有部分情形得到证明。尚未证明真实四维临界指数等于矩形门槛 $`13.076255689741\ldots`$。[四维归约](binary-transfer/four.md) · [三角环与跨尺度缺口](binary-transfer/triangle.md)
+- **两两投影会漏掉什么？** 每张平面的投影测度都相同，真实费用仍可不同。改用带截线位置的统计量，可以在任意维得到参考盒上取等的下界。[本轮总览](binary-transfer/README.md) · [随机次序引理](binary-transfer/box-kernel.md) · [四维互动实验](binary-transfer/explorer.html)
 - **只用盒子，最多多花多少？** 在上述计价模型中，最佳轴平行盒比所有形状的费用下确界最多高 25%，有限指数还有更紧的界。这个保证不要求先求出临界指数。[成本比上界的证明与网格核验](high-limit/box-bound/README.md)
 
 [高维极限与证据](high-limit/README.md) · [三维分界与反例](norm-frontier/README.md) · [线性定价原型](research-next/matrix-balance.md) · [指数分界交互页](norm-frontier/phase.html) · [维数与上界交互页](high-limit/limit.html)
@@ -25,6 +27,11 @@
 python -B norm-frontier/verify.py
 python -B high-limit/entropy_limit.py
 python -B high-limit/rect_limit.py
+python -B wall-prices/price_constants.py
+python -B wall-prices/structure_checks.py
+python -B limit-closure/verify.py
+python -B finite-threshold/verify.py
+python -B binary-transfer/verify.py
 ```
 
 ## 02　从正方形到高维立方体

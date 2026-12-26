@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把两堵墙算回来 · 高维临界指数</title>
+<style>
+:root{--ink:#153a37;--teal:#006e60;--rust:#a9401c;--line:#d6e0da;--gray:#506761;--blue:#425d9a}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ef;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+main{width:min(1100px,94%);margin:24px auto 40px}
+nav,footer,.row,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+nav{font-size:14px;margin-bottom:19px}a{color:var(--teal);text-underline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.6vw,40px);line-height:1.35;margin-bottom:6px}
+h2{font-size:19px;line-height:1.4}h3{font-size:16px}p,figcaption{color:var(--gray)}header p{max-width:920px}
+.tag{font-weight:650;letter-spacing:.1em;color:var(--teal)}.small,figcaption,footer{font-size:14px}
+section,aside,details{padding:clamp(16px,2.1vw,24px);border-radius:16px;background:white;border:1px solid var(--line)}
+.overview{margin:20px 0 16px}.grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.topGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:center}
+.buttons{gap:6px;justify-content:flex-start}
+button{border:1px solid #b4cbc1;cursor:pointer;border-radius:8px;padding:8px 12px;background:white;font:600 14px/1.4 system-ui,sans-serif;color:var(--ink);min-height:38px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #d18a2a;outline-offset:3px}
+svg{display:block;width:100%;margin:8px 0 0}#curve{cursor:crosshair}
+.legend{justify-content:flex-start;gap:5px 16px;color:var(--gray);font-size:13px;margin-top:9px}
+.legend i{display:inline-block;width:19px;vertical-align:middle;margin-right:5px;border-top:3px solid var(--teal)}
+.legend .need{border-color:var(--rust);border-top-style:dashed}
+.legend .good,.legend .open{border:0;background:#097965;height:10px}.legend .open{background:#efb975}
+.slider{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+input{margin:1px 0;width:100%;height:34px;accent-color:var(--teal);cursor:pointer}
+output,.number{font-family:Consolas,ui-monospace,monospace;font-weight:600;font-variant-numeric:tabular-nums}
+output{color:var(--teal);font-size:17px}label{font-weight:600}#examples button{flex:auto}
+.result{border-radius:12px;background:#103f3b;color:white;padding:18px}
+.result .number{display:block;font-size:clamp(17px,2.05vw,23px);color:#ffe2a2;margin:5px 0}
+.result p{font-size:14px;color:#e2f3ed}
+.result .divider{border-top:1px solid #ffffff42;margin:12px 0}
+aside p{margin-top:9px}.measure{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.measure .number{font-size:16px}.positive{color:var(--teal)}.wanted{color:var(--rust)}
+.balance{padding:14px 16px;border-radius:12px;background:#e6f4ed;margin-top:14px}
+.balance p{color:#345e50;margin-top:4px}.balance .number{font-size:23px;color:var(--teal)}
+.strip{margin-top:13px;padding:9px 0}.rail{display:flex;height:15px;border-radius:3px;background:#dfe9e4;overflow:hidden;margin-bottom:4px}
+#occupied{margin-left:auto;background:#ab471c}#railText{font-size:13px;color:#526c67}
+details{padding-block:15px}summary{cursor:pointer;font-weight:650}details p{font-size:15px;margin-top:10px}
+.math{background:#f3f6f2;padding:10px 14px;border-radius:8px;overflow-wrap:anywhere}
+footer{justify-content:flex-start;gap:8px 22px;margin:17px 0 25px}
+@media(max-width:860px){main{max-width:660px}.grid,.topGrid{grid-template-columns:1fr}.topGrid{gap:12px}.result .number{font-size:22px}}
+@media(max-width:500px){button{font-size:13px;padding:7px 9px}main{margin-top:15px}.small,figcaption{font-size:13px}h2{font-size:17px}#examples button{padding-inline:7px}.result .number{font-size:17px}.measure{font-size:14px}.measure .number{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="tag">加权等周　/　补回墙价</span><a href="README.md">返回研究入口</a></nav>
+<header>
+  <h1>指数 4 和 5，任意维都能保证盒子最优</h1>
+  <p>每个方向按自己的带权幂范数给位置定价。只要共同指数在 1 到 5.011 之间，对任意严格正系数，都能找到一个轴平行长方体，在同体积的全部形状中最省。</p>
+</header>
+<section class="overview">
+ <div class="topGrid">
+  <div>
+    <div class="row">
+      <h2>真实极限还可能在哪里？</h2>
+      <div class="buttons" role="group" aria-label="区间横轴范围">
+        <button id="all" type="button" aria-pressed="true">全貌</button>
+        <button id="zoom" type="button" aria-pressed="false">放大 5 附近</button>
+      </div>
+    </div>
+    <div class="legend"><span><i class="good"></i>全维度已保证</span><span><i class="open"></i>真实极限可能区间</span></div>
+    <svg id="limits" role="img" aria-label="同一线性坐标上，旧下界约 3.551322，新下界 5.011，共用上界约 5.074943。指数 4 与 5 均已越过旧保证范围，现已证明成立。"></svg>
+    <p class="small" id="boundsCaption"></p>
+  </div>
+  <div class="result">
+    <b>高维临界指数的极限</b>
+    <span class="number">5.011 &lt; p<sub>lim</sub> &lt; 5.074943</span>
+    <p>区间宽度从约 1.52362 缩到 0.06394，只剩原来的 <b>4.20%</b>。整数 4、5 都在绿色一侧；6 已有高维反例。</p>
+    <div class="divider"></div>
+    <p>上界来自矩形台阶，<strong>不是已知真值</strong>。旧下界是只看截线长度的熵判据门槛，不代表当时就有 4 或 5 的反例。</p>
+  </div>
+ </div>
+</section>
+<div class="grid">
+  <section>
+    <div class="row">
+      <h2>单看长度，漏掉了多少费用？</h2>
+      <div class="buttons" role="group" aria-label="选择已验算的指数与常数">
+        <button id="five" type="button" aria-pressed="false">p = 5</button>
+        <button id="extra" type="button" aria-pressed="true">p = 5.011</button>
+      </div>
+    </div>
+    <div class="legend"><span><i class="need"></i>旧判据缺口 h<sub>p</sub>(v) − ln(1/v)</span><span><i></i>补价 min{c, d(1−v)/v}</span></div>
+    <figure>
+      <svg id="curve" role="img" aria-labelledby="curveInfo">
+        <desc id="curveInfo"></desc><g id="drawing"></g>
+      </svg>
+      <figcaption>橙线高于零，说明只计长度不够。绿色曲线给出这条外侧带能计入的补价；两线很接近时，可看数值余量。</figcaption>
+    </figure>
+    <div class="slider">
+      <div class="row"><label for="width">外侧带宽 v</label><output id="widthText" for="width"></output></div>
+      <input type="range" id="width" min="10000" max="1000000" step="1" value="112996">
+      <div class="buttons" id="examples">
+        <button type="button" id="leftDip">窄带紧点</button>
+        <button type="button" id="switch">两价交点</button>
+        <button type="button" id="rightDip">宽带紧点</button>
+        <button type="button" id="full">占满</button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <h2>两种补法，取更便宜的</h2>
+    <div class="strip">
+      <div class="rail" role="img" aria-label="外侧条带靠近右端，浅色区是与零端之间的空隙"><span id="occupied"></span></div>
+      <div id="railText"></div>
+    </div>
+    <p class="small">把 [1−v, 1] 与贴底区间比较。按单位带宽算，可以付 c 舍去整条带，也可以按 d 补齐前方的空隙。不是把两笔费用相加。</p>
+    <div class="row measure"><span>舍去整条带 c</span><span class="number" id="discard"></span></div>
+    <div class="row measure"><span>补齐空隙 d(1−v)/v</span><span class="number" id="fill"></span></div>
+    <div class="row measure"><span>可用补价</span><span class="number positive" id="credit"></span></div>
+    <div class="row measure"><span>旧判据缺口</span><span class="number wanted" id="deficit"></span></div>
+    <div class="balance" aria-live="polite">
+      <b>补价 − 缺口</b>
+      <div id="residual" class="number"></div>
+      <p class="small" id="why"></p>
+    </div>
+    <p id="parameters" class="small"></p>
+  </aside>
+</div>
+<details>
+  <summary>从一条带到全体形状，还差哪一步？</summary>
+  <p>在 n 维空间，第 i 个方向每单位投影面积的单价为 (∑ⱼ Aᵢⱼ|xⱼ|<sup>p</sup>)<sup>1/p</sup>，所有 Aᵢⱼ 严格为正。p<sub>n</sub> 是每组单价都保证存在最优盒的最大共同指数。p<sub>lim</sub> 是真实临界指数随维数增长的极限，不是某一维的具体数值。</p>
+  <p class="math">h<sub>p</sub>(v) = (1 − 1/p) (1 − v) [1 − (1 − v)<sup>p</sup>] / v<br>
+    h<sub>p</sub>(v) ≤ ln(1/v) + min{c, d(1 − v)/v}，0 &lt; v ≤ 1。</p>
+  <p>图中展示这个标量条件。还需要证明几何上真的有钱支付这笔补价：一部分来自截线交叠的减少，另一部分来自外侧带多出的一堵墙。分配时不能重复记账。各方向用同一套报价，再用边际流量平衡相消，才能回到整个形状。</p>
+  <p>指数 5 与 5.011 分别有不同的常数证明，不能混搭。更低指数由单调性推出；指数 4 和 5 时，等体积最优盒还唯一到零测差异。尚未断言 5.011 是真实极限。</p>
+  <p>上图两个区间共用一个线性横轴。下图按带宽线性取样，为便于阅读只画 0.01 ≤ v ≤ 1；“紧点”是两段余量较小的示例，不是精确极小值声明。曲线和读数均为浮点演示，完整范围的严格验证请看推导。</p>
+</details>
+<footer>
+  <a href="wall-payment.md">墙价如何支付</a>
+  <a href="price-constants.md">两套常数的核验</a>
+  <a href="../high-limit/limit.html">前一轮区间（旧界）</a>
+  <a href="README.md">研究入口</a>
+</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), put=(id,text)=>el(id).textContent=text;
+const oldLower=3.551322221145904331,newLower=5.011,upper=5.0749425176690577;
+const choices=[
+  {p:5,c:.652,d:.151,a:.14,S:.03,narrow:.113617,wide:.283129},
+  {p:5.011,c:.65753,d:.15112,a:.1405,S:.0336,narrow:.112996,wide:.281894}
+];
+const teal="#007264",rust="#a9401c",ink="#183c38";
+const line=(x1,y1,x2,y2,color,width=1,dash="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const text=(x,y,t,anchor="middle",color=ink,size=13,weight=400)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" font-family="system-ui,sans-serif">'+t+'</text>';
+const box=(x,y,width,height,color)=>'<rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill="'+color+'"/>';
+const dot=(x,y,color,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="1.5"/>';
+let enlarged=false,mode=1,preset="narrow";
+function drawBounds(){
+  const plot=el("limits"),small=plot.clientWidth<470,W=small?360:620,H=small?189:172;
+  plot.setAttribute("viewBox","0 0 "+W+" "+H);
+  const L=small?42:54,R=W-15,a=enlarged?4.98:3.38,b=enlarged?5.086:5.16;
+  const x=t=>L+(R-L)*(t-a)/(b-a);
+  const f=small?13:14,y1=52,y2=109;
+  let svg="";
+  for(const [y,m,label] of [[y1,oldLower,"旧界"],[y2,newLower,"新界"]]){
+    svg+=text(L-9,y+5,label,"end",ink,f,600);
+    svg+=box(L,y-9,x(Math.max(m,a))-L,18,teal);
+    svg+=box(x(Math.max(m,a)),y-9,x(upper)-x(Math.max(m,a)),18,"#efb975");
+    svg+=box(x(upper),y-9,R-x(upper),18,"#eef0eb");
+  }
+  svg+=line(x(upper),26,x(upper),y2+16,"#aa551e",1.5,"4 3");
+  svg+=text(x(upper),19,"上界 ≈ 5.074943","end",rust,f);
+  if(!enlarged){
+    svg+=line(x(oldLower),y1-17,x(oldLower),y1+11,ink,1.6);
+    svg+=text(x(oldLower)-8,y1-23,"≈ 3.551322","start",ink,f);
+  }else svg+=text(L,26,"旧下界在图外","start",ink,f);
+  svg+=line(x(newLower),y2-17,x(newLower),y2+11,ink,1.6);
+  svg+=text(x(newLower)-3,y2-22,"5.011",enlarged?"start":"end",ink,f,600);
+  for(const t of (enlarged?[5]:[4,5])){
+    svg+=line(x(t),y1+9,x(t),y2+15,"#1b423b",1,"3 4");
+    svg+=dot(x(t),y1,"#95502d",4.6);
+    svg+=dot(x(t),y2,"#133d39",4.6);
+    svg+=text(x(t),y2+34,"p = "+t,"middle",teal,f+1,700);
+  }
+  if(enlarged)svg+=text(x(5.05),y2+34,"待定区间","middle",rust,f);
+  svg+=text((L+R)/2,H-6,enlarged?"局部线性刻度　4.98 — 5.086":"共同线性刻度　3.38 — 5.16","middle","#57706a",13);
+  plot.innerHTML=svg;
+  put("boundsCaption",enlarged?"5 比新下界小 0.011，已进入保证区。上界右侧不代表每组系数都会失败。":"同一列是同一个指数。4 和 5 原本都在待定区，现在都已获得保证。");
+  el("all").setAttribute("aria-pressed",String(!enlarged));
+  el("zoom").setAttribute("aria-pressed",String(enlarged));
+}
+function prices(v,s){
+  const ratio=(1-v)/v;
+  const h=v===1?0:-(1-1/s.p)*ratio*Math.expm1(s.p*Math.log1p(-v));
+  const loss=h+Math.log(v),fill=s.d*ratio,credit=Math.min(s.c,fill);
+  return {fill,credit,loss,margin:credit-loss};
+}
+const curve=el("curve"),slider=el("width");
+let X;
+function draw(){
+  const s=choices[mode],v=Number(slider.value)/1e6;
+  const small=curve.clientWidth<470,W=small?356:620,H=small?257:278;
+  curve.setAttribute("viewBox","0 0 "+W+" "+H);
+  const L=small?43:56,R=W-14,T=15,B=H-40;
+  const x=t=>L+(R-L)*(t-.01)/.99,y=t=>B-(B-T)*(t+.8)/1.54;
+  X=xx=>.01+.99*(xx-L)/(R-L);
+  let html=box(L,T,R-L,B-T,"#f4f8f5");
+  for(const t of [-.8,-.4,0,.4,.7]){
+    html+=line(L,y(t),R,y(t),t===0?"#5c716c":"#dbe4df",t===0?1.5:1);
+    html+=text(L-7,y(t)+4,t.toString(),"end","#47615b");
+  }
+  for(const t of [.01,.2,.4,.6,.8,1]){
+    html+=text(x(t),B+17,t.toString(),t===.01?"start":t===1?"end":"middle","#47615b");
+  }
+  html+=text((L+R)/2,H-3,"外侧带宽 v");
+  const switchAt=s.d/(s.c+s.d);
+  const samples=Array.from({length:1201},(_,i)=>.01+.99*i/1200).concat([switchAt,v]).sort((a,b)=>a-b);
+  for(const name of ["credit","loss"]){
+    const pts=samples.map(t=>x(t).toFixed(3)+","+y(prices(t,s)[name]).toFixed(3)).join(" ");
+    html+='<polyline points="'+pts+'" fill="none" stroke-width="2.7" stroke="'+(name==="credit"?teal:rust)+'" stroke-dasharray="'+(name==="credit"?"":"5 3")+'" stroke-linejoin="round"/>';
+  }
+  const q=prices(v,s);
+  html+=line(x(v),T,x(v),B,ink,1.3,"4 4")+dot(x(v),y(q.credit),teal,5.5)+dot(x(v),y(q.loss),rust,3.2);
+  el("drawing").innerHTML=html;
+  put("widthText",v.toFixed(6));
+  slider.setAttribute("aria-valuetext",v.toFixed(6));
+  put("curveInfo","指数 "+s.p+"，宽度 "+v+"，旧缺口 "+q.loss.toFixed(8)+"，可用补价 "+q.credit.toFixed(8));
+  put("discard",s.c.toFixed(5));put("fill",q.fill.toFixed(8));put("credit",q.credit.toFixed(8));
+  put("deficit",q.loss.toFixed(8));put("residual",q.margin.toFixed(8));
+  put("parameters","本组：p = "+s.p+"，c = "+s.c+"，d = "+s.d+"，a = "+s.a+"，S = "+s.S+"。a、S 用于后续支付证明。");
+  put("why",v===1?"整条截线已贴底，缺口和补价都为零。":q.loss<=0?"旧判据在这个宽度已经够用，不需要额外补价。":preset==="kink"?"两种补法的分界在 v = d/(c+d)，当前取到最接近它的六位小数。":q.fill<s.c?"按空隙付费更便宜，仍然够补旧判据缺口。":"舍去整条带更便宜，仍然够补旧判据缺口。");
+  el("occupied").style.width=100*v+"%";
+  put("railText","空隙 "+(1-v).toFixed(6)+"　/　外侧带 "+v.toFixed(6));
+  el("five").setAttribute("aria-pressed",String(mode===0));el("extra").setAttribute("aria-pressed",String(mode===1));
+  ["leftDip","switch","rightDip","full"].forEach((id,i)=>el(id).setAttribute("aria-pressed",String(preset===["narrow","kink","wide","full"][i])));
+}
+function pick(which){
+  preset=which;const s=choices[mode];
+  if(preset)slider.value=Math.round(1e6*({narrow:s.narrow,kink:s.d/(s.c+s.d),wide:s.wide,full:1})[which]);
+  draw();
+}
+el("all").onclick=()=>{enlarged=false;drawBounds()};
+el("zoom").onclick=()=>{enlarged=true;drawBounds()};
+el("five").onclick=()=>{mode=0;pick(preset)};
+el("extra").onclick=()=>{mode=1;pick(preset)};
+el("leftDip").onclick=()=>pick("narrow");el("rightDip").onclick=()=>pick("wide");
+el("switch").onclick=()=>pick("kink");el("full").onclick=()=>pick("full");
+slider.oninput=()=>pick(null);
+curve.onclick=e=>{
+  const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(curve.getScreenCTM().inverse()).x;
+  slider.value=Math.round(1e6*X(x));pick(null);
+};
+window.addEventListener("resize",()=>{drawBounds();draw()});
+drawBounds();draw();
+</script>
+</body>
+</html>

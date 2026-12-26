@@ -1,5 +1,7 @@
 # 高维极限：长方体何时仍然最省？
 
+> 本篇保留第一阶段的上下界。后续给出了[极限等于上界的证明](../limit-closure/README.md)、[有限维收敛阶](../finite-threshold/README.md)和[四维三角环归约](../binary-transfer/README.md)。
+
 **临界指数确实收敛，而且不会一路降到 1。** 在这个加权表面积问题中，记 $`p_n`$ 为 $`n`$ 维仍能保证某个轴平行盒最优的最大指数。我们得到
 ```math
 p_2=\infty,\quad p_3=32.03301528\ldots,\quad p_{n+1}\le p_n,\qquad

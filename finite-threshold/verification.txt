@@ -1,0 +1,19 @@
+Normal margin: 199321279119/32000000000000 entropy Bernstein minimum: 1129/25704
+structure_checks.py
+Max Bernstein coefficient: 7169287016517650727493271/43175247515798482185729600 at 46
+PASS: 7 exact comparisons and the degree-64 certificate.
+ramp_constants.py
+p in [5.0749, 5.076], epsilon=1/100; lower margins for prepaid bounds
+z in 1/2 .. 3 leaves 58 depth 7 lower margins 0.00076464850275
+z in 3 .. 64 leaves 97 depth 8 lower margins 1.73886224352238 0.12374061727737 0.00000045703985
+PASS: finite z intervals only; see the note for both analytic tails.
+ramp_constants.py --refine 2
+p in [5.0749, 5.076], epsilon=1/100; lower margins for prepaid bounds
+z in 1/2 .. 3 leaves 232 depth 9 lower margins 0.04255351230345
+z in 3 .. 64 leaves 388 depth 10 lower margins 2.01143162820564 0.18167057233498 0.00000338914802
+PASS: finite z intervals only; see the note for both analytic tails.
+row_constants.py
+79 3432 10
+p_rect 5.0749425176690577 5.0749425176690578 cover 154
+R4 13.076255689740 13.076255689742
+PASS: 30 chart enclosures and finite-interval certificates. Analytic steps in rate.md and ramp-slack.md.

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>还差多少到极限？ · 有限维长方体门槛</title>
+<style>
+:root{--ink:#133933;--teal:#006b60;--orange:#a64620;--gray:#4b635f;--line:#d7e0db}
+*{box-sizing:border-box}
+body{background:#f5f5ef;color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1120px,94%);margin:25px auto 36px}
+nav,footer,.row,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+nav{margin-bottom:17px}a{color:var(--teal);text-underline-offset:4px}
+h1,h2,h3,figure,p{margin:0}h1{font-size:clamp(26px,3.5vw,40px);line-height:1.35;margin-bottom:6px}
+h2{font-size:19px;line-height:1.4}h3{font-size:17px}p,figcaption{color:var(--gray)}header p{max-width:925px}
+.tag{font-weight:650;color:var(--teal);letter-spacing:.1em}nav,figcaption,.small,footer{font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:20px 0 16px}
+section,aside,details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,24px)}
+.buttons,.legend{justify-content:flex-start;gap:6px}
+button{font:600 14px/1.5 system-ui,sans-serif;min-height:39px;cursor:pointer;border:1px solid #b6cec1;border-radius:8px;background:white;color:var(--ink);padding:7px 11px}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #d38725;outline-offset:3px}
+.legend{gap:5px 17px;font-size:13px;color:var(--gray);margin-top:12px}
+.legend i{vertical-align:middle;display:inline-block;margin-right:6px;border-top:3px solid var(--teal);width:20px}
+.legend i.low{border-top:2px dashed var(--orange)}.legend i.gap{background:#d9ece6;border:0;height:10px}
+svg{display:block;width:100%;margin:4px 0;cursor:crosshair}
+.pick{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+label{font-weight:600}input{display:block;accent-color:var(--teal);cursor:pointer;width:100%;height:35px;margin:0 0 3px}
+.num,output{color:var(--teal);font:600 16px/1.58 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#presets button{flex:auto}
+aside{display:flex;flex-direction:column;gap:15px}
+.hero{background:#113f3b;color:white;padding:16px 18px;border-radius:13px}
+.hero p{font-size:14px;color:#e8f5ee}.hero .num{display:block;color:#ffe1a6;margin:6px 0;font-size:clamp(18px,1.8vw,21px)}
+.hero #interval{white-space:pre-line}
+.measure{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.measure .num{font-size:15px}.low .num{color:var(--orange)}
+.focus{background:#edf5f0;border-radius:12px;padding:14px 16px}
+.focus p{font-size:14px;margin-top:4px}.focus .num{display:block;font-size:20px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:21px;margin-top:8px}.models p{font-size:15px}
+.models article+article{padding-left:20px;border-left:1px solid var(--line)}
+details{margin-top:16px;padding-block:15px}summary{font-weight:650;cursor:pointer}details p{font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+footer{justify-content:flex-start;gap:8px 20px;margin-top:17px}
+@media(max-width:860px){main{max-width:650px}.models,.grid{grid-template-columns:1fr}.models article+article{padding:13px 0 0;border-left:none;border-top:1px solid var(--line)}.models{gap:13px}.hero .num{font-size:22px}}
+@media(max-width:480px){body{font-size:15px}main{margin-top:14px}.small,nav,figcaption{font-size:13px}button{font-size:13px;padding:7px 9px}#presets button{padding-inline:7px}.hero .num{font-size:17px}.measure{font-size:14px}.measure .num{font-size:14px}.legend{font-size:12px;gap:4px 12px}h2{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="tag">加权等周　/　有限维门槛</span><a href="README.md">研究入口</a></nav>
+<header>
+  <h1>离高维极限还有多远？</h1>
+  <p>长方体最优保证的真实临界指数 p<sub>n</sub> 逼近 p<sub>∗</sub> ≈ 5.0749425176690577。对 n ≥ 4，已知差距与 <strong>1/n 同阶</strong>。这说明收敛有多快，不等于知道每一维的精确答案。</p>
+</header>
+<div class="grid">
+  <section>
+    <div class="row"><h2>真实差距夹在两条线之间</h2>
+      <div class="buttons" role="group" aria-label="纵轴量">
+        <button type="button" id="direct" aria-pressed="true">原始差距</button>
+        <button type="button" id="scaled" aria-pressed="false">乘以 n − 1</button>
+      </div>
+    </div>
+    <div class="legend"><span><i></i>矩形台阶上界</span><span><i class="low"></i>普遍下界</span><span><i class="gap"></i>真实差距的范围</span></div>
+    <figure>
+      <svg id="graph" role="img" aria-labelledby="plotText"><desc id="plotText"></desc><g id="paths"></g></svg>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <div class="pick">
+      <div class="row"><label for="dimension">选择维数 n</label><output for="dimension" id="dimensionText"></output></div>
+      <input type="range" min="0" max="29" value="8" id="dimension" step="1">
+      <div class="buttons" id="presets" role="group" aria-label="维数预设">
+        <button type="button" data-n="4">4</button><button type="button" data-n="5">5</button>
+        <button type="button" data-n="6">6</button><button type="button" data-n="12">12</button>
+        <button type="button" data-n="100">100</button><button type="button" data-n="1000">千维</button>
+        <button type="button" data-n="1000000">百万维</button>
+      </div>
+    </div>
+  </section>
+  <aside aria-live="polite">
+    <div class="hero">
+      <h2 id="selected"></h2>
+      <span id="interval" class="num"></span>
+      <p>一般正矩阵：这是 p<sub>n</sub> 的外包区间，左右端点已向外舍入。浅色带里没有画一条臆测的真值曲线。</p>
+    </div>
+    <div>
+      <h3 id="modeTitle"></h3>
+      <div class="row measure low"><span>至少</span><span class="num" id="lower"></span></div>
+      <div class="row measure"><span>至多</span><span class="num" id="upper"></span></div>
+      <p class="small" style="margin-top:10px" id="rule"></p>
+    </div>
+    <div class="focus">
+      <h3>二元幂根正和：门槛已确定</h3>
+      <span class="num" id="binary"></span>
+      <p>在这一类里，矩形台阶的门槛就是普遍临界值。这个等式不能直接套到任意多元幂根上。</p>
+    </div>
+  </aside>
+</div>
+<section>
+  <h2>看起来相似的价格，为什么结论不一样？</h2>
+  <div class="models">
+    <article>
+      <h3>先分别开根，再相加</h3>
+      <p>第 i 个方向的单价是若干二元项的正和。每项只把本坐标和另一个坐标放进幂根，可另含线性项。对有正边长驻定盒的此类定价，<strong>共同指数的精确普遍门槛是 R<sub>n</sub></strong>。</p>
+    </article>
+    <article>
+      <h3>先把所有项相加，再开一次根</h3>
+      <p>一般正矩阵允许多个坐标同时进入一个幂根。对这一类，<strong>p<sub>n</sub> ≤ R<sub>n</sub></strong>。即使差距按同一速度趋零，也不能仅据此断言 p<sub>n</sub> = R<sub>n</sub>。</p>
+    </article>
+  </div>
+</section>
+<details>
+  <summary>公式、区间与图上的刻度</summary>
+  <p id="formula"></p>
+  <p>上界差 R<sub>n</sub> − p<sub>∗</sub> = 7.523120425… / (n − 2) + O((n − 2)<sup>−2</sup>)。因此把差距乘以 n − 1 后，上界趋向 7.523120425…，下界保持为正常数。这个系数属于矩形台阶门槛，未赋给真实临界值。</p>
+  <p>图上横纵轴均为对数刻度，展示 30 个实际维数。折线只是连接样本；点选图中任意位置会跳到最接近的样本。R<sub>n</sub> 数据来自高维上界程序 rect_limit.py 的有理区间，p<sub>∗</sub> 取区间 [5.0749425176690577, 5.0749425176690578]。数值区间采用整数运算向外舍入，图形位置为浮点近似。</p>
+  <p id="raw"></p>
+  <p>“普遍门槛”问的是：对每一组符合模型的系数，是否总有一个轴平行长方体在所有正有限体积、有限周长的形状中最省。超过门槛只表示存在某组反例，不表示所有价格都失效。</p>
+</details>
+<footer><a href="rate.md">收敛速度推导</a><a href="finite-chain.md">有限链与二元行证明</a><a href="../limit-closure/theorem.md">高维极限定理</a><a href="README.md">研究入口</a></footer>
+</main>
+<script>
+"use strict";
+// Universal lower bound: 1 / (LOWER_DENOMINATOR * (n - 1)). Change only this integer if improved.
+const LOWER_DENOMINATOR=10000;
+const UNIT=10n**16n, STAR_LO=50749425176690577n, STAR_HI=50749425176690578n;
+// [dimension, lower bound for R_n times 10^12, upper bound for R_n times 10^12].
+const records=[
+ [4,13076255689740n,13076255689742n],[5,9410891279546n,9410891279548n],
+ [6,7916330326732n,7916330326734n],[7,7140519780255n,7140519780257n],
+ [8,6696415687856n,6696415687858n],[9,6409294991567n,6409294991569n],
+ [10,6208481361335n,6208481361337n],[11,6060166483354n,6060166483356n],
+ [12,5946152905984n,5946152905986n],[14,5782386305973n,5782386305975n],
+ [16,5670431334827n,5670431334829n],[20,5527254320213n,5527254320215n],
+ [24,5439575688891n,5439575688893n],[32,5337700674506n,5337700674508n],
+ [40,5280318505642n,5280318505644n],[50,5236276699147n,5236276699149n],
+ [64,5199024145818n,5199024145820n],[80,5173116825194n,5173116825196n],
+ [100,5152797353937n,5152797353939n],[128,5135306168360n,5135306168362n],
+ [160,5122973709549n,5122973709551n],[200,5113202839653n,5113202839655n],
+ [256,5104721749640n,5104721749642n],[400,5093910135519n,5093910135521n],
+ [500,5090090868537n,5090090868539n],[750,5085018625177n,5085018625179n],
+ [1000,5082491079669n,5082491079671n],[10000,5075695083358n,5075695083360n],
+ [100000,5075017751408n,5075017751410n],[1000000,5074950040814n,5074950040816n]
+];
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+const slider=el("dimension"),graph=el("graph"),format=n=>n.toLocaleString("en-US");
+slider.max=records.length-1;
+let scaled=false,positions=[];
+function decimal(value,digits,up=false){
+  const div=10n**BigInt(16-digits),u=(value+(up?div-1n:0n))/div;
+  const str=u.toString().padStart(digits+1,"0");
+  return str.slice(0,-digits)+"."+str.slice(-digits);
+}
+function bounds([n,lo,hi],multiply){
+  const k=BigInt(n-1),D=BigInt(LOWER_DENOMINATOR);
+  const floor=UNIT/(k*D);
+  return {n,lo:lo*10000n,hi:hi*10000n,min:STAR_LO+floor,
+    gapMin:multiply?UNIT/D:floor,gapMax:(hi*10000n-STAR_LO)*(multiply?k:1n)};
+}
+const line=(x1,y1,x2,y2,c,w=1,d="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const label=(x,y,t,align="middle",color="#45605a",size=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" fill="'+color+'" font-family="system-ui,sans-serif">'+t+'</text>';
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1"/>';
+const powers=e=>e===0?"1":"10"+String(e).split("").map(ch=>ch==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(ch)]).join("");
+function draw(){
+  const compact=graph.clientWidth<490,W=compact?360:610,H=compact?300:338;
+  const L=compact?56:62,R=W-17,T=28,B=H-47;
+  const rows=records.map(r=>bounds(r,scaled)),idx=Number(slider.value);
+  const bottom=Math.floor(Math.log10(Number(rows[rows.length-1].gapMin)/1e16))-.35,top=scaled?1.82:1.38;
+  const x=n=>L+(R-L)*Math.log(n/4)/Math.log(1e6/4);
+  const y=val=>T+(B-T)*(top-Math.log10(val))/(top-bottom);
+  positions=rows.map(r=>x(r.n));
+  const upper=rows.map(r=>[x(r.n),y(Number(r.gapMax)/1e16)]);
+  const lower=rows.map(r=>[x(r.n),y(Number(r.gapMin)/1e16)]);
+  const pts=a=>a.map(([x1,y1])=>x1.toFixed(3)+","+y1.toFixed(3)).join(" ");
+  graph.setAttribute("viewBox","0 0 "+W+" "+H);
+  let svg='<polygon fill="#d9ece6" points="'+pts(upper.concat(lower.slice().reverse()))+'"/>';
+  for(let e=scaled?1:0;e>=bottom;e-=scaled?1:2){
+    const at=y(10**e);
+    svg+=line(L,at,R,at,"#d1dcd5")+label(L-7,at+4,powers(e),"end");
+  }
+  for(const t of [4,10,100,1000,10000,100000,1000000]){
+    svg+=line(x(t),T,x(t),B,"#c6d5ce",1,"3 4");
+    svg+=label(x(t),B+17,t===1000000?"百万":t===100000?"十万":t===10000?"万":String(t));
+  }
+  svg+=label((L+R)/2,H-4,"维数 n · 对数刻度");
+  svg+=label(L,16,(scaled?"(n − 1)(pₙ − p∗)":"pₙ − p∗")+" · 对数刻度","start","#153b36");
+  svg+=line(positions[idx],T,positions[idx],B,"#16443c",1.5,"3 3");
+  for(const [series,color,dash] of [[upper,"#006b60",""],[lower,"#a64620","6 4"]]){
+    svg+='<polyline points="'+pts(series)+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>';
+    for(const [j,[px,py]] of series.entries())if(j!==idx&&j%2===0)svg+=circle(px,py,2.5,color);
+    svg+=circle(series[idx][0],series[idx][1],5.5,color);
+  }
+  const cx=Math.min(R-58,Math.max(L+58,positions[idx])),cy=(upper[idx][1]+lower[idx][1])/2;
+  svg+='<rect x="'+(cx-56)+'" y="'+(cy-14)+'" width="112" height="27" rx="6" fill="#103e38"/>';
+  svg+=label(cx,cy+4,"n = "+format(rows[idx].n),"middle","#fff");
+  el("paths").innerHTML=svg;
+}
+function render(){
+  const r=bounds(records[Number(slider.value)],scaled),k=r.n;
+  put("dimensionText",format(k)+" 维");slider.setAttribute("aria-valuetext",format(k)+" 维");
+  put("selected",format(k)+" 维 · 真实临界指数 pₙ");
+  put("interval","pₙ ≥ "+decimal(r.min,12)+"\npₙ ≤ "+decimal(r.hi,12,true));
+  put("binary","Rₙ ≈ "+decimal((r.lo+r.hi)/2n,12));
+  put("modeTitle",scaled?"放大后的 (n − 1)(pₙ − p∗)":"差距 pₙ − p∗");
+  put("lower",decimal(r.gapMin,14));put("upper",decimal(r.gapMax,14,true));
+  put("raw","当前维数的有理外包："+decimal(r.lo,12)+" ≤ Rₙ ≤ "+decimal(r.hi,12,true)+"。");
+  put("formula","速度界：1 / ["+LOWER_DENOMINATOR+" × (n − 1)] ≤ pₙ − p∗ ≤ Rₙ − p∗，适用于 n ≥ 4。");
+  put("caption",scaled?"乘以 n − 1 后，下界变成一个正常数，上界趋近 7.52312。两者之间仍有空隙，并未证明一般情形的首项系数。":"两条边界都在向零下降。点击图上任意位置或拖动滑杆，查看 30 个维数的数值区间。");
+  put("rule",scaled?"下界是 1 / "+LOWER_DENOMINATOR+"，上界是 (n − 1)(Rₙ − p∗)。":"下界取 1 / ["+LOWER_DENOMINATOR+" × (n − 1)]，上界取 Rₙ − p∗。");
+  put("plotText",format(k)+" 维，"+el("modeTitle").textContent+" 的下界为 "+el("lower").textContent+"，上界为 "+el("upper").textContent);
+  el("direct").setAttribute("aria-pressed",String(!scaled));el("scaled").setAttribute("aria-pressed",String(scaled));
+  document.querySelectorAll("[data-n]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.n)===k)));
+  draw();
+}
+slider.oninput=render;
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{slider.value=records.findIndex(a=>a[0]===Number(b.dataset.n));render()});
+el("direct").onclick=()=>{scaled=false;render()};el("scaled").onclick=()=>{scaled=true;render()};
+graph.onclick=e=>{
+  const x=new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse()).x;
+  slider.value=positions.reduce((best,t,j)=>Math.abs(t-x)<Math.abs(positions[best]-x)?j:best,0);
+  render();
+};
+window.addEventListener("resize",draw);render();
+</script>
+</body>
+</html>

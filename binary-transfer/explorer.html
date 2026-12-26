@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六张投影都相同，平均费用却不同 · 四维角点实验</title>
+<style>
+:root{--ink:#153934;--muted:#4c655f;--green:#006d5d;--line:#d6ded9;--orange:#ad421e;--blue:#2658a3;--cream:#f5f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+main{width:min(1160px,94%);margin:28px auto 40px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.5vw,40px);line-height:1.32;margin:6px 0 9px;letter-spacing:-.02em}
+h2{font-size:clamp(19px,2vw,23px);line-height:1.45}h3{font-size:17px}
+p,.small{color:var(--muted)}.small{font-size:14px}header p{max-width:910px}
+.tag{color:var(--green);font-size:14px;font-weight:650;letter-spacing:.1em}
+.row,.buttons,.expense,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.buttons{gap:6px;justify-content:flex-start}
+.num,output,.frac,.bits{font:600 16px/1.46 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.plus{--accent:var(--orange);--shade:#fff0e8}.minus{--accent:var(--blue);--shade:#ebf2fe}
+.plus,.minus{color:var(--accent)}
+button{font:600 14px/1.45 system-ui,sans-serif;border:1px solid #bdcec5;background:#fff;color:var(--ink);padding:8px 13px;border-radius:8px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #cc8121;outline-offset:3px}
+section,details{border-radius:16px;padding:clamp(16px,2.3vw,25px);background:#fff;border:1px solid var(--line);margin-top:17px}
+.intro{margin-top:6px}
+.trial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.89fr) minmax(0,1fr);gap:clamp(13px,1.7vw,21px);margin-top:18px}
+.sample{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:15px}
+.head,button.entry{display:grid;width:100%;grid-template-columns:minmax(91px,1.45fr) .67fr 1fr;align-items:center;gap:5px;padding:5px 8px;text-align:right}
+.head{color:var(--muted);font-size:13px;margin:6px 0 2px}
+.head span:first-child,button.entry span:first-child{text-align:left}
+button.entry{border:0;border-radius:6px;margin-bottom:2px;color:var(--ink);background:white;min-height:39px;font-size:14px}
+button.entry[aria-pressed=true]{background:var(--shade);color:var(--accent)}
+.bits{display:flex;gap:4px}.bits b{display:inline-block;width:18px;color:#677a74;text-align:center;font-weight:500}
+.bits b.on{color:var(--accent);font-weight:700;background:var(--shade);box-shadow:inset 0 -2px var(--accent);border-radius:3px}
+.entry .num{font-size:14px}.expense{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:9px}
+.expense .num{font-size:19px}
+.joint{padding:14px 0;text-align:center}
+.mass{display:grid;grid-template-columns:auto 1fr 1fr;align-items:stretch;gap:6px;margin:8px 0 10px}
+.mass .label{font-size:13px;align-self:center;color:var(--muted)}
+.mass .corner{color:#66756e;font-size:12px}
+.mass button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;background:#f6f8f6;min-height:75px}
+.mass button[aria-pressed=true]{background:#e5f3ed;box-shadow:inset 0 0 0 1px var(--green)}
+.frac{font-size:16px}.mass button .frac{display:flex;align-items:center;gap:8px}
+.mark{display:inline-block;width:10px;height:10px;background:var(--accent);margin-right:4px;vertical-align:1px}
+.mark.plus{border-radius:50%}.mark.minus{transform:rotate(45deg) scale(.86)}
+.frac .mark{width:8px;height:8px;margin:0}
+.match{font-size:14px;color:var(--green);font-weight:650}
+.footnote{border-left:3px solid #b6c8bd;margin-top:14px;padding-left:13px}
+.play{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:20px;margin-top:18px}
+input{width:100%;margin:1px 0 5px;height:35px;cursor:pointer;display:block;accent-color:var(--green)}
+label{font-weight:600}output{color:var(--green);font-size:18px}
+.controls button{flex:auto}
+.prediction{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}
+.endpoints{font-size:13px}.errors{display:flex;justify-content:space-between;align-items:center;margin-top:5px;gap:12px;flex-wrap:wrap;font-size:14px}
+.errors .num{font-size:15px}
+.result{background:#103e39;color:#fff;border-radius:13px;padding:17px 21px}
+.result p{color:#e3eee9;font-size:14px}.result .num{font-size:clamp(26px,3vw,33px);color:#ffe099;display:block;margin-top:2px}
+.result .line{padding:8px 0 0;margin-top:12px;border-top:1px solid #ffffff45;font-size:14px}
+.result .line b{font:600 17px/1.4 Consolas,ui-monospace,monospace}
+.line + p{margin-top:7px}.highlight{color:#ffe099}
+details{padding-block:15px}summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin-top:11px;overflow-wrap:anywhere}
+.formula{background:#f1f6f2;color:#173f39;border-radius:8px;padding:11px 14px;line-height:1.9;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--muted);margin-top:15px}
+@media(max-width:970px){.trial{grid-template-columns:1fr 1fr}.joint{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr minmax(220px,1.1fr);align-items:center;column-gap:15px;padding:0}.mass{grid-row:1/3;grid-column:2;margin:0}.joint h3{align-self:end}.joint p{align-self:start;margin-top:9px}}
+@media(max-width:760px){main{max-width:620px}.play{grid-template-columns:minmax(0,1fr);gap:13px}.buttons{width:100%}.buttons button{flex:auto}.sample{padding:12px}.head,button.entry{padding-inline:3px;gap:4px;grid-template-columns:1.4fr .7fr 1fr}.bits{gap:2px}.bits b{width:17px}.trial{gap:12px}}
+@media(max-width:580px){main{margin-top:15px}.trial{grid-template-columns:minmax(0,1fr)}.joint{display:block}.mass{margin-top:8px}.buttons button{padding:7px 9px;font-size:13px}.small{font-size:13px}.sample{padding:13px}.entry .num{font-size:14px}.head,button.entry{padding-inline:7px}.bits b{width:19px}.expense .num{font-size:17px}.errors{gap:5px}.controls button{flex:1 1 45%}.row{gap:6px}output{font-size:16px}.result{padding:16px}.result .line b{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag">数学考古　/　四维角点实验</div>
+  <h1>六张投影都相同，平均费用却不同</h1>
+  <p>把四个坐标中的每一个都设成 0 或 1。橙、蓝两组各有六份质量，放在不同的角点上。只要每次仅统计两个坐标，哪怕收齐全部六张联合分布表，也分不清这两组。</p>
+</header>
+<section>
+  <div class="row">
+    <h2>1　选两个坐标，看哪些角点被合并</h2>
+    <div class="buttons" id="pairs" role="group" aria-label="选择投影坐标对">
+      <button type="button" data-pair="12">1、2</button><button type="button" data-pair="13">1、3</button>
+      <button type="button" data-pair="14">1、4</button><button type="button" data-pair="23">2、3</button>
+      <button type="button" data-pair="24">2、4</button><button type="button" data-pair="34">3、4</button>
+    </div>
+  </div>
+  <p class="small intro">位串从左到右依次是第 1 至第 4 个坐标，下划线标明选中的两位。点任一格或位串，查看这一格的质量来自哪里。</p>
+  <div class="trial">
+    <article class="sample plus">
+      <h3><i class="mark plus"></i> 橙组 μ<sub>+</sub></h3>
+      <div class="head"><span>四维位串</span><span>质量</span><span>单价</span></div>
+      <div id="plusRows"></div>
+      <div class="expense"><b>平均费用</b><span class="num" id="plusMean"></span></div>
+    </article>
+    <article class="joint">
+      <h3 id="projectionTitle">两坐标联合分布</h3>
+      <div class="mass" role="group" aria-label="投影后四格的质量">
+        <span class="label corner">行 / 列</span><span class="label" id="col0"></span><span class="label" id="col1"></span>
+        <span class="label" id="row0"></span><button type="button" data-cell="00"></button><button type="button" data-cell="01"></button>
+        <span class="label" id="row1"></span><button type="button" data-cell="10"></button><button type="button" data-cell="11"></button>
+      </div>
+      <p id="same" class="match" aria-live="polite"></p>
+    </article>
+    <article class="sample minus">
+      <h3><i class="mark minus"></i> 蓝组 μ<sub>−</sub></h3>
+      <div class="head"><span>四维位串</span><span>质量</span><span>单价</span></div>
+      <div id="minusRows"></div>
+      <div class="expense"><b>平均费用</b><span class="num" id="minusMean"></span></div>
+    </article>
+  </div>
+  <p class="small footnote" id="origin"></p>
+</section>
+<section>
+  <h2>2　如果只能报同一个数，至少会错多少？</h2>
+  <p class="intro">费用为 F(u) = (u₁ + u₂ + u₃ + u₄)<sup>1/p</sup>。在角点上，它只取决于位串里 1 的个数 K。改变 p，投影不变，但两组平均费用之差会变。</p>
+  <div class="play">
+    <div>
+      <div class="row"><label for="power">指数 p</label><output id="powerText" for="power"></output></div>
+      <input id="power" type="range" min="2" max="15" step="0.00001" value="5.07494">
+      <div class="buttons controls" id="presets" role="group" aria-label="指数示例">
+        <button type="button" data-p="2">2</button><button type="button" data-p="5.07494">5.07494</button>
+        <button type="button" data-p="13.07626">13.07626</button><button type="button" data-p="15">15</button>
+      </div>
+      <div class="prediction">
+        <div class="row"><label for="guess">两组共用的预测</label><output id="guessText" for="guess"></output></div>
+        <input id="guess" type="range" min="0" max="1000" step="1" value="500">
+        <div class="row endpoints"><span class="minus" id="leftMean"></span><span class="plus" id="rightMean"></span></div>
+        <div class="errors">
+          <span class="minus">蓝组误差 <span class="num" id="blueError"></span></span>
+          <span class="plus">橙组误差 <span class="num" id="orangeError"></span></span>
+        </div>
+        <div class="row" style="margin-top:10px"><button type="button" id="midpoint">取两组中点</button><span class="small">试着同时缩小两边的误差。</span></div>
+      </div>
+    </div>
+    <aside class="result" aria-live="polite">
+      <h3>不可避免的最坏绝对误差 E</h3>
+      <span class="num" id="minimum"></span>
+      <p>同样的投影只能得到同样的预测。即使预测恰好落在两组平均值的中间，也至少会错半个差值。</p>
+      <div class="line"><span>两组平均值之差 2E</span><b id="spread"></b></div>
+      <div class="line"><span>当前较大误差</span><b id="worst"></b></div>
+      <p class="highlight" id="verdict"></p>
+    </aside>
+  </div>
+  <p class="formula">E = (2 − 2 × 3<sup>1/p</sup> + 4<sup>1/p</sup>) / 6。这里量的是<strong>每单位方向面积的平均费用误差</strong>，不是临界指数差，也不是某个形状的总成本损失。</p>
+</section>
+<details>
+  <summary>不只对这两组：为什么 E 还是整个四维盒上的精确界？</summary>
+  <p>在 [0, 1]⁴ 上，允许把任意多个二元函数相加，每项最多读取两个不同坐标；不要求它本身是范数。每项的期望都能由对应两坐标的联合分布算出。反过来，只拿到六张投影，即使算法不受线性限制，上面两组也迫使最坏绝对误差至少为 E。</p>
+  <p><strong>中点只解决眼前的两组，通用上界需要额外构造。</strong> 令 r = 1/p，先对每个 t &gt; 0 拟合 1 − exp(−tK)。写 b = 1 − exp(−t)，Eₜ = b³(2 − b)/6。取关于 K 的二次式</p>
+  <p class="formula">Pₜ(K) = Eₜ + K(b − 2Eₜ) + K(K − 1)(−b² + b³/3 + 2Eₜ)/2。</p>
+  <p>K 从 0 到 4 时，原值减拟合值依次是 −Eₜ、Eₜ、−b⁴/6、−Eₜ、Eₜ。因 b 在 0 和 1 之间，五个残差的绝对值都不超过 Eₜ。</p>
+  <p>对一般点 u，把第 i 位独立地以概率 (1 − exp(−tuᵢ))/b 取为 1。这样 1 − exp(−tK) 的期望就是 1 − exp(−t∑uᵢ)。Pₜ(K) 的期望只用单个概率和两个概率的乘积，因此只用二元信息。</p>
+  <p>最后用正权重积分：当 0 &lt; r &lt; 1 时，s<sup>r</sup> = [r/Γ(1 − r)] ∫₀<sup>∞</sup> (1 − exp(−ts)) t<sup>−1−r</sup> dt。把同样的权重用于拟合式，二元项仍可分别积分。因 Eₜ 等于两组在该 t 下平均费用差的一半，积分后的统一误差上界正好为 E。</p>
+  <p>所以 E 既是二元函数和在整个四维盒上能达到的最佳一致误差，也是只看两两投影来预测平均费用时的最小最坏误差。这里没有额外指定公共坐标、齐次性或流量约束。</p>
+</details>
+<footer>六对坐标的格子质量由位串和整数权重直接相加。费用显示到小数点后八位，判据以公式为准。这里比较的是两两分布，不是能跨投影逐个追踪同一样本的记录。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+const groups={
+  plus:[["1000",1],["0100",1],["0010",1],["0001",1],["1111",2]],
+  minus:[["0111",1],["1011",1],["1101",1],["1110",1],["0000",2]]
+};
+let pair="12",cell="00";
+const cells=[...document.querySelectorAll("button[data-cell]")];
+const frequency=bits=>[...bits].filter(z=>z==="1").length;
+const code=bits=>bits[Number(pair[0])-1]+bits[Number(pair[1])-1];
+const fmt=x=>x.toFixed(8);
+const mass=(label,target)=>groups[label].reduce((s,[bits,m])=>s+(code(bits)===target?m:0),0);
+const expectation=(label,p)=>groups[label].reduce((s,[bits,m])=>s+m*frequency(bits)**(1/p),0)/6;
+function rowElements(){
+  for(const key of Object.keys(groups)){
+    const box=el(key+"Rows");
+    for(const [bits,mass] of groups[key]){
+      const row=document.createElement("button");
+      row.type="button";row.className="entry";row.dataset.bits=bits;
+      row.innerHTML='<span class="bits"></span><span>'+mass+'/6</span><span class="num"></span>';
+      row.onclick=()=>{cell=code(bits);project()};
+      box.appendChild(row);
+    }
+  }
+}
+function project(){
+  document.querySelectorAll("[data-pair]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pair===pair)));
+  for(let j=0;j<=1;j++){
+    put("row"+j,"第 "+pair[0]+" 位 = "+j);
+    put("col"+j,"第 "+pair[1]+" 位 = "+j);
+  }
+  for(const btn of cells){
+    const target=btn.dataset.cell,a=mass("plus",target),b=mass("minus",target);
+    btn.innerHTML='<span class="frac plus"><i class="mark plus"></i>'+a+'/6</span><span class="frac minus"><i class="mark minus"></i>'+b+'/6</span>';
+    btn.setAttribute("aria-label","第 "+pair[0]+" 位取 "+target[0]+"，第 "+pair[1]+" 位取 "+target[1]+"，橙组 "+a+"/6，蓝组 "+b+"/6");
+    btn.setAttribute("aria-pressed",String(target===cell));
+  }
+  document.querySelectorAll(".entry").forEach(row=>{
+    const bits=row.dataset.bits;
+    row.querySelector(".bits").innerHTML=[...bits].map((digit,i)=>'<b class="'+(pair.includes(String(i+1))?"on":"")+'">'+digit+'</b>').join("");
+    row.setAttribute("aria-pressed",String(code(bits)===cell));
+    row.title="K = "+frequency(bits)+"，投到 "+code(bits);
+  });
+  const same=cells.every(btn=>mass("plus",btn.dataset.cell)===mass("minus",btn.dataset.cell));
+  put("same",same?"四格质量逐格相同":"两组不一致");
+  const sources=key=>groups[key].filter(([bits])=>code(bits)===cell).map(([bits,m])=>bits+"（"+m+"/6）").join(" + ");
+  put("origin","只读第 "+pair[0]+"、"+pair[1]+" 位时，格子 "+cell+" 收到的质量相同，来源却不同。橙组："+sources("plus")+"；蓝组："+sources("minus")+"。");
+}
+function prices(){
+  const p=Number(el("power").value),ratio=Number(el("guess").value)/1000;
+  const a=expectation("plus",p),b=expectation("minus",p),diff=a-b;
+  const guess=b+diff*ratio,E=diff/2,orange=diff*(1-ratio),blue=diff*ratio;
+  put("powerText",p.toFixed(5));put("plusMean",fmt(a));put("minusMean",fmt(b));
+  put("leftMean","蓝组 "+fmt(b));put("rightMean","橙组 "+fmt(a));
+  put("guessText",fmt(guess));put("blueError",fmt(blue));put("orangeError",fmt(orange));
+  put("minimum",fmt(E));put("spread",fmt(diff));put("worst",fmt(Math.max(blue,orange)));
+  put("verdict",ratio===.5?"当前正好在中点，两组误差都等于 E。":"越靠近"+(ratio<.5?"蓝":"橙")+"组，另一组的误差就越大。当前比 E 多 "+fmt(Math.abs(.5-ratio)*diff)+"。");
+  el("guess").setAttribute("aria-valuetext",fmt(guess));
+  document.querySelectorAll(".entry").forEach(row=>row.querySelector(".num").textContent=(frequency(row.dataset.bits)**(1/p)).toFixed(5));
+  document.querySelectorAll("[data-p]").forEach(btn=>btn.setAttribute("aria-pressed",String(Number(btn.dataset.p)===p)));
+}
+document.querySelectorAll("[data-pair]").forEach(btn=>btn.onclick=()=>{pair=btn.dataset.pair;project()});
+cells.forEach(btn=>btn.onclick=()=>{cell=btn.dataset.cell;project()});
+document.querySelectorAll("[data-p]").forEach(btn=>btn.onclick=()=>{el("power").value=btn.dataset.p;prices()});
+el("midpoint").onclick=()=>{el("guess").value="500";prices()};
+el("power").oninput=el("guess").oninput=prices;
+rowElements();project();prices();
+</script>
+</body>
+</html>

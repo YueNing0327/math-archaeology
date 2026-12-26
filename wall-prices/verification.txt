@@ -1,0 +1,15 @@
+p = 5 log degree = 64
+c+xR: leaves, depth 4 3
+d+(1-x)R: leaves, depth 3 2
+small s: left < .920 < .930 < right
+large s: left < .892 < .899 < right
+M*max(c,d) < .667
+p = 5011/1000 log degree = 96
+c+xR: leaves, depth 7 6
+d+(1-x)R: leaves, depth 5 4
+small s: left < .9301 < .9304 < right
+large s: left < .8988 < .8989 < right
+M*max(c,d) < .675
+PASS: separate rational certificates for p=5 and p=5.011.
+Max Bernstein coefficient: 7169287016517650727493271/43175247515798482185729600 at 46
+PASS: 7 exact comparisons and the degree-64 certificate.

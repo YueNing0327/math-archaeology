@@ -1,0 +1,38 @@
+
+[contact and finite-dimensional upper bounds]
+p_rect 5.0749425176690577 5.0749425176690578 cover 154
+alpha_rect 0.109490044472343 0.109490044472344
+coefficient of 1/(n-2) in R_n: 7.52312042502 7.52312042503
+coefficient of 1/(n-2) in alpha_n: 0.05865830528 0.05865830529
+n 3 R_n 32.033015280610 32.033015280612 cover 104
+n 4 R_n 13.076255689740 13.076255689742 cover 109
+n 10 R_n 6.208481361335 6.208481361337 cover 112
+n 12 R_n 5.946152905984 5.946152905986 cover 117
+n 100 R_n 5.152797353937 5.152797353939 cover 123
+n 303 R_n 5.100050574584 5.100050574586 cover 123
+n 304 R_n 5.099967056423 5.099967056425 cover 122
+n 1000 R_n 5.082491079669 5.082491079671 cover 123
+n 130880 R_n 5.075000000203 5.075000000205 cover 123
+n 130881 R_n 5.074999999764 5.074999999766 cover 123
+n 1000000 R_n 5.074950040814 5.074950040816 cover 123
+PASS: rational interval checks for the rectangular-cycle mechanism only.
+
+[normal-side polynomial bound, d=1/6]
+Max Bernstein coefficient: 7169287016517650727493271/43175247515798482185729600 at 46
+PASS: 7 exact comparisons and the degree-64 certificate.
+
+[transfer inequalities in z]
+z in 1/2 .. 3 leaves 51 depth 7 lower margins 0.00582164105701
+z in 3 .. 64 leaves 95 depth 8 lower margins 1.76739721298786 0.13956816373005 0.00000053408549
+PASS: finite z intervals only; see the note for both analytic tails.
+
+[same intervals subdivided twice]
+z in 1/2 .. 3 leaves 204 depth 9 lower margins 0.05494263747791
+z in 3 .. 64 leaves 380 depth 10 lower margins 2.03780982097397 0.19719129030105 0.00000349561414
+PASS: finite z intervals only; see the note for both analytic tails.
+
+[alternative certificate in Z=z^p]
+stronger m: False 102 cells, lower margins scaled by 10^9: 697024 4185500 34651141
+stronger m: True 102 cells, lower margins scaled by 10^9: 697024 4185500 16888180
+
+PASS: 5 scalar replays. See theorem.md and transfer-constants.md for the analytic steps.
