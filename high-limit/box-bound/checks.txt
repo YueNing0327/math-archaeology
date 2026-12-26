@@ -1,0 +1,12 @@
+python -B high-limit/box-bound/box_check.py
+exact marginal and ratio cases 363
+projection: (Fraction(1, 1), Fraction(3, 1)) k 4 sets 65535
+projection: (Fraction(1, 1), Fraction(2, 1), Fraction(3, 1)) k 2 sets 255
+4D nonempty masks 65535 lower 125/18 best grid 13523813/1679616 unit cube 13523813/1679616 unit cube/lower 13523813/11664000 1.159448988340192
+PASS: rational endpoint tests only
+
+python -B high-limit/box-bound/finite_check.py
+p 6 masks 65535 min certified cost / upper D 1.0659022 unit cube / D in 1.067666922535166 1.0706717839949518
+p 13 masks 65535 min certified cost / upper D 1.1039278 unit cube / D in 1.1059926404142266 1.109181322286528
+p 33 masks 65535 min certified cost / upper D 1.1312372 unit cube / D in 1.1345554073854827 1.1376739302232262
+PASS: finite p under integer interval checks on this grid and table.
