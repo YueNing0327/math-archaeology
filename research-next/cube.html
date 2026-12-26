@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>离最省的盒子有多远？ · 加权等周实验</title>
+<style>
+:root{--ink:#143834;--green:#046b60;--amber:#ac4d21;--pale:#eff5f0;--line:#d6e0d9;--gray:#506763}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f6f5ef;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1080px,94%);margin:32px auto}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:6px 0}
+h2{font-size:18px}p,.note,figcaption{color:var(--gray)}.note,figcaption,footer{font-size:14px}
+header>p{max-width:780px}.tag{font-size:13px;letter-spacing:.16em;font-weight:650;color:var(--green)}
+.flex,.actions,.legend,.label,.readout,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.actions,.legend{justify-content:flex-start}.legend{justify-content:center;gap:8px 15px;font-size:13px;margin-top:4px}
+button{font:inherit;font-size:14px;cursor:pointer;color:var(--ink);background:#fff;border:1px solid #c3d5cb;border-radius:9px;padding:8px 14px;min-height:40px}
+button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}button:hover{box-shadow:0 0 0 2px #78b7a6}
+:focus-visible{outline:3px solid #d88837;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:22px 0 16px}
+section,aside,details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+svg{display:block;width:100%;margin:16px 0 8px;background:var(--pale);border-radius:12px}
+i{display:inline-block;width:23px;vertical-align:middle;margin-right:6px;border-top:3px solid var(--green)}
+i.dashed{border-color:var(--amber);border-top-style:dashed}i.origin{width:9px;height:9px;border-radius:50%;border:0;background:#14211f}
+figcaption{text-align:center;margin-top:5px}
+.label{font-size:15px;font-weight:600;margin-top:14px}
+input{width:100%;margin:0;height:35px;accent-color:var(--green);cursor:pointer}
+output,.number,.readout b{font:600 16px/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+output{min-width:74px;text-align:center;background:var(--pale);border-radius:6px;color:var(--green);padding:1px 6px}
+.presets{margin-top:12px;gap:7px}.presets button{flex:auto;padding-inline:9px}
+.hero{background:#113f3b;color:#fff;margin:16px 0 10px;padding:17px 20px;border-radius:13px}
+.hero .number{display:block;font-size:clamp(26px,3.4vw,36px);color:#ffdf9b;margin:2px 0}
+.hero p{color:#d5ece4;font-size:14px}
+.readout{font-size:15px;padding:10px 0;border-bottom:1px solid var(--line)}
+.readout b{color:var(--green)}
+.callout{margin-top:18px;padding:16px;background:#faf2e4;border-radius:12px}
+.callout p{font-size:14px;color:#684322;margin-top:7px}
+.callout .number{display:block;font-size:clamp(15px,2vw,19px);color:#833911;margin-top:9px;overflow-wrap:anywhere}
+aside>.note{margin-top:15px}details{padding-block:16px}summary{cursor:pointer;font-weight:650}
+details p{margin-top:10px;font-size:15px}a{color:var(--green);text-underline-offset:3px}
+footer{justify-content:flex-start;gap:8px 20px;margin:18px 0}
+@media(max-width:805px){.grid{grid-template-columns:1fr}main{margin:20px auto;max-width:580px}}
+@media(max-width:410px){.actions{gap:5px}button{padding-inline:10px}.readout b{font-size:15px}.note,figcaption{font-size:13px}.callout{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag">数学考古　/　加权等周实验</div>
+  <h1>离最省的盒子有多远？</h1>
+  <p>位置越远，围边越贵。保持大小不变，试着拉长盒子，或把它移离原点。把各坐标方向分开计费时，最省的是居中的正方形或立方体。</p>
+</header>
+<div class="grid">
+  <section>
+    <div class="flex"><h2>形状与位置</h2><div class="actions" role="group" aria-label="空间维数">
+      <button id="plane" aria-pressed="false">二维</button><button id="space" aria-pressed="true">三维</button>
+    </div></div>
+    <figure>
+      <svg id="scene" viewBox="0 0 500 286" role="img" aria-labelledby="description"><desc id="description"></desc><g id="diagram"></g></svg>
+      <div class="legend"><span><i></i>当前盒子 E</span><span><i class="dashed"></i>最优盒子 Q</span><span><i class="origin"></i>原点</span></div>
+      <figcaption id="size"></figcaption>
+    </figure>
+    <label class="label" for="stretch">拉伸量 s <output id="sValue" for="stretch"></output></label>
+    <input type="range" id="stretch" min="-100" max="100" value="45" step="1">
+    <label class="label" for="offset">沿第一轴平移 h <output id="hValue" for="offset"></output></label>
+    <input type="range" id="offset" min="-250" max="250" value="0" step="1">
+    <div class="actions presets">
+      <button id="optimum">回到最优</button><button id="translate">只平移</button><button id="thin">只拉长</button><button id="far">完全错开</button>
+    </div>
+  </section>
+  <aside aria-live="polite">
+    <h2>围住同样大小，代价差多少？</h2>
+    <div class="hero"><span id="unit"></span><strong class="number" id="cost"></strong><p id="comparison"></p></div>
+    <div class="readout"><span>最优值 C<sub>n</sub></span><b id="best"></b></div>
+    <div class="readout"><span id="roundLabel"></span><b id="round"></b></div>
+    <div class="readout"><span>代价超额 Δ</span><b id="delta"></b></div>
+    <div class="readout"><span>对称差比例 α</span><b id="alpha"></b></div>
+    <div class="callout">
+      <strong>偏离最优，至少多付多少？</strong>
+      <p>α 是两盒互不重叠部分的总量除以一个盒子的大小。完全重合时为 0，完全错开时为 2。</p>
+      <span class="number" id="stability"></span>
+      <p id="meaning"></p>
+    </div>
+    <p class="note">图中仅试轴平行盒子，定理也适用于其他有限周长集合。页面显示浮点近似；稳定性公式是保守下界，不是预测值。</p>
+  </aside>
+</div>
+<details><summary>为什么球不一定最省？怎样计算？</summary>
+  <p>普通表面积只按大小计费。这里每块边界还要乘以它到原点的欧氏距离，以及单位外法向各分量绝对值之和。轴平行面上后者等于 1，斜面上则可能更大。总价 P 是这笔费用沿边界的积分，V 是面积或体积。</p>
+  <p>Q 的每条边都长 2。E 的前两个半边长分别为 e<sup>s</sup> 和 e<sup>−s</sup>，第三个（若有）为 1，中心横坐标为 h。图形按两盒共同缩放，V 始终是 2<sup>n</sup>。交集逐轴求区间交长再相乘，α = 2 − 2|E∩Q|/V。</p>
+  <p>每条边用根式的原函数直接积分。三维每个面先积掉一个坐标，再对剩余坐标使用自适应 Gauss–Legendre 求积。对称基准取 C₂ = √2 + arsinh(1)，C₃ = √3 + 4 arsinh(1/√2) − π/6。居中等面积圆和等体积球的单位代价分别为 8/π 和 9/2。</p>
+  <p>稳定性：Δ = P/V − C<sub>n</sub> ≥ (n−1)α²/(8n√n)。反过来，超额越小，α 能达到的最大值也越小。这里 α 比较的是固定原点的最优盒子，不另外寻找最合适的平移。</p>
+</details>
+<footer><a href="cube-symmetric.md">任意维证明</a><a href="cube-stability.md">稳定性估计</a><a href="cube-numerics.md">常数区间验算</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), set=(id,text)=>{el(id).textContent=text};
+const constants=[0,0,Math.SQRT2+Math.asinh(1),Math.sqrt(3)+4*Math.asinh(1/Math.SQRT2)-Math.PI/6];
+let dimension=3;
+// Primitive of sqrt(a² + x²); the limiting case includes the origin.
+function primitive(x,a){
+  return (x*Math.hypot(x,a)+(a===0?0:a*a*Math.asinh(x/a)))/2;
+}
+function line(a,l,r){return primitive(r,Math.abs(a))-primitive(l,Math.abs(a))}
+// Positive nodes and weights for an eight-point Gaussian rule.
+const nodes=[.1834346424956498,.525532409916329,.7966664774136267,.9602898564975363],
+      weights=[.362683783378362,.3137066458778873,.2223810344533745,.1012285362903763];
+function gaussian(f,l,r){
+  const m=(l+r)/2,h=(r-l)/2;let sum=0;
+  for(let i=0;i<4;i++)sum+=weights[i]*(f(m-h*nodes[i])+f(m+h*nodes[i]));
+  return h*sum;
+}
+function integrate(f,l,r,whole=gaussian(f,l,r),depth=0){
+  const mid=(l+r)/2,left=gaussian(f,l,mid),right=gaussian(f,mid,r);
+  if(depth>=15||Math.abs(left+right-whole)<2e-13*(r-l))return left+right;
+  return integrate(f,l,mid,left,depth+1)+integrate(f,mid,r,right,depth+1);
+}
+function boundary(box){
+  let sum=0;
+  for(let i=0;i<box.length;i++){
+    const [u,v]=box.filter((_,j)=>j!==i);
+    for(const fixed of box[i]){
+      if(!v)sum+=line(fixed,...u);
+      else{
+        const f=x=>line(Math.hypot(x,fixed),...v);
+        sum+=u[0]<0&&u[1]>0?integrate(f,u[0],0)+integrate(f,0,u[1]):integrate(f,...u);
+      }
+    }
+  }
+  return sum;
+}
+function evaluate(n,s,h){
+  const a=Math.exp(s),b=Math.exp(-s),box=[[h-a,h+a],[-b,b],[-1,1]].slice(0,n);
+  const volume=2**n, common=box.reduce((area,[l,r])=>area*Math.max(0,Math.min(r,1)-Math.max(l,-1)),1);
+  const alpha=Math.max(0,2-2*common/volume),cost=boundary(box)/volume;
+  return {box,volume,alpha,cost,delta:cost-constants[n],factor:(n-1)/(8*n*Math.sqrt(n))};
+}
+function draw(box){
+  const n=box.length,reference=box.map(()=>[-1,1]);
+  const project=([x,y,z])=>n===2?[x,-y]:[.89*x-.56*y,.29*x+.46*y-.94*z];
+  const vertices=q=>Array.from({length:2**n},(_,i)=>project(q.map((ends,j)=>ends[(i>>j)&1])));
+  const now=vertices(box),best=vertices(reference),all=[...now,...best];
+  const bounds=[0,1].map(j=>[Math.min(...all.map(p=>p[j])),Math.max(...all.map(p=>p[j]))]);
+  const zoom=Math.min(444/(bounds[0][1]-bounds[0][0]),242/(bounds[1][1]-bounds[1][0]));
+  const center=bounds.map(([l,r])=>(l+r)/2);
+  const xy=([x,y])=>[(250+zoom*(x-center[0])).toFixed(2),(143+zoom*(y-center[1])).toFixed(2)];
+  const polygon=(faces,idx,color)=>'<polygon points="'+idx.map(i=>xy(faces[i]).join(",")).join(" ")+'" fill="'+color+'"/>';
+  const lines=(a,ref)=>{
+    let path="",rear="";
+    a.forEach((point,i)=>{
+      for(let j=0;j<n;j++)if(!(i&(1<<j))){
+        const segment="M"+xy(point).join(",")+"L"+xy(a[i|(1<<j)]).join(",");
+        if(n===3&&i===0)rear+=segment;else path+=segment;
+      }
+    });
+    return '<g fill="none" stroke="'+(ref?"#ac4d21":"#046b60")+'" stroke-width="'+(ref?2.4:3.6)+'" '+(ref?'stroke-dasharray="8 6"':'')+'><path d="'+rear+'" opacity=".32"/><path d="'+path+'"/></g>';
+  };
+  let scene=n===2?polygon(now,[0,1,3,2],"#c0e5d9"):
+    polygon(now,[1,3,7,5],"#9ad4c6")+polygon(now,[2,3,7,6],"#79bfaf")+polygon(now,[4,5,7,6],"#c8ece0");
+  const origin=xy([0,0]);
+  scene+=lines(now,false)+lines(best,true)+'<circle cx="'+origin[0]+'" cy="'+origin[1]+'" r="5.6" fill="#14211f" stroke="white" stroke-width="2"/>';
+  el("diagram").innerHTML=scene;
+}
+function render(){
+  const n=dimension,s=Number(el("stretch").value)/100,h=Number(el("offset").value)/100;
+  const v=evaluate(n,s,h),gap=Math.max(0,v.delta),round=n===2?8/Math.PI:4.5;
+  const msg="边长 "+v.box.map(([l,r])=>(r-l).toFixed(2)).join(" × ")+"，"+(n===2?"面积":"体积")+" "+v.volume;
+  set("size",msg);set("description",msg+"，沿第一轴平移 "+h.toFixed(2)+"，虚线是原点居中的最优盒子。");
+  draw(v.box);
+  el("plane").setAttribute("aria-pressed",String(n===2));el("space").setAttribute("aria-pressed",String(n===3));
+  for(const [id,label,num] of [["stretch","sValue",s],["offset","hValue",h]]){
+    set(label,num.toFixed(2));el(id).setAttribute("aria-valuetext",num.toFixed(2));
+  }
+  set("unit",n===2?"每单位面积的围线代价 P / V":"每单位体积的围面代价 P / V");
+  set("cost",v.cost.toFixed(8));set("best",constants[n].toFixed(8));
+  set("roundLabel",n===2?"等面积圆（居中）":"等体积球（居中）");set("round",round.toFixed(8));
+  set("comparison",s===0&&h===0?"与最优形状重合。":"比最优值高 "+(100*gap/constants[n]).toFixed(3)+"%。");
+  set("delta",gap.toFixed(8));set("alpha",v.alpha.toFixed(6));
+  set("stability","Δ ≥ "+v.factor.toFixed(5)+" × α² ≈ "+(v.factor*v.alpha*v.alpha).toFixed(8));
+  const cap=Math.min(2,Math.sqrt(gap/v.factor));
+  set("meaning",s===0&&h===0?"达到最优时，对称差为零。":cap>=2?
+    "此时超额较大，反推 α 给不出比 2 更紧的限制。试试只平移一小段。":
+    "仅知道当前超额，也能反推对称差比例最多约为 "+cap.toFixed(5)+"。");
+}
+function preset(s,h){el("stretch").value=s;el("offset").value=h;render()}
+el("plane").onclick=()=>{dimension=2;render()};el("space").onclick=()=>{dimension=3;render()};
+el("stretch").oninput=el("offset").oninput=render;
+el("optimum").onclick=()=>preset(0,0);el("translate").onclick=()=>preset(0,18);
+el("thin").onclick=()=>preset(45,0);el("far").onclick=()=>preset(0,225);
+render();
+</script>
+</body></html>
