@@ -1,6 +1,6 @@
 # 共同拆环：净流相同，为什么账单不同？
 
-[回到查新总表](README.md) · [恰好漏两点的研究稿](../omit-two/README.md) · [上一轮：漏一点](../simultaneous/README.md)
+[回到查新总表](README.md) · [恰好漏两点的研究稿](../teichmuller/omit-two/README.md) · [上一轮：漏一点](../teichmuller/simultaneous/README.md)
 
 给定一张无自环的平衡有向流量表，拆成有向简单环，允许二点环。每条有向边的量必须恰好用完。除特别说明，只给长度恰为 $`m=n-2`$ 的环收费，按漏掉的无序点对分组。预算是上限，默认允许非负实数份额。
 
@@ -8,7 +8,7 @@
 
 ## C01 · 六点三对三的净流模三判据
 
-**直接对应** · [六点反例，§1](../omit-two/zero.md)
+**直接对应** · [六点反例，§1](../teichmuller/omit-two/zero.md)
 
 [Locke–Witte，1989，命题 3.3(1a) 的证明](https://doi.org/10.1016/0012-365X%2889%2990166-0)是出处。具体权重核自 [Morris、Morris、Moulton，引理 4.3](https://arxiv.org/pdf/math/0309050#page=10)，作者明确追溯到上述证明。旧文的对象是[整净流的加法群，记号 1.1](https://arxiv.org/pdf/math/0309050#page=2)。
 
@@ -24,7 +24,7 @@ f_{12}-f_{43}+f_{56}=f_{12}+f_{34}+f_{56}=w.
 
 ## C02 · 逐边用完，三对三整张表的最低费用
 
-**未见同题** · [七项闭式、整份定价与构造](../omit-two/bipartite.md) · [核验程序](../omit-two/verify_zero.py)
+**未见同题** · [七项闭式、整份定价与构造](../teichmuller/omit-two/bipartite.md) · [核验程序](../teichmuller/omit-two/verify_zero.py)
 
 只允许奇数点和偶数点之间有边。二环、六环免费，四环收费。三阶置换矩阵的奇偶关系本身已知，见 [Haase–Paffenholz，第 2–3 页](https://arxiv.org/pdf/math/0607194#page=3)。但相反方向抵消后，原始边量会丢失。
 
@@ -41,7 +41,7 @@ Q=(1234)+(16)+(25)+(36)+(45)+(56),\qquad Q'=Q-(16).
 | 三倍 Q | 6 | 0 | 0 |
 | 三倍 Q′ | 6 | 3/2 | 2 |
 
-[原稿 §1–2](../omit-two/zero.md)给出三倍 Q 免费、两倍 Q′ 付一份的拆法。下界可以不靠七项公式核对：算 $`b=q_{23}+q_{34}-q_{12}`$。在 Q′ 支撑上，四条二环、两条六环得分都为零；五条四环 1234、1254、2345、2365、3456 的得分依次为 1、−1、2、1、1。Q′ 本身得 1 分，所以至少要付半份。三倍时至少一份半；只许整份时，把两倍与单倍的拆法合用即可付两份。
+[原稿 §1–2](../teichmuller/omit-two/zero.md)给出三倍 Q 免费、两倍 Q′ 付一份的拆法。下界可以不靠七项公式核对：算 $`b=q_{23}+q_{34}-q_{12}`$。在 Q′ 支撑上，四条二环、两条六环得分都为零；五条四环 1234、1254、2345、2365、3456 的得分依次为 1、−1、2、1、1。Q′ 本身得 1 分，所以至少要付半份。三倍时至少一份半；只许整份时，把两倍与单倍的拆法合用即可付两份。
 
 手稿对该二部支撑的全部平衡流给出七项取最大。整数输入时，实数价为正就向上取整；**先满足实数价为零**，才可单靠模三判断是否免费整拆。这里没有推广到任意六点图。
 
@@ -49,7 +49,7 @@ Q=(1234)+(16)+(25)+(36)+(45)+(56),\qquad Q'=Q-(16).
 
 ## C03 · 最省名单：合并所有实数最优解，最多四种收费环
 
-**可推得** · [最省名单与全正取等例](../omit-two/active.md)
+**可推得** · [最省名单与全正取等例](../teichmuller/omit-two/active.md)
 
 [Borga–Penaguiao，定理 2.7](https://www.numdam.org/item/ALCO_2020__3_6_1259_0.pdf#page=12)把按长度归一的环多面体的面对应到子图。[Seymour，命题 1.7](https://web.math.princeton.edu/~pds/papers/tricycles/paper.pdf#page=7)给出周期分层。
 
@@ -61,7 +61,7 @@ Q=(1234)+(16)+(25)+(36)+(45)+(56),\qquad Q'=Q-(16).
 
 ## C04 · 必需名单：每一种分解都绕不开哪些环？
 
-**部分重合** · [必需环、唯一朝向及取等结构](../omit-two/forced.md)
+**部分重合** · [必需环、唯一朝向及取等结构](../teichmuller/omit-two/forced.md)
 
 [Chaty，定理 1 与性质 1](https://lipn.fr/~cb/Guy.Chaty/pdf/chaty1988_Discrete_Applied_Mathematics.pdf#page=1)已把简单环向量独立、环数等于 $`e-v+1`$ 和循环树联系起来。取必需环并图中有 $`v`$ 个点、$`e`$ 条边的强连通分量。周期为 $`m\ge4`$ 时，[詹兴致，2007，定理 2](https://doi.org/10.1016/j.laa.2006.06.024)的边数界给出
 
@@ -75,7 +75,7 @@ e-v+1\le\left\lfloor (v-m+2)^2/4\right\rfloor .
 
 ## C05 · 固定一个共同漏点，预算最多要合查几组？
 
-**未见同题** · [固定面的精确合查阶](../omit-two/fixed-face.md) · [达到下界的单侧构造](../omit-two/one-sided.md)
+**未见同题** · [固定面的精确合查阶](../teichmuller/omit-two/fixed-face.md) · [达到下界的单侧构造](../teichmuller/omit-two/one-sided.md)
 
 Hoffman 的 [Binding Constraints and Helly Numbers（1979）](https://doi.org/10.1111/j.1749-6632.1979.tb32803.x)已把 Helly 数与决定最优值的约束数联系起来。这里问的是：每次任选至多几组预算去查，如果每次都能找到满足所选各组的拆法，是否就有一份拆法同时满足全部预算？每次检查可以用不同的拆法。
 
@@ -85,7 +85,7 @@ Hoffman 的 [Binding Constraints and Helly Numbers（1979）](https://doi.org/10
 
 ## C06 · 全部漏点对，多少组可以决定最小合计超支？
 
-**未见同题** · [全局上界](../omit-two/upper.md) · [严格正整数表上的取等构造](../omit-two/conflicts.md)
+**未见同题** · [全局上界](../teichmuller/omit-two/upper.md) · [严格正整数表上的取等构造](../teichmuller/omit-two/conflicts.md)
 
 [Gleeson–Ryan，正文定理](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/RyanJennifer2.pdf#page=3)用对偶证书的支撑刻画极小不可行子系统。指出冲突存在，和找出一小组预算使最小超支**金额**不变，是不同的要求。
 
@@ -103,7 +103,7 @@ D(\text{全部})=\max_{|S|\le n-1}D(S).
 
 ## C07 · 分母、上整和复制次数
 
-**部分重合** · [单对定理](../omit-two/single.md) · [全局分母](../omit-two/denominators.md) · [任意分母构造](../omit-two/one-sided.md)
+**部分重合** · [单对定理](../teichmuller/omit-two/single.md) · [全局分母](../teichmuller/omit-two/denominators.md) · [任意分母构造](../teichmuller/omit-two/one-sided.md)
 
 [Hara 等，命题 3](https://arxiv.org/pdf/0708.2312#page=12)已有固定边际及两对角块总和时的运输表交换连通性。实数最低价随输入同比例缩放也是齐次性。
 
@@ -115,7 +115,7 @@ D(\text{全部})=\max_{|S|\le n-1}D(S).
 
 ## C08 · 短记忆闭走：为何只防立即折返就够了？
 
-**部分重合** · [闭走定理与分离器](../omit-two/walks.md)
+**部分重合** · [闭走定理与分离器](../teichmuller/omit-two/walks.md)
 
 [Dickerson 等，引理 A.4、定理 3.1 的证明](https://www.jpdickerson.com/pubs/dickerson16position.pdf#page=19)在肾脏交换模型里已用分层网络，把闭走按弧重数拆短并保留线性规划最优值。[Irnich–Villeneuve，第 7–8 页](https://www.gerad.ca/en/papers/1074.pdf#page=10)已有短记忆禁环；[Spliet–Gabor，附录 2](https://repub.eur.nl/pub/32175/EI2012-07.pdf#page=18)已有保留不同前驱前两名的技巧。
 

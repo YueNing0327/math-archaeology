@@ -1,6 +1,6 @@
 # 从一条偏导判据到立方体的成本与稳定性
 
-[原始动机：平面的两种误差](../teichmuller/lab/mixed-partials.md) · [平面围线](../teichmuller/lab/weighted-area.md) · [离线交互](cube.html) · [先例辨析](highdim-prior.md)
+[原始动机：平面的两种误差](../lab/mixed-partials.md) · [平面围线](../lab/weighted-area.md) · [离线交互](cube.html) · [先例辨析](highdim-prior.md)
 
 ## 1. 问题是怎样变出来的？
 

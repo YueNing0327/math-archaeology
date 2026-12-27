@@ -1,5 +1,20 @@
 # 泰希米勒：从历史问题到可复验的工具
 
+[数学考古首页](../README.md) · [研究路线与复算总览](routes.md) · [文献对照](../prior-art/teichmuller.md)
+
+## 奥斯瓦尔德·泰希米勒 · Oswald Teichmüller
+
+| 研究路线 | 直接入口 |
+|---|---|
+| [01 原作与平面问题](routes.md#t01) | [作品目录](catalog.md) · [两种误差](lab/mixed-partials.md) · [加权周长](lab/weighted-area.md) |
+| [02 从平面到高维](routes.md#t02) | [高维立方体](research-next/README.md) · [近似最优](research-next/cube-stability.md) |
+| [03 方向定价](routes.md#t03) | [三维门槛](norm-frontier/README.md) · [高维极限](high-limit/README.md) · [投影错位](wall-prices/README.md) · [收敛证明](limit-closure/README.md) · [有限维分界](finite-threshold/README.md) |
+| 03 的跨尺度方法 | [两两投影](binary-transfer/README.md) · [四维](cross-scale/README.md) · [五维](recursive-transfer/README.md) |
+| [04 共同拆环](routes.md#t04) | [漏一点](simultaneous/README.md) · [漏两点](omit-two/README.md) |
+| [05 高维临界指数](routes.md#t05) | [长环与临界指数](all-dimensions/local/README.md) · [五维装箱](all-dimensions/packing/README.md) |
+
+后续的高维几何、拆环与临界指数按问题的来源归入此组，并非泰希米勒原作中的结论。
+
 [34 项作品与后续证据](catalog.md)按全集编号列出德文原题、卷页、版本差异、实际核读材料及后续研究。这里将文献事实、由此提出的数学问题和数值验证分开；以下结果不代表发现遗稿，也不作优先权认定。
 
 ## 从一个问题开始

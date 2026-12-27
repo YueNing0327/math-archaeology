@@ -1,6 +1,6 @@
 # 最优盒与投影：计算一个值，还是排除所有竞争者？
 
-[回到查新总表](README.md) · [平面问题 T02](teichmuller.md#t02) · [三维研究稿](../norm-frontier/README.md) · [投影研究稿](../binary-transfer/README.md)
+[回到查新总表](README.md) · [平面问题 T02](teichmuller.md#t02) · [三维研究稿](../teichmuller/norm-frontier/README.md) · [投影研究稿](../teichmuller/binary-transfer/README.md)
 
 这里的费用按坐标投影与位置单价计算，不是通常的欧氏表面积。比较先例时，先固定谁能参加竞争：一个给定盒、所有盒，还是所有满足条件的形状。
 
@@ -8,7 +8,7 @@
 
 ## G01 · 算出立方体的费用，和证明它最省
 
-**部分重合** · [立方体定理](../research-next/cube-symmetric.md) · [数值计算](../research-next/cube-numerics.md) · [更完整的先例比较](../research-next/highdim-prior.md)
+**部分重合** · [立方体定理](../teichmuller/research-next/cube-symmetric.md) · [数值计算](../teichmuller/research-next/cube-numerics.md) · [更完整的先例比较](../teichmuller/research-next/highdim-prior.md)
 
 [Bailey–Borwein–Crandall，《Box integrals》式 (8)、(24)、(27)](https://www.reed.edu/physics/faculty/crandall/papers/boxintegrals-3.pdf#page=5)已有欧氏位置权的盒积分降维和级数。按最大坐标分区即可把盒积分换成面均值；三维约 3.842368 的数值不能单独当作新发现。
 
@@ -18,7 +18,7 @@
 
 ## G02 · 线性定价，只在盒子里求最优尺寸
 
-**直接对应（盒内优化）** · [线性定价](../research-next/matrix-balance.md)
+**直接对应（盒内优化）** · [线性定价](../teichmuller/research-next/matrix-balance.md)
 
 [Altschuler–Parrilo，引理 2.4](https://arxiv.org/pdf/2004.02837#page=11)给出矩阵平衡的优化表述。去掉与尺寸无关的对角项，令半边长为 $`s_i`$、$`x_i=-\log s_i`$，目标即最小化 $`\sum_{i\ne j} A_{ij}e^{x_i-x_j}`$。取对数不改变最优解。
 
@@ -28,7 +28,7 @@
 
 ## G03 · 三维全局最优，能否只查面上的矩形？
 
-**部分重合** · [矩形判据](../norm-frontier/signed-bridge.md) · [指数分界](../norm-frontier/box-phase.md)
+**部分重合** · [矩形判据](../teichmuller/norm-frontier/signed-bridge.md) · [指数分界](../teichmuller/norm-frontier/box-phase.md)
 
 [Kleinberg–Tardos，引理 3.15 的证明](https://www.cs.cornell.edu/home/kleinber/focs95.pdf#page=16)已用外包矩形代替等容量网格上的连通割。[Nozawa，§4](https://ir.library.osaka-u.ac.jp/repo/ouka/all/7180/ojm27_04_04.pdf#page=24)提供了连续流与割的对偶。
 
@@ -38,7 +38,7 @@
 
 ## G04 · 同样的投影，能否藏住不同位置的洞？
 
-**可推得（配对构造）** · [同投影、同法向的球洞](../binary-transfer/invisible-holes.md)
+**可推得（配对构造）** · [同投影、同法向的球洞](../teichmuller/binary-transfer/invisible-holes.md)
 
 Gardner–Gritzmann 的 [Uniqueness and Complexity in Discrete Tomography](https://mediatum.ub.tum.de/doc/1369311/1369311.pdf#page=4)（定理 4.3.1 及注 4.3.2）已有交替顶点与从共同背景取补的办法。Bianchi–Longinetti 的 [Reconstructing Plane Sets from Projections](https://doi.org/10.1007/BF02187787)（第 236 页，命题 4 后推论）已将点换成全等圆盘保持指定投影。
 
@@ -48,7 +48,7 @@ Gardner–Gritzmann 的 [Uniqueness and Complexity in Discrete Tomography](https
 
 ## G05 · 四维最坏误差，两组极值分布从哪里来？
 
-**直接对应（离散分布）** · [四维最坏误差](../binary-transfer/minimax-four.md)
+**直接对应（离散分布）** · [四维最坏误差](../teichmuller/binary-transfer/minimax-four.md)
 
 [Klein–Metsch，《On approximate inclusion-exclusion》式 (10)–(11)、定理 3.8](https://msp.org/iig/2008/6-1/iig-v6-n1-p16-p.pdf#page=13)取四个事件，补齐相同大小的总体，就得到下面的分布。表格是该层**每个角点**的份数，两边各有六份。
 
@@ -63,7 +63,7 @@ Gardner–Gritzmann 的 [Uniqueness and Complexity in Discrete Tomography](https
 
 ## G06 · 随机次序投影核：已知的概率公式够用吗？
 
-**部分重合** · [随机次序与覆盖不等式](../binary-transfer/box-kernel.md) · [不能逐点硬拆的反例](../binary-transfer/edge-split.md)
+**部分重合** · [随机次序与覆盖不等式](../teichmuller/binary-transfer/box-kernel.md) · [不能逐点硬拆的反例](../teichmuller/binary-transfer/edge-split.md)
 
 | 组成步骤 | 对应的旧工具 |
 |---|---|

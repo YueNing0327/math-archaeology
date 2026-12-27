@@ -95,7 +95,7 @@ E_N\ge 2\log 3\log(rp),\qquad T_N\le N(\log N)^2.
 在仓库根目录运行，Python 3.11 或更新版本，只用标准库：
 
 ~~~sh
-python -B prime-pairs/coprime_mass.py
+python -B goldbach/coprime_mass.py
 ~~~
 
 [脚本](coprime_mass.py)核对开头三行累计比例、反例族的有限样本和末尾两张分类表。数值仅用于复算，不作为极限的证明。

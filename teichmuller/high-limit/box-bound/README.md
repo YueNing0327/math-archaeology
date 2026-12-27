@@ -148,8 +148,8 @@ g(1-t)+g(1+t)\le2+t
 在仓库根目录使用 Python 3.11 或更新版本运行，只用标准库。
 
 ~~~sh
-python -B high-limit/box-bound/box_check.py
-python -B high-limit/box-bound/finite_check.py
+python -B teichmuller/high-limit/box-bound/box_check.py
+python -B teichmuller/high-limit/box-bound/finite_check.py
 ~~~
 
 * [有理数网格检查](box_check.py)：最大值单价，363 组系数的均值和边际检查；二维 $`4\times4`$、三维 $`2^3`$ 网格全部非空底集的投影检查。另取四维每行依次给自身、后面三个坐标的系数 $`(125/72,1,2,3)`$ 并循环移位，检查 $`2^4`$ 个格子的全部 65535 种非空选法，沿坐标面反射。用精确分段多项式积分。

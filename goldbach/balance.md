@@ -37,7 +37,7 @@ S_0=P+M+H,\qquad S_1=M+2H,\qquad S_2=H.
 在仓库根目录运行，使用 Python 3.11 或更新版本，只需标准库：
 
 ~~~sh
-python -B prime-pairs/balance.py
+python -B goldbach/balance.py
 ~~~
 
 [分类脚本](balance.py) 直接列出素数和预筛后合法的半素数，逐个偶数按两侧类型计数，再与[按侧别记录命中的筛法](pair_sieve.py)逐项对照。下表只展示样例，脚本核验整个区间。

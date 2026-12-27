@@ -1,6 +1,6 @@
 # 素数配对：精确计数、正下界与互质占比
 
-[回到查新总表](README.md) · [二阶计数规则](../prime-pairs/README.md) · [过半问题](../prime-pairs/balance.md)
+[回到查新总表](README.md) · [二阶计数规则](../goldbach/README.md) · [过半问题](../goldbach/balance.md)
 
 N01–N03 固定偶数，数不区分次序的两数之和，允许相等。预筛只剔除含指定小素因子的合数，小素数本身保留。[N04](#n04) 改用不预筛的加权有序对，研究多个偶数的累计比例。
 
@@ -8,7 +8,7 @@ N01–N03 固定偶数，数不区分次序的两数之和，允许相等。预�
 
 ## N01 · 立方根预筛为什么够用？
 
-**可推得** · [仓库的计数证明](../prime-pairs/README.md)
+**可推得** · [仓库的计数证明](../goldbach/README.md)
 
 [Lagarias–Miller–Odlyzko，§2](https://www-users.cse.umn.edu/~odlyzko/doc/arch/meissel.lehmer.pdf#page=8)使用的经典事实是：筛去不超过立方根的小因子后，剩余整数至多有两个素因子，按重数计。[二阶容斥的截断](https://www.csun.edu/~sungjin/SJK_IncExc.pdf#page=2)也是标准工具。
 
@@ -18,7 +18,7 @@ N01–N03 固定偶数，数不区分次序的两数之和，允许相等。预�
 
 ## N02 · 固定筛深，第一次多算发生在哪里？
 
-**未见同题** · [首错公式与证明](../prime-pairs/README.md)
+**未见同题** · [首错公式与证明](../goldbach/README.md)
 
 设 $`p,q`$ 是严格大于预筛上限的头两个素数。按 N01 的侧别与平方条件，手稿给出首错偶数 $`p^2(q+1)`$，取等配对为 $`(p^2,p^2q)`$。相同素数在左右两侧算两次，在同侧出现高次幂只算一次。
 
@@ -28,7 +28,7 @@ N01–N03 固定偶数，数不区分次序的两数之和，允许相等。预�
 
 ## N03 · 去掉二阶补偿，下界是否对每个偶数都为正？
 
-**未见同题 · 猜想，未证** · [有限核对与精确定义](../prime-pairs/balance.md)
+**未见同题 · 猜想，未证** · [有限核对与精确定义](../goldbach/balance.md)
 
 记 $`P`$ 是素数对数，$`H`$ 是立方根预筛后两端都为半素数的对数。[Ford–Halberstam，引理 1 式 (4)](https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf#page=2)的二变量筛下界，取素数指示和幸存指示相代，可以得到这里的 $`P-H`$。而[Meireles，引理 3–4](https://dergipark.org.tr/tr/download/article-file/653728#page=6)也有三类配对的计数，筛余集合并不相同。
 
@@ -38,7 +38,7 @@ N01–N03 固定偶数，数不区分次序的两数之和，允许相等。预�
 
 ## N04 · 双半素数表示中，互质部分的累计权重能忽略吗？
 
-**可推得** · [权重、反例族和双边估计](../prime-pairs/coprime-mass.md) · [有限复算](../prime-pairs/coprime_mass.py)
+**可推得** · [权重、反例族和双边估计](../goldbach/coprime-mass.md) · [有限复算](../goldbach/coprime_mass.py)
 
 这一项不预筛。记 $`w(p^2)=\log p`$，不同素数的乘积取 $`w(pr)=\log(pr)`$，其他正整数为零。对 $`6\lt N\le X`$ 中不是素数两倍的偶数，按 $`w(a)w(b)`$ 累加所有 $`a+b=N`$ 的有序表示。互质部分占比趋于 1；非互质部分占比与 $`1/(\log\log X)^2`$ 同阶。没有断言每个偶数都如此。
 

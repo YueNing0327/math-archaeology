@@ -29,34 +29,34 @@
 
 | 对照 | 仓库工具或结论 | 判定 | 最接近的前例与差别 |
 |---|---|---|---|
-| [G01](geometry.md#g01) | [对称权下的立方体锐界](../research-next/cube-symmetric.md) | 部分重合 | 盒积分已有；算出立方体的价钱不等于证明它最省。 |
-| [G02](geometry.md#g02) | [线性权下的盒内求解](../research-next/matrix-balance.md) | 直接对应 | 取对数变量后就是经典矩阵平衡。 |
-| [G03](geometry.md#g03) | [三维面上矩形判据](../norm-frontier/signed-bridge.md) | 部分重合 | Kleinberg–Tardos 的外包矩形法；连续变价和贴底入口另证。 |
-| [G04](geometry.md#g04) | [不可见球洞的配对](../binary-transfer/invisible-holes.md) | 可推得 | 离散断层成像的交替顶点；相同平移球可连法向配对。 |
-| [G05](geometry.md#g05) | [四维误差的两组离散极值分布](../binary-transfer/minimax-four.md) | 直接对应 | Klein–Metsch 已有同一对分布；连续盒公式另证。 |
-| [G06](geometry.md#g06) | [随机次序投影核](../binary-transfer/box-kernel.md) | 部分重合 | 排序概率、有效长度和相切构造已有；还需参考盒覆盖不等式。 |
+| [G01](geometry.md#g01) | [对称权下的立方体锐界](../teichmuller/research-next/cube-symmetric.md) | 部分重合 | 盒积分已有；算出立方体的价钱不等于证明它最省。 |
+| [G02](geometry.md#g02) | [线性权下的盒内求解](../teichmuller/research-next/matrix-balance.md) | 直接对应 | 取对数变量后就是经典矩阵平衡。 |
+| [G03](geometry.md#g03) | [三维面上矩形判据](../teichmuller/norm-frontier/signed-bridge.md) | 部分重合 | Kleinberg–Tardos 的外包矩形法；连续变价和贴底入口另证。 |
+| [G04](geometry.md#g04) | [不可见球洞的配对](../teichmuller/binary-transfer/invisible-holes.md) | 可推得 | 离散断层成像的交替顶点；相同平移球可连法向配对。 |
+| [G05](geometry.md#g05) | [四维误差的两组离散极值分布](../teichmuller/binary-transfer/minimax-four.md) | 直接对应 | Klein–Metsch 已有同一对分布；连续盒公式另证。 |
+| [G06](geometry.md#g06) | [随机次序投影核](../teichmuller/binary-transfer/box-kernel.md) | 部分重合 | 排序概率、有效长度和相切构造已有；还需参考盒覆盖不等式。 |
 
 ## 共同拆环
 
 | 对照 | 仓库工具或结论 | 判定 | 最接近的前例与差别 |
 |---|---|---|---|
-| [C01](cycles.md#c01) | [六点净流模三判据](../omit-two/zero.md) | 直接对应 | Locke–Witte 的 Möbius 梯判据，重编号后权重也相同。 |
-| [C02](cycles.md#c02) | [三对三逐边定价](../omit-two/bipartite.md) | 未见同题 | 同一净流可能对应不同费用；目标是七项闭式与整拆规则。 |
-| [C03](cycles.md#c03) | [最省名单最多四种环](../omit-two/active.md) | 可推得 | 环多面体的面与周期分层；对全部实数最优解取并。 |
-| [C04](cycles.md#c04) | [必需名单及取等结构](../omit-two/forced.md) | 部分重合 | Chaty 的独立环结构与詹兴致的边数界；必需朝向另证。 |
-| [C05](cycles.md#c05) | [固定面合查阶](../omit-two/fixed-face.md) | 未见同题 | Helly 型框架已有；具体阶恰为点数的一半向下取整。 |
-| [C06](cycles.md#c06) | [全局合查与最小超支](../omit-two/upper.md) | 未见同题 | 小支撑证书已有；另证至多 n−1 组及无穷族取等。 |
-| [C07](cycles.md#c07) | [分母与整份上整](../omit-two/single.md) | 部分重合 | 运输表交换已有；单对精确上整与全正表构造另证。 |
-| [C08](cycles.md#c08) | [短记忆闭走](../omit-two/walks.md) | 部分重合 | 肾脏交换的闭走拆短、路径禁环已有；这里还要保住各组预算。 |
+| [C01](cycles.md#c01) | [六点净流模三判据](../teichmuller/omit-two/zero.md) | 直接对应 | Locke–Witte 的 Möbius 梯判据，重编号后权重也相同。 |
+| [C02](cycles.md#c02) | [三对三逐边定价](../teichmuller/omit-two/bipartite.md) | 未见同题 | 同一净流可能对应不同费用；目标是七项闭式与整拆规则。 |
+| [C03](cycles.md#c03) | [最省名单最多四种环](../teichmuller/omit-two/active.md) | 可推得 | 环多面体的面与周期分层；对全部实数最优解取并。 |
+| [C04](cycles.md#c04) | [必需名单及取等结构](../teichmuller/omit-two/forced.md) | 部分重合 | Chaty 的独立环结构与詹兴致的边数界；必需朝向另证。 |
+| [C05](cycles.md#c05) | [固定面合查阶](../teichmuller/omit-two/fixed-face.md) | 未见同题 | Helly 型框架已有；具体阶恰为点数的一半向下取整。 |
+| [C06](cycles.md#c06) | [全局合查与最小超支](../teichmuller/omit-two/upper.md) | 未见同题 | 小支撑证书已有；另证至多 n−1 组及无穷族取等。 |
+| [C07](cycles.md#c07) | [分母与整份上整](../teichmuller/omit-two/single.md) | 部分重合 | 运输表交换已有；单对精确上整与全正表构造另证。 |
+| [C08](cycles.md#c08) | [短记忆闭走](../teichmuller/omit-two/walks.md) | 部分重合 | 肾脏交换的闭走拆短、路径禁环已有；这里还要保住各组预算。 |
 
 ## 素数配对
 
 | 对照 | 仓库工具或结论 | 判定 | 最接近的前例与差别 |
 |---|---|---|---|
-| [N01](prime-pairs.md#n01) | [立方根预筛后二阶计数](../prime-pairs/README.md) | 可推得 | Meissel–Lehmer 的截点与二阶容斥；需分侧计命中。 |
-| [N02](prime-pairs.md#n02) | [固定筛深的首次多算](../prime-pairs/README.md) | 未见同题 | 截断误差已知；首个发生错误的偶数依赖标签规则。 |
-| [N03](prime-pairs.md#n03) | [预筛后素数对是否总更多](../prime-pairs/balance.md) | 未见同题 | 向量筛给出下界，不保证严格为正。**猜想，未证。** |
-| [N04](prime-pairs.md#n04) | [双半素数表示的互质权重占比](../prime-pairs/coprime-mass.md) | 可推得 | 相同权重的一维总量已有；累计占比及其余量阶还需按共同素因子估计。 |
+| [N01](prime-pairs.md#n01) | [立方根预筛后二阶计数](../goldbach/README.md) | 可推得 | Meissel–Lehmer 的截点与二阶容斥；需分侧计命中。 |
+| [N02](prime-pairs.md#n02) | [固定筛深的首次多算](../goldbach/README.md) | 未见同题 | 截断误差已知；首个发生错误的偶数依赖标签规则。 |
+| [N03](prime-pairs.md#n03) | [预筛后素数对是否总更多](../goldbach/balance.md) | 未见同题 | 向量筛给出下界，不保证严格为正。**猜想，未证。** |
+| [N04](prime-pairs.md#n04) | [双半素数表示的互质权重占比](../goldbach/coprime-mass.md) | 可推得 | 相同权重的一维总量已有；累计占比及其余量阶还需按共同素因子估计。 |
 
 ## 怎样补充或推翻一条判断？
 
