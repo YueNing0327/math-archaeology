@@ -2,7 +2,7 @@
 
 **研究手稿，含有理区间证书，未经过同行评审或形式化验证。** 这里研究的是原始加权周长，而非把每条边都换成与权表无关的最低报价之后的强化问题。
 
-**最新起点：[8 维](eight.md)。** 已得 $`p_n=R_n`$ 对所有 $`n\ge8`$ 成立；$`6.70\le p_7\le R_7`$。一般正系数表的精确门槛还剩 5、6、7 维未定。下文保留原来的 304 维版本及其几何归约，便于逐项复核。后续各档仅换局部估计，最后都用本页 §§2.2–2.3 合回原问题。
+**最新起点：[6 维](six-next.md)。** 已得 $`p_n=R_n`$ 对所有 $`n\ge6`$ 成立，特别地 $`7.916330326732\lt p_6=R_6\lt7.916330326734`$。按维数单调性，所有 $`n\ge3`$ 均有 $`\min(R_6,R_n)\le p_n\le R_n`$。结合三、四维结果，一般正系数表的精确门槛只剩五维未定。下文保留原来的 304 维版本及其几何归约；后续各档最后都用本页 §§2.2–2.3 合回原问题。
 
 | 证明入口 | 新增工具 |
 |---|---|
@@ -17,9 +17,11 @@
 | [10 → 9](nine.md) | [跨层配对](nine-marginal.md)将添加与删除的边际直接相减，每移动一次只扣一笔 |
 | [9 → 8](eight.md) | 随坏行比例分配交叠和高度损失，改用三个局部端点和可控弦误差 |
 | [7 维的方法限制](seven-barrier.md) | 即使混合任意多组第二层尺度，分离估计仍可能过松；不是几何反例 |
-| [7 维局部进展](seven-rebate.md) | 保留新线未用的余量来支付旧线导数；尚不能证明两层总预算 |
+| [7 维法向](seven-normal.md)与[第一层投影](seven-rebate.md) | 保留新线未用的余量来支付旧线导数 |
+| [8 → 7](seven-next.md) | [逐片选择积分分界](seven-next-scale.md)，小段[直接和第一层配对](seven-next-small.md)，大段保留好行独占的宽度 |
+| [7 → 6](six-next.md) | 保留[返回边曲率](six-normal.md)，用[原图与第一层的边际配对](six-small.md)和[第二层的熵与方差](six-large.md)分两段支付。可[单独复算](verify_six.py)。 |
 
-从低维往上走的互补结果见[五维双相对角度](../packing/rise.md)、[只给缺席坏行转账](../packing/rise-next.md)和[第三笔的单列常数](../packing/rise-transfer.md)。可同时支付两笔相对角度费并向另两笔转账，不代表五维全部权表已解决。
+从低维往上走的互补结果见[五维跳步判据](../packing/jump.md)。它将[相对两笔](../packing/rise-next.md)、[相邻两笔](../packing/adjacent.md)和[左端点支付入边](../packing/left-turn.md)用于同一组四点配比。单位四环加任意均匀双向底流通过，但不代表全部权表都通过。
 
 对严格正系数 $`a_{ij}\gt0`$，共同指数 $`p\ge1`$，在 $`\mathbb R^n`$ 中令
 ```math
@@ -150,6 +152,7 @@ python -B verify.py
 python -B verify.py --refine 2 --side
 ~~~
 
-* 正向主证需 [verify_actual.py](verify_actual.py)、[verify_paths.py](verify_paths.py)、[verify_shorter.py](verify_shorter.py)、[verify_large.py](verify_large.py)；[verify_slope.py](verify_slope.py) 是另一条较长维数起点的复算。依赖的旧定理与旧程序按各节链接保留。其中 [ramp_constants.py](../../finite-threshold/ramp_constants.py) 提供定向舍入的整数区间运算。
+* 七维正向证明使用[原法向](verify_seven_normal.py)、[第一层退费](verify_seven_rebate.py)、[第二层熵界](verify_lower_second.py)、[小段](verify_seven_next_small.py)和[大段](verify_seven_next.py)，两条命令均覆盖。[另一组拼接负价](seven-next-normal.md)只在旁支复算，不与主证的小段估计混用。
+* 原 304 维证明需 [verify_actual.py](verify_actual.py)、[verify_paths.py](verify_paths.py)、[verify_shorter.py](verify_shorter.py)、[verify_large.py](verify_large.py)；[verify_slope.py](verify_slope.py) 是另一条较长维数起点的复算。依赖的旧定理与旧程序按各节链接保留。其中 [ramp_constants.py](../../finite-threshold/ramp_constants.py) 提供定向舍入的整数区间运算。
 * [位置环的上限](blocks.md)与[统一单线势](entropy.md)是独立的旁支，不参与 $`p_n=R_n`$ 的正向推导。不能把真实行的结论反推为所有先前的较低报价都成立。
 * 有理区间证书用于覆盖连续标量区域。脚本还包含有限形状或环上的数值对照；这部分只用于排错，不能替代全称命题。这里也没有证明所有临界形状的唯一性。

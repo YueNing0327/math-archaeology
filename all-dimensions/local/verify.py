@@ -42,12 +42,18 @@ def main():
     run(HERE / "verify_twelve_barrier.py")
     run(HERE / "verify_nine_barrier.py")
     run(HERE / "verify_seven_barrier.py")
-    for name in ("verify_seven_normal.py", "verify_seven_rebate.py"):
+    for name in ("verify_seven_normal.py", "verify_seven_rebate.py",
+                 "verify_seven_next_small.py", "verify_seven_next.py"):
         run(HERE / name, "--refine", args.refine)
+    run(HERE / "verify_six.py", "--refine", args.refine)
     if args.side:
+        # Alternative normal price; not a premise of the two seven-dimensional budgets.
+        run(HERE / "verify_seven_next_normal.py", "--refine", args.refine)
         for name in ("verify_blocks.py", "verify_entropy.py"):
             run(HERE / name)
-        for name in ("verify_rise.py", "verify_rise_next.py", "verify_rise_transfer.py"):
+        for name in ("verify_rise.py", "verify_rise_next.py", "verify_rise_transfer.py",
+                     "verify_left_turn.py", "verify_adjacent.py", "verify_thin_ring.py",
+                     "verify_jump.py"):
             run(HERE.parent / "packing" / name, "--refine", args.refine)
     print("\nPASS: scalar certificates and finite checks. "
           "Geometric arguments are in the accompanying proofs.")

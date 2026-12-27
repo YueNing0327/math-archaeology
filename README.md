@@ -6,13 +6,13 @@
 
 ## 05　高维临界指数：一条长环究竟需要保留多少信息？
 
-在第 03 节的加权周长模型中，$`p_n`$ 允许任意形状竞争，$`R_n`$ 只试单面矩形台阶。研究手稿得到 **从 8 维起，$`p_n=R_n`$**。8 是目前的证明起点，不是说第 8 维才开始相等。一般严格正系数表的精确门槛还剩 **5、6、7 维** 未定。
+在第 03 节的加权周长模型中，$`p_n`$ 允许任意形状竞争，$`R_n`$ 只试单面矩形台阶。研究手稿得到 **从 6 维起，$`p_n=R_n`$**。结合三、四维结果，一般严格正系数表的精确门槛只剩 **五维** 未定，现有界为 $`R_6\le p_5\le R_5`$。
 
-- **从高维往下。** [跨层配对](all-dimensions/local/nine-marginal.md)把同一条线上移出和填入的部分配对，只算一次损失。[八维证明](all-dimensions/local/eight.md)再按坏行比例分配余量，得到 $`p_8=6.69641568785\ldots`$。七维已有[第一层估计](all-dimensions/local/seven-rebate.md)，但[分开估计两层](all-dimensions/local/seven-barrier.md)仍不够；这不是几何反例。
-- **从四维往上。** 五维要在一个内部四环上同时支付三笔角度费，不能把同一份投影余量用两次。[跨行转账](all-dimensions/packing/rise-next.md)能同时付清相对的两笔，并给第三笔至少 11.889%。[第三笔的单列判据](all-dimensions/packing/rise-transfer.md)给出三笔都能付清的形状条件，不覆盖任意形状。
+- **从高维往下。** [七维证明](all-dimensions/local/seven-next.md)保留好行独占的宽度，得到 $`p_7\approx7.140519780256`$。[六维证明](all-dimensions/local/six-next.md)保留返回边的曲率，用熵与方差共同估计第二层费用，得到 $`7.916330326732\lt p_6\lt7.916330326734`$。
+- **从四维往上。** [相邻两笔](all-dimensions/packing/adjacent.md)将不同尺度看见的同一处空隙合计，第一笔全付后还能付下一笔的 36%。结合[左端点转账](all-dimensions/packing/left-turn.md)与[四点配比](all-dimensions/packing/thin-ring.md)，[五维跳步判据](all-dimensions/packing/jump.md)覆盖了单位四环加任意正的均匀双向底流，五个自身单价均不受限。
 
 - **长环归约。** 保留可用步数，局部只处理截长、错位和两层投影。由此确定 $`n(p_n-p_*)`$ 趋于 $`7.52312042502\ldots`$。[主定理与依赖](all-dimensions/local/README.md) · [截线压缩](all-dimensions/local/shorter.md) · [为什么不能丢掉环长](all-dimensions/local/blocks.md)
-- **首次失效。** 指数为 6.70 时，首次存在一张严格正权表使所有盒都输的维数是 8；指数为 5.1 时是 304，为 5.075 时是 130,881。这里比较的是全部有限周长竞争者。
+- **首次失效。** 指数为 7.91633 时，首次存在一张严格正权表使所有盒都输的维数是 7；指数为 6.70 时是 8，为 5.1 时是 304，为 5.075 时是 130,881。这里比较的是全部有限周长竞争者。
 - **五维的其他路线。** [齐次行抽取](all-dimensions/independent/homogeneous.md) · [空线装箱与跨界拼接](all-dimensions/packing/README.md) · [单侧估计的独立核验](all-dimensions/independent/recheck_cone.py) · [固定箱子交互图解](all-dimensions/packing/fixed-box.html)（下载后离线打开）
 
 这是含计算机辅助证明的研究手稿，未经同行评审或形式化验证。区间证书覆盖连续参数；额外的有限抽查只用来排错。在仓库根目录使用 Python 3.11 或更新版本复算：

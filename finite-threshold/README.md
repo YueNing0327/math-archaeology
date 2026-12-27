@@ -1,6 +1,6 @@
 # 有限维临界指数：收敛速度确定了，四维还差哪一步？
 
-> **后续进展：** 本篇保留当时的证明范围。[长环手稿](../all-dimensions/local/README.md)确定了收敛首项，后续[跨层配对与联合熵估计](../all-dimensions/local/eight.md)把精确门槛的证明起点从 304 维降至 8 维。四维三角环见[跨尺度分配手稿](../cross-scale/README.md)，一般 5、6、7 维的精确门槛仍未确定。
+> **后续进展：** 本篇保留当时的证明范围。[长环手稿](../all-dimensions/local/README.md)确定了收敛首项，后续的[七维证明](../all-dimensions/local/seven-next.md)与[六维证明](../all-dimensions/local/six-next.md)把统一证明的起点从 304 维降至 6 维。结合[四维跨尺度证明](../cross-scale/README.md)，一般权表的精确门槛只剩五维未定。
 
 [维数与收敛速度交互图](rates.html) · [后续的四维归约](../binary-transfer/README.md)
 
