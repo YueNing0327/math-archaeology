@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五个法向，最多两个例外 · 平衡流实验</title>
+<style>
+:root{--ink:#143934;--muted:#4c645e;--line:#d6dfd7;--teal:#006e61;--blue:#2e558e;--rust:#a34220}
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,94%);margin:27px auto 42px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.6vw,42px);line-height:1.35;margin:5px 0 8px}
+h2{font-size:clamp(18px,2vw,21px);line-height:1.42}p,figcaption{color:var(--muted)}header p{max-width:940px}
+.small,figcaption,footer{font-size:14px}.tag{font-size:14px;letter-spacing:.12em;font-weight:650;color:var(--teal)}
+.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.buttons{justify-content:flex-start;gap:6px}
+button{font:600 14px/1.45 system-ui,sans-serif;border:1px solid #bad0c4;border-radius:8px;background:white;cursor:pointer;padding:8px 12px;color:var(--ink);min-height:39px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #dd8621;outline-offset:3px}
+.top,.split{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:16px;margin-top:17px}
+section,aside,details{padding:clamp(15px,2.1vw,24px);background:white;border:1px solid var(--line);border-radius:15px}
+.num,output{font:600 16px/1.5 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.start{margin-top:8px}.range{margin-top:12px}.range label{font-weight:600;font-size:15px}
+output{color:var(--teal);background:#e5f1ec;border-radius:6px;padding:0 8px}
+input{display:block;width:100%;height:32px;margin:2px 0;accent-color:var(--teal);cursor:pointer}
+.buttons{margin-top:12px}.buttons button{flex:auto}
+.list{margin-top:9px}.heading,.face{display:grid;grid-template-columns:1fr 1.25fr 1.35fr 1.6fr;align-items:center;gap:4px;text-align:center}
+.heading{font-size:13px;color:var(--muted);padding:4px 10px}.face{width:100%;margin:3px 0;padding:8px 9px;border-color:transparent;font-weight:500;background:#f6f8f5}
+.face.selected{color:var(--ink);background:#e8f3ee;border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+.face .num{font-size:15px}.face b{font-size:13px}.clear{color:var(--teal)}.paid{color:var(--blue)}.unknown{color:var(--rust)}
+.summary{background:#113e39;color:white;border-radius:10px;padding:12px 16px;margin-top:13px}
+.summary.unknown{background:#73371e;color:white}.summary p{font-size:14px;color:#e3f1eb}.summary.unknown p{color:#fceade}
+.summary b{font-size:17px}
+.inspect{margin-top:16px}.split{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(17px,3.5vw,38px);align-items:center;margin-top:8px}
+.note{color:var(--muted);font-size:14px}
+svg{display:block;width:100%;max-width:428px;margin:0 auto 4px}
+.read{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.read .num{font-size:15px}.read strong{font-size:16px}
+.result{margin-top:13px;border-radius:10px;padding:13px 16px;background:#edf5ef}
+.result.unknown{background:#fff1e9}.result.paid{background:#edf2fc}
+.result p{font-size:14px;margin-top:4px}.result .num{display:block;font-size:19px;margin-bottom:4px}
+details{margin-top:15px;padding-block:15px}summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin-top:9px;overflow-wrap:anywhere}
+.formula{padding:10px 13px;border-radius:7px;background:#ecf3ee;color:var(--ink)}
+table{width:100%;max-width:620px;margin:12px 0;border-collapse:collapse;font:15px/1.5 Consolas,monospace;text-align:center}
+td,th{padding:7px 3px;border-bottom:1px solid var(--line)}th{color:var(--teal);background:#eff5ef}
+td.highlight{font-weight:700;color:#8e431e;background:#fff1e6}
+footer{margin-top:16px;color:var(--muted)}
+@media(max-width:840px){main{max-width:640px}.top,.split{grid-template-columns:minmax(0,1fr)}.split{gap:12px}}
+@media(max-width:460px){main{margin-top:14px}body{font-size:15px}.buttons button{font-size:13px;padding:7px 9px}
+.small,.note,figcaption,footer{font-size:13px}.heading{font-size:12px;padding-inline:3px}.face{padding-inline:4px}.face .num{font-size:14px}.face b{font-size:12px}
+.range label,.read,.read .num{font-size:14px}.result .num{font-size:17px}td,th{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag">五维加权等周　/　排列判据</div>
+  <h1>五个法向，最多两个例外</h1>
+  <p>固定一个法向，余下四点能否避开绕行一整圈？即使避不开，额外端点的费用也可能足够。这里检验的是<strong>最佳盒归一化后的五点平衡流</strong>，不是原始价格矩阵。几何检验适用于 1 &lt; p ≤ R₅ ≈ 9.410891279547。</p>
+</header>
+<div class="top">
+  <section>
+    <h2>1　给两个相似的环加流量</h2>
+    <p class="small start">五点之间的 20 条有向边各有底流 ε。两环共享前两条边，随后分别经过 4 或 5 回到起点。</p>
+    <div class="range">
+      <div class="row"><label for="floor">每条有向边的底流 ε</label><output id="floorText" for="floor"></output></div>
+      <input type="range" id="floor" min="1" max="50" value="10">
+    </div>
+    <div class="range">
+      <div class="row"><label for="cycle4">环 1 → 2 → 3 → 4 → 1</label><output id="cycle4Text" for="cycle4"></output></div>
+      <input type="range" id="cycle4" min="0" max="300" value="100">
+    </div>
+    <div class="range">
+      <div class="row"><label for="cycle5">环 1 → 2 → 3 → 5 → 1</label><output id="cycle5Text" for="cycle5"></output></div>
+      <input type="range" id="cycle5" min="0" max="300" value="100">
+    </div>
+    <div class="buttons" role="group" aria-label="流量预设">
+      <button type="button" id="clear">无例外</button>
+      <button type="button" id="paid">例外补平</button>
+      <button type="button" id="equal">恰好够付</button>
+      <button type="button" id="unknown">仍未决</button>
+    </div>
+  </section>
+  <aside>
+    <h2>2　逐面检查 24 个排列</h2>
+    <p class="small start">每个法向单独分解。点击任一行，看该方向最难绕开的环。</p>
+    <div class="list">
+      <div class="heading" aria-hidden="true"><span>法向 k</span><span>余量 U<sub>k</sub></span><span>保证补偿</span><span>检查结果</span></div>
+      <div id="faces" role="group" aria-label="五个法向的检查结果"></div>
+    </div>
+    <div class="summary" id="summary" aria-live="polite">
+      <b id="totals"></b><p id="summaryText"></p>
+    </div>
+  </aside>
+</div>
+<section class="inspect">
+  <div class="row"><h2 id="heading">3　查看最大得分排列</h2><span id="ties" class="note"></span></div>
+  <div class="split">
+    <figure>
+      <svg viewBox="0 0 424 245" role="img" aria-labelledby="diagramText"><desc id="diagramText"></desc><g id="diagram"></g></svg>
+      <figcaption id="description"></figcaption>
+    </figure>
+    <div>
+      <div class="row read"><strong>排列 (a, b, c, d)</strong><b class="num" id="order"></b></div>
+      <div class="row read"><span id="closingLabel"></span><b class="num" id="closing"></b></div>
+      <div class="row read"><span id="skipLabel"></span><b class="num" id="skip"></b></div>
+      <div class="row read"><span id="outLabel"></span><b class="num" id="out"></b></div>
+      <div class="row read"><span>最大得分 L</span><b class="num" id="score"></b></div>
+      <div class="row read"><span>余量 U<sub>k</sub> = max(0, L)</span><b class="num" id="unavoidable"></b></div>
+      <div class="result" id="decision">
+        <span class="num" id="compare"></span>
+        <b id="status"></b><p id="reason"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<details>
+  <summary>核对当前流量表：行发出，列收到</summary>
+  <p>条目 q<sub>ij</sub> 是从 i 发往 j 的量，主对角线为零。橙色格子是本次计入排列分数的七项。最后一道补偿检查则读取<strong>法向所在列</strong>，排除主对角线。</p>
+  <table aria-label="五点流量矩阵" id="matrix"></table>
+  <p id="balanced"></p>
+</details>
+<details>
+  <summary>公式为什么分两步？</summary>
+  <p>先只看图。对固定法向 k，令 (a,b,c,d) 遍历另四点的 24 个排列。每一次从闭环边 d → a 出发，扣掉向前跳过至少一个点的边，再扣掉法向发往 b、c、d 的边。</p>
+  <p class="formula">L = q<sub>da</sub> − q<sub>ac</sub> − q<sub>ad</sub> − q<sub>bd</sub> − q<sub>kb</sub> − q<sub>kc</sub> − q<sub>kd</sub>。取所有排列的最大得分，再与 0 取较大值，得到 U<sub>k</sub>。</p>
+  <p>排列定理说明，U<sub>k</sub> 是所有非负简单环分解中，绕过 k、遍历四个自由点的内部环最少要留下的总量。U<sub>k</sub> &gt; 0 才叫例外法向。同一张表最多有两个这样的法向，但不必共用一份分解。</p>
+  <p>再看几何。每个额外端点需要补的量不超过 U<sub>k</sub>/4，从自由点 j 流回法向 k 的边又可提供 2q<sub>jk</sub>。因此只要 U<sub>k</sub> ≤ 8 min<sub>j≠k</sub> q<sub>jk</sub>，该面便可通过。这个上限只是当前方法足以覆盖的量，不是实际可付费用的最大值。</p>
+  <p>五维几何判据适用范围为 1 &lt; p ≤ R₅，R₅ ≈ 9.410891279547。p = 1 可另用线性结论。这里的演示没有要求抽象平衡流一定能由某张具体价格表实现，也没有把某一张表的通过当成全体正系数的保证。</p>
+</details>
+<footer>全部流量按 0.01 的整数倍计算。未决仅指这条充分条件没有通过，不是几何反例，也不是五维真实临界指数已经确定。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+const fmt=t=>(t/100).toFixed(2),points=[1,2,3,4,5],sum=v=>v.reduce((x,y)=>x+y,0);
+const names={clear:"无余量",paid:"补偿通过",unknown:"未决"};
+let selected=5;
+function permutations(list){
+  if(!list.length)return [[]];
+  return list.flatMap(x=>permutations(list.filter(a=>a!==x)).map(seq=>[x,...seq]));
+}
+const orders=points.map(k=>permutations(points.filter(i=>i!==k)));
+function table(e,u,v){
+  const q=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j||!i||!j?0:e));
+  for(const [end,weight] of [[4,u],[5,v]]){
+    q[1][2]+=weight;q[2][3]+=weight;q[3][end]+=weight;q[end][1]+=weight;
+  }
+  return q;
+}
+function examine(q,k){
+  const free=points.filter(i=>i!==k);
+  let best=-Infinity,hits=0,order;
+  for(const seq of orders[k-1]){
+    const [a,b,c,d]=seq;
+    const score=q[d][a]-q[a][c]-q[a][d]-q[b][d]-q[k][b]-q[k][c]-q[k][d];
+    if(score>best){best=score;hits=1;order=seq}
+    else if(score===best)hits++;
+  }
+  const u=Math.max(0,best),back=Math.min(...free.map(i=>q[i][k])),cap=8*back;
+  return {k,best,hits,order,u,back,cap,state:u===0?"clear":u<=cap?"paid":"unknown"};
+}
+function line(x1,y1,x2,y2,color,width=2){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+}
+function text(x,y,s,color="#163937",size=16){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-weight="600" font-size="'+size+'" fill="'+color+'">'+s+'</text>';
+}
+function arrow([x,y],[X,Y],color,width){
+  const len=Math.hypot(X-x,Y-y),dx=(X-x)/len,dy=(Y-y)/len;
+  const xx=X-21*dx,yy=Y-21*dy;
+  const a=xx-13*dx,b=yy-13*dy;
+  return line(x+18*dx,y+18*dy,a,b,color,width)+'<polygon points="'+xx+','+yy+' '+(a-7*dy)+','+(b+7*dx)+' '+(a+7*dy)+','+(b-7*dx)+'" fill="'+color+'"/>';
+}
+function draw(q,item){
+  const {order,k,u}=item,coords=[[86,43],[338,43],[338,201],[86,201]],letters=["a","b","c","d"];
+  const labels=[[212,43],[338,122],[212,201],[86,122]];
+  let svg='<rect x="86" y="43" width="252" height="158" fill="#f0f6f2"/>';
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4,color=i===3?"#a34220":"#006e61",[x,y]=labels[i];
+    svg+=arrow(coords[i],coords[j],color,i===3?5:3);
+    svg+='<rect x="'+(x-30)+'" y="'+(y-14)+'" width="60" height="28" rx="7" fill="white" stroke="'+color+'"/>';
+    svg+=text(x,y,fmt(q[order[i]][order[j]]),color,16);
+  }
+  coords.forEach(([x,y],i)=>{
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="#143934"/>';
+    svg+=text(x,y,order[i],"white",18)+text(x+(x<200?-36:36),y,letters[i],"#506e69",18);
+  });
+  svg+='<circle cx="212" cy="111" r="22" fill="white" stroke="#57726d" stroke-width="2" stroke-dasharray="4 3"/>';
+  svg+=text(212,111,k,"#435f59",19)+text(212,154,"法向 k · 不入环","#516962",15);
+  el("diagram").innerHTML=svg;
+  const route=[...order,order[0]].join(" → ");
+  put("diagramText","法向为 "+k+"，排列环为 "+route);
+  put("description","橙色是闭环边。边上标的是原始流量，不是这条环的权重。"+(u>0?"该朝向在每种分解中都不可省。":"这只是得分最高的候选环，并非必须留下。"));
+}
+function show(q,r){
+  const {order,k,hits,best,u,back,cap,state}=r,[a,b,c,d]=order;
+  const skips=[[a,c],[a,d],[b,d]],out=[[k,b],[k,c],[k,d]];
+  const values=edges=>edges.map(([i,j])=>q[i][j]),terms=edges=>edges.map(([i,j])=>i+"→"+j).join("、");
+  put("heading","3　法向 "+k+" 的最高得分排列");
+  put("ties",hits===1?"24 个排列中唯一最高":"24 个排列中 "+hits+" 个并列最高，展示其一");
+  put("order","("+order.join(", ")+")");
+  put("closingLabel","闭环 "+d+"→"+a);put("closing","+ "+fmt(q[d][a]));
+  put("skipLabel","跨边 "+terms(skips));put("skip","− ("+values(skips).map(fmt).join(" + ")+")");
+  put("outLabel","法向发出 "+terms(out));put("out","− ("+values(out).map(fmt).join(" + ")+")");
+  put("score",fmt(best));put("unavoidable",fmt(u));
+  el("decision").className="result "+state;
+  put("compare",fmt(u)+(u===cap?" = ":u<cap?" < ":" > ")+"8 × "+fmt(back)+" = "+fmt(cap));
+  put("status",state==="clear"?"直接通过":state==="paid"?"有例外，但补偿足够":"仅凭当前判据未决");
+  const backList=points.filter(i=>i!==k).map(i=>fmt(q[i][k])).join("、");
+  put("reason","四条流回 "+k+" 的边为 "+backList+"，取最小值再乘 8。"+(state==="unknown"?"超过它不代表一定有反例。":""));
+  draw(q,r);
+  const marks=[[d,a],...skips,...out].map(([i,j])=>10*i+j);
+  let matrix="<thead><tr><th scope='col'>从 / 到</th>"+points.map(j=>'<th scope="col">'+j+'</th>').join("")+"<th scope='col'>流出</th></tr></thead><tbody>";
+  const outgoing=points.map(i=>sum(q[i])),incoming=points.map(j=>sum(points.map(i=>q[i][j])));
+  for(const i of points){
+    matrix+='<tr><th scope="row">'+i+'</th>';
+    for(const j of points)matrix+='<td class="'+(marks.includes(10*i+j)?'highlight':'')+'">'+(i===j?'—':fmt(q[i][j]))+'</td>';
+    matrix+='<th>'+fmt(outgoing[i-1])+'</th></tr>';
+  }
+  matrix+='<tr><th scope="row">流入</th>'+incoming.map(v=>'<th>'+fmt(v)+'</th>').join("")+"<th>—</th></tr></tbody>";
+  el("matrix").innerHTML=matrix;
+  put("balanced",outgoing.every((v,i)=>v===incoming[i])?"五个点均满足流入等于流出。":"平衡检查未通过。");
+}
+function render(){
+  const [e,a,b]=["floor","cycle4","cycle5"].map(id=>{
+    const v=Number(el(id).value);put(id+"Text",fmt(v));el(id).setAttribute("aria-valuetext",fmt(v));return v;
+  });
+  const q=table(e,a,b),results=points.map(k=>examine(q,k));
+  for(const {k,u,cap,state} of results){
+    const button=el("face"+k);
+    button.className="face"+(k===selected?" selected":"");
+    button.setAttribute("aria-pressed",String(k===selected));
+    button.setAttribute("aria-label","法向 "+k+"，余量 "+fmt(u)+"，保证补偿 "+fmt(cap)+"，"+names[state]);
+    button.innerHTML='<strong>'+k+'</strong><span class="num">'+fmt(u)+'</span><span class="num">'+fmt(cap)+'</span><b class="'+state+'">'+names[state]+'</b>';
+  }
+  const exceptions=results.filter(r=>r.u>0).length,unresolved=results.filter(r=>r.state==="unknown").length;
+  el("summary").classList.toggle("unknown",unresolved>0);
+  put("totals",exceptions+" 个例外　·　"+(5-unresolved)+" / 5 个法向通过");
+  put("summaryText",unresolved?"法向 "+results.filter(r=>r.state==="unknown").map(r=>r.k).join("、")+" 仍未决；不能由此推出盒子失效。":exceptions?"有四环无法拆尽，但额外端点已付清余量。":"五个法向都可以直接拆尽，无须额外补偿。");
+  show(q,results[selected-1]);
+}
+for(const k of points){
+  const button=document.createElement("button");button.id="face"+k;button.type="button";
+  button.onclick=()=>{selected=k;render()};el("faces").appendChild(button);
+}
+function preset(e,a,b){
+  el("floor").value=e;el("cycle4").value=a;el("cycle5").value=b;selected=5;render();
+}
+el("clear").onclick=()=>preset(20,100,100);
+el("paid").onclick=()=>preset(10,100,100);
+el("equal").onclick=()=>preset(10,130,130);
+el("unknown").onclick=()=>preset(4,100,100);
+for(const key of ["floor","cycle4","cycle5"])el(key).oninput=render;
+render();
+</script>
+</body>
+</html>

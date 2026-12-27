@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四维长方体的临界指数 · 条带相切实验</title>
+<style>
+:root{--ink:#153b38;--gray:#526962;--line:#d7e1d9;--teal:#006d60;--fire:#aa3d18;--paper:#f6f5ef}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--paper);margin:0;font:16px/1.66 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,94%);margin:30px auto 44px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(26px,3.7vw,42px);line-height:1.3;margin:6px 0 9px}
+h2{font-size:clamp(18px,2vw,22px);line-height:1.42}h3{font-size:17px}
+p,figcaption,.note{color:var(--gray)}header p{max-width:925px}
+.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.buttons{justify-content:flex-start;gap:6px}.tag{font-size:14px;letter-spacing:.11em;font-weight:650;color:var(--teal)}
+button{font:600 14px/1.45 system-ui,sans-serif;cursor:pointer;color:var(--ink);background:white;border-radius:8px;padding:8px 13px;min-height:40px;border:1px solid #b6cfc4}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #d78c39;outline-offset:3px}
+section,aside,details{background:white;border-radius:16px;padding:clamp(15px,2vw,23px);border:1px solid var(--line)}
+.controls{margin-top:20px;display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;padding-block:15px}
+.flex{flex:1 1 300px;min-width:0}
+label{font-weight:650}output,.num{font:600 16px/1.46 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+output{color:var(--teal)}
+input{display:block;width:100%;height:34px;margin:0;cursor:pointer;accent-color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(0,1fr);gap:16px;margin:16px 0}
+figcaption,.note{font-size:14px}
+svg{display:block;width:100%;margin:10px 0;cursor:crosshair;touch-action:pan-y}
+.scrub{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.hero{padding:17px 18px;background:#113f3a;color:white;border-radius:12px}
+.hero.loss{background:#74361e}.hero .num{display:block;font-size:clamp(22px,2.5vw,29px);color:#ffe298;margin:3px 0 5px}
+.hero p{color:#e4f3ed;font-size:14px}.hero.loss p{color:#fff0df}
+.read{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.read .num{font-size:16px;color:var(--teal)}
+.focus{padding:15px;margin-top:15px;background:#eef5ee;border-radius:11px}
+.focus b{color:var(--teal)}.focus p{font-size:14px;margin-top:5px}
+.focus.loss{background:#fff0e6}.focus.loss b{color:var(--fire)}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin:14px 0}
+.proof article{padding:15px 17px;border-radius:11px;background:#f0f6f2}
+.proof article+article{background:#fcf1e6}
+.proof p{font-size:15px;margin-top:5px}
+.conclusion{border-left:3px solid #be793a;padding-left:14px}
+details{margin-top:16px;padding-block:15px}summary{font-weight:650;cursor:pointer}
+details p{font-size:15px;margin-top:11px;overflow-wrap:anywhere}
+.math{background:#f1f5ef;border-radius:9px;padding:10px 14px}
+footer{font-size:13px;color:var(--gray);margin-top:15px}
+@media(max-width:890px){main{max-width:660px}.grid{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.buttons{width:100%}.buttons button{flex:auto}}
+@media(max-width:535px){main{margin-top:18px}body{font-size:15px}.buttons{gap:5px}button{font-size:13px;padding:7px 9px}figcaption,.note{font-size:13px}.proof{grid-template-columns:1fr;gap:11px}.row{gap:5px}output,.read .num{font-size:14px}.hero{padding:15px}.hero .num{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag">四维加权等周　/　研究手稿</div>
+  <h1>宽度只占约 8.25%，却卡住了四维分界</h1>
+  <p>指数 13 时，每组正系数都能找到一个最省的轴平行长方体。到 13.08，已经能找到反例。分界恰在 <strong>p₄ = R₄ ≈ 13.07625568974118776</strong>：矩形条带恰好用完了可支付的费用。</p>
+</header>
+<section class="controls">
+  <div class="flex">
+    <div class="row"><label for="power">位置指数 p</label><output id="powerText" for="power"></output></div>
+    <input type="range" id="power" min="1" max="16" step="0.00001" value="13.07626">
+  </div>
+  <div class="buttons" role="group" aria-label="选取指数并回到接触宽度">
+    <button type="button" data-power="13">13</button>
+    <button type="button" data-power="exact">恰好相切</button>
+    <button type="button" data-power="13.08">13.08</button>
+    <button type="button" data-power="14">14</button>
+  </div>
+</section>
+<div class="grid">
+  <section>
+    <div class="row">
+      <h2>差值 h<sub>p</sub>(v) − B(v)</h2>
+      <div class="buttons" role="group" aria-label="图形的横轴范围">
+        <button type="button" id="local" aria-pressed="true">放大相切处</button>
+        <button type="button" id="wide" aria-pressed="false">查看宽区间</button>
+      </div>
+    </div>
+    <figure>
+      <svg id="plot" role="img" aria-labelledby="graphTitle description">
+        <title id="graphTitle">矩形条带的损失减去可支付费用</title>
+        <desc id="description"></desc><g id="drawing"></g>
+      </svg>
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <div class="scrub">
+      <div class="row"><label for="width">试探宽度 v</label><output id="widthText" for="width"></output></div>
+      <input type="range" min="0" max="10000" step="1" value="5000" id="width">
+      <div class="row"><button type="button" id="reset">回到 v₄</button><span class="note">也可直接点选或拖动图上的圆点。</span></div>
+    </div>
+  </section>
+  <aside aria-live="polite">
+    <div class="hero" id="sample">
+      <h3>所选宽度的差值</h3>
+      <span class="num" id="difference"></span>
+      <p id="reading"></p>
+    </div>
+    <div class="row read"><span>条带损失 h<sub>p</sub>(v)</span><span class="num" id="loss"></span></div>
+    <div class="row read"><span>可支付费用 B(v)</span><span class="num" id="budget"></span></div>
+    <div class="focus" id="global">
+      <b id="verdict"></b><p id="explain"></p>
+    </div>
+    <p class="note" style="margin-top:12px">虚线是首次接触宽度 v₄ ≈ 0.08250690889286919。上方指数按钮会回到这个位置。改变指数后，它不一定仍是差值最大的点。</p>
+  </aside>
+</div>
+<section>
+  <h2>为什么两边能在同一个数封口？</h2>
+  <div class="proof">
+    <article>
+      <h3>保证方向　p₄ ≥ R₄</h3>
+      <p>只检查矩形还不够。把四维盒的一张面分到三个自由方向，经过法向的费用循环已有估计。剩余的内部三角环按最小坐标跨尺度分配，避免同一堵墙重复计费。合起来才能控制所有形状。</p>
+    </article>
+    <article>
+      <h3>反例方向　p₄ ≤ R₄</h3>
+      <p>只要某个宽度的差值为正，就能选取一组方向系数，让薄台阶多围出的体积足以抵过新增费用。于是有一个非盒形状击败所有轴平行盒。并不是每一组系数都会失败。</p>
+    </article>
+  </div>
+  <p class="conclusion"><strong>相切不是打平的实物反例。</strong> 临界处是条带判据恰好取等，不表示已找到某张严格正系数表，让非盒形状和最优长方体一起成为全局赢家。</p>
+</section>
+<details>
+  <summary>完整公式与证据边界</summary>
+  <p>在四维中，方向 i 对每单位投影面积收取 (∑ⱼ Aᵢⱼ |xⱼ|<sup>p</sup>)<sup>1/p</sup>，所有 Aᵢⱼ 严格为正。比较同体积的正有限体积、有限周长集合。p₄ 是保证每一组价格都有全局最优轴平行盒的最高指数；R₄ 是只查单面矩形台阶所得的门槛。</p>
+  <p class="math">h<sub>p</sub>(v) = (1 − 1/p)(1 − v)[1 − (1 − v)<sup>p</sup>]/v。<br>
+    当 0 &lt; v ≤ 1/2，B(v) = 3(4/v)<sup>1/3</sup> − 4。<br>
+    当 1/2 &lt; v ≤ 1，B(v) = 2(√(2/v) − 1)。</p>
+  <p>完整判据要求对所有 0 &lt; v ≤ 1 都有 h<sub>p</sub>(v) ≤ B(v)。对固定 0 &lt; v &lt; 1，h<sub>p</sub>(v) 随 p 严格增加。首次接触时，差值与它对 v 的导数同时为 0。先选“恰好相切”，再选 13.08，就能看到同一位置变成正值。</p>
+  <p>临界预设按数学定义取值，滑杆显示只到五位小数。图线是线性坐标下的浮点取样，不是全域有理证明；宽区间为 0.01 ≤ v ≤ 1，略去趋向零时 B(v) 发散的部分。几何归约、连续区间估计和有理验算均须查看研究正文。</p>
+</details>
+<footer>仅讨论四维模型。数值精度不代表证明强度，阈值与高维极限也不是同一个数。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),put=(id,text)=>el(id).textContent=text;
+const p4=13.07625568974118776,v4=.08250690889286919039;
+const power=el("power"),width=el("width"),plot=el("plot");
+const ink="#193c36",teal="#006d60",rust="#aa3d18";
+let p=p4,v=v4,exact=true,wide=false,first=0,last=1,chartX;
+function loss(v,p){return v===1?0:-(1-1/p)*(1-v)/v*Math.expm1(p*Math.log1p(-v))}
+function budget(v){return v<=.5?3*Math.cbrt(4/v)-4:2*(Math.sqrt(2/v)-1)}
+const gap=(x,t)=>loss(x,t)-budget(x);
+const signed=x=>Math.abs(x)<1e-13?"≈ 0":(x>0?"+":"−")+(Math.abs(x)<1e-6?Math.abs(x).toExponential(6):Math.abs(x).toFixed(10));
+const line=(x1,y1,x2,y2,color,w=1,d="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const text=(x,y,t,align="middle",color=ink,size=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+color+'" font-family="system-ui,sans-serif" font-size="'+size+'">'+t+'</text>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
+function range(){
+  const radius=exact?.013:Math.max(.00012,Math.min(.035,.09*Math.sqrt(Math.abs(p-p4))));
+  first=wide?.01:v4-radius;last=wide?1:v4+radius;
+  if(v<first||v>last)v=v4;
+  width.value=Math.round(10000*(v-first)/(last-first));
+}
+function draw(){
+  const small=plot.clientWidth<465,W=small?362:610,H=small?276:300;
+  const left=small?65:74,right=W-16,top=27,bottom=H-44;
+  plot.setAttribute("viewBox","0 0 "+W+" "+H);
+  const x=t=>left+(t-first)/(last-first)*(right-left);
+  chartX=px=>first+(last-first)*(px-left)/(right-left);
+  const samples=Array.from({length:901},(_,i)=>first+(last-first)*(i/900));
+  samples.push(v4,v);samples.sort((a,b)=>a-b);
+  const vals=samples.map(t=>gap(t,p));
+  const low=Math.min(0,...vals),high=Math.max(0,...vals),span=high-low;
+  const floor=low-span*.11,ceiling=high+span*.16;
+  const y=g=>top+(ceiling-g)/(ceiling-floor)*(bottom-top),y0=y(0);
+  const exponent=span<.01?Math.floor(Math.log10(span)):0;
+  const factor=10**exponent;
+  const digits=Math.max(1,Math.min(4,Math.ceil(-Math.log10(span/factor))+1));
+  const xDigits=last-first<.002?6:last-first<.02?5:4;
+  let svg=rect(left,top,right-left,y0-top,"#fef0e6")+rect(left,y0,right-left,bottom-y0,"#edf6f1");
+  svg+=text(left,15,exponent?"差值（× 10"+String(exponent).split("").map(ch=>ch==="-"?"⁻":"⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(ch)]).join("")+"）":"差值","start");
+  svg+=text(right,15,wide?"宽区间":"相切点附近","end","#4a6b64");
+  for(let j=0;j<=4;j++){
+    const tick=floor+(ceiling-floor)*j/4;
+    if(Math.abs(y(tick)-y0)<19)continue;
+    svg+=line(left,y(tick),right,y(tick),"#d3dfd9");
+    svg+=text(left-7,y(tick)+4,(tick/factor).toFixed(digits),"end","#516562",small?12:13);
+  }
+  svg+=line(left,y0,right,y0,ink,1.7)+text(left-7,y0+4,"0","end");
+  svg+=line(x(v4),top,x(v4),bottom,"#80664c",1.4,"5 4");
+  svg+=text(left,bottom+18,first.toFixed(xDigits),"start");
+  svg+=text(right,bottom+18,last.toFixed(xDigits),"end");
+  svg+=text((left+right)/2,bottom+18,wide?"0.505":"v₄","middle","#815536");
+  svg+=text((left+right)/2,H-3,"条带宽度 v");
+  const pts=samples.map((t,j)=>x(t).toFixed(3)+","+y(vals[j]).toFixed(3)).join(" ");
+  svg+='<defs><clipPath id="above"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(y0-top)+'"/></clipPath></defs>';
+  svg+='<polyline points="'+pts+'" stroke="'+teal+'" stroke-width="2.7" fill="none"/>';
+  if(p>p4)svg+='<polyline points="'+pts+'" stroke="'+rust+'" stroke-width="2.7" fill="none" clip-path="url(#above)"/>';
+  const d=exact&&v===v4?0:gap(v,p);
+  svg+=line(x(v),y(d),x(v),y0,"#274c44",1.2);
+  svg+='<circle cx="'+x(v)+'" cy="'+y(d)+'" r="5.4" fill="'+(d>0?rust:teal)+'" stroke="white" stroke-width="1.6"/>';
+  el("drawing").innerHTML=svg;
+  put("description","当前宽度 "+v.toFixed(10)+"，差值 "+signed(d));
+  put("caption",wide?"宽区间只作定位，微小的正差可能小于一个像素。切换到相切处查看放大结果。":"黑线是零线，竖虚线标记 v₄。橙色区域代表正差，浅绿区域代表负差。坐标随指数自动缩放。");
+}
+function render(){
+  const d=exact&&v===v4?0:gap(v,p),positive=d>1e-13;
+  put("powerText",exact?"p₄ ≈ 13.07625569":p.toFixed(5));put("widthText",v===v4?"v₄ ≈ 0.082506909":v.toFixed(10));
+  width.setAttribute("aria-valuetext",el("widthText").textContent);power.setAttribute("aria-valuetext",el("powerText").textContent);
+  el("sample").classList.toggle("loss",positive);el("global").classList.toggle("loss",p>p4);
+  put("difference",exact&&v===v4?"0（按定义）":signed(d));
+  put("loss",loss(v,p).toFixed(10));put("budget",budget(v).toFixed(10));
+  put("reading",exact&&v===v4?"两条曲线在这里相切。差值为零，没有严格收益。":positive?
+    "这一条带已越过零线，可以用来构造反例。":Math.abs(d)<1e-13?"读数接近浮点分辨极限，不能据此判定严格符号。":"这个宽度没有越过零线。单独一个负值还不足以证明全局成立。");
+  put("verdict",exact?"临界点仍有保证":p>p4?"全局保证失效":"所有正系数都能保证");
+  put("explain",exact?"全区间的差值不大于零，且在 v₄ 处首次取零。":p>p4?
+    (positive?"存在一组严格正系数，使非盒形状胜过所有轴平行盒。":"即使当前宽度未能获利，v₄ 处仍有正差。点击“回到 v₄”查看。"):
+    "依据手稿的全区间判据，对每组严格正系数，总有某个轴平行盒全局最优。");
+  document.querySelectorAll("button[data-power]").forEach(b=>b.setAttribute("aria-pressed",String(exact?b.dataset.power==="exact":Number(b.dataset.power)===p)));
+  el("wide").setAttribute("aria-pressed",String(wide));el("local").setAttribute("aria-pressed",String(!wide));draw();
+}
+function center(){wide=false;v=v4;range();render()}
+document.querySelectorAll("button[data-power]").forEach(b=>b.onclick=()=>{
+  exact=b.dataset.power==="exact";p=exact?p4:Number(b.dataset.power);power.value=String(p);center();
+});
+power.oninput=()=>{exact=false;p=Number(power.value);range();render()};
+el("wide").onclick=()=>{wide=true;range();render()};el("local").onclick=center;el("reset").onclick=center;
+function readWidth(){
+  const t=Number(width.value)/10000;
+  v=!wide&&t===.5?v4:first+(last-first)*t;
+  render();
+}
+width.oninput=readWidth;
+function locate(e){
+  const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+  width.value=Math.round(10000*(chartX(point.x)-first)/(last-first));readWidth();
+}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);locate(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))locate(e)};
+window.addEventListener("resize",draw);center();
+</script>
+</body>
+</html>

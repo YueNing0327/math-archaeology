@@ -2,6 +2,22 @@
 
 从历史文献里找可迁移的研究方法。每条路线都分清三件事：作者当年解决了什么，后人接着做了什么，以及我们换个条件后能证明什么。
 
+## 04　共同拆环：能否让所有方向同时达标？
+
+从长方体问题得到一张平衡的有向流量表，把它拆成简单环。若只给恰好漏掉一个点的环记账，允许非负实数份额时，任意两组预算都能兼顾，就能兼顾全部。若改为漏掉两个点，结论就不同了。
+
+- **六点实验。** 固定第 6 面，四环按另一个漏点分为五组。一张全正整数表的全部条件恰是 $`t_2+t_4+2t_5\ge1`$，每两组都能清零，三组一起却不行。一般固定面恰须合查 $`\lfloor n/2\rfloor`$ 组。[证明与输入](omit-two/fixed-face.md) · [六点互动](omit-two/fixed-demo.html)
+- **整数与分数。** 漏一点时，整数输入总有以半份为单位的总价最优解。漏两点时，最优值可以是任意正有理数，甚至可要求所有非对角流量为正整数。[任意分母构造](omit-two/all-rationals.md) · [模三反例](omit-two/zero.md) · [换环互动](omit-two/exchange.html)
+- **直接计算。** 给定一张表，可以找出单独不可免的环，也可以求共同拆法、下界证书和一种最省的补款方案。这里讨论的是环分配，不是六维几何的临界指数。[漏一点总览](simultaneous/README.md) · [漏两点总览](omit-two/README.md) · [计算器与复算命令](omit-two/tools.md)
+
+在仓库根目录复算两轮图论结果，或检查六点预算的三项冲突：
+
+~~~sh
+python -B simultaneous/verify.py
+python -B omit-two/verify.py
+python -B omit-two/diagnose.py omit-two/face-six-proof.json
+~~~
+
 ## 素数配对：什么时候只算两两重叠就够了？
 
 把一个偶数写成两个素数之和，不区分次序。先筛掉含小素因子的合数，再用容斥计数。如果只减单项、加回两两交集，什么时候能保证一次不差？
@@ -15,7 +31,8 @@
 
 - **三维有精确分界。** 临界指数约为 32.03301528。取 32 仍有保证；取 33，已经能构造出某一组价格，使一座薄台阶比任何长方体都省。不是说每一组价格都会失败。
 - **高维极限。** 从[最初的上下界](high-limit/README.md)和[错位费估计](wall-prices/README.md)出发，研究手稿得到 $`p_n`$ 的极限为 $`5.074942517669\ldots`$，与矩形台阶阈值的极限一致；差距是 $`1/n`$ 量级。有限维的精确首项系数仍未知。[极限证明](limit-closure/README.md) · [收敛阶与有限维分界](finite-threshold/README.md)
-- **四维还差哪一步？** 对一般正系数表，经过所检验面法向的方向环和二点环已能逐一处理。绕开法向的切向三角环，只有部分情形得到证明。尚未证明真实四维临界指数等于矩形门槛 $`13.076255689741\ldots`$。[四维归约](binary-transfer/four.md) · [三角环与跨尺度缺口](binary-transfer/triangle.md)
+- **四维。** 在严格正系数的坐标幂根计价模型中，跨尺度分配手稿得到 $`p_4=R_4=13.07625568974118776108\ldots`$，含有理区间证书。此前未解的切向三角环是最后一步。[原先的归约](binary-transfer/four.md) · [四维证明](cross-scale/README.md) · [临界条带互动](cross-scale/contact.html)
+- **五维。** 对一族可检验的全耦合权表得到精确门槛 $`R_5=9.41089127954693724306\ldots`$。一般五维仍未解决，$`R_5`$ 对它只是上界。[递归与例外方向](recursive-transfer/README.md) · [五面互动](recursive-transfer/faces.html)
 - **两两投影会漏掉什么？** 每张平面的投影测度都相同，真实费用仍可不同。改用带截线位置的统计量，可以在任意维得到参考盒上取等的下界。[本轮总览](binary-transfer/README.md) · [随机次序引理](binary-transfer/box-kernel.md) · [四维互动实验](binary-transfer/explorer.html)
 - **只用盒子，最多多花多少？** 在上述计价模型中，最佳轴平行盒比所有形状的费用下确界最多高 25%，有限指数还有更紧的界。这个保证不要求先求出临界指数。[成本比上界的证明与网格核验](high-limit/box-bound/README.md)
 
@@ -32,6 +49,8 @@ python -B wall-prices/structure_checks.py
 python -B limit-closure/verify.py
 python -B finite-threshold/verify.py
 python -B binary-transfer/verify.py
+python -B cross-scale/verify.py
+python -B recursive-transfer/verify.py
 ```
 
 ## 02　从正方形到高维立方体

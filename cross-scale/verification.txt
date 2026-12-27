@@ -1,0 +1,24 @@
+PASS: geometric constants, cap on K, low holes, tail, and strict 13.08 test at 33/400.
+verify_high.py
+PASS: small-parameter strips, first branch and global H caps
+PASS: d=0, lambda=1, b=[1/16,1/2]: 9797 certified cells, 2 skipped, max depth 11
+PASS: d=0, lambda=83/100, b=[1/2,71/100]: 295 certified cells, 0 skipped, max depth 6
+PASS: d=b, lambda=1, b=[1/16,1/2]: 3317 certified cells, 2 skipped, max depth 10
+PASS: d=b, lambda=83/100, b=[1/2,71/100]: 823 certified cells, 0 skipped, max depth 8
+../binary-transfer/verify_scalar.py
+scalar L=4/5 c=0: 14 rational cells; depth 6
+scalar L=1 c=7/100: 21 rational cells; depth 6
+p=131/10 strict rectangular violation at v=2/25
+unscaled three-cycle raw gap: -8892732952970283/266240000000000000
+R4: 13.076255689741187761084882255308 13.076255689741187761084882255309
+v4: 0.082506908892869190391335186 0.082506908892869190391335187
+PASS: slope under 1e-24 on the contact box; both residual margins exceed 1e-33.
+Auxiliary checks not needed for the general triangle theorem:
+search/verify_grid.py
+4x4 planes: 65536 tested, 68 tight, 0 failed.
+PASS: cyclic cancellation covers all 2^64 three-dimensional grid sets.
+geometry_check.py
+minimum Bernstein coefficient: 6/203
+rational rectangles: 516096
+ratio upper bound (in millionths): 984739
+PASS: exact 4D numerical certificates. Geometric steps: theorem.md and min-coordinate.md.

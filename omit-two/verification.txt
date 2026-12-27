@@ -1,0 +1,64 @@
+face-six Exact primal and dual verified. D = 1/2
+mod-three Exact primal and dual verified. D = 0
+six-default Exact primal and dual verified. D = 0
+CLI: diagnosis, separate price, integer and fractional K3,3, rational target OK.
+verify_active
+Active lists: 498 layer patterns, 9324 cycles, 50 decoupled identities; six-point LP OK.
+verify_forced
+Cyclic layers through v=7: 15423 graphs, 2972 eligible, 52 at the sharp bound; six nonempty omission graphs for n=5..7.
+n=3..24: 253 complete-layer equality cases; 6864 private edges with positive floors; 58000 ambient cycle scores.
+Six vertices: individual zero costs, joint lower bound 8 on 30q^0 + J.
+verify_walks
+n=5, k=2: 324 labelled columns; 84 simple cycles; 140 split, 0 labelled charges dropped.
+n=6, k=2: 4265 labelled columns; 409 simple cycles; 3185 split, 225 labelled charges dropped.
+n=7, k=2: 64140 labelled columns; 2365 simple cycles; 56784 split, 3780 labelled charges dropped.
+PASS: 68729 directly labelled k=2 columns; 33 (n,k) cases by relabelling, n=5..10, k=1..n-2, 39467 patterns.
+Pattern multiplicities: 1454846516 columns, 1403006081 split, 194715634 labelled charges dropped. 54 seam obstructions OK.
+verify_pricing
+All 1,024 orientations on five points with varying fees: OK.
+67 exact rational price tables through n=8 vs all simple cycles: OK.
+200 isolated cycles at exact thresholds or tiny margins: OK.
+Immediate and wraparound reversal traps for n=5..9: OK.
+Larger known optima n=16,24,32 with 145+ bit potentials: OK.
+Exact normalized separation oracle: PASS.
+verify_solver
+Default, empty, two-cycle, and four-way budgets: 11 checks OK.
+56 seeded exact full-master checks n=5..7; 26 positive D.
+CLI exact files and certificate replay OK.
+Bad inputs and 7 altered certificates rejected, including off-support dual.
+verify_diagnose
+All 32 choices for face 6; direct pair sweep, reduced constraints, repairs OK.
+6 four-term projections and 30 seeded exact cuts (8 positive) validated.
+verify_upper
+Local exchanges through m=64: 4214.
+Slot masks: [(3, 66), (4, 209), (5, 633), (6, 2540), (7, 8921), (8, 33529)]
+Chart parameter sets and sign comparisons: (4515, 1011360)
+Complete graphs n=6..9: 555987 simple-cycle checks; 1644 retained zero scores. PASS.
+verify_conflicts
+n=5: four unit choices after scaling by 4, exact edge check OK.
+n=6: 409 simple cycles, only H and its 4 replacements positive.
+n=10: 1112073 simple cycles, only H and its 8 replacements positive.
+PASS: 23 families through n=72; 862 leaf rewrites, 408 indivisible remainders, 1112482 cycle scores.
+verify_extension
+42 compact positive integer tables, all m=4..15 and 2<=k<=m/2: exact dual and padding OK.
+verify_one_sided
+One-sided: 136 (m,k) up to m=80; 9912 supported cycles through m=17; 8865 integer budget checks. PASS.
+verify_single
+Transport: 401 exact LP vs permutation envelopes; 20 fractional.
+Graphs: 160 seeded cases (84 positive) and 3 sparse nonintegral cases.
+Positive family: 649 exact dual equalities and 175384 price checks.
+All-pair sweep: 368 independently relabeled graph checks, four-way bound through n=48, and rational input OK.
+verify_zero
+Five- and six-point identities and integer multiples 1..6 OK.
+All balanced binary K3,3 tables: 1184 holes: 18 half-price: 72
+180 additional rational LP checks and 90 integer minimizations OK.
+verify_denominators
+Six-point support: 14 cycles, 3003 candidate bases, admissible |det|=1,2,3 counts 61,4,1. All residue identities OK.
+n=5: 84 cycles, 6 reverse exceptions, 13 weighted orientations and same-port identities: OK.
+n=6: 409 cycles, 8 reverse exceptions, 21 weighted orientations and same-port identities: OK.
+n=7: 2365 cycles, 10 reverse exceptions, 31 weighted orientations and same-port identities: OK.
+n=8: 16064 cycles, 12 reverse exceptions, 43 weighted orientations and same-port identities: OK.
+n=9: 125664 cycles, 14 reverse exceptions, 57 weighted orientations and same-port identities: OK.
+all_rationals --test
+132 sparse/dense exact splits through k=12 (n=74); dual DP at k=2,3,4 OK.
+PASS: 14 suites, bundled inputs and CLI checks.

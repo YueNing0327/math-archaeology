@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>各自能归零，为什么不能一起归零？ · 五点环分解</title>
+<style>
+:root{--ink:#163834;--muted:#4f665f;--paper:#f6f5ef;--line:#d9e1db;--teal:#006c60;--orange:#ac451d;--blue:#38599a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1120px,94%);margin:27px auto 38px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(27px,3.6vw,41px);line-height:1.35;margin:5px 0 8px}
+h2{font-size:clamp(18px,2vw,21px);line-height:1.42}h3{font-size:16px}
+header p{max-width:960px}p,figcaption{color:var(--muted)}.small,figcaption,footer{font-size:14px}
+.tag{font-size:14px;color:var(--teal);letter-spacing:.1em;font-weight:650}
+.row,.buttons,.legend{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.buttons,.legend{justify-content:flex-start;gap:6px}
+.num,output{font:600 16px/1.5 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+output{color:var(--teal)}
+section,aside,details{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(15px,2vw,23px)}
+.origins,details,.grid{margin-top:17px}
+.origins{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center}
+.origins h2{margin-bottom:8px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.routes figure{background:#f2f6f1;border-radius:11px;padding:6px 8px 9px;text-align:center}
+.routes figcaption{font-size:14px;color:var(--ink)}.routes strong{display:block;font-size:15px}
+svg{width:100%;display:block}.routes svg{max-height:126px}
+.chip{padding:7px 13px;border-radius:7px;background:#eef3ed;font-weight:650;margin:8px 0;display:inline-block;color:#21514b}
+.grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:16px}
+button{border:1px solid #bdd0c7;border-radius:8px;font:600 14px/1.4 system-ui,sans-serif;padding:8px 11px;min-height:40px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+:focus-visible{outline:3px solid #d58c22;outline-offset:3px}
+.buttons{margin-top:9px}.buttons button{flex:auto}
+.read{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.read .num{color:var(--teal)}
+.slider{margin-top:10px}
+.slider label{font-size:15px;font-weight:600}
+input{display:block;cursor:pointer;accent-color:var(--teal);height:31px;width:100%;margin:0}
+input:disabled{cursor:default}
+.blue{color:var(--blue)}.rust{color:var(--orange)}
+.blue input,.rust input{accent-color:currentColor}
+.blue output,.rust output{color:inherit}
+.budgets{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.legend{gap:4px 13px;color:var(--muted);font-size:13px;margin:10px 0 4px}
+.legend i{display:inline-block;width:11px;height:11px;vertical-align:middle;margin-right:5px}
+.field{background:#c5e4d4}.square{background:var(--blue)}.disk{background:var(--orange);border-radius:50%}
+#plot{touch-action:pan-y;cursor:crosshair;max-height:386px}
+.hero{padding:15px 18px;background:#103e3b;border-radius:12px;color:white;margin-top:14px}
+.hero.no{background:#79371d}.hero p{font-size:14px;color:#e0f1e8;margin-top:4px}
+.hero.no p{color:#fff3e8}.hero strong{color:#ffe29b;font-size:19px}
+.payment{padding:11px 14px;border-radius:10px;background:#f1f6f2;margin-top:8px}
+.payment p{font-size:14px;margin-top:3px}.payment b{display:block}
+.divider{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.mini{font-size:13px;margin-top:7px}
+details{padding-block:15px}summary{font-weight:650;cursor:pointer}
+details p{font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+.formula{background:#f0f5ee;color:var(--ink);padding:10px 14px;border-radius:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+footer{color:var(--muted);margin-top:16px}
+@media(max-width:850px){.grid,.origins,.two{grid-template-columns:minmax(0,1fr)}main{max-width:660px}.origins{gap:10px}.two{gap:12px}.routes svg{max-height:139px}}
+@media(max-width:510px){main{margin-top:18px}body{font-size:15px}.small,figcaption,footer{font-size:13px}.read,.read .num{font-size:14px}.buttons{gap:5px}.buttons button{font-size:13px;padding:7px 9px}.routes strong{font-size:13px}.routes figcaption{font-size:12px}.routes figure{padding:6px 3px}.hero{padding:13px}.hero strong{font-size:17px}.chip{font-size:14px;padding-inline:9px}.slider label{font-size:14px}.budgets{gap:8px}.legend{font-size:12px}.budgets .row{gap:1px}.num,output{font-size:15px}}
+#protect button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+#four-out{padding:19px;background:#f2f6f1;border-radius:11px}#four-route{font:600 clamp(14px,2vw,18px)/1.55 Consolas,monospace;margin:10px 0}#four-status{font-size:18px}#four-out a,header a{color:var(--teal);text-underline-offset:3px}#four-way{scroll-margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag">平衡流　/　共同分解</div>
+  <h1>各自都能归零，为什么一起就不行？</h1>
+  <p>五个点之间的流量可以拆成许多有向环。只对<strong>恰好经过四个点的环</strong>收费，一份环只收一份费用，记在它漏掉的点上。现在让点 4 和点 5 共用一份拆法。</p>
+<p class="small"><a href="#four-way">直接试整数版：三个点都能避开，第四个呢？ ↓</a></p></header>
+<section class="origins">
+  <div>
+    <h2>同样七条箭头，两种拆法</h2>
+    <p>数字连写表示沿箭头走一圈。两种拆法的每条边都完全一样，只是把绿色三角环和橙色四环重新配对。</p>
+    <div class="chip">12341 + 1351 = 12351 + 1341</div>
+    <p class="small">基础图每条箭头一份。左图点 4 不用付，右图点 5 不用付。但不论怎么分，经过 1 → 2 的那一份总要绕成四环。</p>
+  </div>
+  <div class="routes">
+    <figure>
+      <svg viewBox="0 0 204 135" id="left" role="img" aria-label="四环一二三四一与三角环一三五一，漏点五付费"></svg>
+      <figcaption><strong>12341 + 1351</strong>点 4 付 0，点 5 付 1</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 204 135" id="right" role="img" aria-label="四环一二三五一与三角环一三四一，漏点四付费"></svg>
+      <figcaption><strong>12351 + 1341</strong>点 4 付 1，点 5 付 0</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="grid">
+  <section>
+    <h2>两份预算能否同时满足？</h2>
+    <div class="legend"><span><i class="field"></i>可行预算区</span><span><i class="square"></i>两点预算</span><span><i class="disk"></i>当前分摊</span></div>
+    <figure>
+      <svg id="plot" role="img" aria-labelledby="description">
+        <desc id="description"></desc><g id="diagram"></g>
+      </svg>
+      <figcaption>横轴读点 4，纵轴读点 5。点击或拖动蓝方块设置预算。绿色斜线是最低总费用的全部分摊；蓝点在斜线上或右上方，就有一种拆法同时达标。</figcaption>
+    </figure>
+    <div id="summary" class="hero" aria-live="polite">
+      <strong id="verdict"></strong><p id="why"></p>
+    </div>
+    <div class="row read"><span>最低共同预算倍数 λ</span><b class="num" id="ratio"></b></div>
+    <p class="mini">按原比例同时调整两份预算，至少要乘 λ 才够。λ ≤ 1 时不用加预算。</p>
+  </section>
+  <aside>
+    <h2>改变底流，再把余量分给两点</h2>
+    <p class="small">给全部 20 条有向边各加 ε，原来的七条也加。即使每条边都有流量，两个目标仍可能冲突。</p>
+    <div class="slider">
+      <div class="row"><label for="floor">统一底流 ε</label><output id="epsilon" for="floor"></output></div>
+      <input type="range" min="0" max="300" value="100" step="1" id="floor">
+    </div>
+    <div class="buttons">
+      <button type="button" id="source">七边原图</button><button type="button" id="default">底流 0.1</button><button type="button" id="free">冲突消失</button>
+    </div>
+    <div class="row read"><span>最小总费用 s = max(0, 1 − 5ε)</span><b class="num" id="minimum"></b></div>
+    <div class="row read"><span>均分时每点支付 s/2</span><b class="num" id="half"></b></div>
+    <div class="budgets">
+      <div class="slider blue"><div class="row"><label for="budget4">点 4 预算</label><output id="b4" for="budget4"></output></div>
+        <input type="range" min="0" max="100" value="20" step="1" id="budget4"></div>
+      <div class="slider blue"><div class="row"><label for="budget5">点 5 预算</label><output id="b5" for="budget5"></output></div>
+        <input type="range" min="0" max="100" value="20" step="1" id="budget5"></div>
+    </div>
+    <div class="slider rust">
+      <div class="row"><label for="share">分给点 4 的费用 t</label><output id="cost4" for="share"></output></div>
+      <input type="range" min="0" max="1000" value="500" step="1" id="share">
+    </div>
+    <div class="buttons">
+      <button type="button" id="let4">点 4 归零</button><button type="button" id="equal">均分</button><button type="button" id="let5">点 5 归零</button>
+    </div>
+    <div class="payment" aria-live="polite"><b id="current"></b><p id="allocation"></p></div>
+    <div class="buttons">
+      <button type="button" id="match">按预算找分摊</button>
+      <button type="button" id="enough">两点各给 0.25</button>
+    </div>
+  </aside>
+</div>
+<details>
+  <summary>为什么总量是 1 − 5ε，怎样算预算倍数？</summary>
+  <p>把点 k 的费用记为 Xₖ。若允许每个点选不同的拆法，五个点的最小值都为零：上述两种拆法加上底流对应的往返环即可。但若只许用一份拆法，必须有 X₄ + X₅ ≥ s。</p>
+  <p class="formula">令 1 → 2 每份得 1 分，2 → 1、3 → 1、2 → 4、2 → 5、4 → 5、5 → 4 每份各扣 1 分，其余边计 0。总分为 (1 + ε) − 6ε = 1 − 5ε。</p>
+  <p>只有先走 1 → 2 → 3，再经 4 或 5 返回 1 的简单环能得正分。因此两种漏点费用合起来至少是这个分数，也至少为零。</p>
+  <p>能取到这个界：在五份基础图和每条有向边一份底流里，用 1 ↔ 3、2 ↔ 4、2 ↔ 5 三条弦分别切掉三份四环；余下两份四环加 4 ↔ 5 改成两个五环。剩余三角环与往返环都不收费。因此 ε = 0.2 时整图可以零费用分解。更大的底流只添往返环；更小的底流由临界拆法与基础图混合。最小总价下，点 1、2、3 不付费，点 4、5 取 (t, s − t)，其中 0 ≤ t ≤ s。</p>
+  <p class="formula">给定非负预算 B₄ 和 B₅，同时达标当且仅当 B₄ + B₅ ≥ s。可选 t 在 [max(0, s − B₅), min(s, B₄)] 内。最低共同预算倍数 λ = s / (B₄ + B₅)。若总预算为 0，s 也为 0 时取 λ = 0，否则任何有限倍数都不够。</p>
+  <p id="normalized"></p>
+</details>
+<details>
+  <summary>另一个例子：总价最小与最重负担最小，能否同时实现？</summary>
+  <p><strong>这是另一张图，不用上面的 ε 和预算。</strong> 现在取 12341 + 151 + 353 = 51235 + 53415。左边只有点 5 支付一份；右边换成点 2 和点 4 各支付一份。</p>
+  <div class="two">
+    <div>
+      <div class="slider">
+        <div class="row"><label for="star">右侧拆法的比例 t</label><output id="starT" for="star"></output></div>
+        <input type="range" min="0" max="100" value="50" id="star">
+      </div>
+      <div class="buttons"><button type="button" id="least">总价最低</button><button type="button" id="fairest">最重负担最低</button><button type="button" id="relieve">点 5 归零</button></div>
+    </div>
+    <div>
+      <div class="row read"><span>点 5 付 1 − t</span><b class="num" id="star5"></b></div>
+      <div class="row read"><span>点 2 和点 4 各付 t</span><b class="num" id="star24"></b></div>
+      <div class="row read"><span>三点总价</span><b class="num" id="starTotal"></b></div>
+      <div class="row read"><span>最重的单点负担</span><b class="num" id="starMax"></b></div>
+    </div>
+  </div>
+  <p>总价最低时 t = 0，总价为 1，却全由点 5 负担。要把最重的一份降到最低，须让 t = 0.5。这时三点各出 0.5，总价为 1.5。</p>
+</details>
+<section class="origins" id="four-way">
+  <div>
+    <div class="tag">换一张表　/　只许整份</div>
+    <h2>任意三个点都能避开。第四个呢？</h2>
+    <p>固定下面这张五点表，按下一个点，要求它不用付费。再按一次可取消。试试把点 5 也选上，再松开点 2。</p>
+    <div class="chip num">12341 + 1351 + 454 + 2342</div>
+    <div class="buttons" id="protect" role="group" aria-label="选择要避开的付款点">
+      <button type="button" aria-pressed="true">点 1</button>
+      <button type="button" aria-pressed="true">点 2</button>
+      <button type="button" aria-pressed="false">点 3</button>
+      <button type="button" aria-pressed="true">点 4</button>
+      <button type="button" aria-pressed="false">点 5</button>
+    </div>
+    <p class="small" style="margin-top:8px">深绿表示要求归零。可切换全部 32 种选择。</p>
+  </div>
+  <div aria-live="polite" id="four-out">
+    <strong id="four-status"></strong>
+    <div id="four-route"></div>
+    <p id="four-reason"></p>
+    <p class="small" style="margin-top:12px"><a href="integer-complete.md">为什么任何规模最多查四个点？</a></p>
+  </div>
+</section>
+<footer>本页只比较平衡流的环分解。不同法向本来就可选不同分解，以上冲突不构成盒最优性的几何反例。预算判断使用整数，倍数显示为近似值。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).textContent=s;
+const teal="#006c60",blue="#38599a",rust="#ac451d",ink="#163834";
+const line=(x1,y1,x2,y2,c,w=1,d="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const text=(x,y,s,color=ink,size=13,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="'+size+'" fill="'+color+'">'+s+'</text>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.4"/>';
+function circuits(left){
+  const coords=[null,[22,68],[102,16],[182,68],[70,116],[134,116]];
+  const four=[1,2,3,left?4:5],three=[1,3,left?5:4];
+  let svg="";
+  for(const [loop,color] of [[four,rust],[three,teal]]){
+    loop.forEach((k,i)=>{
+      const [a,b]=coords[k],[x,y]=coords[loop[(i+1)%loop.length]];
+      const len=Math.hypot(x-a,y-b),dx=(x-a)/len,dy=(y-b)/len;
+      const tipX=x-14*dx,tipY=y-14*dy,u=tipX-9*dx,v=tipY-9*dy;
+      svg+=line(a,b,u,v,color,3)+'<polygon points="'+tipX+','+tipY+' '+(u-4.8*dy)+','+(v+4.8*dx)+' '+(u+4.8*dy)+','+(v-4.8*dx)+'" fill="'+color+'"/>';
+    });
+  }
+  for(let i=1;i<=5;i++){const [x,y]=coords[i];svg+=dot(x,y,12,ink)+text(x,y,i,"white",13)}
+  el(left?"left":"right").innerHTML=svg;
+}
+const plot=el("plot");
+let axis;
+// Every amount in this diagram is counted in 1/2000 units.
+const amount=x=>(x/2000).toFixed(4);
+function state(e,b4,b5,t){
+  const s=Math.max(0,2000-10*e),lo=Math.max(0,s-b5),hi=Math.min(s,b4);
+  return {e,b4,b5,s,lo,hi,t:Math.min(t,s),ok:lo<=hi};
+}
+function read(){return state(+el("floor").value,20*el("budget4").value,20*el("budget5").value,+el("share").value)}
+function draw({s,b4,b5,lo,hi,t,ok}){
+  const small=plot.clientWidth<430,W=small?350:515,H=small?304:359;
+  const L=small?41:52,R=W-20,T=25,B=H-49;
+  const x=a=>L+(R-L)*a/2000,y=a=>B-(B-T)*a/2000;
+  axis={L,R,T,B};
+  plot.setAttribute("viewBox","0 0 "+W+" "+H);
+  const shape=[[0,s],[0,2000],[2000,2000],[2000,0],[s,0]];
+  let svg='<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="#f8eee5"/>';
+  svg+='<polygon points="'+shape.map(([a,b])=>x(a)+","+y(b)).join(" ")+'" fill="#d7eee1"/>';
+  for(let i=0;i<=4;i++){
+    const v=i*500,label=(i/4).toString();
+    svg+=line(x(v),T,x(v),B,"#bed3c7")+line(L,y(v),R,y(v),"#bed3c7");
+    svg+=text(x(v),B+16,label)+text(L-8,y(v),label,ink,12,"end");
+  }
+  svg+=text(L,10,"点 5 · 预算或费用",ink,13,"start")+text((L+R)/2,H-10,"点 4 · 预算或费用");
+  svg+=line(x(b4),B,x(b4),y(b5),blue,1.6,"5 4")+line(L,y(b5),x(b4),y(b5),blue,1.6,"5 4");
+  svg+=line(x(0),y(s),x(s),y(0),teal,3.3);
+  if(ok)svg+=line(x(lo),y(s-lo),x(hi),y(s-hi),teal,7);
+  svg+='<rect x="'+(x(b4)-7.5)+'" y="'+(y(b5)-7.5)+'" width="15" height="15" rx="2" stroke="#fff" stroke-width="1.2" fill="'+blue+'"/>';
+  svg+=dot(x(t),y(s-t),5.4,rust);
+  el("diagram").innerHTML=svg;
+  put("description","最小费用总量 "+amount(s)+"，点 4 和 5 的预算分别为 "+amount(b4)+" 与 "+amount(b5)+"，"+(ok?"存在共同分摊。":"共同预算不够。"));
+}
+function render(){
+  const r=read(),{e,b4,b5,s,lo,hi,t,ok}=r;
+  el("share").max=s||1;el("share").value=t;el("share").disabled=s===0;
+  for(const [id,key,val] of [["floor","epsilon",(e/1000).toFixed(3)],["share","cost4",amount(t)],["budget4","b4",(b4/2000).toFixed(2)],["budget5","b5",(b5/2000).toFixed(2)]]){
+    put(key,val);el(id).setAttribute("aria-valuetext",val);
+  }
+  put("minimum",amount(s));put("half",amount(s/2));
+  el("summary").classList.toggle("no",!ok);
+  put("verdict",s===0?"两点都能归零":ok?"存在同时达标的分摊":"两点各自可行，但无法同时达标");
+  const sum=b4+b5;
+  put("why",s===0?"底流达到 0.2，原有冲突已消失。绿色线段现在缩成原点。":
+    !ok?"两份预算合计 "+amount(sum)+"，比必须支付的 "+amount(s)+" 还少 "+amount(s-sum)+"。换谁多付都无法补足。":
+    lo===hi?"两份预算刚好覆盖。点 4 必须恰好支付 "+amount(lo)+"。":
+    "点 4 支付 "+amount(lo)+" 到 "+amount(hi)+" 之间的任意数，点 5 付其余部分，就能同时达标。");
+  put("ratio",s===0?"0":sum===0?"无有限倍数":(s/sum).toFixed(5));
+  put("current","当前：点 4 付 "+amount(t)+"，点 5 付 "+amount(s-t));
+  const extra4=Math.max(0,t-b4),extra5=Math.max(0,s-t-b5);
+  put("allocation",extra4+extra5===0?"当前分摊已同时达标。":[extra4?"点 4 超出 "+amount(extra4):"",extra5?"点 5 超出 "+amount(extra5):""].filter(Boolean).join("，")+"。"+(ok?"可按预算重新分摊。":"需要增加预算或调整底流。"));
+  el("match").disabled=!ok;el("match").style.opacity=ok?"1":".5";
+  put("normalized","当前总有向流量为 7 + 20ε = "+(7+e/50).toFixed(3)+"。统一与各自最优的总价之差，除以总有向流量，得到冲突占比 s/(7 + 20ε) ≈ "+((s/2000)/(7+e/50)).toFixed(6)+"。它不是预算倍数。");
+  draw(r);
+}
+function preset(e){
+  el("floor").value=e;el("budget4").value=20;el("budget5").value=20;
+  el("share").max=2000;el("share").value=read().s/2;render();
+}
+el("source").onclick=()=>preset(0);el("default").onclick=()=>preset(100);el("free").onclick=()=>preset(200);
+el("floor").oninput=()=>{const v=el("share"),fraction=v.disabled?.5:Number(v.value)/Number(v.max);v.max=2000;v.value=Math.round(read().s*fraction);render()};
+for(const id of ["share","budget4","budget5"])el(id).oninput=render;
+el("let4").onclick=()=>{el("share").value=0;render()};
+el("let5").onclick=()=>{el("share").value=read().s;render()};
+el("equal").onclick=()=>{el("share").value=read().s/2;render()};
+el("enough").onclick=()=>{el("budget4").value=25;el("budget5").value=25;render()};
+el("match").onclick=()=>{const r=read();if(r.ok){el("share").value=Math.max(r.lo,Math.min(r.hi,r.s/2));render()}};
+function locate(e){
+  const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+  const {L,R,T,B}=axis;
+  el("budget4").value=Math.round(100*(point.x-L)/(R-L));el("budget5").value=Math.round(100*(B-point.y)/(B-T));render();
+}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);locate(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))locate(e)};
+function star(){
+  const x=Number(el("star").value);
+  for(const [id,v] of [["starT",x],["star5",100-x],["star24",x],["starTotal",100+x],["starMax",Math.max(100-x,x)]])put(id,(v/100).toFixed(2));
+  el("star").setAttribute("aria-valuetext",(x/100).toFixed(2));
+}
+el("star").oninput=star;
+for(const [id,value] of [["least",0],["fairest",50],["relieve",100]])el(id).onclick=()=>{el("star").value=value;star()};
+window.addEventListener("resize",()=>draw(read()));
+circuits(true);circuits(false);render();star();
+
+{
+  // Each row decomposes exactly the same multiset of directed edges.
+  const routes = [
+    [1,"23542","123451 + 1341"],
+    [2,"13541","123451 + 2342"],
+    [4,"12351","1341 + 454 + 2342"],
+    [5,"12341","1351 + 454 + 2342"]
+  ];
+  const buttons=[...document.querySelectorAll("#protect button")];
+  function solveProtected(){
+    const ok=routes.filter(([point])=>buttons[point-1].getAttribute("aria-pressed")==="false");
+    const status=el("four-status"), result=el("four-route");
+    status.style.color=ok.length?"var(--teal)":"var(--orange)";
+    status.textContent=ok.length?"可以，唯一一份四环记给点 "+ok[0][0]:"做不到，四种去处都被封住了";
+    result.replaceChildren();
+    if(ok.length){
+      const strong=document.createElement("strong");
+      strong.className="rust";
+      strong.textContent=ok[0][1];
+      result.append(strong," + "+ok[0][2]);
+      put("four-reason","橙色四环漏掉点 "+ok[0][0]+"。这份拆法逐边用量不变，其余环都免费。");
+    } else {
+      result.textContent="可付款的点只有 1、2、4、5";
+      put("four-reason","每个四环都经过点 3，所以选不选点 3 都一样。这张表只能用整份时，至少得留一个四环；允许半份时却能一个不留。");
+    }
+  }
+  for(const b of buttons)b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");solveProtected()};
+  solveProtected();
+}
+</script>
+</body>
+</html>

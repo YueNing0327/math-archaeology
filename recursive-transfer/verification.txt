@@ -1,0 +1,47 @@
+verify_contact5.py
+R5: 9.410891279546937243068212449215 9.410891279546937243068212449216
+v5: 0.100798846611384978140650101 0.100798846611384978140650102
+PASS: slope under 1e-24 on the contact box; both residual margins exceed 1e-33.
+verify_rooted.py
+R5 < 9411/1000 at v = 63/625
+D2 L=1 c=0: 13 intervals, depth 5
+D3 L=1/2 c=0: 21 intervals, depth 6
+D3 L=3/4 c=1/10: 29 intervals, depth 7
+D3 L=1 c=9/50: 31 intervals, depth 7
+verify_routing.py
+PASS
+verify_rank_mid.py
+PASS: h_P <= D_2, 37 low intervals, depth 6
+PASS: high cells {'corner': 5, 'rank-128': 353, 'rank-32': 1468, 'rank-8': 1220}; 3046 leaves, max depth 18
+verify_rank_first.py
+PASS: small f, large f, good rows and integral tangents
+PASS: top rows 1/6..1/4, 7 cells
+PASS: bad rows 1/6..1/4, 1426 cells, depth 16
+PASS: top rows 1/4..14/25, 10 cells
+PASS: bad rows 1/4..14/25, 2918 cells, depth 19
+PASS: moderate L, 17 cells, depth 7
+PASS: long L, 81 cells (9 with rebate), depth 7
+verify_prefix.py
+p = 10 intervals = 24 depth = 6
+p = 19/2 intervals = 251 depth = 11
+all tangent and endpoint bounds passed
+verify_chain.py
+5614 19
+40 7
+3845758534223/3906250000000
+verify_overlap.py
+half: 44223/114800 < first demand lower bound: 20048526038431142564/41108276136763840455
+PASS: overlap on a set of positive volume; a 90/10 split works there.
+PASS: 1/30 angle reserve threshold.
+PASS: one-quarter endpoint payment and neighbor split.
+verify_paths.py
+52
+verify_integer.py
+n=4: 1540 exhaustive triples; 0/1/2 exceptional vertices: [912, 520, 108]
+n=5: 102340 exhaustive triples; 0/1/2 exceptional vertices: [92440, 9000, 900]
+n=6: 1200 sampled triples; 0/1/2 exceptional vertices: [1186, 13, 1]
+n=7: 350 sampled triples; 0/1/2 exceptional vertices: [349, 1, 0]
+PASS: all 105430 triples, every excluded vertex.
+PASS: exact DP vs permutations on 264 normal choices; 60 also vs rational primal/dual LP
+PASS: floor 1/13, one/two exceptional normals, all/restricted columns and negative controls
+PASS: recursive-transfer scalar and graph checks. General 5D lower threshold not inferred.

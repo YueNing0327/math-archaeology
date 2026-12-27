@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一份四环，怎样换成两个三角？ · 五维抽流实验</title>
+<style>
+:root{--ink:#163937;--muted:#4e6662;--line:#d5e0d9;--teal:#006c60;--orange:#af461f;--blue:#345fa4;--paper:#f6f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1110px,94%);margin:28px auto 40px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(26px,3.8vw,42px);line-height:1.32;margin:5px 0 10px}
+h2{font-size:clamp(18px,2vw,21px);line-height:1.45}h3{font-size:17px}
+p,figcaption{color:var(--muted)}header p{max-width:925px}.note,figcaption,footer{font-size:14px}
+.tag{color:var(--teal);font-weight:650;font-size:14px;letter-spacing:.12em}
+.row,.buttons,.key{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.buttons,.key{gap:6px;justify-content:flex-start}
+button{cursor:pointer;font:600 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);border:1px solid #b7cdc3;background:#fff;border-radius:8px;padding:8px 12px;min-height:39px}
+button:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid #d18622;outline-offset:3px}
+section,aside,details{border:1px solid var(--line);border-radius:16px;background:white;padding:clamp(15px,2.2vw,24px)}
+.grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:16px;margin:20px 0 16px}
+svg{display:block;width:100%}.big{max-width:465px;margin:9px auto 5px}
+.key{justify-content:center;gap:4px 15px;font-size:13px;margin:4px 0 8px}
+.key i{display:inline-block;vertical-align:middle;width:17px;border-top:3px solid var(--teal);margin-right:5px}
+.key i.d{border-color:var(--orange)}.key i.e{border-color:var(--blue)}
+.num,output{font:600 16px/1.45 Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.ranges{margin-top:10px}.range{display:grid;grid-template-columns:minmax(100px,auto) 1fr 45px;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.range input{display:block;min-width:0;width:100%;margin:0;height:42px;cursor:pointer;accent-color:currentColor}
+.range output{text-align:right;color:inherit}.main{color:var(--teal)}.d{color:var(--orange)}.e{color:var(--blue)}
+.presets{margin-top:8px}.presets button{flex:auto}
+.hero{padding:17px 19px;border-radius:12px;background:#103f3b;color:#fff;margin-top:15px}
+.hero p{color:#ddede8;font-size:14px}.hero .num{display:block;font-size:clamp(28px,3.1vw,36px);color:#ffe2a4;margin:1px 0 5px}
+.hero #equation{font-size:15px;color:#d3e8df}
+.parts{margin-top:14px}.track{margin:9px 0 7px;height:15px;display:flex;border-radius:5px;overflow:hidden;background:#f0f4f1}
+.track span{width:0}.track .d{background:var(--orange)}.track .e{background:var(--blue)}.track .main{background:var(--teal)}
+.read{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.read .num{font-size:16px}
+.parts p{margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:13px}
+.split article{border:1px solid var(--line);border-radius:12px;padding:16px}
+.split svg{max-width:360px;margin:6px auto}.split .muted{color:var(--muted)}
+.split p{font-size:14px}
+.sub{margin-top:8px}
+.balance{border-left:3px solid var(--teal);margin-top:16px;padding-left:12px;font-size:15px}
+details{margin:16px 0;padding-block:15px}summary{font-weight:650;cursor:pointer}
+details p{margin-top:11px;font-size:15px}.formula{background:#edf5f1;border-radius:8px;padding:11px 15px;color:var(--ink)}
+footer{color:var(--muted)}
+@media(max-width:900px){.grid,.split{grid-template-columns:minmax(0,1fr)}main{max-width:640px}}
+@media(max-width:510px){body{font-size:15px}main{margin-top:17px}button{font-size:13px;padding:7px 9px}.buttons{width:100%}.buttons button{flex:auto}.note,figcaption,footer{font-size:13px}.range{grid-template-columns:94px 1fr 36px;gap:6px;font-size:14px}.read{font-size:14px}.read .num,output{font-size:15px}.key{gap:5px 10px;font-size:12px}.hero{padding:14px}.hero #equation{font-size:14px}.split article{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="tag">五维加权等周　/　四点平衡流</div>
+  <h1>一份四环，怎样换成两个三角？</h1>
+  <p>在五维盒子的一张面上，先固定法向，只看剩下四个方向之间抽出的流量。沿一条对角线借来正反两份流，就能把一份四环分成两个三角环。两条对角线够用吗？</p>
+</header>
+<div class="grid">
+  <section>
+    <div class="row">
+      <h2>1　调节流量</h2>
+      <div class="buttons" role="group" aria-label="四环方向">
+        <button type="button" id="cw" aria-pressed="true">顺时针</button>
+        <button type="button" id="ccw" aria-pressed="false">逆时针</button>
+      </div>
+    </div>
+    <figure>
+      <svg class="big" viewBox="0 0 414 256" role="img" aria-labelledby="flowDescription">
+        <desc id="flowDescription"></desc><defs id="heads"></defs><g id="network"></g>
+      </svg>
+      <div class="key"><span><i></i>外圈净流 h</span><span><i class="d"></i>1 ↔ 3</span><span><i class="e"></i>2 ↔ 4</span></div>
+      <figcaption>每条外边原有双向流 u = 1，可先拆为往返环。绿色箭头只画剩余净流 h。两条对角线标的是<strong>每个方向</strong>的流量，交点不是新节点。</figcaption>
+    </figure>
+    <div class="ranges">
+      <div class="range main"><label for="h">外圈净流 h</label><input id="h" type="range" min="1" max="120" value="80"><output id="hValue" for="h"></output></div>
+      <div class="range d"><label for="d">1 ↔ 3 的 d</label><input id="d" type="range" min="1" max="100" value="30"><output id="dValue" for="d"></output></div>
+      <div class="range e"><label for="e">2 ↔ 4 的 e</label><input id="e" type="range" min="1" max="100" value="20"><output id="eValue" for="e"></output></div>
+    </div>
+    <div class="buttons presets">
+      <button type="button" id="short">还差三份</button>
+      <button type="button" id="exact">恰好用完</button>
+      <button type="button" id="spare">对角有余</button>
+    </div>
+  </section>
+  <aside>
+    <div class="row">
+      <h2>2　按顺序拆环</h2>
+      <div class="buttons" role="group" aria-label="先使用哪条对角线">
+        <button type="button" id="dFirst" aria-pressed="true">先用 1 ↔ 3</button>
+        <button type="button" id="eFirst" aria-pressed="false">先用 2 ↔ 4</button>
+      </div>
+    </div>
+    <div class="hero" aria-live="polite">
+      <b>最少还要留下的四环流量</b>
+      <span class="num" id="residual"></span>
+      <div class="num" id="equation"></div>
+      <p id="interpret"></p>
+    </div>
+    <div class="parts">
+      <div class="row"><b>外圈净流的去向</b><span class="num" id="total"></span></div>
+      <div class="track" aria-hidden="true"><span id="partD" class="d"></span><span id="partE" class="e"></span><span id="partH" class="main"></span></div>
+      <div id="used">
+        <div class="row read d" id="rowD"><span>用 1 ↔ 3 拆走</span><b class="num" id="takenD"></b></div>
+        <div class="row read e" id="rowE"><span>用 2 ↔ 4 拆走</span><b class="num" id="takenE"></b></div>
+      </div>
+      <div class="row read main"><span>未拆四环</span><b class="num" id="left"></b></div>
+      <p class="note" id="unspent"></p>
+      <p class="note" id="check"></p>
+      <p class="note">试选“对角有余”，再切换先后顺序。两批三角环的份额可能改变，但最小余量不变。</p>
+    </div>
+  </aside>
+</div>
+<section>
+  <h2>3　对角线正反各用一次，四条外边刚好各用一次</h2>
+  <p class="sub">每幅小图是一条有向三角环。对角线的两个方向分别归入左右两环，同一方向的流量没有重复使用。</p>
+  <div class="split">
+    <article>
+      <div class="row d"><h3>对角线 1 ↔ 3</h3><b class="num" id="portionD"></b></div>
+      <svg viewBox="0 0 350 157" role="img" aria-label="第一组，沿一三对角线拆开的两个三角环"><g id="triD"></g></svg>
+      <p id="legsD"></p>
+    </article>
+    <article>
+      <div class="row e"><h3>对角线 2 ↔ 4</h3><b class="num" id="portionE"></b></div>
+      <svg viewBox="0 0 350 157" role="img" aria-label="第二组，沿二四对角线拆开的两个三角环"><g id="triE"></g></svg>
+      <p id="legsE"></p>
+    </article>
+  </div>
+  <p class="balance"><strong>剩下四环，不等于出现反例。</strong> 这里只问给定的四点流能否完全拆成二点和三点环。剩余四环仍可尝试用几何方法支付。这里没有求出五维真实临界指数 p₅。</p>
+</section>
+<details>
+  <summary>为什么这个余量不能再小？</summary>
+  <p>给六对点的双向流各放 u = 1，再把两条对角线上的双向流分别替换成 d、e。按所选外圈方向给四条外边各增加 h。每个点新增的流入与流出相等，所以全图平衡。</p>
+  <p><strong>上界：</strong>先取走外边上的往返环。先用 1 ↔ 3 时，拆走 a = min(h, d)，再用 2 ↔ 4 拆走 b = min(h − a, e)。未用的对角线流量各自保留成往返环。余下的四环权重是 h − a − b = max(0, h − d − e)。反过来拆也一样。</p>
+  <p><strong>下界：</strong>每条顺着所选外圈的边计 +1，反向计 −1，对角线计 0。原图总分是 4h。任一往返环都得 0 分；每个三角环最多得 2 分，且必须用一条有向对角边。两条对角线的正反向总容量为 2(d + e)，所以三角环至多贡献 4(d + e) 分。</p>
+  <p class="formula">每份四环最多得 4 分。若任一非负简单环分解的四环总权重为 T，则 4h ≤ 4(d + e) + 4T，所以 T ≥ max(0, h − d − e)。</p>
+  <p>两边合起来，最小余量恰为 τ。这里“份”指可分割的非负权重，不要求整数。图按十分之一为单位做整数加减，输入框和读数显示实际流量。</p>
+</details>
+<footer>实验仅限上述四点流族。外圈额外流是单向的，对角容量则按每个方向各计一份。</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v;
+const green="#006c60",orange="#af461f",blue="#345fa4",ink="#163937";
+const fmt=x=>(x/10).toFixed(1);
+let reverse=false,firstD=true;
+const line=(x1,y1,x2,y2,stroke,width,dash="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const text=(x,y,t,color=ink,size=15)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="600" text-anchor="middle" dominant-baseline="central">'+t+'</text>';
+function point(x,y,i,active=true,r=14){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(active?ink:"#e7ede9")+'"/>'+text(x,y,i,active?"white":"#6c827b",r+1);
+}
+function arrow(a,b,color,w,r,both=false){
+  const [x,y]=a,dx=b[0]-x,dy=b[1]-y,n=Math.hypot(dx,dy),u=dx/n,v=dy/n;
+  const tip=(base,direction)=>{
+    const px=base[0]+direction*(r+2)*u,py=base[1]+direction*(r+2)*v;
+    const half=3.2+.48*w,len=half*2;
+    return '<path d="M'+px+' '+py+'l'+(direction*len*u+half*v)+' '+(direction*len*v-half*u)+' l'+(-2*half*v)+' '+(2*half*u)+'Z" fill="'+color+'"/>';
+  };
+  const pad=r+7+.8*w;
+  return line(x+u*(both?pad:r),y+v*(both?pad:r),b[0]-pad*u,b[1]-pad*v,color,w)+tip(b,-1)+(both?tip(a,1):"");
+}
+function directions(ring){return reverse?[ring[0],...ring.slice(1).reverse()]:ring}
+function vertices(ring){return [...ring,ring[0]].join(" → ")}
+function network(h,d,e){
+  const corners=[null,[76,35],[338,35],[338,220],[76,220]];
+  const ring=directions([1,2,3,4]);
+  let svg="";
+  ring.forEach((a,i)=>{svg+=arrow(corners[a],corners[ring[(i+1)%4]],green,2+h/27,16)});
+  svg+=arrow(corners[1],corners[3],orange,2+d/27,16,true);
+  svg+=line(192,138,222,117,"white",10);
+  svg+=arrow(corners[2],corners[4],blue,2+e/27,16,true);
+  for(let i=1;i<=4;i++)svg+=point(...corners[i],i,true,16);
+  const badge=(x,y,content,color,len=74)=>'<rect x="'+(x-len/2)+'" y="'+(y-13)+'" width="'+len+'" height="26" rx="6" fill="white" stroke="'+color+'" stroke-width="1"/>'+text(x,y,content,color,15);
+  svg+=badge(207,35,"h = "+fmt(h),green,91)+badge(207,220,fmt(h),green,55);
+  svg+=badge(76,127.5,fmt(h),green,55)+badge(338,127.5,fmt(h),green,55);
+  svg+=badge(143,82,"d = "+fmt(d),orange,84)+badge(271,82,"e = "+fmt(e),blue,84);
+  el("network").innerHTML=svg;
+  put("flowDescription",vertices(ring)+" 的净流为 "+fmt(h)+"，对角线一三每向 "+fmt(d)+"，对角线二四每向 "+fmt(e));
+}
+function splitDiagrams(name,rings,amount,color){
+  let svg="";
+  const loops=rings.map(directions);
+  for(let j=0;j<2;j++){
+    const ring=loops[j],left=24+180*j;
+    const pts=[null,[left,20],[left+122,20],[left+122,110],[left,110]];
+    svg+='<g opacity="'+(amount?1:.53)+'">';
+    svg+='<polygon points="'+ring.map(i=>pts[i].join(",")).join(" ")+'" fill="'+color+'" fill-opacity=".075"/>';
+    for(let i=1;i<=4;i++)svg+=line(...pts[i],...pts[i%4+1],"#d1ded6",1.5,"3 4");
+    for(let k=0;k<3;k++){
+      const a=ring[k],b=ring[(k+1)%3];
+      svg+=arrow(pts[a],pts[b],Math.abs(a-b)===2?color:green,3,12);
+    }
+    for(let i=1;i<=4;i++)svg+=point(...pts[i],i,ring.includes(i),12);
+    svg+=text(left+61,141,vertices(ring),ink,13)+'</g>';
+  }
+  svg+=text(175,64,"+","#51665f",20);
+  el("tri"+name).innerHTML=svg;
+  put("portion"+name,amount?"每环 "+fmt(amount)+" 份":"本次未使用");
+  const ends=ring=>{const i=ring.findIndex((x,j)=>Math.abs(x-ring[(j+1)%3])===2);return [ring[i],ring[(i+1)%3]].join(" → ")};
+  put("legs"+name,amount?ends(loops[0])+" 和 "+ends(loops[1])+" 各用 "+fmt(amount)+" 份，两环合计拆走 "+fmt(amount)+" 份四环。":"灰显的是可用拆法。这一轮没有用到这条对角线。");
+  return loops;
+}
+function allocate(h,d,e,priority){
+  const a=priority?Math.min(h,d):Math.min(h-Math.min(h,e),d);
+  const b=priority?Math.min(h-a,e):Math.min(h,e);
+  return {a,b,tau:h-a-b};
+}
+function render(){
+  const h=Number(el("h").value),d=Number(el("d").value),e=Number(el("e").value);
+  for(const [key,value] of Object.entries({h,d,e})){
+    put(key+"Value",fmt(value));el(key).setAttribute("aria-valuetext",fmt(value));
+  }
+  for(const [key,active] of Object.entries({cw:!reverse,ccw:reverse,dFirst:firstD,eFirst:!firstD}))el(key).setAttribute("aria-pressed",String(active));
+  const {a,b,tau}=allocate(h,d,e,firstD);
+  network(h,d,e);
+  const dRings=splitDiagrams("D",[[1,2,3],[1,3,4]],a,orange);
+  const eRings=splitDiagrams("E",[[2,3,4],[2,4,1]],b,blue);
+  put("residual","τ = "+fmt(tau));
+  put("equation","max(0, "+fmt(h)+" − "+fmt(d)+" − "+fmt(e)+")");
+  put("interpret",tau?"对角线已用尽，仍有 "+fmt(tau)+" 份四环需要单独处理。":h===d+e?"两条对角线恰好用完，四环全部拆掉。":"四环已经拆完，剩下的对角线流量各自往返即可。");
+  put("total","h = "+fmt(h));put("takenD",fmt(a)+" 份");put("takenE",fmt(b)+" 份");put("left",fmt(tau)+" 份");
+  for(const [key,value] of Object.entries({D:a,E:b,H:tau}))el("part"+key).style.width=100*value/h+"%";
+  el("partD").style.order=firstD?1:2;el("partE").style.order=firstD?2:1;el("partH").style.order=3;
+  el("used").prepend(el(firstD?"rowD":"rowE"));
+  put("unspent","对角线剩余（每向）：1 ↔ 3 为 "+fmt(d-a)+"，2 ↔ 4 为 "+fmt(e-b)+"。");
+  // Recompose all 12 directed edges, including the original outer two-cycles.
+  const make=()=>Array.from({length:5},()=>Array(5).fill(0));
+  const start=make(),end=make(),outer=directions([1,2,3,4]);
+  const add=(matrix,ring,weight)=>ring.forEach((i,k)=>matrix[i][ring[(k+1)%ring.length]]+=weight);
+  for(let i=1;i<=4;i++){add(start,[i,i%4+1],10);add(end,[i,i%4+1],10)}
+  add(start,[1,3],d);add(start,[2,4],e);add(start,outer,h);
+  add(end,[1,3],d-a);add(end,[2,4],e-b);add(end,outer,tau);
+  dRings.forEach(ring=>add(end,ring,a));eRings.forEach(ring=>add(end,ring,b));
+  const same=start.every((r,i)=>r.every((w,j)=>w===end[i][j]));
+  put("check",same?"逐边复核：原图 12 条有向边的流量均与拆分后完全一致。":"流量核对未通过，请检查参数。");
+}
+function preset(h,d,e){el("h").value=h;el("d").value=d;el("e").value=e;render()}
+el("cw").onclick=()=>{reverse=false;render()};el("ccw").onclick=()=>{reverse=true;render()};
+el("dFirst").onclick=()=>{firstD=true;render()};el("eFirst").onclick=()=>{firstD=false;render()};
+el("short").onclick=()=>preset(80,30,20);el("exact").onclick=()=>preset(80,30,50);el("spare").onclick=()=>preset(60,40,50);
+for(const id of ["h","d","e"])el(id).oninput=render;
+render();
+</script>
+</body>
+</html>

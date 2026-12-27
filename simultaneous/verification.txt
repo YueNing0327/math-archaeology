@@ -1,0 +1,104 @@
+Exact primal and dual verified. D = 0
+Sharp four-way family through n=24 OK.
+Fractional certificate, 10 integer CLI checks and the orientation counterexample OK.
+examples.py
+n=4, support=7, K=2, critical directed edges=12: PASS
+n=5, support=7, K=5, critical directed edges=20: PASS
+n=6, support=8, K=9, critical directed edges=30: PASS
+n=7, support=9, K=14, critical directed edges=42: PASS
+n=8, support=10, K=20, critical directed edges=56: PASS
+n=12, support=14, K=54, critical directed edges=132: PASS
+n=4 supports <=6 arcs with two different omissions: 108 PASS
+verify_transport.py
+n=4, mass=6: 784 pairs, 588 strictly cheaper than single-normal transport
+n=5, mass=5: 3136 pairs, 1736 strictly cheaper than single-normal transport
+n=6, mass=5: 15876 pairs, 7500 strictly cheaper than single-normal transport
+n=7, mass=4: 15876 pairs, 6090 strictly cheaper than single-normal transport
+n=8, mass=3: 7056 pairs, 2093 strictly cheaper than single-normal transport
+PASS: 42728 direct transport values.
+PASS: 18942 unit scores, 500 rotation/swap tables, and single-term examples n=5..8.
+verify_common.py
+Third-neighbor chord, non-tail deletion and scoring invariants OK.
+n=4 multiset DP checks (up to 3 cycles): 1771
+Exact LP checks: default, fair, fractional caps, star, zero; JSON replay OK
+n=4,5,6 seeded DP + exact LP checks: 66 positive D: 27
+n=7..9: 15 seeded peeling vs subset DP checks OK.
+n=64: two dense rational families, exact scores and peeled flows OK.
+Bad inputs and tampered primal/dual rejected; common.py OK
+verify_sharp.py
+PASS: 21 equality cases, 98 fixed-floor cases, 160 rational mixtures.
+verify_star.py
+PASS: 751 unit rewiring checks; 198960 unit substar scores with uniform shift
+PASS: 1038 weighted frontier knots and intermediate points
+n=5, epsilon=1/10, minimum=1/2, protecting center=1, ratio=2
+n=7, epsilon=1/28, minimum=1/2, protecting center=3/2, ratio=3
+n=11, epsilon=1/88, minimum=1/2, protecting center=5/2, ratio=5
+n=15, epsilon=1/180, minimum=1/2, protecting center=7/2, ratio=7
+verify_double_star.py
+PASS: n=4..13, sparse and positive integer examples; both centers,
+      every switch, neighbor penalty, cross-term and rotation;
+      92448 orientations (n<=8); 138 integral Pareto knots.
+verify_inverse.py
+PASS position criterion: 5434 cardinality triples
+PASS inverse: 295 exact reconstructions; 202 both sides active; 71 positive floor equalities
+PASS forward: 192 independent mixtures; 135 positive conflicts
+integer/verify_examples.py
+n=4: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=5: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=6: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=7: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=8: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=9: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=10: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=11: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+n=12: twice-fractional identity OK; integral minima t=1..8: [1, 0, 1, 0, 1, 0, 1, 0]
+PASS: strictly positive four-vertex inputs Q+tJ, t=1,2,3.
+integer/verify_full.py
+n=5, capacity=5, cases=12
+n=6, capacity=9, cases=30
+n=7, capacity=14, cases=64
+n=8, capacity=20, cases=121
+n=9, capacity=27, cases=210
+n=10, capacity=35, cases=342
+n=11, capacity=44, cases=529
+n=12, capacity=54, cases=784
+n=13, capacity=65, cases=1122
+n=14, capacity=77, cases=1560
+n=15, capacity=90, cases=2116
+n=16, capacity=104, cases=2809
+PASS: 9699 integer absorptions, all edge multiplicities checked.
+integer/verify_augment.py
+Four-point scores and all nine changes of omitted vertex checked.
+Pairs of entries checked: 94886
+n=4, tables=200, normalizations=153, unit improvements=31
+n=5, tables=200, normalizations=157, unit improvements=38
+n=6, tables=120, normalizations=83, unit improvements=33
+n=7, tables=60, normalizations=44, unit improvements=15
+PASS: exact edge recovery and optimal budget excess on all sampled inputs.
+integer/verify_holes.py
+n=4..20: 137 core positions, multiples 1..4; 16 adjacent exchanges checked edge by edge.
+n=4, H + <= 6 free rings: 18114 distinct tables; positive=10626, clear=0, holes=7488.
+n=5, H + <= 4 free rings: 387995 distinct tables; positive=24816, clear=360191, holes=2988.
+n=6, H + <= 2 free rings: 33891 distinct tables; positive=1731, clear=31970, holes=190.
+integer/verify_parity.py
+n=4, at most 4 extra free cycles: 1815 tables; free=0, mod-2 obstruction=1815, orientation-restricted holes=0.
+n=5, at most 3 extra free cycles: 28660 tables; free=28110, mod-2 obstruction=550, orientation-restricted holes=0.
+n=6, at most 2 extra free cycles: 66918 tables; free=66664, mod-2 obstruction=254, orientation-restricted holes=30.
+n=7, at most 1 extra free cycles: 4555 tables; free=4497, mod-2 obstruction=58, orientation-restricted holes=8.
+verify_fast.py
+72 relabeled holes through n=80, plus their doubles: OK.
+n=4: all 152 balanced binary tables, 96 with M=0, 8 holes: OK.
+n=4, extra free cycles <= 4: 1815 distinct tables, 1815 holes; exact partitions, omissions and marks OK.
+n=5: all 7736 balanced binary tables, 7466 with M=0, 60 holes: OK.
+n=5, extra free cycles <= 3: 28660 distinct tables, 550 holes; exact partitions, omissions and marks OK.
+n=6, extra free cycles <= 2: 66918 distinct tables, 254 holes; exact partitions, omissions and marks OK.
+n=7, extra free cycles <= 1: 4555 distinct tables, 58 holes; exact partitions, omissions and marks OK.
+101948 distinct exhaustive tables; 2677 holes.
+verify_integral.py
+Five-point core: 32 binary budgets OK; omissions 2,4,5.
+n=4: 1771 cycle multisets, 56 integer gaps (with repetitions).
+n=4..8: dense support spaces and core multiples 1..3 OK.
+n=5..7: 192 seeded tables, 7 integer gaps; exact checks OK.
+Fast vs DP on all preceding budgets; n=50,64 core and double via fast OK.
+Nonintegral inputs rejected; integral.py OK.
+PASS: 14 suites and CLI checks.

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一份环，能拆得多细？ · 漏两点的环分解</title>
+<style>
+:root{--text:#143b37;--dim:#4c655e;--teal:#006d62;--ink:#103e3a;--rust:#a8421e;--blue:#3b5497;--border:#d5e0d9;--paper:#f7f6ef;--pale:#edf5f1;--num:"Cascadia Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;width:min(1110px,94%);padding:18px 0 34px}
+nav,footer,.row,.plotLegend,.swap-buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+nav{padding-bottom:13px;border-bottom:1px solid var(--border);font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}
+header{padding:15px 0 16px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.4;letter-spacing:.01em;margin-bottom:6px}
+h2{font-size:clamp(18px,2.2vw,22px);line-height:1.55;letter-spacing:.015em}
+p,footer,figcaption{color:var(--dim)}
+.tag{font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--teal)}
+strong{color:var(--text)}
+em{color:var(--rust);font-style:normal;font-weight:650}
+.num,output{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:650}
+output{font-size:18px;color:var(--teal)}
+.small,figcaption,footer{font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0, .97fr) minmax(0,1.48fr);gap:15px}
+.card{padding:clamp(16px,2vw,24px);border:1px solid var(--border);background:white;border-radius:15px;min-width:0}
+section+section,details{margin-top:15px}
+.slider{margin:11px 0}
+input{display:block;cursor:pointer;accent-color:var(--teal);width:100%;height:28px;margin:0}
+label{font-weight:650;font-size:15px}
+button{font:600 14px/1.4 system-ui,sans-serif;padding:8px 12px;min-height:40px;color:var(--ink);border:1px solid #bdd0c8;border-radius:8px;background:white;cursor:pointer}
+button:enabled:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+:disabled{opacity:.6;cursor:default}
+button[aria-pressed="true"],button.cta{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #bd771d;outline-offset:4px}
+.samples,.modes{display:flex;gap:6px;flex-wrap:wrap}
+.samples{margin:9px 0 13px}
+.samples button,.modes button{flex:1 0 auto;padding-inline:8px}
+.summary{border-top:1px solid var(--border);padding-top:12px;font-size:15px}
+.meter{display:grid;grid-template-columns:1fr 1fr .95fr;gap:4px}
+.meter div{padding:1px 10px}
+.meter div+div{border-left:1px solid var(--border);padding-left:16px}
+.meter div:first-child{padding-left:0}
+.meter b{font:700 clamp(24px,3vw,33px)/1.25 var(--num);display:block;letter-spacing:-.04em}
+.meter span{font-size:14px}
+.green{color:var(--teal)}.orange{color:var(--rust)}
+svg{display:block;max-width:100%;width:100%;font-family:var(--num)}
+#chart{height:211px;cursor:pointer;touch-action:pan-y}
+.plotLegend{justify-content:flex-start;gap:15px;font-size:13px;color:var(--dim)}
+.plotLegend i{display:inline-block;border-radius:50%;width:9px;height:9px;background:currentColor;vertical-align:1px;margin-right:4px}
+.takeaway{margin-top:7px;background:var(--pale);border-radius:9px;padding:9px 12px;font-size:15px}
+.rule{border-radius:11px;background:var(--ink);padding:13px 16px;color:#fff;margin-bottom:13px}
+.rule p{color:#d9e8e1;margin-top:5px;font-size:14px}
+.rule b{color:#ffe7ad;font-weight:700}
+.rule .num{font-size:18px}
+.change{margin-top:12px}
+.swap-buttons{gap:6px;justify-content:flex-start}
+.swap-buttons button{flex:auto;padding-inline:8px}
+#balance{margin-top:12px}
+.inventory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px}
+.stock{min-width:0;text-align:center;background:var(--pale);border-radius:8px;padding:7px 0;font-size:14px}
+.stock b{font:700 20px/1.55 var(--num);display:block}
+.stock:first-child{background:#fff0e2;color:var(--rust)}
+.modes{margin:8px 0}
+#diagram{max-height:255px}
+.stepName{font-size:15px}
+#reason{margin:4px 0 8px;min-height:3.6em}
+details.card{padding-block:14px}
+summary{cursor:pointer;font-weight:650}
+details p{margin:10px 0;font-size:15px}
+footer{padding:15px 3px 0}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.summary{font-size:14px}.card{padding:17px}.slider{margin:8px 0}.samples{margin-block:7px 9px}.grid,.card+section,section+section{gap:10px}#diagram{max-height:250px}#reason{min-height:0}}
+@media(max-width:510px){body{font-size:15px}.card{padding:14px}.small,figcaption,footer,.tag,nav{font-size:13px}.tag{letter-spacing:.04em}.rule .num{font-size:15px}.slider label{font-size:14px}.rule{padding:11px 12px}.meter span{font-size:12px}.meter div{padding:0}.meter div+div{padding-left:8px}.meter b{font-size:22px}.samples button,.modes button,.swap-buttons button{font-size:13px;padding-inline:6px}#chart{height:183px}.plotLegend{gap:10px;font-size:12px}.stock{font-size:13px}.stock b{font-size:18px}.modes{gap:4px}.modes button{font-size:12px}.takeaway{font-size:14px}.stepName{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="README.md">← 本轮总览</a><span class="tag">平衡流　/　漏两点</span><a href="all-rationals.md">读完整证明 →</a></nav>
+<header>
+  <h1>一份环，能拆得多细？</h1>
+  <p>把一张表里的箭头拆成若干条不重复经过同一点的闭合路线，称为环。每条箭头的用量必须和原表相同。<strong>只对恰好漏掉两个点的环收费，一份收 1。</strong>在下面这族整数表里，单张表的最低价恰是 1/k，分母 k 可以任意大。</p>
+</header>
+<section class="grid" aria-label="比较两种最低价">
+  <div class="card">
+    <div class="tag">01　选择一张表</div>
+    <h2>每张表最低只付 <span id="per" class="green num">1/5</span></h2>
+    <div class="slider">
+      <div class="row"><label for="k">分母 k</label><output id="ko" for="k"></output></div>
+      <input type="range" min="2" max="20" step="1" id="k" value="5">
+      <p id="size" class="small"></p>
+    </div>
+    <div class="slider">
+      <div class="row"><label for="n">合在一起的张数 N</label><output id="no" for="n"></output></div>
+      <input type="range" min="1" max="15" step="1" id="n" value="13">
+    </div>
+    <div class="samples">
+      <button id="one">只拿 1 张</button><button id="multiple"></button><button id="demo">例：13/5</button>
+    </div>
+    <p class="summary">允许切分时，最低价是 <strong>N/k</strong>。只许整份时，最低价要<strong>向上取整</strong>。滑块只展示一部分例子；证明适用于所有 k ≥ 2、N ≥ 1 的整数。</p>
+  </div>
+  <div class="card">
+    <div class="meter" aria-live="polite">
+      <div class="green"><span>可切分 · M</span><b id="M"></b></div>
+      <div class="orange"><span>只许整份 · I</span><b id="I"></b></div>
+      <div><span>多付 · I − M</span><b id="gap"></b></div>
+    </div>
+    <svg role="img" aria-label="张数与两种最低价的关系图" id="chart"></svg>
+    <div class="plotLegend"><span class="green"><i></i>可切分</span><span class="orange"><i></i>只许整份</span><span>横轴为张数，点图可选</span></div>
+    <p class="takeaway" id="match"></p>
+  </div>
+</section>
+<section class="grid" aria-label="交换操作与改道图">
+  <div class="card">
+    <div class="tag">02　自己换一次</div>
+    <h2>为什么整份还要多付？</h2>
+    <p class="small" id="initial"></p>
+    <div class="rule change">
+      <div class="num">1 份 H + <b id="need"></b> 份 Z + 1 组 P → 1 组 D</div>
+      <p>H 是收费的主环，Z 是 A 与 B 之间的往返。P、D 是两组免费环。每换一次，就少付 1。</p>
+    </div>
+    <div class="row"><label for="trades">已换次数</label><output id="xo" for="trades"></output></div>
+    <input type="range" min="0" max="50" id="trades" step="1" value="50">
+    <div class="swap-buttons">
+       <button id="reset">归零</button><button id="plus">换 1 次</button><button id="intBest">整份最优</button><button class="cta" id="realBest">分数最优</button>
+    </div>
+    <div class="inventory" aria-live="polite">
+      <div class="stock">H · 现付<b id="H"></b></div><div class="stock">剩余 Z<b id="Z"></b></div>
+      <div class="stock">剩余 P 组<b id="P"></b></div><div class="stock">换得 D 组<b id="D"></b></div>
+    </div>
+    <p id="balance" class="small"></p>
+  </div>
+  <div class="card">
+    <div class="row"><h2>同一批箭头，怎样改道？</h2><button id="next">下一个起点 →</button></div>
+    <p class="small" id="group"></p>
+    <div class="modes" id="modes" role="group" aria-label="选择要看的路线">
+      <button aria-pressed="true"></button><button aria-pressed="false"></button><button aria-pressed="false"></button>
+    </div>
+    <svg role="img" id="diagram" viewBox="0 0 510 211" aria-label="当前起点的改道图"></svg>
+    <p id="reason" class="stepName"></p>
+    <div class="takeaway" id="identity"></div>
+  </div>
+</section>
+<details class="card">
+  <summary>为什么别的拆法也不能更便宜？</summary>
+  <p>能换多少次给出了做法，还需要一个下界。给每条箭头单独打分，不管怎样拆，原表箭头的总分不变。证明里选出的分数满足：免费环至多得零分，每份收费环至多得 <strong id="bound"></strong> 分。</p>
+  <p id="dual"></p>
+  <p>图中只画出参与交换的局部路线。还可给原表添上若干总分为零的免费环，让所有非对角边的流量都变为正整数。它们原样保留，两种最低价都不变。<a href="all-rationals.md">查看逐边价格、全部核对和补边证明</a>。</p>
+</details>
+<footer><span>所有分数由整数运算约分；图中连线只作引导，张数取整数。</span><a href="README.md">回到研究总览 ↑</a></footer>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id), put=(id,s)=>get(id).textContent=s;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac=(a,b)=>{const g=gcd(a,b);return g===b?String(a/b):(a/g)+"/"+(b/g)};
+const state=()=>({k:+get("k").value,N:+get("n").value,x:+get("trades").value});
+const colors={green:"#006d62",rust:"#a8421e",muted:"#516962",ink:"#143b37",pale:"#dce7e0",blue:"#3b5497"};
+let slot=0, mode=0, plotInfo;
+const txt=(x,y,s,c,z=12,a="middle")=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" text-anchor="'+a+'" fill="'+c+'">'+s+'</text>';
+function drawPlot(){
+  const svg=get("chart"),{k,N}=state(),w=svg.clientWidth,h=svg.clientHeight;
+  const x=i=>20+(w-33)*i/(3*k), y=p=>h-23-(h-44)*p/3;
+  plotInfo={left:20,width:w-33};
+  let g='<rect x="'+(x(N)-6)+'" width="12" y="10" height="'+(h-32)+'" rx="6" fill="#e1efe8"/>';
+  const path=(points,c,wd,dash="")=>'<path d="M'+points+'" fill="none" stroke="'+c+'" stroke-width="'+wd+'" stroke-dasharray="'+dash+'" stroke-linejoin="round"/>';
+  for(let j=0;j<=3;j++){
+    g+=path('20 '+y(j)+'H'+(w-10),colors.pale,1);
+    g+=txt(10,y(j)+4,j,colors.muted);
+  }
+  const dot=(a,b,c,rad)=>'<circle cx="'+x(a)+'" cy="'+y(b)+'" r="'+rad+'" fill="'+c+'"/>';
+  const radius=Math.min(3.2,(w-33)/(k*8));
+  let ticks=new Set([1,k,2*k,3*k]);
+  if(w>410&&k>=5)for(let j=0;j<3;j++)ticks.add(j*k+Math.ceil(k/2));
+  g+=path(x(1)+' '+y(1/k)+' L'+x(3*k)+' '+y(3),colors.green,1.4);
+  for(let j=1;j<=3;j++)g+=path(x((j-1)*k+1)+' '+y(j)+' H'+x(j*k),colors.rust,1.4);
+  for(let i=1;i<=3*k;i++){
+    let I=Math.ceil(i/k);
+    if(i%k)g+=path(x(i)+' '+y(i/k)+'V'+y(I),i===N?colors.ink:"#d1ddd7",i===N?1.9:.85,i===N?"3 2":"");
+    g+=dot(i,I,colors.rust,i%k?radius:radius+1.5);
+    g+=dot(i,i/k,colors.green,radius);
+    if(ticks.has(i)&&Math.abs(x(i)-x(N))>21)g+=txt(x(i),h-5,i,colors.muted);
+  }
+  g+=txt(x(N),h-5,N,colors.ink,14);
+  let price=Math.ceil(N/k);
+  g+=dot(N,price,"white",7.2)+dot(N,price,colors.rust,6);
+  if(N%k && Math.abs(y(N/k)-y(price))>12)g+=dot(N,N/k,"white",7.2);
+  g+=dot(N,N/k,colors.green,N%k?5.2:3.8);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.setAttribute("aria-label","张数 "+N+"，分数价 "+frac(N,k)+"，整份价 "+price);
+  svg.innerHTML=g;
+}
+function choose(e){
+  const r=get("chart").getBoundingClientRect(),k=state().k;
+  const i=Math.round((e.clientX-r.left-plotInfo.left)*3*k/plotInfo.width);
+  get("n").value=Math.max(1,Math.min(3*k,i));
+  refresh();
+}
+get("chart").onpointerdown=e=>{get("chart").setPointerCapture(e.pointerId);choose(e)};
+get("chart").onpointermove=e=>{if(get("chart").hasPointerCapture(e.pointerId))choose(e)};
+function swap(){
+  const {k,N,x}=state(), left=N*(k-1)-x,fee=N*k-x, step=x%k;
+  put("xo",frac(x,k));
+  get("trades").setAttribute("aria-valuetext",frac(x,k)+" 次，每格 1/"+k+" 次");
+  put("H",frac(fee,k));put("P",frac(fee,k));put("Z",left);put("D",frac(x,k));
+  get("plus").disabled=left<k;
+  const s=(step?"当前是分数拆法。":"当前是整份拆法。");
+  put("balance",s+(!left?"Z 正好用完，已到分数最低价。":left>=k?"还能完整交换 "+Math.floor(left/k)+" 次。滑块每格是 1/"+k+" 次。":"只剩 "+left+" 份 Z，不够再换一整次。允许切分就还能换 "+frac(left,k)+" 次。"));
+}
+function setTrade(units){
+  get("trades").value=units;swap();
+}
+get("trades").oninput=swap;
+get("reset").onclick=()=>setTrade(0);
+get("plus").onclick=()=>setTrade(state().x+state().k);
+get("realBest").onclick=()=>setTrade(state().N*(state().k-1));
+get("intBest").onclick=()=>setTrade(state().k*(state().N-Math.ceil(state().N/state().k)));
+function identity(k){
+  const m=6*k,A=m,B=m+1,F=i=>i%2?B:A;
+  let dif=new Map(),arcs=0;
+  function cycle(nodes,count){
+    if(nodes.length<2 || new Set(nodes).size!==nodes.length)throw Error("重复点");
+    for(let i=0;i<nodes.length;i++){
+      const edge=nodes[i]+":"+nodes[(i+1)%nodes.length];
+      dif.set(edge,(dif.get(edge)||0)+count);if(count>0)arcs+=count;
+    }
+  }
+  cycle(Array.from({length:m},(_,i)=>i),1);cycle([A,B],k);
+  for(let i=0;i<m;i+=3){
+    const back=delta=>Array.from({length:m-delta},(_,j)=>(i+delta+j)%m);
+    cycle([i,F(i),...back(4)],1);
+    cycle([i,F(i),F(i+1),...back(1)],-1);
+  }
+  if([...dif.values()].some(z=>z!==0))throw Error("逐弧不等");
+  put("identity","逐条核对通过：一次交换前后共 "+arcs+" 次通行，"+dif.size+" 种箭头的用量分别相同。");
+}
+const modes=[...get("modes").querySelectorAll("button")];
+function drawRoute(){
+  const k=state().k,m=6*k, i=slot*3, v=j=>(i+j)%m,F=i%2?"B":"A",G=i%2?"A":"B";
+  const diagram=get("diagram");
+  const labels=["换前 · P"+i,"换后 · D"+i,"换后 · D"+v(3)];
+  modes.forEach((button,j)=>{button.setAttribute("aria-pressed",j===mode);button.textContent=labels[j]});
+  // The first external node is always F_i. Swapping labels keeps the two outgoing paths aligned.
+  let nodes=[[49,122],[152,122],[255,122],[358,122],[461,122],[147,31],[363,31]];
+  const accent=mode===0?colors.blue:colors.green;
+  let g='<defs>'+[colors.green,colors.pale,accent].map((c,j)=>'<marker id="tip'+j+'" markerUnits="userSpaceOnUse" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5"><path d="M0 0 L10 5 L0 10Z" fill="'+c+'"/></marker>').join("")+'</defs>';
+  function arrow(a,b,colorID,curve=false){
+    const c=[colors.green,colors.pale,accent][colorID];
+    const [x,y]=nodes[a],[u,t]=nodes[b], l=Math.hypot(u-x,t-y), dx=(u-x)/l,dy=(t-y)/l;
+    let d='M'+(x+dx*20)+' '+(y+dy*20)+'L'+(u-dx*23)+' '+(t-dy*23);
+    if(curve)d='M461 142 V155 Q461 177 436 177 H74 Q49 177 49 155 V146';
+    if(mode===2&&a===5&&b===4)g+='<path d="'+d+'" fill="none" stroke="white" stroke-width="9"/>';
+    g+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(colorID===1?"2.2":"3.4")+'" marker-end="url(#tip'+colorID+')" />';
+  }
+  for(let j=0;j<4;j++)arrow(j,j+1,mode===0 || (mode===1&&j===0)||(mode===2&&j===3)?1:0);
+  arrow(4,0,0,true);
+  if(mode===0){arrow(0,5,2);arrow(5,4,2)}
+  else if(mode===1){arrow(0,5,2);arrow(5,6,2);arrow(6,1,2)}
+  else{arrow(3,6,2);arrow(6,5,2);arrow(5,4,2)}
+  nodes.forEach(([x,y],j)=>{
+    const active=mode!==0 || [0,4,5].includes(j),color=j<5?colors.ink:accent;
+    g+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+(active?color:"#f1f5f2")+'" stroke="'+(active?color:"#d1ded8")+'"/>';
+    g+=txt(x,y+6,j<5?v(j):(j===5?F:G),active?"white":colors.muted,18);
+  });
+  g+='<rect x="142" y="161" width="226" height="31" rx="11" fill="white"/>';
+  g+=txt(255,183,"沿主环再走 "+(m-4)+" 步",colors.green,16);
+  const options=[
+    [i+" → "+F+" → "+v(4),"绕过三个主环点，只去外点 "+F+"，走完一圈是 "+(m-2)+" 步。"],
+    [i+" → "+F+" → "+G+" → "+v(1),"保留了入口 "+i+" → "+F+"，再借一条 "+F+" → "+G+"。全环 "+(m+2)+" 步。"],
+    [v(3)+" → "+G+" → "+F+" → "+v(4),"接走了原来的出口 "+F+" → "+v(4)+"。出口换了归属，用量没变。"]
+  ];
+  const [desc,note]=options[mode];
+  diagram.innerHTML=g;
+  diagram.setAttribute("aria-label",labels[mode]+"："+desc+" 后沿主环回到起点");
+  get("reason").innerHTML='<strong class="num">'+desc+'</strong>。'+note;
+}
+modes.forEach((button,i)=>button.onclick=()=>{mode=i;drawRoute()});
+get("next").onclick=()=>{slot=(slot+1)%(state().k*2);drawRoute()};
+function refresh(){
+  const k=+get("k").value;
+  get("n").max=k*3;
+  const N=+get("n").value,price=Math.ceil(N/k),left=price*k-N;
+  put("per","1/"+k);put("ko",k);put("no",N);
+  put("size",(6*k+2)+" 个点：主环上 "+(6*k)+" 个，另有 A、B 两个外点。");
+  put("multiple","合并 "+k+" 张");
+  put("I",price);put("M",frac(N,k));put("gap",frac(left,k));
+  put("match",left?"还差 "+left+" 张就凑成 "+k+" 的倍数。合并到 "+(N+left)+" 张，整份和分数都只付 "+price+"。":"正好是 "+k+" 的倍数！把表合起来，整份也能做到每张只付 1/"+k+"。");
+  put("need",k);
+  put("initial",N+" 张表起初有 "+N+" 份 H、"+(N*(k-1))+" 份 Z 和 "+N+" 组 P。默认先把能换的整份都换掉。");
+  put("group","从 0 开始沿主环每三步取一个起点，共 "+(2*k)+" 个。每个起点各出一条环，整组一起换。灰线表示本条环没走的路。");
+  put("bound",6*k);
+  put("dual",N+" 张表的总分是 "+(6*N)+"，所以无论怎样拆，费用至少是 "+(6*N)+" ÷ "+(6*k)+" = "+frac(N,k)+"。只许整份就至少付 "+price+"。上面的交换恰好能分别达到这两个值。");
+  get("trades").max=N*(k-1);slot%=2*k;
+  setTrade(k*(N-price));
+  identity(k);drawRoute();drawPlot();
+}
+get("k").oninput=refresh;
+get("n").oninput=refresh;
+get("one").onclick=()=>{get("n").value=1;refresh()};
+get("multiple").onclick=()=>{get("n").value=state().k;refresh()};
+get("demo").onclick=()=>{get("k").value=5;get("n").max=15;get("n").value=13;refresh()};
+window.addEventListener("resize",drawPlot);
+refresh();
+</script>
+</body>
+</html>

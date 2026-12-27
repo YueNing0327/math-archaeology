@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任意两组都能归零，三组一起呢？ · 六点表</title>
+<style>
+:root{--ink:#153b38;--dim:#46625b;--line:#d5e1d9;--paper:#f7f6ef;--teal:#006c5e;--blue:#3c5595;--rust:#a6411f;--num:"Cascadia Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:16px 0 32px}
+header{padding:14px 0 0}nav,footer,.row,.buttons{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+nav,footer{font-size:14px}nav{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(26px,3.65vw,40px);line-height:1.4;margin-bottom:6px}
+h2{font-size:clamp(18px,2vw,22px);line-height:1.4}
+h3{font-size:16px}
+p,footer{color:var(--dim)}strong{color:var(--ink)}
+a{color:var(--teal);text-underline-offset:4px}
+.small{font-size:14px}
+.tag{color:var(--teal);letter-spacing:.12em;font-size:13px;font-weight:700}
+.cards,.routes,.audit{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+section,details,footer{margin-top:15px}
+.card,details{border:1px solid var(--line);border-radius:14px;background:white;padding:clamp(16px,2vw,23px);min-width:0}
+button{cursor:pointer;color:var(--ink);background:white;font:600 14px/1.4 system-ui,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid #bed2c9;min-height:40px}
+button:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #e69c35;outline-offset:3px}
+.buttons{margin-top:10px;justify-content:flex-start;gap:7px}
+.buttons button{flex:auto}
+input{color:inherit;display:block;width:100%;margin:0;height:29px;accent-color:currentColor;cursor:pointer}
+.num,output{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:650}
+.entry{margin-top:10px}
+.entry label{font-size:15px;font-weight:650}
+.entry output{font-size:18px}
+.two{color:var(--teal)}.four{color:var(--blue)}.five{color:var(--rust)}
+.formula{font-family:var(--num);font-size:clamp(19px,2.2vw,24px);font-weight:700;margin-top:6px}
+#numeric{font-size:15px}
+#bar{display:flex;width:100%;height:22px;background:repeating-linear-gradient(-45deg,#f2eee5,#f2eee5 5px,#faf7f0 5px,#faf7f0 10px);margin:14px 0 0;border-radius:5px;overflow:hidden}
+#bar span{display:block;background:currentColor;flex:none}
+#bar span+span{box-shadow:inset 1px 0 white}
+#level{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.verdict{margin-top:12px;border-radius:12px;background:#0e4941;color:white;padding:14px 16px}
+.verdict.fail{background:#793a21}
+.verdict p{color:#fffcf2;font-size:15px}
+.verdict b{font:700 27px/1.4 var(--num);color:#ffe7ad}
+#tip{margin-top:8px}
+.routes{grid-template-columns:repeat(3,1fr);gap:11px;margin:12px 0}
+.route{min-width:0;border:1px solid var(--line);background:#f8faf7;border-radius:10px;padding:12px}
+svg{display:block;max-height:130px;width:100%}
+.route .cost{font:700 22px/1.25 var(--num)}
+.seq{font:600 15px/1.5 var(--num);text-align:center;letter-spacing:.04em}
+.sub{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:14px;color:var(--dim)}
+.alert{color:var(--rust);font-weight:700}
+.check{display:inline-block;padding:4px 10px;border-radius:6px;font-size:14px;color:#005746;background:#e4f3eb;font-weight:650}
+.details-note{background:#eef4ee;padding:12px 14px;border-radius:8px;font-size:15px}
+details{padding-block:14px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:center;border:1px solid #dbe5de}
+th{padding:4px;color:var(--dim);background:#f0f4ee;font-weight:650}
+.audit{align-items:start;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;margin-top:14px}
+.audit div{min-width:0}
+#table button{font:600 15px/1.4 var(--num);border:none;border-radius:4px;width:100%;min-height:34px;padding:3px}
+#terms .holds{background:#fff3dd}
+#terms td{padding:3px 6px}
+#terms td:first-child{font:600 14px/1.6 var(--num);letter-spacing:.03em;text-align:left}
+#trace{overflow-wrap:anywhere}
+#trace div{border-bottom:1px solid var(--line);font-size:14px;padding:4px 2px}
+#edge-summary{background:#e6f3ec;border-radius:7px;padding:8px 11px;color:var(--ink);font-weight:650}
+#pricing{max-width:450px}
+#pricing td{font-family:var(--num);padding:4px 2px}
+#bound{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:center}
+@media(max-width:820px){.cards,#bound,.audit{grid-template-columns:1fr;gap:12px}.audit{max-width:570px;margin-inline:auto}.routes{gap:7px}.route{padding:9px}.sub{font-size:13px}.seq{font-size:13px}.card,details{padding:15px}.tag{letter-spacing:.05em}}
+@media(max-width:620px){.routes{grid-template-columns:1fr}.route{display:grid;grid-template-columns:42% 1fr;column-gap:8px;align-items:center}.route svg{grid-column:1;grid-row:1/4}.route .row,.route .seq,.route .sub{grid-column:2;gap:4px}.route .seq{text-align:left}.route .cost{font-size:18px}.route h3{font-size:14px}.sub{margin-top:0;padding-top:4px}.entry{margin-top:8px}body{font-size:15px}.small,footer,nav,.tag{font-size:13px}.buttons{gap:6px}button{padding:6px 9px;font-size:13px}th,td,#terms td:first-child{font-size:13px}.verdict p,#tip,#numeric{font-size:14px}.verdict{padding:11px}.check{font-size:13px}}
+@media(max-width:365px){.tag{font-size:12px}nav{gap:3px}.route .cost{font-size:16px}.card,details{padding:12px}#terms td{padding-inline:3px}th{padding-inline:1px}}
+</style></head>
+<body>
+<main>
+<nav><a href="README.md">← 本轮总览</a><span class="tag">固定面 6　/　六点表</span><a href="fixed-face.md">读完整证明 →</a></nav>
+<header>
+  <h1>任意两组都能归零，三组一起呢？</h1>
+  <p>同一张六点流量表，可以拆成许多组有向环。只对<strong>经过四个不同点、但不经过点 6</strong> 的环收费。它还会漏掉另一个点，漏谁就记在谁名下。每份环收 1，可以拆成分数份。</p>
+</header>
+<section class="cards">
+  <div class="card">
+    <div class="tag">01　试着设上限</div>
+    <h2>指定哪些组不用付费</h2>
+    <p class="small">点 1、3 名下始终给零预算也够用。试试点“只给 2”，看另外两组能否一起归零。</p>
+    <div class="buttons" id="presets">
+      <button>只给 2</button><button>只给 4</button><button>只给 5</button><button>三组都归零</button><button>最公平</button>
+    </div>
+    <div class="entry two"><div class="row"><label for="t2">漏 2 和 6 · 上限 t₂</label><output id="o2" for="t2"></output></div><input id="t2" type="range" min="0" max="100" value="0"></div>
+    <div class="entry four"><div class="row"><label for="t4">漏 4 和 6 · 上限 t₄</label><output id="o4" for="t4"></output></div><input id="t4" type="range" min="0" max="100" value="0"></div>
+    <div class="entry five"><div class="row"><label for="t5">漏 5 和 6 · 上限 t₅</label><output id="o5" for="t5"></output></div><input id="t5" type="range" min="0" max="50" value="0"></div>
+  </div>
+  <div class="card">
+    <div class="tag">02　看三组能否兼顾</div>
+    <div class="formula"><span class="two">t₂</span> + <span class="four">t₄</span> + <span class="five">2t₅</span> ≥ 1</div>
+    <p class="num" id="numeric"></p>
+    <div id="bar" role="img" aria-label="上限贡献"><span class="two"></span><span class="four"></span><span class="five"></span></div>
+    <div id="level"><span>0</span><span>达标线 1</span></div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <div class="row"><span id="answer"></span><b id="gap"></b></div>
+      <p id="reason"></p>
+    </div>
+    <p class="small" id="tip"></p>
+  </div>
+</section>
+<section class="card">
+  <div class="row"><h2>一份实际拆法：谁付了多少？</h2><span class="check" id="check"></span></div>
+  <p class="small">箭头沿环的方向。只画收费的三条候选路线，份额为零的不会用到。灰色点不在该环内。</p>
+  <div class="routes" id="routes"></div>
+  <p class="details-note" id="mix"></p>
+</section>
+<details id="audit">
+  <summary>展开全部环，逐条核对 30 条有向边</summary>
+  <p>第一张表是原始流量表，行是起点、列是终点，主对角线外的数字全为正整数。点选一个数字，查看这条边如何由各环拼回去。每串数字代表一条有向环，最后一步回到首点。</p>
+  <div class="audit">
+    <div><h3>原表 · 选择一条有向边</h3><table id="table" aria-label="六点输入表"></table>
+    <p id="edge-summary"></p><div id="trace"></div></div>
+    <div><h3 id="term-count"></h3>
+    <table><thead><tr><th>路线</th><th>份额</th><th>记账</th></tr></thead><tbody id="terms"></tbody></table></div>
+  </div>
+</details>
+<details>
+  <summary>凭什么不能更省？用每条箭头的分数验下界</summary>
+  <div id="bound">
+    <div>
+      <p>本节的表是另一套<strong>计分</strong>，不是流量。把每条边的分数乘上原表中的流量，再加起来，总分恰为 <strong>1</strong>。箭头用量不变，换哪种拆法都不改变总分。</p>
+      <p id="verify-dual"></p>
+      <p>所以实际负担必须满足 X₂ + X₄ + 2X₅ ≥ 1。若上限不够，每多付一份最多补 2 分，因此最小合计超支为 <strong>max(0, 1 − t₂ − t₄ − 2t₅) / 2</strong>。上面给出的拆法能正好做到。</p>
+      <p>只求总价最低时让点 5 单独付 1/2。若求最重一组付得最少，三组各付 1/4 就能做到；若三组都更少，加权和便不足 1。</p>
+    </div>
+    <div><h3>边的分数 · 行出发、列到达</h3><table id="pricing"></table></div>
+  </div>
+</details>
+<footer><span>只讨论固定面上的四环分配，不是六维几何的临界指数公式。</span><a href="fixed-face.md">查看固定面定理 →</a></footer>
+</main>
+<script>
+"use strict";
+const data={"q":[[0,11,1,1,2,2],[1,0,12,1,1,1],[1,1,0,11,2,2],[12,1,1,0,1,1],[2,1,2,1,0,1],[1,2,1,2,1,0]],"p":[[0,0,-2,-2,1,1],[0,0,0,-2,0,1],[0,0,0,0,2,2],[2,0,0,0,1,2],[-1,-3,-2,-4,0,0],[-2,-3,-3,-4,-1,0]],"den":2,"routes":[["12",2,2,2],["123",2,2,2],["1234",0,0,1],["12345",2,2,2],["12346",2,2,2],["1235",0,2,0],["12354",2,2,2],["123564",2,0,1],["12364",2,4,3],["12365",2,0,1],["124",2,2,2],["12534",2,2,2],["12634",2,0,1],["126534",0,2,1],["134",2,2,2],["14",2,2,2],["15",0,0,1],["15234",2,2,2],["1534",2,0,0],["15634",0,2,1],["16234",4,4,4],["23",2,2,2],["234",2,2,2],["34",2,2,2],["35",0,0,1]]};
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).textContent=s;
+const groups=[2,4,5], colors=["#006c5e","#3c5595","#a6411f"];
+const defaults=[[100,0,0],[0,100,0],[0,0,50],[0,0,0],[25,25,25]];
+const ringNames=["1534","1235","1234"];
+const presets=[...$("presets").children];
+let edge="12",current=[];
+function assert(x,s){if(!x)throw Error(s)}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ratio=(a,b)=>{let g=gcd(a,b);return g===b?String(a/b):a/g+"/"+b/g};
+const dec=units=>(units/200).toFixed(units%2?3:2);
+function arcs(c){return [...c].map((a,i)=>a+c[(i+1)%c.length])}
+function points(t,e){return t[e[0]-1][e[1]-1]}
+function makeMatrix(table,buttons){
+ let head="<thead><tr><th>↘</th>"+[1,2,3,4,5,6].map(i=>"<th>"+i+"</th>").join("")+"</tr></thead>";
+ return head+"<tbody>"+table.map((row,i)=>"<tr><th>"+(i+1)+"</th>"+row.map((x,j)=>{
+   let a=i+1,b=j+1;
+   let content=i===j?"·":buttons?'<button aria-label="从 '+a+' 到 '+b+'，流量 '+x+'" data-edge="'+a+b+'">'+x+'</button>':x;
+   return "<td>"+content+"</td>";
+ }).join("")+"</tr>").join("")+"</tbody>";
+}
+function ringSVG(c,om,color){
+ let pts=[[44,32],[185,32],[185,126],[44,126]];
+ let path='<defs><marker id="tip'+om+'" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path fill="'+color+'" d="M0 0L10 5L0 10Z"/></marker></defs>';
+ for(let i=0;i<4;i++){
+  let [x,y]=pts[i],[a,b]=pts[(i+1)%4],d=Math.hypot(a-x,b-y),u=(a-x)/d,v=(b-y)/d;
+  path+='<path d="M'+(x+19*u)+' '+(y+19*v)+' L'+(a-21*u)+' '+(b-21*v)+'" stroke="'+color+'" stroke-width="3" fill="none" marker-end="url(#tip'+om+')"/>';
+ }
+ const vertex=(x,y,label,active)=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(active?color:"#e2e8e4")+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="'+(active?"white":"#586862")+'" font-family="Consolas,monospace" font-size="18">'+label+'</text>';
+ for(let i=0;i<4;i++)path+=vertex(...pts[i],c[i],true);
+ path+=vertex(94,79,om,false)+vertex(135,79,6,false);
+ return '<svg role="img" aria-label="漏掉 '+om+' 和 6 的环" viewBox="0 0 230 158">'+path+'</svg>';
+}
+$("routes").innerHTML=ringNames.map((c,i)=>'<div class="route" style="color:'+colors[i]+'"><div class="row"><h3>漏 '+groups[i]+' 和 6</h3><b class="cost" id="cost'+i+'"></b></div>'+ringSVG(c,groups[i],colors[i])+'<p class="seq">'+[...c,c[0]].join(" → ")+'</p><div class="sub"><span id="cap'+i+'"></span><span id="over'+i+'"></span></div></div>').join("");
+$("table").innerHTML=makeMatrix(data.q,true);
+$("pricing").innerHTML=makeMatrix(data.p,false);
+const edgeButtons=[...$("table").querySelectorAll("button")];
+edgeButtons.forEach(b=>b.onclick=()=>{edge=b.dataset.edge;showTerms()});
+function showTerms(){
+ edgeButtons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.edge===edge?"true":"false"));
+ put("term-count","当前拆法 · 共 "+current.length+" 条环");
+ const parts=[];
+ $("terms").innerHTML=current.map(({c,w})=>{
+   const used=arcs(c).includes(edge);
+   if(used)parts.push({c,w});
+   let i=ringNames.indexOf(c);
+   let name=i<0?"免费":'<strong style="color:'+colors[i]+'">点 '+groups[i]+'</strong>';
+   return '<tr'+(used?' class="holds"':'')+'><td>'+c+c[0]+'</td><td class="num">'+ratio(w,200)+'</td><td>'+name+'</td></tr>';
+ }).join("");
+ const total=parts.reduce((s,obj)=>s+obj.w,0);
+ assert(total===points(data.q,edge)*200,"逐边核验失败");
+ put("edge-summary",edge[0]+" → "+edge[1]+"　原表 "+points(data.q,edge)+"，环共用 "+ratio(total,200)+"，一致");
+ $("trace").innerHTML=parts.map(({c,w})=>'<div class="row"><span class="num">'+c+c[0]+'</span><span>'+ratio(w,200)+' 份</span></div>').join("");
+}
+function dual(){
+ let z=0, total=0, found={};
+ for(let i=0;i<6;i++)for(let j=0;j<6;j++)z+=data.p[i][j]*data.q[i][j];
+ assert(z===1,"总分不等于1");
+ function dfs(c){
+   if(c.length>=2){
+     total++;
+     const y=arcs(c).reduce((s,e)=>s+points(data.p,e),0);
+     if(y>0)found[c]=y;
+   }
+   for(let i=+c[0]+1;i<=6;i++)if(!c.includes(String(i)))dfs(c+i);
+ }
+ for(let i=1;i<=6;i++)dfs(String(i));
+ assert(total===409&&Object.keys(found).length===3&&ringNames.every((c,i)=>found[c]===(i<2?1:2)),"环价下界失败");
+ put("verify-dual","本页已逐一检查 "+total+" 条有向简单环（旋转视为同一条）。只有上图中的三条得正分：漏 2 或漏 4 的各得 1 分，漏 5 的得 2 分，其余全不超过 0。");
+}
+function split(budget){
+ const [a,b,c]=budget, x=Math.min(a,100), y=Math.min(b,100-x), z=100-x-y;
+ return {weight:[x,y,z], cost:[2*x,2*y,z], amount:a+b+2*c, gap:Math.max(0,z-2*c)};
+}
+function recover(weight,cost){
+ assert(data.den===2,"权重精度错误");
+ current=[];
+ const inventory=Array.from({length:6},()=>Array(6).fill(0)), paid=[0,0,0];
+ for(const [c,a,b,d] of data.routes){
+   let w=a*weight[0]+b*weight[1]+d*weight[2];
+   if(!w)continue;
+   assert(c.length>=2&&new Set(c).size===c.length&&w>0,"环格式错误");
+   if(c.length===4){
+      let i=ringNames.indexOf(c);
+      assert(i>=0&&!c.includes("6")&&!c.includes(String(groups[i])),"意外的收费环");
+      paid[i]+=w;
+   }
+   current.push({c,w});
+   for(const e of arcs(c))inventory[e[0]-1][e[1]-1]+=w;
+ }
+ assert(paid.every((v,i)=>v===cost[i]),"实际付款量不符");
+ assert(inventory.every((row,i)=>row.every((x,j)=>x===200*data.q[i][j])),"逐边流量不同");
+ put("check","已逐边还原 · 30 / 30");
+}
+function render(){
+ const budget=groups.map(g=>+$("t"+g).value);
+ const {weight,cost,amount,gap}=split(budget);
+ recover(weight,cost);
+ groups.forEach((g,i)=>{
+    const limit=2*budget[i],excess=Math.max(0,cost[i]-limit);
+    put("o"+g,dec(limit));put("cost"+i,dec(cost[i]));
+    put("cap"+i,"上限 "+dec(limit));
+    put("over"+i,excess?"超 "+dec(excess):"未超支");
+    $("over"+i).className=excess?"alert":"";
+    $("t"+g).setAttribute("aria-valuetext",dec(limit));
+ });
+ presets.forEach((b,i)=>b.setAttribute("aria-pressed",defaults[i].every((v,j)=>budget[j]===v)?"true":"false"));
+ const [a,b,c]=budget;
+ put("numeric",dec(2*a)+" + "+dec(2*b)+" + 2 × "+dec(2*c)+" = "+dec(2*amount));
+ let remaining=100;
+ [a,b,2*c].forEach((v,i)=>{
+   const used=Math.min(remaining,v);
+   $("bar").children[i].style.width=used+"%";remaining-=used;
+ });
+ $("bar").setAttribute("aria-label","三项预算加权总和 "+dec(2*amount)+"，在 1 处截断");
+ $("verdict").className="verdict"+(gap?" fail":"");
+ put("answer",(gap?"不能兼顾":"可同时满足")+" · 最小合计超支");
+ put("gap",dec(gap));
+ put("reason",gap?"加权后还差 "+dec(gap*2)+"。点 5 的每份上限抵两份，所以只需在这里多付 "+dec(gap)+"。":amount===100?"刚好达标。三个上限都用足，不多付一分。":"加权后多出 "+dec(2*(amount-100))+"。下方先给点 2，再给点 4，点 5 接下余量。");
+ let tip="试试把三组上限都调成零。每两组能归零，并不意味着三组能一起归零。";
+ if(!amount)tip="无论如何都要付费。点一下“只给 2”“只给 4”或“只给 5”，另外两组就能归零。";
+ else if(a===25&&b===25&&c===25)tip="三组各付 1/4，最重负担最低。只给点 5 付 1/2 可以让总价更省，但负担更集中。";
+ else if(amount>100)tip="横条只画到 1，超过达标线的上限不必全部用掉。";
+ put("tip",tip);
+ put("mix","把“只给 2”“只给 4”“只给 5”三种拆法分别取 "+weight[0]+"%、"+weight[1]+"%、"+weight[2]+"%。最后一种只需付半份，所以点 5 实付 "+ratio(cost[2],200)+"。三组共付 "+ratio(cost.reduce((s,x)=>s+x),200)+" 份。");
+ showTerms();
+}
+presets.forEach((b,i)=>b.onclick=()=>{groups.forEach((g,j)=>$("t"+g).value=defaults[i][j]);render()});
+groups.forEach(g=>$("t"+g).oninput=render);
+dual();render();
+</script>
+</body>
+</html>
