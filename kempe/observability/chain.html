@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沿一条链，哪里值得多测几次？ · 相邻差观测实验</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#455e68; --line:#c9d3cb;
+  --green:#006859; --rust:#ac3d1a; --blue:#234e8d; --wash:#e6f0eb;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1080px,94%); margin:auto; padding:17px 0 24px }
+header,footer,.row,.toggle,.control,.edge,.legend { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,h3,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.7vw,40px)/1.4 var(--serif); margin:15px 0 4px; text-wrap:balance }
+h2 { font:bold 19px/1.4 var(--serif) }
+h3 { font-size:15px; font-weight:600 }
+header span,.soft,footer,small,.hint { color:var(--soft) }
+small,.hint { font-size:14px }
+.math { font:1.12em var(--math) }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:14px; min-height:36px;
+         padding:4px 11px; cursor:pointer }
+button:hover:not(:disabled) { background:#e6ede7; border-color:var(--green) }
+button:disabled { cursor:default; color:#687d82; opacity:.72 }
+button.primary { background:var(--ink); color:white; border-color:var(--ink) }
+button.primary:hover:not(:disabled) { background:var(--blue) }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.controls { display:grid; grid-template-columns:1fr 1fr auto; gap:24px; align-items:center; margin:16px 0 }
+.control { display:grid; grid-template-columns:auto minmax(70px,1fr) 42px; align-items:center; gap:10px; font-size:15px; font-weight:600 }
+input[type=range] { width:100%; height:28px; margin:0; accent-color:var(--green); cursor:pointer }
+.control output { display:block; text-align:center; line-height:34px; background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:18px }
+.toggle { gap:6px }
+.board { background:var(--sheet); border:1px solid #b9c8c1; border-radius:9px; overflow:hidden }
+.summary { display:grid; grid-template-columns:1.1fr 1fr 1fr; padding:14px 0; border-bottom:1px solid var(--line) }
+.summary article { padding:0 19px }
+.summary article + article { border-left:1px solid var(--line) }
+.summary output { font:700 clamp(26px,3vw,34px)/1.3 var(--math); display:block; margin:2px 0 }
+.summary p { font-size:14px; color:var(--soft) }
+.headline { padding:12px 17px 6px }
+#lengths { font-size:15px; font-weight:bold; color:var(--green) }
+.overview { display:flex; gap:2px; margin:4px 15px 5px; height:7px }
+.overview i { background:var(--green); border-radius:2px }
+.overview i:nth-child(even) { background:var(--blue) }
+.legend { justify-content:flex-start; padding:2px 16px 4px; font-size:14px; color:var(--soft) }
+.legend .zero { width:11px; height:11px; border:2px solid var(--rust); display:inline-block; border-radius:50%; vertical-align:-1px; margin-right:4px }
+#scroll { overflow-x:auto; overflow-y:hidden; scrollbar-color:#829c91 #e8ede9 }
+#drawing { display:block; width:100%; height:293px; user-select:none; font-family:system-ui,"Microsoft YaHei",sans-serif }
+#drawing .target { cursor:pointer; fill:transparent }
+#drawing .target:hover { fill:#6282a116 }
+.edge { display:grid; grid-template-columns:auto 1fr auto; gap:13px; padding:11px 16px; border-top:1px solid var(--line); background:#f3f5ee }
+.edge-nav { display:flex; align-items:center; gap:6px; white-space:nowrap }
+.edge-nav button { min-width:35px; padding:2px 7px }
+#which { min-width:6em; text-align:center; font-size:15px }
+#detail { font-size:15px; line-height:1.45 }
+#move { min-width:145px }
+.insight { border-left:3px solid var(--green); margin:15px 0; padding-left:12px }
+.insight.custom { border-color:var(--rust) }
+.insight h2 { margin-bottom:3px }
+.insight p { color:var(--soft) }
+.proof { margin-top:12px; border-top:1px solid #a9bcb4; padding-top:12px }
+.cycle { margin:14px 0; padding:12px 16px; background:var(--sheet); border:1px solid #b9c8c1; border-radius:8px }
+.cycle-grid { display:grid; grid-template-columns:1fr 1.17fr; gap:12px 24px; align-items:center; margin:8px 0 6px }
+.comparison { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:5px 10px; align-items:center; font-size:14px }
+.comparison .bar { background:#e5eae2; height:10px; border-radius:2px; overflow:hidden }
+.comparison .bar i { display:block; height:100%; background:currentColor }
+.comparison output { font:700 19px var(--math) }
+.blue { color:var(--blue) }
+#cycleCase { font-weight:600; font-size:15px }
+#cycleNote { font-size:14px; color:var(--soft) }
+#fixedCase { margin-top:8px; padding-top:7px; border-top:1px solid var(--line); font-size:14px }
+#tryOrder { color:var(--green); font-weight:600; padding:3px 9px; min-height:31px }
+#orders:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:10px 0 4px }
+#orders button { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 12px; padding:6px 4px }
+#orders button[aria-pressed=true] { color:white; background:var(--ink); border-color:var(--ink) }
+#orders .sizes { display:flex; gap:3px; line-height:1.6; max-width:100%; min-width:0 }
+#orders .sizes span { width:1.5em; border-radius:3px; background:#e0eae8; color:var(--ink) }
+#orders .sizes b { width:1.8em; border-radius:3px; background:#ffdba7; color:#893209 }
+details { border-top:1px solid var(--line); padding:11px 0; margin-top:12px }
+summary { font-weight:700; cursor:pointer }
+details p { margin:7px 0 }
+.table-scroll { overflow:auto; max-height:340px; margin:10px 0 }
+table { border-collapse:collapse; width:100%; text-align:right; font-size:15px }
+th,td { padding:6px 9px; border-bottom:1px solid var(--line) }
+th:first-child,td:first-child { text-align:left }
+th { position:sticky; top:0; background:var(--paper); font-size:14px }
+tr.chosen { color:var(--green); font-weight:700; background:var(--wash) }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+@media(max-width:880px) {
+  .controls { gap:14px }
+  .control { grid-template-columns:auto minmax(56px,1fr) 35px; gap:7px; font-size:14px }
+  .summary article { padding:0 13px }
+  .edge { gap:9px; padding:10px }
+  .edge-nav { gap:4px }
+}
+@media(max-width:740px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:13px }
+  h1 span { display:inline-block }
+  h2 { font-size:18px }
+  .controls { grid-template-columns:1fr 1fr; gap:9px 16px; margin:10px 0 }
+  .toggle { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr }
+  .summary { padding:10px 0 }
+  .summary article { padding:0 8px }
+  .summary output { font-size:clamp(20px,5.5vw,27px) }
+  .summary h3 { font-size:14px }
+  .summary p,.legend,.hint,small { font-size:13px }
+  .headline { padding:9px 10px 4px }
+  #lengths { font-size:14px }
+  .overview { margin:4px 10px 3px }
+  .legend { gap:3px 10px; padding:3px 10px }
+  .edge { grid-template-columns:1fr auto; gap:6px 5px }
+  #detail { grid-column:1/-1; grid-row:2; font-size:14px }
+  #move { font-size:13px; min-width:0; padding:3px 6px }
+  #which { font-size:14px; min-width:5.5em }
+  #drawing { height:258px }
+  th,td { padding:6px 3px; font-size:13px }
+}
+@media(max-width:545px) {
+  .controls { gap:7px 11px }
+  .control { grid-template-columns:1fr 36px; row-gap:2px }
+  .control output { grid-column:2; grid-row:1; line-height:25px; font-size:16px }
+  .control input { grid-column:1/-1; height:23px }
+  .summary { grid-template-columns:1.05fr 1fr 1fr }
+  .summary h3,.summary p { font-size:12px }
+  .summary article { padding:0 6px }
+  .edge-nav button { min-width:31px }
+  .insight { padding-left:9px; margin:12px 0 }
+}
+@media(max-width:740px) {
+  .cycle { padding:10px }
+  .cycle-grid { grid-template-columns:1fr; gap:7px }
+  .comparison output { font-size:17px }
+  #cycleNote { font-size:13px }
+}
+@media(max-width:365px) {
+  #orders .sizes { font-size:12px; gap:2px }
+  .summary output { font-size:18px }
+  .summary article { padding:0 4px }
+  .summary h3 { font-size:11.5px }
+  #move { font-size:12px; padding:3px }
+  #which { font-size:13px; min-width:5em }
+  .edge { padding:8px 5px }
+  th,td { font-size:12px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　相邻差观测</strong><span>固定总预算 · 自选先验</span></header>
+<h1><span>沿一条链，</span><span>哪里值得多测几次？</span></h1>
+<p>每站有一个未知偏差，全链偏差之和为零。只能测相邻站的差，总预算 100%。若还能<strong>自由选取</strong>几条独立的线性信息并精确知道它们，该怎么用？</p>
+<section class="controls" aria-label="调整观测条件">
+  <div class="control">
+    <label for="stations">站数 n</label>
+    <input id="stations" type="range" min="2" max="60" step="1" value="12"><output id="n" for="stations">12</output>
+  </div>
+  <div class="control">
+    <label for="prior">额外信息 r</label>
+    <input id="prior" type="range" min="0" max="10" step="1" value="2"><output id="r" for="prior">2</output>
+  </div>
+  <div class="toggle">
+    <button class="primary" id="best">恢复均衡分段</button>
+    <button id="uneven">试试偏分</button>
+  </div>
+</section>
+<div class="board">
+  <div class="summary" aria-live="polite">
+    <article><h3>当前最弱响应</h3><output id="current" class="green"></output><p id="loss"></p></article>
+    <article><h3>最优链响应</h3><output id="optimum"></output><p id="gain"></p></article>
+    <article><h3>无额外信息时</h3><output id="baseline"></output><p>全链优化预算</p></article>
+  </div>
+  <div class="headline row">
+    <h2 id="heading"></h2><span id="lengths"></span>
+  </div>
+  <div id="overview" class="overview" aria-hidden="true"></div>
+  <div class="legend">
+    <span><i class="zero"></i>段间不分配次数，物理连接还在</span>
+    <span>点一条边看预算，也可以移动分界。</span>
+    <b id="scrollTip" class="green" hidden>左右滑动查看全链</b>
+  </div>
+  <figure id="scroll">
+    <svg id="drawing" role="img" aria-label="每条相邻边的测量预算和一个最弱扰动"></svg>
+  </figure>
+  <div class="edge">
+    <div class="edge-nav">
+      <button id="prev" aria-label="上一条边">←</button><strong id="which"></strong><button id="next" aria-label="下一条边">→</button>
+    </div>
+    <p id="detail" aria-live="polite"></p>
+    <button id="move"></button>
+  </div>
+</div>
+<section id="finding" class="insight">
+  <h2 id="verdict"></h2>
+  <p id="consequence"></p>
+</section>
+<section class="proof">
+  <h2>图中的斜坡为什么最难测？</h2>
+  <p id="ramp"></p>
+  <p class="soft">测量次数按连续比例分配。这里同时设计额外信息与测量预算；若已知信息的内容事先固定，不能直接套用这个最优值。</p>
+</section>
+<section class="cycle" id="cycle" hidden>
+  <div class="row">
+    <h2>首尾接成环，值得全测吗？</h2>
+    <div class="row"><button id="tryOrder">试 37 站换序</button><a class="hint" href="cycles.md">单环证明</a></div>
+  </div>
+  <div class="cycle-grid">
+    <div class="comparison">
+      <b class="green">最优链</b><span class="bar green"><i id="chainBar"></i></span><output class="green" id="pathValue"></output>
+      <b class="blue">全环等权</b><span class="bar blue"><i id="cycleBar"></i></span><output class="blue" id="cycleValue"></output>
+    </div>
+    <div aria-live="polite"><p id="cycleCase"></p><p id="cycleNote"></p></div>
+  </div>
+  <p class="hint">两条横条比较相同站数和信息条数下的均方根响应，先验可各自重选。环上漏测一条边就不能超过最优链。移动上图分界不改变本区比较。</p>
+  <div id="orders" role="group" aria-label="切换 37 站均衡分段的排列" hidden>
+    <button id="together" aria-pressed="true">长段紧邻<span class="sizes"><b>6</b><b>6</b><span>5</span><span>5</span><span>5</span><span>5</span><span>5</span></span></button>
+    <button id="apart" aria-pressed="false">长段隔开<span class="sizes"><b>6</b><span>5</span><b>6</b><span>5</span><span>5</span><span>5</span><span>5</span></span></button>
+  </div>
+  <p id="orderHint" class="hint" hidden>同样的七段长度，换序就换了要精确知道的段和。点击上面两种排列，同步切换链图。</p>
+  <p id="fixedCase" hidden aria-live="polite"><strong id="fixedLabel"></strong><span id="fixedNote"></span> <a href="half-turn.md">半圈判据</a></p>
+</section>
+<details>
+  <summary>逐边查看次数比例和相邻差</summary>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">相邻站</th><th scope="col">所在段</th><th scope="col">精确权重</th><th scope="col">占比</th><th scope="col">斜坡差</th></tr></thead>
+      <tbody id="table"></tbody>
+    </table>
+  </div>
+  <p class="hint">斜坡差取右站减左站。跨段差可以很大，但权重为零，不计入响应。占比经过舍入，以分数为准。</p>
+</details>
+<details>
+  <summary>模型、预算公式和比较范围</summary>
+  <p>一个单位扰动 x 的平方和为 1，且它不能改变已精确知道的信息。在这些扰动中，取
+    <span class="math">√[∑ wᵢ (xᵢ₊₁ − xᵢ)²]</span> 的最小值，称为最弱响应。它越大，最难观测的变化越明显。</p>
+  <p>把 n 站分成 b = r + 1 个连续段，每段和精确已知。段长分别是 ℓ，记
+    <span class="math">C = ∑ ℓ(ℓ² − 1) / 12</span>。
+    每段内第 j 条边的权重为 <span class="math">j(ℓ − j) / (2C)</span>，跨段边权重为零。单站段没有内部边。</p>
+  <p>对图中的预算，响应为 <span class="math">1/√C</span>。全局最优可以让所有段长相差至多 1；无额外信息时退化成一段，最优值为
+    <span class="math">√[12 / (n(n² − 1))]</span>。拖动 n 或 r 会重新生成均衡分段。页面可演示 2 至 60 站，0 ≤ r ≤ n − 2。</p>
+  <p><strong>为什么段中间的边要多测？</strong> 在一段内，两站的偏差之差是沿途各相邻差之和。由柯西不等式，它的平方不超过相隔的边数乘沿途各差的平方和。对段内所有站对求和，再除以段长 ℓ，左边正好是零均值扰动的平方和；右边第 j 条边的系数是
+     <span class="math">∑<sub>a≤j&lt;b</sub> (b − a)/ℓ = j(ℓ − j)/2</span>。中间的边被更多站对用到。合并各段，再除以 C，便知单位扰动的均方读数至少为 1/C；斜坡的相邻差全相等，恰好取等。</p>
+  <p>移动分界时，段和对应的额外信息也会变。此时比较的是当前这组分段预算和可自由设计时的最优值，并没有对任意指定的先验重新求解。单位链上，所有最优预算都来自均衡切法；达到最优的先验本身未必唯一。</p>
+  <p id="cycleFormula" hidden>环的比较也用单位间距、单位质量。每条边各占总预算的 1/n 时，令 h = ⌈b/2⌉，最弱响应为 <span class="math">2 sin(πh/n) / √n</span>。这里 <span class="math">b = r + 1</span>，奇偶性取决于 b，不是站数 n。图中展示的是响应，不是响应的平方。</p>
+</details>
+<footer>
+  <span>图中百分数是测量次数比例，不是杆长、信号幅度或误差概率。</span>
+  <a href="chain.md">链式观测的证明</a>
+</footer>
+<noscript>请启用内置 JavaScript。页面不需要联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const svg=el("drawing"),scrollFrame=el("scroll");
+const palette={ink:"#142f3e",green:"#006859",blue:"#244f8c",rust:"#ad3e1c",line:"#b4c4bd",soft:"#455e68"};
+let n=12,r=2,cuts=[],selected=2,model,layout;
+let separateLongBlocks=false;
+const cost12=len=>len*(len*len-1);
+const gcd=(a,b)=>b===0?a:gcd(b,a%b);
+function fraction(num,den) {
+  if(num===0)return "0";
+  const common=gcd(num,den);
+  return den===common?String(num/common):num/common+" / "+den/common;
+}
+function optimalBreaks(n,r) {
+  const b=r+1;
+  const small=Math.floor(n/b);
+  return Array.from({length:r},(_,i)=>(i+1)*small+Math.min(i+1,n%b));
+}
+// The prior comparison uses an explicit balanced arrangement, never the
+// exploratory cuts moved on the chain. Both 37-station orders have cost 85.
+function referenceBreaks(stations,extra) {
+  const boundaries=optimalBreaks(stations,extra);
+  if(stations===37&&extra===6&&separateLongBlocks)boundaries[1]=11;
+  return boundaries;
+}
+function segments(n,boundaries) {
+  const ends=[0,...boundaries,n];
+  return ends.slice(1).map((high,index)=>({index,low:ends[index],high,length:high-ends[index]}));
+}
+function build(n,boundaries) {
+  const parts=segments(n,boundaries);
+  const denominator=parts.reduce((sum,s)=>sum+cost12(s.length),0);
+  const response=Math.sqrt(12/denominator);
+  const vertices=[],edges=[];
+  for(const part of parts) {
+    const {length,index,low}=part;
+    const color=index%2===0?palette.green:palette.blue;
+    for(let j=1;j<=length;j++) {
+      const id=low+j;
+      const offset=j-(length+1)/2;
+      vertices.push({id,index,color,offset,value:offset*response});
+      if(id===n)continue;
+      const num=6*j*(length-j);
+      edges.push({id,index,j,length,num,color,weight:num/denominator,cut:j===length});
+    }
+  }
+  for(const e of edges)e.delta=(vertices[e.id].offset-vertices[e.id-1].offset)*response;
+  return {parts,denominator,response,vertices,edges};
+}
+function nearestCut(id) {
+  if(!cuts.length)return null;
+  return cuts.reduce((a,b)=>Math.abs(id-a)<=Math.abs(id-b)?a:b);
+}
+function updateDetail() {
+  const edge=model.edges[selected-1];
+  el("which").textContent="站 "+selected+" ↔ "+(selected+1);
+  el("prev").disabled=selected===1;
+  el("next").disabled=selected===n-1;
+  const ratio=fraction(edge.num,model.denominator);
+  el("detail").textContent=edge.cut?"这条边跨段，预算为 0%。两侧各有段和约束。":
+    "长度 "+edge.length+" 的段内第 "+edge.j+" 条边，预算 "+ratio+" ≈ "+(100*edge.weight).toFixed(3)+"%。";
+  const target=nearestCut(selected);
+  el("move").disabled=target===null||edge.cut;
+  el("move").textContent=target===null?"没有分界":edge.cut?"这里已是分界":"移 "+target+"｜"+(target+1)+" 分界到此";
+  const cells=el("table").children;
+  for(let j=0;j<cells.length;j++)cells[j].classList.toggle("chosen",j===selected-1);
+}
+function draw() {
+  const available=scrollFrame.clientWidth;
+  if(!available)return;
+  const margin=available>=600?32:15;
+  const tight=available<500;
+  const width=Math.max(available,2*margin+(n-1)*(tight?24:35));
+  const height=svg.clientHeight;
+  const dx=(width-2*margin)/(n-1);
+  const at=k=>margin+dx*(k-1);
+  layout={dx,at};
+  const base=Math.round(height*.39);
+  const axis=base+17;
+  const zero=Math.round(height*.78);
+  const maxBudget=Math.max(...model.edges.map(e=>e.weight));
+  const maxOffset=Math.max(...model.vertices.map(v=>Math.abs(v.offset)));
+  const barWidth=Math.min(dx*.67,57);
+  const radius=Math.min(11,dx*.425);
+  const font=dx<30?10.5:dx<40?12:14;
+  const items=[];
+  const line=(x,y,a,b,style)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" '+style+'/>';
+  const text=(x,y,label,style)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" '+style+'>'+label+'</text>';
+  const circle=(x,y,r,style)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+style+'/>';
+  const rect=(x,y,w,h,style)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+style+'/>';
+  const budgetCenter=at(selected+.5);
+  items.push(rect(budgetCenter-barWidth*.66,21,barWidth*1.32,height-30,'fill="#e7e9dc" rx="4"'));
+  items.push(line(at(1),base,at(n),base,'stroke="'+palette.line+'"'));
+  items.push(line(at(1),zero,at(n),zero,'stroke="'+palette.line+'"'));
+  for(const edge of model.edges) {
+    const cx=at(edge.id+.5);
+    const amount=100*edge.weight;
+    const label=edge.cut?"0":amount<.1?"<0.1":amount.toFixed(1).replace(/\.0$/,"");
+    const h=(base-40)*edge.weight/maxBudget;
+    if(edge.cut) {
+      items.push(line(cx,25,cx,height-8,'stroke="'+palette.rust+'" stroke-width="1.4" stroke-dasharray="4 4"'));
+      items.push(circle(cx,base-4,4.2,'stroke="'+palette.rust+'" stroke-width="2" fill="#fffef8"'));
+    } else {
+      items.push(rect(cx-barWidth/2,base-h,barWidth,h,'fill="'+edge.color+'" rx="2"'));
+    }
+    const ty=edge.cut?base-19:base-h-10;
+    items.push(text(cx,ty,label,'font-weight="600" font-size="'+font+'" fill="'+(edge.cut?palette.rust:edge.color)+'" stroke="#fffef8" stroke-width="3" paint-order="stroke"'));
+  }
+  items.push(line(at(1),axis,at(n),axis,'stroke="'+palette.ink+'" stroke-width="2.2"'));
+  for(const v of model.vertices) {
+    const x=at(v.id);
+    const endpoint=x===at(selected)||x===at(selected+1);
+    items.push(circle(x,axis,radius,'stroke="'+v.color+'" stroke-width="1.6" fill="'+(endpoint?v.color:"#fffef8")+'"'));
+    items.push(text(x,axis,v.id,'font-size="'+Math.min(12,radius*1.08)+'" font-weight="600" fill="'+(endpoint?"#fffef8":v.color)+'"'));
+  }
+  const slopeY=v=>zero-(height-zero-20)*v.offset/maxOffset;
+  for(const v of model.vertices) {
+    const x=at(v.id),y=slopeY(v);
+    items.push(line(x,zero,x,y,'stroke="'+v.color+'" opacity=".22" stroke-width="'+Math.min(14,dx*.38)+'"'));
+    if(v.id>1) {
+      const prev=model.vertices[v.id-2];
+      if(prev.index===v.index)items.push(line(at(prev.id),slopeY(prev),x,y,'stroke="'+v.color+'" stroke-width="2.6"'));
+    }
+    items.push(circle(x,y,dx<30?3.5:4.6,'fill="'+v.color+'" stroke="#fffef8" stroke-width="1"'));
+  }
+  const captionStyle='font-size="'+(tight?12:14)+'" font-weight="600" fill="'+palette.ink+'" stroke="#fffef8" stroke-width="4" paint-order="stroke"';
+  items.push(text(width/2,11,"每条边的测量次数占比（%）",'class="caption" '+captionStyle));
+  items.push(text(width/2,axis+30,"一个最弱扰动 · 各段内斜率相同",'class="caption" '+captionStyle));
+  for(const edge of model.edges) {
+    items.push(rect(at(edge.id),21,dx,height-21,'class="target" data-edge="'+edge.id+'"'));
+  }
+  svg.style.width=width+"px";
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  svg.setAttribute("aria-label",n+" 站，分成 "+model.parts.length+" 段，段长为 "+model.parts.map(s=>s.length).join("、")+"。完整数据见下方逐边明细。");
+  svg.innerHTML=items.join("");
+  el("scrollTip").hidden=width<=available+1;
+  centerCaptions();
+}
+function centerCaptions() {
+  for(const node of svg.querySelectorAll(".caption"))node.setAttribute("x",scrollFrame.scrollLeft+scrollFrame.clientWidth/2);
+}
+function focusEdge() {
+  if(!layout)return;
+  const left=layout.at(selected),right=layout.at(selected+1);
+  if(left<scrollFrame.scrollLeft+12||right>scrollFrame.scrollLeft+scrollFrame.clientWidth-12)
+    scrollFrame.scrollLeft=(left+right-scrollFrame.clientWidth)/2;
+}
+function choose(id) {
+  selected=Math.max(1,Math.min(n-1,id));
+  updateDetail();
+  draw();
+  focusEdge();
+}
+function fixedBlockCase(stations,b) {
+  if(b<3||stations<2*b)return null;
+  if(b%2===0)return {result:"cut",reason:"段数为偶数"};
+  // Three equal three-station blocks: each angle is exactly pi/3.
+  if(stations===9&&b===3)return {result:"cut",reason:"角度和恰为 180°"};
+  const heights=segments(stations,referenceBreaks(stations,b-1)).map(s=>(s.length-1)/2);
+  let sum=0;
+  for(let j=0;j<b;j++){
+    const a=heights[j],c=heights[(j+1)%b];
+    const cosine=(a*a+c*c-1)/(2*a*c);
+    sum+=Math.acos(Math.max(-1,Math.min(1,cosine)));
+  }
+  if(Math.abs(sum-Math.PI)<1e-10)return {result:"uncertain",reason:"角度和接近 180°，本页不判定。"};
+  const improves=sum<Math.PI;
+  const digits=stations===37&&b===7?4:1;
+  return {result:improves?"improve":"cut",
+          reason:"角度和约 "+(sum*180/Math.PI).toFixed(digits)+"°，"+(improves?"小于":"大于")+"半圈"};
+}
+function compareCycle(stations,extra,optimalChain) {
+  el("cycle").hidden=el("cycleFormula").hidden=stations<3;
+  if(stations<3)return;
+  // The b+1 smallest-eigenvalue position includes the constant mode.
+  // Nonconstant frequency pairs are h and n-h, ordered by min(h,n-h).
+  const b=extra+1,h=Math.ceil(b/2);
+  const equalRing=2*Math.sin(Math.PI*h/stations)/Math.sqrt(stations);
+  const scale=Math.max(optimalChain,equalRing);
+  const tolerance=1e-12*Math.max(1,scale);
+  const fixed=fixedBlockCase(stations,b);
+  const orderExample=stations===37&&extra===6;
+  el("tryOrder").hidden=orderExample;
+  el("orders").hidden=el("orderHint").hidden=!orderExample;
+  el("together").setAttribute("aria-pressed",String(!separateLongBlocks));
+  el("apart").setAttribute("aria-pressed",String(separateLongBlocks));
+  el("fixedCase").hidden=!fixed;
+  if(fixed){
+    el("fixedLabel").textContent=orderExample?
+      (separateLongBlocks?"保留长段隔开的段和：":"保留长段紧邻的段和："):"若保留默认均衡段和（长段在前）：";
+    const ending=fixed.result==="cut"?"，最优时所有 "+b+" 条段界边都不测。":
+      fixed.result==="improve"?(orderExample?"，最优时必须测全部 37 条边。":"。不换先验，只改权重就能胜过最优链。"):"";
+    el("fixedNote").textContent=fixed.reason+ending;
+  }
+  el("chainBar").style.width=(100*optimalChain/scale)+"%";
+  el("cycleBar").style.width=(100*equalRing/scale)+"%";
+  el("pathValue").textContent=optimalChain.toFixed(5);
+  el("cycleValue").textContent=equalRing.toFixed(5);
+  const parity="b = r + 1 = "+b;
+  let headline,note;
+  if(b%2===0){
+    headline=parity+"（偶数）：环最优等于链最优。";
+    note="每种最优环预算都恰好有 "+b+" 条边不测。蓝条是全环等权的结果，并非环最优值。";
+  } else if(equalRing-optimalChain>tolerance){
+    headline=parity+"（奇数）：等权已胜过最优链。";
+    const example=stations===12&&extra===2?"1/√12 > 1/√15。":"";
+    note=example+"允许重选先验时，环的每种最优预算都必须测全部 "+stations+" 条边。但这不证明等权最优。";
+  } else if(fixed?.result==="improve"){
+    headline=parity+"（奇数）：等权输了，改权能赢。";
+    note="保留段和就能严格胜过最优链，因此允许重选先验时也必须测全环才能达到最优。";
+  } else {
+    headline=parity+"（奇数）：等权未胜过最优链。";
+    note="允许重选先验时，环最优至少和最优链一样好。仅凭等权比较还不能判断是否必须测全环。";
+  }
+  el("cycleCase").textContent=headline;
+  el("cycleNote").textContent=note;
+}
+function render() {
+  model=build(n,cuts);
+  const best=build(n,optimalBreaks(n,r));
+  const baseline=Math.sqrt(12/cost12(n));
+  const balanced=model.denominator===best.denominator;
+  const ratio=model.response/best.response;
+  el("n").textContent=n;
+  el("r").textContent=r;
+  el("stations").value=n;
+  el("prior").max=n-2;
+  el("prior").value=r;
+  el("prior").disabled=n===2;
+  el("uneven").disabled=r===0||r===n-2;
+  el("current").textContent=model.response.toFixed(5);
+  el("current").className=balanced?"green":"rust";
+  el("optimum").textContent=best.response.toFixed(5);
+  compareCycle(n,r,best.response);
+  el("baseline").textContent=baseline.toFixed(5);
+  el("loss").textContent=balanced?"达到最优":"比最优低 "+(100*(1-ratio)).toFixed(2)+"%";
+  el("gain").textContent="基准 × "+(best.response/baseline).toFixed(2);
+  el("heading").textContent=n+" 站分成 "+(r+1)+" 段";
+  const sizes=model.parts.map(s=>s.length);
+  const counts=new Map();
+  for(const length of sizes)counts.set(length,(counts.get(length)||0)+1);
+  el("lengths").textContent=sizes.length<=8?"段长 "+sizes.join(" · "):
+    [...counts].map(([length,num])=>num+" 段长 "+length).join("，");
+  el("overview").innerHTML=sizes.map(s=>'<i style="flex:'+s+'"></i>').join("");
+  el("finding").classList.toggle("custom",!balanced);
+  el("verdict").textContent=r===0?"只知道总和时，整条链用同一条预算曲线。":
+    balanced?"把段长分得尽量接近，就能达到最优。":"分界换了，最弱响应也变了。";
+  const sums=r===0?"没有额外约束。":
+    "精确知道前 "+r+" 段各自的偏差和，最后一段的和由全局总和推出。";
+  const detail=balanced?(r===n-2?"只剩一条段内边，全部次数都给它。":"段内越靠中间的边，分到的次数越多。"):
+    "保留 "+r+" 条额外信息，把段长改为 "+[...new Set(best.parts.map(s=>s.length))].join(" 和 ")+"，最弱响应可升回 "+best.response.toFixed(5)+"。";
+  el("consequence").textContent=sums+detail;
+  el("ramp").textContent="各段斜坡都以零为中心，扰动不会改变任何段的和。归一化到所有站偏差的平方和为 1 后，每条有预算的边都只看到同样小的差 "+
+    "1/√C ≈ "+model.response.toFixed(5)+"（当前 C = "+fraction(model.denominator,12)+"）。没有别的合格单位扰动能让加权均方根更低。";
+  el("table").innerHTML=model.edges.map(e=>'<tr><td>'+e.id+" ↔ "+(e.id+1)+'</td><td>'+(e.cut?"跨段":e.index+1)+
+    '</td><td>'+fraction(e.num,model.denominator)+'</td><td>'+(100*e.weight).toFixed(3)+'%</td><td>'+e.delta.toFixed(5)+'</td></tr>').join("");
+  choose(selected);
+}
+function rebalance() {
+  cuts=referenceBreaks(n,r);
+  const maxLength=cuts.length?cuts[0]:n;
+  selected=Math.max(1,Math.floor(maxLength/2));
+  scrollFrame.scrollLeft=0;
+  render();
+}
+el("stations").addEventListener("input",()=>{
+  n=Number(el("stations").value);
+  r=Math.min(r,n-2);
+  separateLongBlocks=false;
+  rebalance();
+});
+el("prior").addEventListener("input",()=>{
+  r=Number(el("prior").value);
+  separateLongBlocks=false;
+  rebalance();
+});
+function showOrder(separate) {
+  n=37;
+  r=6;
+  separateLongBlocks=separate;
+  rebalance();
+}
+el("tryOrder").addEventListener("click",()=>showOrder(false));
+el("together").addEventListener("click",()=>showOrder(false));
+el("apart").addEventListener("click",()=>showOrder(true));
+el("best").addEventListener("click",rebalance);
+el("uneven").addEventListener("click",()=>{
+  cuts=Array.from({length:r},(_,i)=>i+1);
+  selected=r+1;
+  render();
+});
+el("prev").addEventListener("click",()=>choose(selected-1));
+el("next").addEventListener("click",()=>choose(selected+1));
+el("move").addEventListener("click",()=>{
+  const previous=nearestCut(selected);
+  if(previous===null||previous===selected)return;
+  cuts=cuts.map(c=>c===previous?selected:c).sort((a,b)=>a-b);
+  render();
+});
+svg.addEventListener("click",e=>{
+  if(e.target.dataset.edge)choose(Number(e.target.dataset.edge));
+});
+window.addEventListener("resize",()=>{draw();focusEdge();});
+scrollFrame.addEventListener("scroll",centerCaptions);
+rebalance();
+</script>
+</body>
+</html>

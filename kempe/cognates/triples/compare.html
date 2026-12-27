@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只换三张装法表，能把微弱差别放大多少？ · 九臂实验</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#465e68; --line:#c9d3cb;
+  --green:#006859; --red:#a93919; --blue:#244f90; --wash:#e6f0eb;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1080px,94%); margin:auto; padding:16px 0 28px }
+header,footer,.row,.options,.key,.legend,.pager { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,h3,p,figure { margin:0 }
+h1 { font:bold clamp(25px,3.7vw,40px)/1.4 var(--serif); margin:16px 0 5px; text-wrap:balance }
+h2 { font:bold 22px/1.45 var(--serif) }
+h3 { font-size:16px }
+header span,.soft,footer,small,.hint { color:var(--soft) }
+small,.hint { font-size:14px }
+.math { font:1.12em var(--math) }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #abbbb6; border-radius:5px; font-size:14px; min-height:34px;
+         padding:4px 11px; cursor:pointer }
+button:hover:not(:disabled) { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--ink); color:white; border-color:var(--ink) }
+button:disabled { cursor:default; color:#93a09d }
+:focus-visible { outline:3px solid #d56713; outline-offset:3px }
+.green { color:var(--green) }
+.red { color:var(--red) }
+.duo { display:grid; grid-template-columns:1fr 1fr; background:var(--sheet); border:1px solid #bbc8c1; border-radius:9px; margin:16px 0 8px }
+.family { min-width:0; padding:14px 21px 12px }
+.family + .family { border-left:1px solid var(--line) }
+.bounds { font:700 clamp(19px,2.2vw,25px)/1.3 var(--math) }
+.bars { height:7px; border-radius:2px; background:#e4e8e0; margin:10px 0 13px }
+.bars i { display:block; height:100%; background:currentColor; border-radius:2px }
+.set { display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+.board { display:block; text-align:center; padding:5px; border:1px solid transparent; min-width:0 }
+.board[aria-pressed=true],.board[aria-pressed=true]:hover { background:#eff2ed; border:1px dashed #67867f; color:var(--ink) }
+.matrix { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; max-width:132px; margin:auto }
+.matrix span { display:flex; align-items:center; justify-content:center; font-size:15px; gap:2px; line-height:1;
+               border-radius:3px; min-height:30px; padding:3px 0; font-weight:600 }
+.matrix .up { color:var(--green); background:#e1f0ea }
+.matrix .down { color:#fffefa; background:var(--red) }
+.code { display:block; margin-top:4px; font-size:14px }
+.key { font-size:14px; color:var(--soft) }
+.key button { padding:2px 7px; min-height:29px }
+.finding { border-left:3px solid var(--green); padding-left:11px; margin:14px 0 18px }
+.finding p:first-child { font-size:17px; font-weight:650 }
+.finding p:last-child { font-size:15px; color:var(--soft) }
+.experiment { border-top:1px solid #aebfba; padding-top:14px }
+.toggle { display:inline-flex; border:1px solid #a3b7b2; background:var(--sheet); border-radius:6px }
+.toggle button { border:0; min-height:36px }
+#plans button { min-width:97px; font-size:16px; font-weight:600 }
+#quality { margin:7px 0 11px }
+.sheet { background:var(--sheet); border:1px solid #bbc8c1; border-radius:8px }
+.options { padding:10px 15px; border-bottom:1px solid var(--line) }
+.legend { font-size:14px; justify-content:flex-start; gap:6px 14px }
+.legend .line { display:inline-block; width:3px; height:14px; margin-right:5px; background:var(--green); vertical-align:-2px }
+.legend .dot { display:inline-block; width:10px; height:10px; border-radius:50%; border:2px solid var(--red); margin-right:5px }
+.inside { display:grid; grid-template-columns:minmax(0,1fr) 323px }
+#tracks { align-self:stretch; display:grid; grid-template-rows:repeat(3,minmax(76px,1fr)); min-width:0; padding:0 14px }
+.track { display:grid; grid-template-columns:108px minmax(0,1fr); align-items:center; gap:4px }
+.track + .track { border-top:1px solid #dfe5df }
+.track button { padding:4px 6px; text-align:left; font-size:14px; line-height:1.6; border:0 }
+.track button b { display:block }
+.track button small { display:block; font-size:13px; color:inherit; white-space:nowrap }
+.track svg { width:100%; height:87px; cursor:crosshair; display:block; touch-action:pan-y; user-select:none }
+.read { padding:14px 16px; border-left:1px solid var(--line); font-size:14px }
+.pager { justify-content:flex-start; flex-wrap:nowrap; gap:7px }
+.pager button { padding:1px 10px }
+#counter { flex:1; text-align:center; font-size:15px }
+#scrub { width:100%; margin:5px 0 0; height:24px; accent-color:var(--green); cursor:pointer }
+.mono { font-family:"Cascadia Mono",Consolas,ui-monospace,monospace; font-variant-numeric:tabular-nums }
+.exact { margin:9px 0 }
+.exact strong { display:block; font-size:18px; color:var(--ink) }
+.exact .fraction { font-size:14px; color:var(--soft); overflow-wrap:anywhere }
+#edge { color:var(--red); min-height:1.5em }
+.under { margin-top:8px; font-size:14px; color:var(--soft) }
+#near { margin-top:9px; color:var(--red); font-size:15px }
+details { border-top:1px solid var(--line); padding:11px 0; margin-top:14px }
+summary { font-weight:700; cursor:pointer }
+details p { margin:8px 0 }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+@media(max-width:900px) {
+  .family { padding:12px 9px }
+  .matrix { gap:2px }
+  .set { gap:2px }
+  .matrix span { font-size:14px; min-height:29px; gap:0 }
+  .inside { grid-template-columns:minmax(0,1fr) 285px }
+  .read { padding:12px }
+  .exact .fraction { font-size:13px }
+  #tracks { padding:0 8px }
+  .track { grid-template-columns:98px minmax(0,1fr) }
+}
+@media(max-width:740px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:13px }
+  h1 span { display:inline-block }
+  h2 { font-size:19px }
+  .duo { grid-template-columns:1fr; margin:10px 0 7px }
+  .family + .family { border-left:0; border-top:1px solid var(--line) }
+  .family { padding:8px 12px }
+  .matrix span { min-height:27px }
+  .matrix { max-width:119px }
+  .set { gap:6px }
+  .bars { margin:7px 0 4px; height:5px }
+  .key,small,.hint { font-size:13px }
+  .finding { margin:12px 0 14px }
+  .finding p:first-child { font-size:16px }
+  .finding p:last-child { font-size:14px }
+  .inside { grid-template-columns:minmax(0,1fr) }
+  .read { border-left:0; border-top:1px solid var(--line); padding:11px 14px }
+  .options { padding:9px 11px }
+  .legend { gap:6px 9px; font-size:13px }
+  .track svg { height:84px }
+  .track button { padding:4px; font-size:13px }
+  .track button small { font-size:12px }
+  .exact .fraction { font-size:14px }
+}
+@media(max-width:460px) {
+  .board { padding:3px 1px }
+  .matrix span { min-height:25px; font-size:13px }
+  .set { gap:5px }
+  .bounds { font-size:18px }
+  .code { font-size:13px }
+  .family { padding:9px 6px }
+  .key p { width:100% }
+  #plans button { font-size:15px; min-width:85px }
+  .track { grid-template-columns:86px minmax(0,1fr); gap:1px }
+  .track button { padding:4px 2px }
+  .track button small { font-size:11px }
+  .exact .fraction { font-size:13px }
+}
+@media(max-width:355px) {
+  .matrix span { font-size:12px; min-height:23px }
+  .bounds { font-size:16px }
+  .family .row { gap:3px }
+  .family h3 { font-size:14px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　九臂实验</strong><span>三种装法 · 最坏响应</span></header>
+<h1><span>还是三种装法，</span><span>差别能放大多少？</span></h1>
+<p>九条臂的杆长不变，只改九个肘朝哪边。两组都能自由选位置和分配权重，新组合最坏响应的上确界是原组合的<strong class="green"> 12.1 至 12.5 倍</strong>。</p>
+<p class="hint">γ 衡量最难分辨的系数变化能留下多大信号，越大越好。Γ 是对所有位置和非负归一化权重取的上确界。以下 γ 与 Γ 统一以 10⁻⁹ 为单位。</p>
+<div class="duo">
+  <section class="family">
+    <div class="row"><h3>原三种装法</h3><span class="bounds">0.318 &lt; Γ &lt; 0.327</span></div>
+    <div class="bars" aria-label="原组合下界 0.318"><i style="width:7.95%;color:#527080"></i></div>
+    <div id="old" class="set"></div>
+  </section>
+  <section class="family">
+    <div class="row"><h3>最优三种装法</h3><span class="bounds green">3.963 &lt; Γ &lt; 3.975</span></div>
+    <div class="bars" aria-label="最优组合下界 3.963"><i style="width:99.075%;color:var(--green)"></i></div>
+    <div id="best" class="set"></div>
+  </section>
+</div>
+<div class="key">
+  <p>横条表示已证下界。每格是肘号与方向，<b class="green">↑ 朝上</b>，<b class="red">↓ 朝下</b>。点任意九宫格，整张上下镜像。</p>
+  <button id="restore">还原朝向</button>
+</div>
+<p id="mirror" class="hint" aria-live="polite">整张镜像不改变任何肘间距离。例如原装法 207 就是 304 的镜像。三张表的先后次序也不影响结果。</p>
+<div class="finding">
+  <p>除去整张镜像和换序，其他所有三元组都低于 3.961。</p>
+  <p>所以只要能超过 3.963，就已确定该选哪三张表。不需要知道 Γ 的最后几位，也不意味着仪器精度提高了 12 倍。</p>
+</div>
+<section class="experiment">
+  <div class="row">
+    <h2>选好装法，再看在哪里测</h2>
+    <div class="toggle" id="plans" role="group" aria-label="切换姿态表">
+      <button data-plan="37" aria-pressed="true">37 个姿态</button><button data-plan="98" aria-pressed="false">98 个姿态</button>
+    </div>
+  </div>
+  <p id="quality"></p>
+  <div class="sheet">
+    <div class="options">
+      <div class="legend"><span><i class="line"></i>竖线高度为权重，满高 7%</span><span><i class="dot"></i>当前姿态</span></div>
+      <div class="toggle" id="layout" role="group" aria-label="横轴">
+        <button data-mode="x" aria-pressed="true">按端距平方 x</button><button data-mode="order" aria-pressed="false">按行等距展开</button>
+      </div>
+    </div>
+    <div class="inside">
+      <div id="tracks"></div>
+      <section class="read">
+        <div class="pager">
+          <button id="previous" aria-label="上一个姿态">←</button>
+          <strong id="counter"></strong>
+          <button id="next" aria-label="下一个姿态">→</button>
+        </div>
+        <input type="range" id="scrub" min="1" max="37" value="1" aria-label="按 CSV 数据行选择姿态">
+        <div aria-live="polite">
+          <div class="exact"><span>端距平方 x</span><strong id="position" class="mono"></strong><span class="fraction mono" id="positionFrac"></span></div>
+          <div class="exact"><span>占全表的权重</span><strong id="weight" class="mono"></strong><span class="fraction mono" id="weightFrac"></span></div>
+          <p id="edge"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p id="near"></p>
+  <p class="under">x 是两端间距的平方，开行程 25 &lt; x &lt; 81。位置极近时会重叠，切到“按行等距展开”可逐点选择。小圆点标出每一行，极小权重的竖线可能看不见。</p>
+  <p class="under">数值按原 CSV 的装法编号与行序显示，不随上方镜像改变。所有行一起归一化，分数为原始整数之比；权重百分比是近似值。</p>
+</section>
+<details>
+  <summary>编号、响应和复核方法</summary>
+  <p>从左到右逐行编号 1 至 9。三行的两杆长差为 1、3、5，三列的杆长和为 9、11、13，长杆均接同一端。每条臂由这个差与和确定。装法编号把朝下各格对应的 1、2、4、8、16、32、64、128、256 相加。因此每张表的镜像编号是 511 减原编号。</p>
+  <p>这里的编号是九位掩码，和早先九臂例里的四位标签不同。原来的 0、6、11 号试验分别对应 0、160、304。本页用 207 代表与它等价的 304。</p>
+  <p>每个姿态记录 36 路肘间平方距离 D。对第 i 臂，记两杆长差、和的平方为 lᵢ、uᵢ，令
+     <span class="math">qᵢ(x) = (x − lᵢ)(uᵢ − x)</span>。每路读数变为
+     <span class="math">Gᵢⱼ = 2xDᵢⱼ / √[qᵢ(53)qⱼ(53)]</span>。</p>
+  <p>令 36 维系数向量 v 的欧氏长度为 1，截距系数 b 可以自由重调。计算
+     <span class="math">b x / 53 + v · G</span> 在各姿态上的加权均方根，再对 v 和 b 取最小值，就是 γ。这个指标反映最弱方向的响应，不包含机械变形、定位误差或传感器噪声。</p>
+  <p>两个方案的点与权重均内嵌在页面里。图形只作示意；上下界取自数学笔记，不靠图上近似小数推断。表中的点非常接近行程端点，不能直接把 x 取整，也不能把这些行当作可直接执行的仪器操作规范。</p>
+</details>
+<footer>
+  <span><a href="README.md">三元组比较与证明</a>　·　<a href="lower.py">整数复算</a>　·　<a href="../continuous.md">原组合的界</a></span>
+  <span>原始数据　<a href="minimal37.csv" download>37 行 CSV</a>　·　<a href="winning.csv" download>98 行 CSV</a></span>
+</footer>
+</main>
+<script type="text/plain" id="csv37">mask,down,x_numerator,weight_units
+197,1;3;7;8,25000000000001000,7517440796
+197,1;3;7;8,25044682399318272,15178383779
+197,1;3;7;8,25706279632305028,15937239052
+197,1;3;7;8,28456351502769316,18099857719
+197,1;3;7;8,35048529725912280,22133189076
+197,1;3;7;8,45875300264050368,27327158170
+197,1;3;7;8,58614210770583224,32162867630
+197,1;3;7;8,69614267580944128,35274340637
+197,1;3;7;8,76720378465327376,36042701459
+197,1;3;7;8,80030035521983728,34954327650
+197,1;3;7;8,80933318609026352,33354126339
+197,1;3;7;8,80999999999999008,16313604835
+212,3;5;7;8,25000000000001000,31513329787
+212,3;5;7;8,25028623696524764,62008692231
+212,3;5;7;8,25444819193406696,58999936331
+212,3;5;7;8,27159268643158108,54101361384
+212,3;5;7;8,31457447340795740,47523750109
+212,3;5;7;8,39431579708485040,40011113460
+212,3;5;7;8,50580877547478144,33231982563
+212,3;5;7;8,62223929340806792,29105151447
+212,3;5;7;8,71648976885564512,28276595822
+212,3;5;7;8,77590711627914640,29515108398
+212,3;5;7;8,80261403755892416,31377957050
+212,3;5;7;8,80951373744699040,32926107693
+212,3;5;7;8,80999999999999008,16761780965
+45,1;3;4;6,25000000000001000,9609915723
+45,1;3;4;6,25032869985519264,18767350824
+45,1;3;4;6,25528253925055996,17712243774
+45,1;3;4;6,27708653580502716,16897822983
+45,1;3;4;6,33525015762862060,17262058311
+45,1;3;4;6,44088417067228440,18875725942
+45,1;3;4;6,57201584787227912,20768050197
+45,1;3;4;6,68781640143507048,21809058530
+45,1;3;4;6,76353677198966848,21443353152
+45,1;3;4;6,79929431726142816,19977807169
+45,1;3;4;6,80925022654991728,18380354448
+45,1;3;4;6,80999999999999008,8848154566</script>
+<script type="text/plain" id="csv98">mask,down,x_numerator,weight_units
+197,1;3;7;8,25000000000001000,12376560160
+197,1;3;7;8,25033727226255172,24277517888
+197,1;3;7;8,25035867657451556,9268998
+197,1;3;7;8,25496923241743896,1256126
+197,1;3;7;8,25521382587214872,59564204
+197,1;3;7;8,25529665047786372,23388423364
+197,1;3;7;8,27367435949528500,11787543
+197,1;3;7;8,27419562657532980,21970390730
+197,1;3;7;8,27525440173069740,1711036
+197,1;3;7;8,30926300026455024,3952869
+197,1;3;7;8,31032415279643892,39024943
+197,1;3;7;8,31166221938155596,19655401209
+197,1;3;7;8,36912506058663960,4583472
+197,1;3;7;8,37124110632896960,3126275192
+197,1;3;7;8,37194945237425456,21525983963
+197,1;3;7;8,37337060067944184,9035147
+197,1;3;7;8,47074882833661624,2956075372
+197,1;3;7;8,47200881466617880,29505754801
+197,1;3;7;8,59092919689877544,3263858
+197,1;3;7;8,59302349518074192,483265560
+197,1;3;7;8,59386018328784800,38002186822
+197,1;3;7;8,59511408597085704,7891720
+197,1;3;7;8,69920106866548368,11946913
+197,1;3;7;8,70022593979097648,42377023186
+197,1;3;7;8,70124720589940936,6899603
+197,1;3;7;8,76792769504023888,2599676
+197,1;3;7;8,76905288431867120,43972383615
+197,1;3;7;8,80075341189255856,43516659543
+197,1;3;7;8,80097107438617312,8818001
+197,1;3;7;8,80936245866037360,42014283499
+197,1;3;7;8,80941908013560688,2164125
+197,1;3;7;8,80999999999999008,20602487249
+212,3;5;7;8,25000000000001000,20718040660
+212,3;5;7;8,25029643790768004,1386310
+212,3;5;7;8,25031652602400060,40836047816
+212,3;5;7;8,25480940566436252,1538334
+212,3;5;7;8,25496923241743896,24281221
+212,3;5;7;8,25505011664932452,39938019062
+212,3;5;7;8,27437058668004852,38792721941
+212,3;5;7;8,27507643816774116,1427359
+212,3;5;7;8,32224548471816732,35965735911
+212,3;5;7;8,40834673104049640,20679112
+212,3;5;7;8,40912101575298392,10488920119
+212,3;5;7;8,40989643822450776,20786181489
+212,3;5;7;8,41222945915444728,3563056
+212,3;5;7;8,52055247188161424,6711240
+212,3;5;7;8,52312845601358456,24766789046
+212,3;5;7;8,52570502224020328,25856746
+212,3;5;7;8,62189875620214592,12538986147
+212,3;5;7;8,62351990240376264,6629808317
+212,3;5;7;8,63077061022979672,1342616
+212,3;5;7;8,70395279342310448,30049583
+212,3;5;7;8,70529578875321616,21975533169
+212,3;5;7;8,70663218429595888,13061183
+212,3;5;7;8,76927623674231216,44786784
+212,3;5;7;8,76994291367699200,24620786788
+212,3;5;7;8,77082390932022912,3488177
+212,3;5;7;8,80107894932898144,49807540
+212,3;5;7;8,80118618639683696,25840549096
+212,3;5;7;8,80129278533740000,17075383
+212,3;5;7;8,80936245866037360,1559996
+212,3;5;7;8,80941908013560688,26709960768
+212,3;5;7;8,80999999999999008,13521193929
+45,1;3;4;6,25000000000001000,11362549749
+45,1;3;4;6,25031652602400060,22168377370
+45,1;3;4;6,25488899535951644,2498148
+45,1;3;4;6,25505011664932452,20850637142
+45,1;3;4;6,25513164786484472,19872231
+45,1;3;4;6,27507643816774116,21964483
+45,1;3;4;6,27525440173069740,19492995585
+45,1;3;4;6,27561212675943432,19888559
+45,1;3;4;6,32224548471816732,1824423
+45,1;3;4;6,32485680393172444,6443997894
+45,1;3;4;6,32573595731884084,11372906767
+45,1;3;4;6,32750722299417232,4206703
+45,1;3;4;6,38975209286885256,113156261
+45,1;3;4;6,39198850617566048,11147770760
+45,1;3;4;6,39536498743190648,5730816
+45,1;3;4;6,46071634663302344,13423027
+45,1;3;4;6,46279915371435240,9068828831
+45,1;3;4;6,46488591402914288,8051632915
+45,1;3;4;6,57659925299132992,2978261
+45,1;3;4;6,57998385586291928,7813008085
+45,1;3;4;6,58125116862743944,14785298739
+45,1;3;4;6,58293922596194576,8949883
+45,1;3;4;6,68981860884835072,4120263
+45,1;3;4;6,69157726839959024,24228614875
+45,1;3;4;6,69297735729541712,10652383
+45,1;3;4;6,76470291755535472,76149861
+45,1;3;4;6,76517026237487984,24017289816
+45,1;3;4;6,76540310499172816,24979220
+45,1;3;4;6,76632893073721856,1943738
+45,1;3;4;6,79962691472463152,65846344
+45,1;3;4;6,79974242393866720,22859137187
+45,1;3;4;6,80008514212114768,2490780
+45,1;3;4;6,80927259637235712,21331995879
+45,1;3;4;6,80936245866037360,1030751
+45,1;3;4;6,80999999999999008,10262400402</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const scale=10n**15n;
+const masks=[197,212,45];
+const data={};
+const tracks=new Map();
+const boards=[];
+let size=37,selected=0,mode="x";
+function decimal(n){
+  return (n/scale).toString()+"."+(n%scale).toString().padStart(15,"0");
+}
+function closest(list,target){
+  const distance=row=>row.n>=target.n?row.n-target.n:target.n-row.n;
+  return list.reduce((a,b)=>distance(a)<=distance(b)?a:b);
+}
+function parse(size){
+  const rows=el("csv"+size).textContent.trim().split(/\r?\n/).slice(1).map((line,index)=>{
+    const [mask,down,n,w]=line.split(",");
+    return {index,mask:Number(mask),n:BigInt(n),w:BigInt(w)};
+  });
+  const mass=rows.reduce((sum,row)=>sum+row.w,0n);
+  const groups=masks.map(mask=>{
+    const list=rows.filter(row=>row.mask===mask);
+    const total=list.reduce((sum,row)=>sum+row.w,0n);
+    return {mask,list,total};
+  });
+  return {rows,mass,groups};
+}
+function drawBoard(button){
+  const original=Number(button.dataset.mask);
+  const value=button.getAttribute("aria-pressed")==="true"?511-original:original;
+  const down=[];
+  let parts="";
+  for(let i=0;i<9;i++) {
+    const bit=(value>>i)&1;
+    if(bit)down.push(i+1);
+    parts+='<span class="'+(bit?"down":"up")+'">'+(i+1)+(bit?"↓":"↑")+'</span>';
+  }
+  button.innerHTML='<span class="matrix">'+parts+'</span><span class="code">装法 <b>'+value+'</b></span>';
+  button.setAttribute("aria-label","装法 "+value+"，"+(down.length ? "朝下的是 "+down.join("、")+" 号" : "全部朝上")+"，点击整体翻转");
+}
+function addBoard(parent,mask){
+  const button=document.createElement("button");
+  button.className="board";
+  button.dataset.mask=mask;
+  button.setAttribute("aria-pressed","false");
+  drawBoard(button);
+  button.addEventListener("click",()=>{
+    const on=button.getAttribute("aria-pressed")!=="true";
+    button.setAttribute("aria-pressed",String(on));
+    drawBoard(button);
+    el("mirror").textContent="装法 "+(on?mask:511-mask)+" → "+(on?511-mask:mask)+"：九个肘全部反向，36 路肘间距离不变，γ 也不变。";
+  });
+  parent.append(button);
+  boards.push(button);
+}
+el("restore").addEventListener("click",()=>{
+  for(const button of boards){
+    button.setAttribute("aria-pressed","false");
+    drawBoard(button);
+  }
+  el("mirror").textContent="已还原。每张表都可独立镜像；三张表的先后次序也不影响结果。";
+});
+for(const mask of [0,160,207])addBoard(el("old"),mask);
+for(const mask of [45,197,212])addBoard(el("best"),mask);
+for(const k of [37,98])data[k]=parse(k);
+for(const mask of masks){
+  const div=document.createElement("div");
+  div.className="track";
+  div.innerHTML='<button data-track="'+mask+'"></button><svg role="img" aria-label="装法 '+mask+' 的采样位置和权重"></svg>';
+  el("tracks").append(div);
+  const button=div.querySelector("button"),svg=div.querySelector("svg");
+  const track={button,svg,marks:[]};
+  tracks.set(mask,track);
+  button.addEventListener("click",()=>{
+    const group=data[size].groups.find(g=>g.mask===mask);
+    const current=data[size].rows[selected];
+    setRow(closest(group.list,current).index);
+  });
+  svg.addEventListener("click",event=>{
+    const box=svg.getBoundingClientRect();
+    const x=(event.clientX-box.left)*svg.clientWidth/box.width,y=(event.clientY-box.top)*87/box.height;
+    const distance=mark=>mode==="order"?Math.abs(x-mark.x):Math.hypot(x-mark.x,.35*(y-mark.y));
+    const close=track.marks.reduce((a,b)=>distance(a)<=distance(b)?a:b);
+    setRow(close.index);
+  });
+}
+function plot(){
+  const plan=data[size];
+  for(const group of plan.groups){
+    const {list,total,mask}=group;
+    const track=tracks.get(mask);
+    const {button,svg}=track;
+    const current=plan.rows[selected].mask===mask;
+    const portion=Number(total)/Number(plan.mass);
+    button.innerHTML="<b>装法 "+mask+"</b><small>"+list.length+" 行 · "+(100*portion).toFixed(1)+"%</small>";
+    button.setAttribute("aria-pressed",String(current));
+    button.setAttribute("aria-label","跳到装法 "+mask+" 中最接近当前端距的姿态。共 "+list.length+" 行，合计权重约 "+(100*portion).toFixed(2)+"%");
+    const width=svg.clientWidth;
+    if(!width)continue;
+    svg.setAttribute("viewBox","0 0 "+width+" 87");
+    svg.setAttribute("preserveAspectRatio","none");
+    const left=11,right=width-11,base=62;
+    const range=right-left;
+    const draw=[];
+    const line=(x1,y1,x2,y2,style)=>'<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" '+style+'/>';
+    const label=(x,t)=>'<text x="'+x+'" y="81" text-anchor="middle" fill="#465e68" font-size="12">'+t+'</text>';
+    const labelCount=mode==="x"?[25,39,53,67,81]:[1,Math.ceil(list.length/2),list.length];
+    for(const tick of labelCount){
+      const x=left+range*(mode==="x"?(tick-25)/56:(tick-1)/(list.length-1));
+      draw.push(line(x,7,x,base+3,'stroke="#dae2db"'),label(x,tick));
+    }
+    draw.push(line(left,base,right,base,'stroke="#8da19d"'));
+    draw.push(line(left,base-52,right,base-52,'stroke="#d6ded8" stroke-dasharray="3 5"'));
+    const points=list.map((row,i)=>{
+      const unit=mode==="x"?Number(row.n-25n*scale)/Number(56n*scale):i/(list.length-1);
+      const y=base-52*(Number(row.w)/Number(plan.mass))/.07;
+      return {x:left+range*unit,y,index:row.index};
+    });
+    track.marks=points;
+    for(const pt of points){
+      draw.push(line(pt.x,base,pt.x,pt.y,'stroke="#006859" stroke-width="2.2"'));
+      draw.push('<circle cx="'+pt.x+'" cy="'+pt.y+'" r="2.35" fill="#006859"/>');
+    }
+    const mark=points.find(pt=>pt.index===selected);
+    if(mark){
+      draw.push(line(mark.x,base,mark.x,mark.y,'stroke="#a93919" stroke-width="3"'));
+      draw.push('<circle cx="'+mark.x+'" cy="'+mark.y+'" r="4.5" fill="#fffef8" stroke="#a93919" stroke-width="2.5"/>');
+    }
+    svg.innerHTML=draw.join("");
+  }
+}
+function setRow(index){
+  const {rows,mass}=data[size];
+  selected=Math.max(0,Math.min(index,rows.length-1));
+  const {mask,n,w}=rows[selected];
+  el("counter").textContent="装法 "+mask+" · "+(selected+1)+" / "+size;
+  el("scrub").max=size;
+  el("scrub").value=selected+1;
+  el("previous").disabled=selected===0;
+  el("next").disabled=selected===size-1;
+  el("position").textContent=decimal(n);
+  el("positionFrac").textContent=n+" / 10¹⁵";
+  el("weight").textContent="≈ "+(100*Number(w)/Number(mass)).toFixed(7)+"%";
+  el("weightFrac").textContent=w+" / "+mass;
+  const start=n-25n*scale,end=81n*scale-n;
+  const nearest=start<end?start:end;
+  el("edge").textContent=(start<end?"离下限 25":"离上限 81")+(nearest<scale?" 仅差 ":" 相差 ")+decimal(nearest).replace(/\.?0+$/,"");
+  plot();
+}
+el("previous").addEventListener("click",()=>setRow(selected-1));
+el("next").addEventListener("click",()=>setRow(selected+1));
+el("scrub").addEventListener("input",()=>setRow(Number(el("scrub").value)-1));
+const plans=[...document.querySelectorAll("[data-plan]")];
+const layouts=[...document.querySelectorAll("[data-mode]")];
+function switchPlan(next){
+  const was=data[size].rows[selected];
+  size=next;
+  for(const button of plans)button.setAttribute("aria-pressed",String(Number(button.dataset.plan)===size));
+  el("quality").innerHTML=size===37?
+    '<b class="green">γ &gt; 3.839</b>。只测最少的 37 个姿态，已超过全局上确界的 96.5%。这是可行方案，未证明它在 37 行里最优。':
+    '<b class="green">γ &gt; 3.963</b>。这 98 行的下界已超过其他所有三元组的上界 3.961，证明这三张表胜出。';
+  const near=data[size].rows.filter(({n})=>n-25n*scale<=1000n || 81n*scale-n<=1000n);
+  const nearWeight=near.reduce((total,row)=>total+row.w,0n);
+  el("near").textContent="有 "+near.length+" 行的 x 距离行程端点不超过 10⁻¹²，合计占全表权重的 "+
+    (Number(nearWeight)/Number(data[size].mass)*100).toFixed(2)+"%。不要把它们取整到端点。";
+  const group=data[size].groups.find(g=>g.mask===was.mask);
+  setRow(closest(group.list,was).index);
+}
+for(const button of plans)button.addEventListener("click",()=>switchPlan(Number(button.dataset.plan)));
+for(const button of layouts)button.addEventListener("click",()=>{
+  mode=button.dataset.mode;
+  for(const choice of layouts)choice.setAttribute("aria-pressed",String(choice.dataset.mode===mode));
+  plot();
+});
+window.addEventListener("resize",plot);
+switchPlan(37);
+</script>
+</body>
+</html>
