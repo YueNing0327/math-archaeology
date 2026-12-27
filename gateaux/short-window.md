@@ -1,6 +1,8 @@
 # 相邻几阶导数，能否同时抵消？
 
-[加托研究入口](README.md) · [数学考古首页](../README.md)
+[加托研究入口](README.md) · [数学考古首页](../README.md) · [查新对照](../prior-art/gateaux.md#ga01)
+
+**反过来问。** 本文固定振幅和频率，允许独立改变相位。若改为自行设计一个函数，能不能让每一对相邻阶都够用？见[实值正弦级数的反例](adjacent-counterexample.md)与[两阶替代构造](adjacent.md)。
 
 [回到主文](dilations.md) · 本文是从加托 [§§45–46，印刷 pp.94–96](https://www.numdam.org/item/10.24033/bsmf.995.pdf#page=26) 出发的独立推演。原文没有以下插值论证。所有对数均为自然对数。
 

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二阶过零时，一阶够大吗？ · 数学考古</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --foreground:#142c3a; --muted-foreground:#536775; --border:#cedbdc;
+    --red:#bf3748; --viz-series-1:#2563bb; --viz-series-2:#aa5309; --background:#fafbf8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {--foreground:#eef2f2; --muted-foreground:#b1c2cf; --border:#405365;
+      --red:#ff7e8a; --viz-series-1:#83bcfa; --viz-series-2:#ffb360; --background:#11202d}
+  }
+  body {margin:0; font:16px/1.7 system-ui,sans-serif;color:var(--foreground);background:var(--background)}
+  main {max-width:780px;margin:clamp(12px,5vw,48px) auto;padding:0 clamp(14px,4vw,32px)}
+  p,h1 {margin:0}
+  h1 {font-size:clamp(22px,4.25vw,34px);line-height:1.3}
+  .eyebrow,.text-small,.text-muted,details,nav {font-size:14px;color:var(--muted-foreground)}
+  .tabular-nums {font-variant-numeric:tabular-nums}
+  output {font-weight:700}
+  input {width:100%;margin:0;min-height:32px;accent-color:var(--viz-series-1)}
+  details {margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+  summary {cursor:pointer;color:var(--foreground)}
+  details p {margin-top:8px}
+  nav {display:flex;gap:6px 20px;flex-wrap:wrap}
+  a {color:var(--viz-series-1)}
+    #jets-7293 {display:grid;gap:10px}
+    #jets-7293 .jband {display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+    #jets-7293 .jplot {width:100%;display:block;font-family:inherit;overflow:visible}
+    #jets-7293 .jkey {display:inline-flex;align-items:center;gap:5px}
+    #jets-7293 .ja {color:var(--viz-series-1)}
+    #jets-7293 .jb {color:var(--viz-series-2)}
+    #jets-7293 .jmin {line-height:1.5}
+</style>
+</head>
+<body>
+<main id="jets-7293">
+  <p class="eyebrow">数学考古　/　加托研究线　/　相邻阶导数</p>
+  <h1>二阶过零时，一阶够大吗？</h1>
+  <p>横轴是一阶导数，纵轴是二阶导数。两者的绝对值都不超过 3 就落在红色区域里。滑动下方的标尺，在两个函数<strong>各自的过零邻域</strong>对比相同的二阶近似值，并非比较同一个自变量。</p>
+  <div class="jband text-small">
+    <span class="jkey"><span class="ja" aria-hidden="true">●</span>原配方 · 前两项</span>
+    <span class="jkey"><span class="jb" aria-hidden="true">◆</span>修复版 · 前两层</span>
+    <span class="text-muted">横竖线：余项范围</span>
+  </div>
+  <svg class="jplot" role="img" aria-label="横轴一阶导数，纵轴二阶导数。阴影内两阶绝对值都不超过 3。"></svg>
+  <label class="form-label" for="j7293pos">各自过零邻域 · 二阶近似值 <output class="tabular-nums" id="j7293val">0.0</output></label>
+  <input class="form-range" id="j7293pos" type="range" min="-6" max="6" step=".1" value="0">
+  <div class="jband tabular-nums jmin" role="status" aria-live="polite">
+    <span class="jkey"><span class="ja" aria-hidden="true">●</span><span id="j7293old"></span></span>
+    <span class="jkey"><span class="jb" aria-hidden="true">◆</span><span id="j7293new"></span></span>
+  </div>
+  <details>
+    <summary>如何读这两个局部例子</summary>
+    <p>旧配方取所有阈值为 3。在区间 [0.162, 0.1624] 内，用二分法找出前两项的二阶导数等于滑块值的位置。其余各项对一阶和二阶的改动分别小于 0.00003 和 1.01。</p>
+    <p>新构造取前三层的斜率绝对值 8、2048、2³⁵。选第一层高度为 9 的一个折点，在第二层对应的直线段上反求位置。两阶各自的误差至多为 0.25。</p>
+    <p>图中两点是近似中心，横竖线是分量误差界，有些小于一个像素。有限示意不证明全阶结论。</p>
+  </details>
+  <nav><a href="https://github.com/YueNing0327/math-archaeology/blob/main/gateaux/adjacent-counterexample.md">原构造的反例</a><a href="https://github.com/YueNing0327/math-archaeology/blob/main/gateaux/adjacent.md">替代构造与误差证明</a></nav>
+</main>
+<script>
+(()=>{
+  const root=document.getElementById("jets-7293");
+  const el=id=>root.querySelector("#j7293"+id);
+  const slider=el("pos"),svg=root.querySelector("svg");
+  const ink="var(--foreground)",sub="var(--muted-foreground)",edge="var(--border)",one="var(--viz-series-1)",two="var(--viz-series-2)";
+  function draw(){
+    const w=Math.floor(svg.getBoundingClientRect().width);
+    if(w<100)return;
+    const h=Math.min(308,Math.max(250,w*.54)),L=34,R=w-18,T=24,B=h-36;
+    const X=v=>L+(v+5)*(R-L)/16,Y=v=>T+(7.5-v)*(B-T)/15;
+    const y=Number(slider.value);
+    svg.setAttribute("height",h);
+    svg.replaceChildren();
+    function put(tag,attrs,txt){
+      const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for(const [key,v] of Object.entries(attrs))n.setAttribute(key,String(v));
+      if(txt!==undefined)n.textContent=txt;
+      svg.append(n);return n;
+    }
+    function line(x1,y1,x2,y2,stroke,width=1,dash=""){
+      put("line",{x1,y1,x2,y2,stroke,"stroke-width":width,"stroke-dasharray":dash});
+    }
+    function label(x,y,t,anchor="middle",color=sub){
+      put("text",{x,y,"font-size":12,fill:color,"text-anchor":anchor},t);
+    }
+    put("rect",{x:X(-3),y:Y(3),width:X(3)-X(-3),height:Y(-3)-Y(3),fill:"var(--red)","fill-opacity":.10});
+    for(const k of [-6,-3,0,3,6]){
+      line(L,Y(k),R,Y(k),edge,1,k===0?"":"3 4");
+      label(L-6,Y(k)+4,k);
+    }
+    for(const k of [-3,0,3,6,9]){
+      line(X(k),T,X(k),B,edge,1,k===0?"":"3 4");
+      label(X(k),B+16,k);
+    }
+    line(L,T,L,B,sub);line(L,B,R,B,sub);
+    for(const k of [-3,3]){
+      line(X(-3),Y(k),X(3),Y(k),"var(--red)",1,"4 3");
+      line(X(k),Y(-3),X(k),Y(3),"var(--red)",1,"4 3");
+    }
+    label(L,14,"二阶导数","start",ink);
+    label(R,h-2,"一阶导数","end",ink);
+    label(X(0),Y(3)-7,"两阶都小","middle",ink);
+    function mark(x,dx,dy,col,diamond){
+      const a=X(x),b=Y(y);
+      line(a,Y(y-dy),a,Y(y+dy),col,2);
+      for(const sign of [-1,1])line(a-4,Y(y+sign*dy),a+4,Y(y+sign*dy),col,1.5);
+      line(X(x-dx),b,X(x+dx),b,col,2);
+      if(diamond){
+        for(const sign of [-1,1])line(X(x+sign*dx),b-4,X(x+sign*dx),b+4,col,1.5);
+        put("polygon",{points:[[a,b-5],[a+5,b],[a,b+5],[a-5,b]].map(q=>q.join(",")).join(" "),fill:col});
+      }else put("circle",{cx:a,cy:b,r:4.5,fill:col});
+    }
+    // Original sine series: match the old two-term estimate for the second derivative.
+    let lo=.162,hi=.1624;
+    for(let k=0;k<45;k++){
+      const mid=(lo+hi)/2;
+      const value=-100*Math.sin(10*mid)-216*Math.sin(216*mid);
+      if(value<y)lo=mid;else hi=mid;
+    }
+    const oldX=10*Math.cos(10*lo)+Math.cos(216*lo);
+    // At distance |y| / A3 from the chosen corner, g1 falls by A2 times that distance.
+    const newX=9-2048*Math.abs(y)/2**35;
+    mark(oldX,.00003,1.01,one,false);
+    mark(newX,.25,.25,two,true);
+    const where=Math.abs(y)+1.01<3?"两阶都小":Math.abs(y)-1.01>3?"二阶足够大":"余项范围跨界";
+    el("val").textContent=y.toFixed(1);
+    el("old").textContent="原：一阶约 "+oldX.toFixed(2)+" · "+where;
+    el("new").textContent="新：一阶约 "+newX.toFixed(2)+" · 一阶足够大";
+    svg.setAttribute("aria-label","过零附近，二阶近似值 "+y.toFixed(1)+"。"+el("old").textContent+"；"+el("new").textContent);
+  }
+  draw();
+  slider.addEventListener("input",draw);
+  new ResizeObserver(draw).observe(root);
+})();
+</script>
+</body>
+</html>

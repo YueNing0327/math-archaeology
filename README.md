@@ -12,7 +12,7 @@
 
 ## 从研究工具进入
 
-- **加托**：先看[为什么第十个小山包会主导第 24 阶导数](gateaux/dilations.md)，再看[相邻几阶能否同时抵消](gateaux/short-window.md)。[三组复算及原始文献](gateaux/README.md)
+- **加托**：先看[为什么第十个小山包会主导第 24 阶导数](gateaux/dilations.md)，再看[相邻几阶能否同时抵消](gateaux/short-window.md)。如果允许重选函数，[每对相邻阶都能保证有一个大导数吗？](gateaux/adjacent.md) [复算及原始文献](gateaux/README.md)
 - **泰希米勒**：[01 平面问题](teichmuller/routes.md#t01) → [02 高维立方体](teichmuller/routes.md#t02) → [03 方向定价](teichmuller/routes.md#t03) → [04 共同拆环](teichmuller/routes.md#t04) → [05 高维临界指数](teichmuller/routes.md#t05)。[五维进展](teichmuller/all-dimensions/packing/README.md)
 - **哥德巴赫问题**：[计数规则与首次多算](goldbach/README.md) · [素数对和双半素数对](goldbach/balance.md) · [两类权重的累计比较](goldbach/coprime-mass.md)。这里的计数结论不是二元哥德巴赫猜想的证明。
 
