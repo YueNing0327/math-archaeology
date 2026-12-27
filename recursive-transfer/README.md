@@ -1,6 +1,6 @@
 # 最小坐标法能递归吗？五维多出来的那一笔
 
-> **后续进展：** [五维混合四环](../all-dimensions/packing/README.md)给出新的形状与权表判据。[高维长环手稿](../all-dimensions/local/README.md)改用实际行价，不需要先解一般五维。
+> **后续进展：** [五维混合四环](../all-dimensions/packing/README.md)给出新的形状与权表判据，包括[双相对角度转账](../all-dimensions/packing/rise-next.md)和[第三笔的单列判据](../all-dimensions/packing/rise-transfer.md)。[八维起的精确门槛](../all-dimensions/local/eight.md)不依赖一般五维先解决。
 
 [五个法向的判据实验](faces.html) · [环流改道实验](circulation.html) · [下一步：共同拆环](../simultaneous/README.md)
 

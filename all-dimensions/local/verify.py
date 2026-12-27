@@ -19,20 +19,36 @@ def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("--refine", choices=["0", "1", "2"], default="0")
     options.add_argument("--side", action="store_true",
-                         help="Also run the separate lower-price ring tests.")
+                         help="Also run the lower-price ring and five-dimensional transfer checks.")
     args = options.parse_args()
     if not __debug__:
         raise RuntimeError("Run without -O or PYTHONOPTIMIZE.")
     run(ROOT / "wall-prices" / "structure_checks.py")
-    run(ROOT / "high-limit" / "rect_limit.py", "303", "304", "8001",
+    run(ROOT / "high-limit" / "rect_limit.py", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15",
+        "16", "17", "303", "304", "8001",
         "130880", "130881")
     for name in ("verify_actual.py", "verify_paths.py"):
         run(HERE / name)
     for name in ("verify_shorter.py", "verify_large.py", "verify_slope.py"):
         run(HERE / name, "--refine", args.refine)
+    run(HERE / "verify_lower_second.py")
+    run(HERE / "verify_ten_compression.py")
+    for stage in ("lower", "fifteen", "thirteen", "twelve", "eleven", "ten", "nine", "eight"):
+        certificates = ["_normal", "_small", ""]
+        if stage in ("nine", "eight"):
+            certificates.insert(1, "_marginal")
+        for suffix in certificates:
+            run(HERE / f"verify_{stage}{suffix}.py", "--refine", args.refine)
+    run(HERE / "verify_twelve_barrier.py")
+    run(HERE / "verify_nine_barrier.py")
+    run(HERE / "verify_seven_barrier.py")
+    for name in ("verify_seven_normal.py", "verify_seven_rebate.py"):
+        run(HERE / name, "--refine", args.refine)
     if args.side:
         for name in ("verify_blocks.py", "verify_entropy.py"):
             run(HERE / name)
+        for name in ("verify_rise.py", "verify_rise_next.py", "verify_rise_transfer.py"):
+            run(HERE.parent / "packing" / name, "--refine", args.refine)
     print("\nPASS: scalar certificates and finite checks. "
           "Geometric arguments are in the accompanying proofs.")
 

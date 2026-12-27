@@ -49,6 +49,7 @@ footer{justify-content:flex-start;gap:8px 20px;margin-top:17px}
 <nav><span class="tag">加权等周　/　有限维门槛</span><a href="README.md">研究入口</a></nav>
 <header>
   <h1>离高维极限还有多远？</h1>
+  <p><strong>历史图解 · 收敛阶。</strong>本页保留当时的上下界。<a href="../all-dimensions/local/README.md">后续证明</a>已确定真实临界指数的收敛首项，从 8 维起还得到逐维精确值。</p>
   <p>长方体最优保证的真实临界指数 p<sub>n</sub> 逼近 p<sub>∗</sub> ≈ 5.0749425176690577。对 n ≥ 4，已知差距与 <strong>1/n 同阶</strong>。这说明收敛有多快，不等于知道每一维的精确答案。</p>
 </header>
 <div class="grid">
@@ -110,7 +111,7 @@ footer{justify-content:flex-start;gap:8px 20px;margin-top:17px}
 <details>
   <summary>公式、区间与图上的刻度</summary>
   <p id="formula"></p>
-  <p>上界差 R<sub>n</sub> − p<sub>∗</sub> = 7.523120425… / (n − 2) + O((n − 2)<sup>−2</sup>)。因此把差距乘以 n − 1 后，上界趋向 7.523120425…，下界保持为正常数。这个系数属于矩形台阶门槛，未赋给真实临界值。</p>
+  <p>上界差 R<sub>n</sub> − p<sub>∗</sub> = 7.523120425… / (n − 2) + O((n − 2)<sup>−2</sup>)。因此把差距乘以 n − 1 后，上界趋向 7.523120425…，下界保持为正常数。本阶段只对矩形台阶门槛证明了这个系数。</p>
   <p>图上横纵轴均为对数刻度，展示 30 个实际维数。折线只是连接样本；点选图中任意位置会跳到最接近的样本。R<sub>n</sub> 数据来自高维上界程序 rect_limit.py 的有理区间，p<sub>∗</sub> 取区间 [5.0749425176690577, 5.0749425176690578]。数值区间采用整数运算向外舍入，图形位置为浮点近似。</p>
   <p id="raw"></p>
   <p>“普遍门槛”问的是：对每一组符合模型的系数，是否总有一个轴平行长方体在所有正有限体积、有限周长的形状中最省。超过门槛只表示存在某组反例，不表示所有价格都失效。</p>

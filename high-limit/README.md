@@ -1,6 +1,6 @@
 # 高维极限：长方体何时仍然最省？
 
-> 本篇保留第一阶段的上下界。后续给出了[极限等于上界的证明](../limit-closure/README.md)、[有限维收敛阶](../finite-threshold/README.md)和[四维三角环归约](../binary-transfer/README.md)。
+> 本篇保留第一阶段的上下界。后续给出了[极限等于上界的证明](../limit-closure/README.md)、[有限维收敛阶](../finite-threshold/README.md)和[四维三角环归约](../binary-transfer/README.md)。[后续手稿](../all-dimensions/local/eight.md)证明了从 8 维起，矩形台阶上界就是真实临界指数。
 
 **临界指数确实收敛，而且不会一路降到 1。** 在这个加权表面积问题中，记 $`p_n`$ 为 $`n`$ 维仍能保证某个轴平行盒最优的最大指数。我们得到
 ```math
