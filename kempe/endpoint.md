@@ -9,7 +9,7 @@
 令 $F_e(z)=(F(z)+F(-z))/2$，$F_o=F-F_e$。设 $U$ 为允许的绕数模二像，$s_i:U\to\mathbb F_2$ 取第 $i$ 个坐标，$s_0=0$。记
 
 $$
-r=\dim U,\qquad d=\dim\operatorname{span}\{s_i+s_1:1\le i\le n\}.
+r=\dim U,\qquad d=\dim\mathrm{span}\{s_i+s_1:1\le i\le n\}.
 $$
 
 $d$ 是输入签名的仿射维数，等于 $r$ 或 $r-1$。令 $c$ 是最少回态数的以 2 为底的对数。下表包括常数读数。

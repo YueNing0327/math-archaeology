@@ -92,7 +92,7 @@ D_m(h)=\sup_{\substack{Y\subset I\\1\le |Y|\le m}}
 
 这里明确两个换算。该文对偶范数正是 $`\|v_\lambda\|`$，原来用 $`d=2`$；把位置改成 $`2x/d`$ 即得一般的 $`d`$，因为 $`G_2(2x/d,2y/d)=G_d(x,y)`$，幂积分只多一个模为 1 的因子。该文先对有限点组合证明；连续测度情形按小分段将质量放到代表点，$`v_x`$ 在紧区间上范数连续，幂函数对每个固定 $`t`$ 也连续，故可逐个 $`t`$ 取极限。
 
-令 $`V=v_\mu`$，$`B=\|V\|\in[\sqrt g,M_0]`$，$`P_Y`$ 是向 $`\operatorname{span}_{\mathbb R}\{v_x:x\in Y\}`$ 的正交投影。遍历 $`\nu`$ 即得共同的距离下界
+令 $`V=v_\mu`$，$`B=\|V\|\in[\sqrt g,M_0]`$，$`P_Y`$ 是向 $`\mathrm{span}_{\mathbb R}\{v_x:x\in Y\}`$ 的正交投影。遍历 $`\nu`$ 即得共同的距离下界
 
 ```math
  \|V-P_Y V\|\ge b_m,\qquad
@@ -124,7 +124,7 @@ $`q_m>0`$ 由 $`G_d>0`$ 得出。任选 $`q_m\le q<B`$，令
 
 ```math
 \begin{aligned}
-\max_{\operatorname{supp}\mu}|h_n-Af|
+\max_{\mathrm{supp}\mu}|h_n-Af|
 &\ge\int (h_n-Af)\,d\mu
 =\tau+R B^2/q-\langle f,V\rangle\\
 &\ge\tau+R(B^2/q-B).

@@ -14,7 +14,7 @@ $$
 
 $$
 \Gamma^2
-=\max_{p,\,\operatorname{rank} C=r}\ \min_{\|x\|=1,\ Cx=0} x^\top M(p)x
+=\max_{p,\,\mathrm{rank} C=r}\ \min_{\|x\|=1,\ Cx=0} x^\top M(p)x
 =\max_p\lambda_d^\uparrow(M(p)).
 $$
 
@@ -25,7 +25,7 @@ $$
 对半正定矩阵 $Y$，记 $\tau_r(Y)$ 为迹减去最大的 $r$ 个特征值之和。定义共同上界
 
 $$
-\boxed{\quad B^2=\inf_{Y\succeq0,\ \tau_r(Y)\ge1}\ \max_i\operatorname{tr}(A_i Y A_i^\top).\quad} \tag{1}
+\boxed{\quad B^2=\inf_{Y\succeq0,\ \tau_r(Y)\ge1}\ \max_i\mathrm{tr}(A_i Y A_i^\top).\quad} \tag{1}
 $$
 
 $Y=UU^\top$ 中 $U$ 的列是一批试探方向，目标是任一读数对这些方向的**总平方响应**都小。它们不必等长、正交，也不必恰有 $r+1$ 个。
@@ -34,10 +34,10 @@ $Y=UU^\top$ 中 $U$ 的列是一批试探方向，目标是任一读数对这些
 
 $$
 CZ=0,\qquad 0\preceq Z\preceq Y,\qquad
-\operatorname{tr}Z\ge\tau_r(Y)\ge1.
+\mathrm{tr}Z\ge\tau_r(Y)\ge1.
 $$
 
-因为 $I-P$ 至多删掉 $r$ 维，带走的迹至多为 $U^\top U$ 最大的 $r$ 个特征值之和。把 $Z/\operatorname{tr} Z$ 谱分解为单位方向的概率混合。对任意 $p$，至少一个方向在 $\ker C$ 内且其平均平方响应不超过 $\operatorname{tr}(M(p)Y)$。所以 $\Gamma\le B$。
+因为 $I-P$ 至多删掉 $r$ 维，带走的迹至多为 $U^\top U$ 最大的 $r$ 个特征值之和。把 $Z/\mathrm{tr} Z$ 谱分解为单位方向的概率混合。对任意 $p$，至少一个方向在 $\ker C$ 内且其平均平方响应不超过 $\mathrm{tr}(M(p)Y)$。所以 $\Gamma\le B$。
 
 反过来，若每个 $C$ 都能从 $Y$ 中截出这样的 $Z$，取 $C$ 恰读出 $Y$ 的前 $r$ 个最大特征方向，任何允许的 $Z$ 的迹都至多为 $\tau_r(Y)$。**对“从同一矩阵向下截取”的证法，归一化条件是必要且充分的。**
 
@@ -51,10 +51,10 @@ $$
 F_r(M)=\min_{r<j\le n}\frac{\lambda_1+\cdots+\lambda_j}{j-r}.\quad} \tag{2}
 $$
 
-证明：$\tau_r$ 是与所有秩 $k$ 正交投影取迹内积的最小值，故为凹函数。(1) 有凸可行集，而 $M$ 一侧是紧凸集。对双线性函数 $\operatorname{tr}(MY)$ 用 [Sion 极小极大定理](https://doi.org/10.2140/pjm.1958.8.171)，可交换上下确界。固定 $M$，按其特征基把 $Y$ 非对角项抹去：这是在各坐标变号后取平均，$\tau_r$ 不减且目标不变。重排使对角数 $y_1\ge\cdots\ge y_n\ge0$，目标只会减小。置 $c_j=y_j-y_{j+1}$，其中 $y_{n+1}=0$，则
+证明：$\tau_r$ 是与所有秩 $k$ 正交投影取迹内积的最小值，故为凹函数。(1) 有凸可行集，而 $M$ 一侧是紧凸集。对双线性函数 $\mathrm{tr}(MY)$ 用 [Sion 极小极大定理](https://doi.org/10.2140/pjm.1958.8.171)，可交换上下确界。固定 $M$，按其特征基把 $Y$ 非对角项抹去：这是在各坐标变号后取平均，$\tau_r$ 不减且目标不变。重排使对角数 $y_1\ge\cdots\ge y_n\ge0$，目标只会减小。置 $c_j=y_j-y_{j+1}$，其中 $y_{n+1}=0$，则
 
 $$
-\operatorname{tr}(MY)=\sum_j c_j\sum_{i\le j}\lambda_i,\qquad
+\mathrm{tr}(MY)=\sum_j c_j\sum_{i\le j}\lambda_i,\qquad
 \tau_r(Y)=\sum_j c_j(j-r)_+ .
 $$
 
@@ -73,7 +73,7 @@ $$
 问 $M$ 能罩住多大的 $tP$，其中 $P$ 是秩 $k$ 的正交投影，即 $M\succeq tP$。答案正是 $\lambda_d$。若把投影换成投影的平均，答案变成
 
 $$
-F_r(M)=\max\{t\ge0:M\succeq tQ,\ 0\preceq Q\preceq I,\ \operatorname{tr}Q=k\}.
+F_r(M)=\max\{t\ge0:M\succeq tQ,\ 0\preceq Q\preceq I,\ \mathrm{tr}Q=k\}.
 $$
 
 一方面，右边的 $Q$ 确是投影的凸包（[Vu 等，§2 式 (1)](https://proceedings.neurips.cc/paper_files/paper/2013/file/81e5f81db77c596492e6f1a5a792ed53-Paper.pdf#page=3)）；直接看它的特征值，若有小数必至少两个，可一加一减直到有一个碰边，递归分解。另一方面，在 $M$ 的特征基里逐项看对角，就知可行当且仅当 $\sum_i\min(\lambda_i,t)\ge kt$，充分性取对角 $Q$ 即可。按截断位置展开就是 (2)。
@@ -97,13 +97,13 @@ $$
 x^\top M_*x=\min_b\sum_i p_i\|A_i x+H_i b\|^2.
 $$
 
-原因是 (1) 的可行集改为联合协方差半正定、左上块满足尾迹条件，仍可交换极值。固定 $p$ 与 $U_x$ 后，每列独立作最小二乘，内层恰好剩下 $\operatorname{tr}(M_* U_xU_x^\top)$。
+原因是 (1) 的可行集改为联合协方差半正定、左上块满足尾迹条件，仍可交换极值。固定 $p$ 与 $U_x$ 后，每列独立作最小二乘，内层恰好剩下 $\mathrm{tr}(M_* U_xU_x^\top)$。
 
 若连混合限制也能**任意设计**，最优值仍与只限制 $x$ 相同。固定 $p$，选一个线性最小二乘解 $b=-Kx$（容许不唯一）。任意 $r$ 条混合限制在这张图上至多给 $x$ 增加 $r$ 条线性条件，所以总能在图上找到响应不超过 $\sqrt{\lambda_d(M_*)}$ 的单位物理方向。反过来只限制 $x$ 就能达到这个值。对原题那种已指定的混合限制，不能把自由设计的可达性倒套回去。
 
 ## 6　查新时撞上了量子力学
 
-(2) 的**逐矩阵公式已有完全同式的先例**。给定 $S=\operatorname{tr}M>0$，把特征值除以 $S$ 后倒序排列，作为 Schmidt 概率 $\alpha_i=\lambda_{n+1-i}/S$。代入 [Lo–Popescu 主定理，式 (7)](https://arxiv.org/pdf/quant-ph/9707038#page=5)，向秩 $k$ 的最大纠缠态转化的最优成功概率为
+(2) 的**逐矩阵公式已有完全同式的先例**。给定 $S=\mathrm{tr}M>0$，把特征值除以 $S$ 后倒序排列，作为 Schmidt 概率 $\alpha_i=\lambda_{n+1-i}/S$。代入 [Lo–Popescu 主定理，式 (7)](https://arxiv.org/pdf/quant-ph/9707038#page=5)，向秩 $k$ 的最大纠缠态转化的最优成功概率为
 
 $$
 \min_{1\le h\le k}\frac{k}{h}\sum_{i=k-h+1}^{n}\alpha_i

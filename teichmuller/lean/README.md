@@ -34,7 +34,7 @@ import JointEntropy.AllDimensions
 
 $
 L_*\mathcal H^* - h_2 T_2 \;\ge\; J V_2 +
-\operatorname{goodCredit}(b,E,W) - E\int_{\rm bad}(l-2v).
+\mathrm{goodCredit}(b,E,W) - E\int_{\rm bad}(l-2v).
 $
 
 `goodCredit` 在 b < 1 时是 bEW/(1−b)，在 b = 1 时按定义为零；后一分支还从参数推出 P = J = E = 0，不抽取好行。三个行积分均使用原始长度测度。好行贡献可以写成行长而不必选取其前缀端点。

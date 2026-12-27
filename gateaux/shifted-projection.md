@@ -21,7 +21,7 @@
 
 ```math
 \beta^\top z\le\|z\|_H\qquad
-(z\ge0,\ |\operatorname{supp}z|\le m). \tag{2}
+(z\ge0,\ |\mathrm{supp}z|\le m). \tag{2}
 ```
 
 要把这个条件推到所有非负组合，我们寻找尽量小的上界 $`D`$，使每个满足 (2) 的 $`\beta`$ 都有

@@ -151,7 +151,7 @@ $$
 
 $$
 D-(d-1)zUU^\top,\qquad
-D=\operatorname{diag}\big((m q_i-z) I_l\big) .
+D=\mathrm{diag}\big((m q_i-z) I_l\big) .
 $$
 
 记 $I_-=\{i:m q_i<z\}$，$h=l|I_-|$。对称分块阵

@@ -52,7 +52,7 @@ $$
 **公共平方和。** 将 $L_t$ 横分为 $d$ 组，每组 $p$ 列，记作 $F_{t,j}$，此处组号 $1\le j\le d$。把所有 $d^2$ 组按先层后组的顺序竖叠成 $d^3p\times p$ 矩阵 $F$。则
 
 $$
-\operatorname{tr}(F^\top F)=d\sum_{\ell=1}^m x_\ell^2
+\mathrm{tr}(F^\top F)=d\sum_{\ell=1}^m x_\ell^2
 =d(x_1^2+\|E\|_F^2-z^2).\tag{2}
 $$
 
@@ -86,19 +86,19 @@ $$
 S_G=G-F^\top F,\qquad \Delta=I_p-C^\top A^{-1}C .
 $$
 
-若 $S_G\succeq0$，则 $A-KK^\top\succeq0$，迹为 $bd^2\operatorname{tr}S_G$。在原点附近 $KK^\top$ 趋于单位阵。记 $J=(KK^\top)^{-1}-A^{-1}$，由
+若 $S_G\succeq0$，则 $A-KK^\top\succeq0$，迹为 $bd^2\mathrm{tr}S_G$。在原点附近 $KK^\top$ 趋于单位阵。记 $J=(KK^\top)^{-1}-A^{-1}$，由
 $0\preceq J\preceq (KK^\top)^{-1}(A-KK^\top)(KK^\top)^{-1}$
 （将正定基块化为单位阵即可）得
 
 $$
 \begin{aligned}
 &\Delta=C^\top JC\succeq0,\\
-&\max\{\operatorname{tr}\Delta,\ \|C^\top A^{-1}D-P^\top\|_F\}
-\le \operatorname{tr}J\le 4bd^2\operatorname{tr}S_G . \tag{5}
+&\max\{\mathrm{tr}\Delta,\ \|C^\top A^{-1}D-P^\top\|_F\}
+\le \mathrm{tr}J\le 4bd^2\mathrm{tr}S_G . \tag{5}
 \end{aligned}
 $$
 
-这里第二项用 $\|C^\top JD\|_F\le\|J\|_F\le\operatorname{tr}J$。所以只要管住一张 $p$ 阶余阵 $S_G$，整个长传递的误差就受控。
+这里第二项用 $\|C^\top JD\|_F\le\|J\|_F\le\mathrm{tr}J$。所以只要管住一张 $p$ 阶余阵 $S_G$，整个长传递的误差就受控。
 
 ## 4　五个仿射块，只用一个负方向
 
@@ -122,7 +122,7 @@ M_2&=\begin{pmatrix}I&F\\F^\top&G\end{pmatrix},\qquad
 M_3=\begin{pmatrix}I&B\\B^\top&Z\end{pmatrix},\\
 M_4&=\begin{pmatrix}
 -1/q&x_1\\
-x_1&-\operatorname{tr}(U-I)-\alpha\operatorname{tr}G-(2+\beta)\operatorname{tr}Z-w
+x_1&-\mathrm{tr}(U-I)-\alpha\mathrm{tr}G-(2+\beta)\mathrm{tr}Z-w
 \end{pmatrix},\qquad
 M_5=\begin{pmatrix}(q-\varepsilon)^{-1}&z\\ z&w\end{pmatrix}.
 \end{aligned}\tag{6}
@@ -133,8 +133,8 @@ $$
 $$
 \begin{aligned}
 S_G&=G-F^\top F,\qquad S_Z=Z-B^\top B,\\
-\gamma&=qx_1^2-\operatorname{tr}(U-I)-\alpha\operatorname{tr}G
- -(2+\beta)\operatorname{tr}Z-w,\qquad
+\gamma&=qx_1^2-\mathrm{tr}(U-I)-\alpha\mathrm{tr}G
+ -(2+\beta)\mathrm{tr}Z-w,\qquad
 \delta=w-(q-\varepsilon)z^2.
 \end{aligned}
 $$
@@ -167,20 +167,20 @@ $$
 
 $$
 \boxed{\begin{aligned}
-&\operatorname{tr}R+\alpha\operatorname{tr}S_G+(2+\beta)\operatorname{tr}S_Z\\
+&\mathrm{tr}R+\alpha\mathrm{tr}S_G+(2+\beta)\mathrm{tr}S_Z\\
 &\qquad +\beta\|B-qE\|_F^2+\gamma+\delta
-=\varepsilon z^2+\operatorname{tr}\Delta .
+=\varepsilon z^2+\mathrm{tr}\Delta .
 \end{aligned}}\tag{8}
 $$
 
 其中 $2\langle B,E\rangle_F$ 由配方抵消；平方项里 $\|E\|_F^2$ 的系数是 $-\alpha d+\beta q^2=0$，$\|B\|_F^2$ 的系数是 $2-(2+\beta)+\beta=0$。这就是把所有层的输入按 (2) 合计的用处。
 
-若 $\lambda_2(M)\ge0$，左边全非负。由 (5) 可用左边 $\alpha\operatorname{tr}S_G$ 的一半吸收右边的 $\operatorname{tr}\Delta$。于是
+若 $\lambda_2(M)\ge0$，左边全非负。由 (5) 可用左边 $\alpha\mathrm{tr}S_G$ 的一半吸收右边的 $\mathrm{tr}\Delta$。于是
 
 $$
 \begin{aligned}
-&\operatorname{tr}R\le\varepsilon z^2,\quad
-(\alpha/2)\operatorname{tr}S_G\le\varepsilon z^2,\quad
+&\mathrm{tr}R\le\varepsilon z^2,\quad
+(\alpha/2)\mathrm{tr}S_G\le\varepsilon z^2,\quad
 \|B-qE\|_F\le\sqrt{q\varepsilon}\,|z|,\\
 &(q-\varepsilon)z^2\le w\le qz^2 .
 \end{aligned}
@@ -295,7 +295,7 @@ $$
 
 $$
 \begin{pmatrix}
--1/Q&x_1\\ x_1&-\operatorname{tr}(U-I)-\alpha\operatorname{tr}G-w
+-1/Q&x_1\\ x_1&-\mathrm{tr}(U-I)-\alpha\mathrm{tr}G-w
 \end{pmatrix}
 \quad\text{和}\quad
 \begin{pmatrix}(Q-\varepsilon)^{-1}&z\\z&w\end{pmatrix}.
@@ -306,8 +306,8 @@ $$
 仍以 $\gamma,\delta$ 指这最后两块的消元余量。因为 (7) 变成 $R=U-I+QEE^\top+\Delta$，而 $\alpha d=Q$，现在只需
 
 $$
-\operatorname{tr}R+\alpha\operatorname{tr}S_G+\gamma+\delta
-=\varepsilon z^2+\operatorname{tr}\Delta .
+\mathrm{tr}R+\alpha\mathrm{tr}S_G+\gamma+\delta
+=\varepsilon z^2+\mathrm{tr}\Delta .
 $$
 
 吸收 (5) 后，(9) 右侧少了 $2\sqrt{q\varepsilon}|z|$ 一项，且 $(Q-\varepsilon)z^2\le w\le Qz^2$。故同一尾部估计排除所有低次弧。反向仍解 $(1+2q)E=P^\top$，取

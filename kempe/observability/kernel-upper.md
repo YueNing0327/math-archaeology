@@ -31,7 +31,7 @@ $$
 只比较过零与否，故可先作固定实可逆合同。记 $p=n-q-1$，使
 
 $$
-M(x)=M_0+\sum_{i=1}^k x_i M_i,\qquad M_0=\operatorname{diag}(I_p,-1,0_q).
+M(x)=M_0+\sum_{i=1}^k x_i M_i,\qquad M_0=\mathrm{diag}(I_p,-1,0_q).
 $$
 
 令 $E$ 为前 $p$ 个坐标的嵌入列阵，$H(x)=E^\top M(x)E$。缩小邻域，取 $H\succeq I_p/2$、$\|M(x)\|_{\rm op}\le2$。$p=0$ 时所有关于这个主块的项都按空块处理。
@@ -70,14 +70,14 @@ $$
 可行集紧，最大值严格为正，故取到它的 $x$ 有 $S\succ0$；而 $S(0,t)=-t^\top t$，故 $x\ne0$。局部只剩球约束。对目标取对数，若在球内，梯度为零；若在球面，梯度为外法线的非负倍数。用 (1) 和对数行列式的求导公式，得到
 
 $$
-\operatorname{tr}(S^{-1}D^\top M_iD)=\lambda x_i,\qquad
+\mathrm{tr}(S^{-1}D^\top M_iD)=\lambda x_i,\qquad
 \lambda\ge2 .
 $$
 
 指数因子仅用来保证 $\lambda>0$。现在取 $Z=DS^{-1/2}$，可再右乘正交矩阵，使最后 $q$ 行成下三角形（对这些行组成的方阵的转置作 QR 分解）。令
 
 $$
-r_i(Z)=\operatorname{tr}(Z^\top M_i Z),\qquad
+r_i(Z)=\mathrm{tr}(Z^\top M_i Z),\qquad
 r(Z)=(r_1,\ldots,r_k).
 $$
 
@@ -106,7 +106,7 @@ $$
 $$
 \begin{aligned}
 Y&=\lambda M_0+\sum_i r_i(Z)M_i,\qquad
-L=Z^\top Y Z,\qquad G=E^\top Y Z,\qquad \tau=\operatorname{tr}(L)/q,\\
+L=Z^\top Y Z,\qquad G=E^\top Y Z,\qquad \tau=\mathrm{tr}(L)/q,\\
 A&=\lambda^2(\|Z\|_F^2+\lambda^2)-\|r(Z)\|^2,\\
 B&=\tau^2-\|L-\tau I_q\|_F^2-\|G\|_F^2,\qquad P=AB.
 \end{aligned}

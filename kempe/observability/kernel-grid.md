@@ -58,7 +58,7 @@ $$
 
 $G^\top$ 下三角，所以左边第 $(i,j)$ 格除了 $Y_{ij}$，只用同一行不早于它的格子，系数修正趋于零。下面两条恒等式说明，之所以要这个三角修正，是为了让添行付出的平方和恰好抵消。
 
-以下范数为 Frobenius 范数，$\operatorname{Diag}G$ 表示取主对角后其余置零。由 $UW^\top=Y(I+G^\top)$、$WW^\top=G+G^\top$，
+以下范数为 Frobenius 范数，$\mathrm{Diag}G$ 表示取主对角后其余置零。由 $UW^\top=Y(I+G^\top)$、$WW^\top=G+G^\top$，
 
 $$
 \begin{aligned}
@@ -66,11 +66,11 @@ $$
 &=2\langle UW^\top,Y\rangle-\|YW\|^2=2\|Y\|^2,\\
 \|V\|^2-\|D\|^2
 &=4\langle W,GW\rangle
-=4\big(\|G\|^2+\|\operatorname{Diag}G\|^2\big).
+=4\big(\|G\|^2+\|\mathrm{Diag}G\|^2\big).
 \end{aligned}\tag{3}
 $$
 
-最后一步用 $\operatorname{tr}G^2=\sum_i G_{ii}^2$，这里再次需要上三角性。
+最后一步用 $\mathrm{tr}G^2=\sum_i G_{ii}^2$，这里再次需要上三角性。
 
 **为什么首项还是平方链？** 沿解析解记 $\rho=\max_j|x_j|,\ b_\ell=\max_{j\ge\ell}|x_j|$，包括末变量。由 $W=(I+G)^{-1}V$ 可知 $G=O(\rho^2)$。由 (2)，
 
@@ -89,7 +89,7 @@ $$
 
 构造一个 $p\times c$ 阵 $Z$。每层按下表竖叠，列数不足向右补零。最末再添两行，分别只有首元 $x_1,z$ 允许非零。
 
-| 每层的行组 | $U$ | $V$ | $V^\top$ | $Y$ | $C$ | $D$ | $D^\top$ | $G$ | $\operatorname{Diag}G$ |
+| 每层的行组 | $U$ | $V$ | $V^\top$ | $Y$ | $C$ | $D$ | $D^\top$ | $G$ | $\mathrm{Diag}G$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 行数 | $a$ | $a$ | $c$ | $a$ | $a$ | $a$ | $c$ | $a$ | $a$ |
 | 每行的权 | 2 | 1 | 1 | $1/2$ | 1 | $1/2$ | $1/2$ | 4 | 4 |
@@ -97,14 +97,14 @@ $$
 末两行的权依次为 2 和 $23/4$。以这些权为对角作 $P_0\succ0$。对满足约束的 $Z$，
 
 $$
-\boxed{\quad\operatorname{tr}(Z^\top P_0 Z)=8 x_1^2-z^2/4.\quad}\tag{5}
+\boxed{\quad\mathrm{tr}(Z^\top P_0 Z)=8 x_1^2-z^2/4.\quad}\tag{5}
 $$
 
 确实，每层由 (3) 给出的总量为
 
 $$
 2\|U\|^2+2\|V\|^2+\tfrac12\|Y\|^2+
-\|C\|^2+\|D\|^2+4\|G\|^2+4\|\operatorname{Diag}G\|^2
+\|C\|^2+\|D\|^2+4\|G\|^2+4\|\mathrm{Diag}G\|^2
 =6\sum_{\ell\ {\rm in\ layer}}(x_\ell^2-x_{\ell+1}^2).
 $$
 
@@ -122,8 +122,8 @@ $$
 **这里才引入实际参数。** 它们是三个标量 $t,s,w$，一个 $pc-1$ 维向量 $\mu$，一个自由的 $c$ 阶实对称无迹阵 $H$。若 $c=1$，$H=0$。以下恒等式按 $Z$ 的元素收集系数，给出对称矩阵 $P=P(\mu)$ 和矩阵 $B=B(t,s,\mu)$：
 
 $$
-\operatorname{tr}(Z^\top PZ)-2\langle B,Z\rangle
-=\operatorname{tr}(Z^\top P_0 Z)-16t\,x_1(Z)+2s\,z(Z)+2\mu^\top F(Z).
+\mathrm{tr}(Z^\top PZ)-2\langle B,Z\rangle
+=\mathrm{tr}(Z^\top P_0 Z)-16t\,x_1(Z)+2s\,z(Z)+2\mu^\top F(Z).
 \tag{6}
 $$
 
@@ -155,7 +155,7 @@ $$
 
 $$
 \boxed{\quad
-\operatorname{tr} S=2sz-z^2/4-w-\|P^{-1/2} R\|^2 .
+\mathrm{tr} S=2sz-z^2/4-w-\|P^{-1/2} R\|^2 .
 \quad}\tag{8}
 $$
 
@@ -191,14 +191,14 @@ $$
 =(2s-z/2)z'=\tfrac32 z z'.
 $$
 
-由于 $h\ge2$，$z'(t)\to0$，所以 $\|R\|^2=o(z^2)$。代入 (8)，$\operatorname{tr}S=(1/4+o(1))z^2$。现在取
+由于 $h\ge2$，$z'(t)\to0$，所以 $\|R\|^2=o(z^2)$。代入 (8)，$\mathrm{tr}S=(1/4+o(1))z^2$。现在取
 
 $$
-H=\operatorname{tf}\big(B^\top P^{-1}B-8t^2ee^\top\big),
-\qquad\operatorname{tf}(A)=A-\operatorname{tr}(A)I_c/c.
+H=\mathrm{tf}\big(B^\top P^{-1}B-8t^2ee^\top\big),
+\qquad\mathrm{tf}(A)=A-\mathrm{tr}(A)I_c/c.
 $$
 
-这给 $S=(\operatorname{tr}S)I_c/c$，把总余量均匀分给全部方向。另一余项 $w-s^2=z^2/2$。二者都至少有常数乘 $|t|^{2h}$ 的严格余量。所有消元主块在原点可逆，故把全部实际参数截到 $2h$ 次，余项只改变 $O(|t|^{2h+1})$，两侧仍严格改善。$w$ 的首项保证次数恰为 $2h$。隐函数的逐阶求解只用有理线性系统，故这条多项式弧的系数也都是有理数。
+这给 $S=(\mathrm{tr}S)I_c/c$，把总余量均匀分给全部方向。另一余项 $w-s^2=z^2/2$。二者都至少有常数乘 $|t|^{2h}$ 的严格余量。所有消元主块在原点可逆，故把全部实际参数截到 $2h$ 次，余项只改变 $O(|t|^{2h+1})$，两侧仍严格改善。$w$ 的首项保证次数恰为 $2h$。隐函数的逐阶求解只用有理线性系统，故这条多项式弧的系数也都是有理数。
 
 ## 7　复核
 

@@ -23,7 +23,7 @@ $$
 $$
 \begin{pmatrix} I+Y&\mathcal X\\ \mathcal X&Y\end{pmatrix}\succeq0,\qquad
 \begin{pmatrix}1&z/2\\ z/2&w\end{pmatrix}\succeq0,\qquad
-\frac12\operatorname{tr}Y+w\le u,\qquad u\le1. \tag{1}
+\frac12\mathrm{tr}Y+w\le u,\qquad u\le1. \tag{1}
 $$
 
 四块合并为一张 $2N+4=12a+2$ 阶矩阵不等式。提升前的全体可行点紧：$Y\succeq0$、$w\ge0$ 和迹界控制 $Y,w$，第一个块的二阶主子式控制 $\mathcal X$ 的每个条目，进而控制 $x$。它也有严格内点：取 $x=0,\ Y=\epsilon I$，则 $\mathcal X=O(\epsilon)$，第一块的 Schur 补为 $\epsilon I+O(\epsilon^2)$；再取 $w=\epsilon,\ u=1/2$，充分小的 $\epsilon>0$ 即可。
@@ -35,15 +35,15 @@ $$
 - 固定 $x$ 时，逆函数定理给出 $\|Y-\bar Y(x)\|_F=O(\|S\|_F)$，因为 $(x,Y)\mapsto(x,S)$ 在零点局部可逆。
 - 由[迹配平与网格递推](balance.md)，记 $\epsilon=|x|+\|Y\|_F$，有
   $$
-  \tfrac12\operatorname{tr}Y=x^2-z^2+\tfrac12\operatorname{tr}S+O(\epsilon\|S\|_F),
+  \tfrac12\mathrm{tr}Y=x^2-z^2+\tfrac12\mathrm{tr}S+O(\epsilon\|S\|_F),
   \qquad \bar z(x)=2(x/2)^{D/2}(1+o(1)).
   $$
   后式也可直接沿 $S=0$ 递推 $x_{\ell+1}\sim x_\ell^2/2$，不要求原负主元块严格达标。具体说，§4 里的 $O(z^2)$ 误差由 $S$ 提供；当 $S=0$ 时这一误差为零。
 
-由于 $S\succeq0$，$\|S\|_F\le\operatorname{tr}S$。$z^2-\bar z^2=O(\epsilon\|S\|_F)$，所以任一近处的可行点都满足
+由于 $S\succeq0$，$\|S\|_F\le\mathrm{tr}S$。$z^2-\bar z^2=O(\epsilon\|S\|_F)$，所以任一近处的可行点都满足
 
 $$
-u\ge x^2-\tfrac34\bar z(x)^2+(\tfrac12-O(\epsilon))\operatorname{tr}S .
+u\ge x^2-\tfrac34\bar z(x)^2+(\tfrac12-O(\epsilon))\mathrm{tr}S .
 $$
 
 这里用了 $w\ge z^2/4$。取 $Y=\bar Y(x),w=\bar z(x)^2/4$ 刚好取到第一项。也没有远处的辅助变量能绕过证明：若有更便宜的点沿 $x\to0$ 出现，那么 $u\to0$，由 (1) 必有 $Y,w\to0$。故

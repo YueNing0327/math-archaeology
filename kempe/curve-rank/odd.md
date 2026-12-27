@@ -10,10 +10,10 @@
 
 $$
 v=(X^d,X^{d-1}Y,\ldots,Y^d)^\top,\qquad
-\pi(H)=v^\top H v,\qquad H\in\operatorname{Sym}_{d+1}(\mathbb R).
+\pi(H)=v^\top H v,\qquad H\in\mathrm{Sym}_{d+1}(\mathbb R).
 $$
 
-先用系数的欧氏范数，记 $\mathbb S=\{f\in V_{2d}:\|f\|=1\}\cong S^{2d}$。设 $H:\mathbb S\to\operatorname{Sym}_{d+1}(\mathbb R)$ 连续且处处秩至多三。不要求半正定，也不要求能连续挑出特征向量。
+先用系数的欧氏范数，记 $\mathbb S=\{f\in V_{2d}:\|f\|=1\}\cong S^{2d}$。设 $H:\mathbb S\to\mathrm{Sym}_{d+1}(\mathbb R)$ 连续且处处秩至多三。不要求半正定，也不要求能连续挑出特征向量。
 
 **定理。** 若 $\pi(H(f))$ 处处非零，则球面自映射
 
@@ -25,7 +25,7 @@ $$
 
 $$
 \boxed{\quad
-\min_{\substack{H\ \mathrm{连续}\\\operatorname{rank}H(f)\le3}}
+\min_{\substack{H\ \mathrm{连续}\\\mathrm{rank}H(f)\le3}}
 \;\max_{f\in\mathbb S}\|\pi(H(f))-f\|=1 .
 \quad}
 $$
@@ -53,7 +53,7 @@ $$
 这个运算连续：有序特征值连续，而 $B_+=(B+(B^2)^{1/2})/2$。它不需要在重根处选定方向。正、负两边都只留下严格越过各自门槛的一根，故 $R(A)$ 至多一正一负。且
 
 $$
-\operatorname{rank}A\le3,\quad g(A)=0
+\mathrm{rank}A\le3,\quad g(A)=0
 \quad\Longrightarrow\quad p(A)=m(A)=0,\quad R(A)=A .
 $$
 
@@ -114,7 +114,7 @@ $$
 
 1. 把每个球面径向投到 $\sum_i|x_i|=1$ 的交叉多胞体边界，使用两边的乘积胞腔。群作用保持胞腔分解。作重心细分后，一个单形是一串严格嵌套的面，各顶点按原面维数递增排序。群元素若把单形送回自身，必逐顶点固定，因而逐点固定；群作用也保持上述排序给出的定向。
 2. 商中每个开单形轨道给一个开胞腔。具体地，取一枚代表闭单形作特征映射再投到商，内部没有自识别，边界落入较低维骨架。有限个这样的粘合正是商拓扑。商投影在胞腔链上把每枚有向单形送到对应的轨道生成元一次；这可直接从相对骨架的生成元看出，因为每个开单形到其像是保向同胚。故商链复形是原复形按 $c-\gamma c$ 取商，$\gamma\in\mathcal G$。
-3. 在原链复形上作平均 $A(c)=\tfrac14\sum_{\gamma\in\mathcal G}\gamma c$。它与边界交换，$A^2=A$；核正是所有差 $c-\gamma c$ 的线性张成，因为 $c-A(c)$ 本身就是差的平均。因此商链复形同构于 $\operatorname{im}A$，后者是原链复形的**直和因子**。在原同调为零的维度，商同调也必为零。
+3. 在原链复形上作平均 $A(c)=\tfrac14\sum_{\gamma\in\mathcal G}\gamma c$。它与边界交换，$A^2=A$；核正是所有差 $c-\gamma c$ 的线性张成，因为 $c-A(c)$ 本身就是差的平均。因此商链复形同构于 $\mathrm{im}A$，后者是原链复形的**直和因子**。在原同调为零的维度，商同调也必为零。
 
 用每个球面只有一枚零胞腔和一枚 $d$ 胞腔的另一个分解，乘积只有 $0,d,2d$ 维胞腔。因 $d\ge3$，第 $2d-1$ 维同调为零。结合上述直和因子和悬挂同构，
 

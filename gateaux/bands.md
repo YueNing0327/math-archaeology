@@ -14,7 +14,7 @@
 T\varphi(x)=\sum_{n\ge1}\frac{\varphi(nx)}{n!}.
 ```
 
-核在 $`|\operatorname{Im}z|<1`$ 内全纯，在每个 $`|\operatorname{Im}z|\le d<1`$ 上有界，实轴取实值。还可要求两条边界线都是自然边界，见第 4 节。这里无需预设 $`h`$ 的导数或稍大区间上的延拓。
+核在 $`|\mathrm{Im}z|<1`$ 内全纯，在每个 $`|\mathrm{Im}z|\le d<1`$ 上有界，实轴取实值。还可要求两条边界线都是自然边界，见第 4 节。这里无需预设 $`h`$ 的导数或稍大区间上的延拓。
 
 对有限组实系数、测点 $`\mu=\sum_{i=1}^m c_i\delta_{x_i}`$，$`x_i\in I`$，取
 
@@ -88,7 +88,7 @@ A_k(\mu)&=\sum_{j\in\mathbb Z}|B_k(j;\mu)| .
 f_k(x)=\int_{\mathbb R} e^{iku}R(u)\varphi(x-u)\,du .
 ```
 
-若 $`k\ne0`$，在 $`u`$ 上把积分线移到 $`\operatorname{Im}u=d\,\operatorname{sgn}k`$，其中 $`0<d<1`$。$`x-u`$ 的虚部方向相反，仍在同一闭子带，竖边因 $`R`$ 的衰减趋零。所以
+若 $`k\ne0`$，在 $`u`$ 上把积分线移到 $`\mathrm{Im}u=d\,\mathrm{sgn}k`$，其中 $`0<d<1`$。$`x-u`$ 的虚部方向相反，仍在同一闭子带，竖边因 $`R`$ 的衰减趋零。所以
 
 ```math
 \|f_k\|_\infty\le C_d e^{-d|k|}.
@@ -143,7 +143,7 @@ $`\chi_1=1`$ 于 $`[-2,2]`$，支于 $`[-3,3]\subset(-\pi,\pi)`$。对每个 $`k
 
 ## 4　为什么一个检验族真的给出同一条核
 
-固定符合 (2) 的 $`a_k`$。反过来允许任意 $`|d_{kj}|\le a_k`$，并保持 $`d_{-k,j}=\overline{d_{kj}}`$，用 (8) 定义核。对于 $`|\operatorname{Im}z|\le d<1`$，由 (5) 有
+固定符合 (2) 的 $`a_k`$。反过来允许任意 $`|d_{kj}|\le a_k`$，并保持 $`d_{-k,j}=\overline{d_{kj}}`$，用 (8) 定义核。对于 $`|\mathrm{Im}z|\le d<1`$，由 (5) 有
 
 ```math
 |\varphi(z)|\le 9 e^{2d}\sum_k a_k e^{d|k|}<\infty.
@@ -168,7 +168,7 @@ P_a(\mu)=\sum_k a_k A_k(\mu).
 记 $`\mathcal C_a`$ 为 (8) 中任取上述允许系数后得到的输出集，暂不加自然边界条件。令 $`\|\mu\|_{\rm TV}=\sum_i|c_i|`$，同一点先合并。则有精确的一致距离公式
 
 ```math
-\operatorname{dist}_\infty(h,\mathcal C_a)
+\mathrm{dist}_\infty(h,\mathcal C_a)
 =\sup_{\substack{\mu\ {\rm 有限实点质量组合}\\\|\mu\|_{\rm TV}\le1}}
 \bigg(\Big|\int h\,d\mu\Big|-P_a(\mu)\bigg).
 \tag{9}
@@ -198,7 +198,7 @@ S_H=\sum_{|k|\le H}a_k,\quad S_{>H}=\sum_{|k|>H}a_k .
 **网格到连续区间。** 若网格填充距离为 $`\delta`$，即每个区间点到某一网格点的距离都不超过 $`\delta`$，记 $`E_{\rm grid}`$ 为 (9) 右边限于网格的值。取任一 $`0<d<1`$ 并置 $`B_d=9e^{2d}\sum_k a_k e^{d|k|}`$。柯西估计给 $`\|\varphi'\|_\infty\le B_d/d`$，故 $`\|(T\varphi)'\|_\infty\le e B_d/d`$。若 $`\omega_h`$ 是目标的连续模，则
 
 ```math
- E_{\rm grid}\le \operatorname{dist}_\infty(h,\mathcal C_a)
+ E_{\rm grid}\le \mathrm{dist}_\infty(h,\mathcal C_a)
  \le E_{\rm grid}+\omega_h(\delta)+\delta e B_d/d .
 ```
 
@@ -232,7 +232,7 @@ D_j(z)=\int_I\sum_{n\ge1}\frac{e^{inzx}}{n!}\,d\mu_j(x)
 
 ## 7　有一点额外区间时，各层可以拼成一条核
 
-**内区间拼合定理。** 设 $`I\subset\operatorname{int}J`$，$`J`$ 为正紧区间，$`h`$ 在 $`J`$ 上连续。若对每个 $`0<d<1`$，都有常数 $`C_d`$ 使
+**内区间拼合定理。** 设 $`I\subset\mathrm{int}J`$，$`J`$ 为正紧区间，$`h`$ 在 $`J`$ 上连续。若对每个 $`0<d<1`$，都有常数 $`C_d`$ 使
 
 ```math
 |\langle h,\mu\rangle|\le C_d P_d(\mu)\qquad(\mu\ \text{支于 }J),
@@ -301,7 +301,7 @@ P_\sigma^{\le N/3}(S_u\mu)\le C_0P_d^{\le N}(\mu)\quad(N\ge15),
 
 ### 7.3　一次校正
 
-设正紧区间 $`I'\subset\operatorname{int}J'`$，固定 $`0<d_0<d_1<d_2<d_3<1`$。设连续 $`g`$ 在 $`J'`$ 上满足
+设正紧区间 $`I'\subset\mathrm{int}J'`$，固定 $`0<d_0<d_1<d_2<d_3<1`$。设连续 $`g`$ 在 $`J'`$ 上满足
 
 ```math
 |\langle g,\mu\rangle|\le bP_{d_1}(\mu),\qquad

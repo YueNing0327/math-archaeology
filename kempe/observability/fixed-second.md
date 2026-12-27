@@ -47,7 +47,7 @@ $$
 [乘积构造 §1](product.md)换了一种做法。准备两组要半正定的余块 $S_1,S_2$，另有两个标量余量 $\gamma,\beta$。整个仿射矩阵只消耗一个负方向。把它们安排成满足恒等式
 
 $$
-\operatorname{tr}(H S_1)+\operatorname{tr}S_2
+\mathrm{tr}(H S_1)+\mathrm{tr}S_2
 +\|H^{-1/2}(P-HQ)\|_F^2+\gamma+\beta=z^2 .
 $$
 

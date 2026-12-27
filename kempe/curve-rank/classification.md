@@ -5,7 +5,7 @@
 令 $V$ 是实连通开区间上 $m\ge2$ 维的实解析函数空间。取一组基 $v=(v_0,\ldots,v_{m-1})^\top$，设
 
 $$
-V^2=\operatorname{span}_{\mathbb R}\{fg:f,g\in V\},\qquad h=\dim V^2 .
+V^2=\mathrm{span}_{\mathbb R}\{fg:f,g\in V\},\qquad h=\dim V^2 .
 $$
 
 注意 $V^2$ 指所有**乘积的线性包**，不是只取一个平方。二次读数即 $v^\top H v$，$H$ 为常实对称矩阵。只比较整条弧上的函数，不把参数的非线性变换当作矩阵变换。
@@ -42,7 +42,7 @@ $$
 记 $e=h-(2m-1)$。即便不是满幂列，也有一个只按 $e$ 计算的保底上界：
 
 $$
-\boxed{\quad \operatorname{rank}H\le
+\boxed{\quad \mathrm{rank}H\le
 \min\{m,\ 3+\lfloor\sqrt{4e+1}\rfloor\}.\quad}
 $$
 

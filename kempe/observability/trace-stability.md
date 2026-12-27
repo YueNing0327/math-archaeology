@@ -21,7 +21,7 @@
 
 ## 1　统一尺度，免得靠放大系数取胜
 
-在实对称矩阵空间 $\mathcal S_m$ 内取无迹矩阵 $H_1,\ldots,H_r$，$m\ge2$，$r\ge1$。假设 $\operatorname{tr}(H_i H_j)=\delta_{ij}$，于是
+在实对称矩阵空间 $\mathcal S_m$ 内取无迹矩阵 $H_1,\ldots,H_r$，$m\ge2$，$r\ge1$。假设 $\mathrm{tr}(H_i H_j)=\delta_{ij}$，于是
 
 $$
 W(x)=\sum_i x_iH_i,\qquad \|W(x)\|_F=\|x\|_2,\qquad
@@ -62,7 +62,7 @@ $$
 \boxed{\displaystyle\kappa_\infty=\frac1{m\max_i\|H_i\|_{\rm op}}.}\tag{2}
 $$
 
-事实上，$-\lambda_{\min}W\le1$ 等价于 $Y=I+W\succeq0$。满容量时 $Y$ 恰能取遍全部迹为 $m$ 的半正定阵。第 $i$ 路系数是 $\operatorname{tr}(Y H_i)$，其绝对值最大为 $m\|H_i\|_{\rm op}$，沿最大模特征值的单位特征向量取 $Y=muu^\top$ 即可。
+事实上，$-\lambda_{\min}W\le1$ 等价于 $Y=I+W\succeq0$。满容量时 $Y$ 恰能取遍全部迹为 $m$ 的半正定阵。第 $i$ 路系数是 $\mathrm{tr}(Y H_i)$，其绝对值最大为 $m\|H_i\|_{\rm op}$，沿最大模特征值的单位特征向量取 $Y=muu^\top$ 即可。
 
 所以满基若有一路秩至多 $s$，则 $\kappa_\infty\le\sqrt s/m$。更精确地，令 $m_0=2\lfloor m/2\rfloor$，则 $B_{m,M-1}\le\sqrt{m_0}/m$。因为 $[-1,1]^m$ 内坐标和为零的向量，平方和最大为 $m_0$：在极点至多一个坐标不在端点，其余由奇偶性确定。等号要求每个 $H_i$ 的非零特征值均为 $\pm 1/\sqrt{m_0}$，正负各半，秩 $m_0$。
 
@@ -79,24 +79,24 @@ $$
 
 ## 3　为什么不能用几乎满载的编码保持常数报警倍数？
 
-设 $\kappa=\kappa_\infty$，$\mathcal W=\operatorname{span}(H_i)$，$\mathcal U=\mathcal W^\perp$，$\dim\mathcal U=h$。称半正定、迹为 1 的矩阵为密度阵。下面的办法把许多不同方向的证书压到同一个小维空间里。
+设 $\kappa=\kappa_\infty$，$\mathcal W=\mathrm{span}(H_i)$，$\mathcal U=\mathcal W^\perp$，$\dim\mathcal U=h$。称半正定、迹为 1 的矩阵为密度阵。下面的办法把许多不同方向的证书压到同一个小维空间里。
 
-**第一步：每路的正负两张证书。** 将所有密度阵 $\rho$ 映到向量 $(\operatorname{tr}(\rho H_i))_i$，得到紧凸集。它沿 $x$ 的支撑函数是 $\lambda_{\max}(W(x))\ge\kappa\|x\|_\infty$，后一个不等式由对 $-x$ 应用定义得到。故由凸分离，这个集合包含 $\pm\kappa e_i$，记对应的密度阵为 $\rho_i^\pm$。
+**第一步：每路的正负两张证书。** 将所有密度阵 $\rho$ 映到向量 $(\mathrm{tr}(\rho H_i))_i$，得到紧凸集。它沿 $x$ 的支撑函数是 $\lambda_{\max}(W(x))\ge\kappa\|x\|_\infty$，后一个不等式由对 $-x$ 应用定义得到。故由凸分离，这个集合包含 $\pm\kappa e_i$，记对应的密度阵为 $\rho_i^\pm$。
 
 于是 $A_i=(\rho_i^++\rho_i^-)/2$ 落在 $\mathcal U$ 中，且
 
 $$
-\kappa^2\le\operatorname{tr}(A_i H_i^2).
+\kappa^2\le\mathrm{tr}(A_i H_i^2).
 $$
 
-这是对两张密度阵分别用 $\operatorname{tr}(\rho H_i)^2\le\operatorname{tr}(\rho H_i^2)$ 再平均。
+这是对两张密度阵分别用 $\mathrm{tr}(\rho H_i)^2\le\mathrm{tr}(\rho H_i^2)$ 再平均。
 
-**第二步：一张迹为 $h$ 的阵同时支配全部 $A_i$。** 在 $\mathcal U$ 中的密度阵里选 $h$ 张，使它们在该空间的坐标行列式绝对值最大。最大值非零，因为 $I/m$ 在其中，朝每个无迹方向走足够小的步子仍正定。任一其他密度阵在这组基下的系数绝对值均至多 1（替换一列）。所以其半正定序上界可取这 $h$ 张的和 $G$，而 $\operatorname{tr}G=h$。
+**第二步：一张迹为 $h$ 的阵同时支配全部 $A_i$。** 在 $\mathcal U$ 中的密度阵里选 $h$ 张，使它们在该空间的坐标行列式绝对值最大。最大值非零，因为 $I/m$ 在其中，朝每个无迹方向走足够小的步子仍正定。任一其他密度阵在这组基下的系数绝对值均至多 1（替换一列）。所以其半正定序上界可取这 $h$ 张的和 $G$，而 $\mathrm{tr}G=h$。
 
 **第三步：算平方和。** $\mathcal S_m$ 任一正交归一基的矩阵平方之和均为 $(m+1)I/2$。正交换基不改变此和，用标准对角阵和对称非对角阵直接一算即可。补全基时一定能把 $I/\sqrt m$ 算作未用的一项，故
 
 $$
-r\kappa^2\le\operatorname{tr}\left(G\sum_i H_i^2\right)
+r\kappa^2\le\mathrm{tr}\left(G\sum_i H_i^2\right)
 \le h\left(\frac{m+1}2-\frac1m\right)=\frac{h(M-1)}m .
 $$
 
@@ -122,7 +122,7 @@ $$
 
 每一轮内，用轮长那么大的实正交表对边基作线性组合。不同轮没有共享的矩阵位置。长度 $l$ 的表可取首行 $1/\sqrt l$，其余取 $\sqrt{2/l}\cos(\pi j(i+1/2)/l)$，其中 $1\le j<l,\ 0\le i<l$；有限余弦和给出正交性。若 $l$ 为二的幂，脚本改用归一化 Hadamard。
 
-**不用数值优化即可算出这个方案的实际常数。** 令 $Y=I+W\succeq0$，则每组的迹等于组大小。下表给出每路 $H$ 的 $\max|\operatorname{tr}(YH)|$；将整套表的最大值取倒数，就是该族的 $\kappa_\infty$。
+**不用数值优化即可算出这个方案的实际常数。** 令 $Y=I+W\succeq0$，则每组的迹等于组大小。下表给出每路 $H$ 的 $\max|\mathrm{tr}(YH)|$；将整套表的最大值取倒数，就是该族的 $\kappa_\infty$。
 
 | 位置 | 设 $c$ 为该路最大元素绝对值 | 上界 |
 |---|---:|---:|
@@ -149,7 +149,7 @@ $$
 
 第 3 节的两张密度阵必须分别是 $u_i u_i^\top,v_i v_i^\top$：平均值达到简单极端特征值时只能集中在该方向。因此 $P_i\in\mathcal U$。反之，若每个编码矩阵都具有上述谱且 $P_i\in\mathcal U$，则 $u_i,v_i$ 在 $W(x)$ 上的二次型分别为 $\pm x_i/\sqrt2$，取等必然成立。**这给出逐组可验的充要条件。**
 
-定义 $g_{ij}=\operatorname{tr}(P_iP_j)\in[0,2]$，$g_{ii}=2$。两个平面各用上述特征基，把四个跨平面内积排成二阶矩阵 $B_{ij}$。若 $i\ne j$，这四个数的绝对值全相同：每行的两个平方相等，由 $u_i,v_i$ 在 $H_j$ 上二次型为零得到，列同理。故非零时只有两种可能：
+定义 $g_{ij}=\mathrm{tr}(P_iP_j)\in[0,2]$，$g_{ii}=2$。两个平面各用上述特征基，把四个跨平面内积排成二阶矩阵 $B_{ij}$。若 $i\ne j$，这四个数的绝对值全相同：每行的两个平方相等，由 $u_i,v_i$ 在 $H_j$ 上二次型为零得到，列同理。故非零时只有两种可能：
 
 | 类型 | $B_{ij}$ 的秩 | $P_iP_jP_i$ 在 $i$ 平面内 | $P_iH_jP_i$ |
 |---|---:|---|---|
@@ -162,7 +162,7 @@ $$
 
 固定 $i$，下文简记 $g_j=g_{ij}$，甲乙类指标集为 $A,B$（都不含 $i$）。记
 $$
-t=\|\operatorname{proj}_{\mathcal W} K_i\|_F^2
+t=\|\mathrm{proj}_{\mathcal W} K_i\|_F^2
 =\tfrac14\sum_{j\in B}g_j^2\le1.
 $$
 
@@ -179,7 +179,7 @@ c=\sum_\nu\|P_i Q_\nu (I-P_i)\|_F^2.
 $$
 由全基平方和恒等式，
 $$
-\tfrac12\sum_jg_j=m+1-\sum_\nu\operatorname{tr}(P_i Q_\nu^2)
+\tfrac12\sum_jg_j=m+1-\sum_\nu\mathrm{tr}(P_i Q_\nu^2)
 =m-1+t-c.\tag{4}
 $$
 最后一步是把 $Q_\nu$ 按 $P_i$ 切块。平面内压缩的平方范数之和为 $2-t$，因为该平面的三个单位正交对称方向 $P_i/\sqrt2,H_i,K_i$ 在 $\mathcal U$ 上的投影平方长度分别为 $1,0,1-t$。
@@ -231,7 +231,7 @@ $$
 
 现在问 $\kappa_2=1/\sqrt2$。取任意单位 Frobenius 范数的 $W\in\mathcal W$，同时看 $W,-W$，只能各有一个模为 $1/\sqrt2$ 的正根和负根，其余全零。反之，**只要整个子空间秩不超过 2**，无迹就保证取等。这比只要求每个基元秩二强得多。
 
-给一个直接的分类。将某个非零元素经正交变换和缩放写成 $\operatorname{diag}(J,0)$，$J=\operatorname{diag}(1,-1)$。其余任一元素写成 $\left(\begin{smallmatrix}A&B\\B^\top&C\end{smallmatrix}\right)$。将它乘 $t$ 后加到前者。小 $t$ 时左上角可逆，故秩至多二迫使
+给一个直接的分类。将某个非零元素经正交变换和缩放写成 $\mathrm{diag}(J,0)$，$J=\mathrm{diag}(1,-1)$。其余任一元素写成 $\left(\begin{smallmatrix}A&B\\B^\top&C\end{smallmatrix}\right)$。将它乘 $t$ 后加到前者。小 $t$ 时左上角可逆，故秩至多二迫使
 $$
 tC-t^2 B^\top(J+tA)^{-1}B=0 .
 $$

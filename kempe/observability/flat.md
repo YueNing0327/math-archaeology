@@ -76,7 +76,7 @@ $$
 
 $$
 v^\top M_z v=(b^\top v)(c^\top v)=v^\top H v,
-\qquad H=\tfrac12(bc^\top+cb^\top),\quad \operatorname{rank}H\le2 .
+\qquad H=\tfrac12(bc^\top+cb^\top),\quad \mathrm{rank}H\le2 .
 $$
 
 这就是一般的**沿曲线降秩**：只要归一化的向量坐标张成上述完整多项式空间，同一结论对任意常实对称二次型都成立。

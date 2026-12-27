@@ -37,7 +37,7 @@ $$
 
 $$
 L_g=\bar s_g-\min_{i\in g}s_i,\qquad R_g=\max_{i\in g}s_i-\bar s_g,\qquad
-J=\operatorname{diag}(\sqrt{C_g}).
+J=\mathrm{diag}(\sqrt{C_g}).
 $$
 
 段 $g$ 与 $g+1$ 之间的那条边长记 $\Delta_g$。则 $P=C$ 当且仅当存在实数 $\eta>0$ 和一个 $b\times b$ 的相关矩阵 $H$（半正定、对角为 1），满足

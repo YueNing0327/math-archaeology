@@ -9,10 +9,10 @@
 $$
 \begin{aligned}
 E_+(\epsilon)&=\sup_{0\preceq A\preceq I}
-  \inf_{H\succeq0,\ \operatorname{rank}H\le2}
+  \inf_{H\succeq0,\ \mathrm{rank}H\le2}
     \|L_\epsilon(H-A)\|_\infty,\\
 E_\pm(\epsilon)&=\sup_{A=A^\top,\ \|A\|_{\rm op}\le1}
-  \inf_{H=H^\top,\ \operatorname{rank}H\le2}
+  \inf_{H=H^\top,\ \mathrm{rank}H\le2}
     \|L_\epsilon(H-A)\|_\infty.
 \end{aligned}
 $$
@@ -45,7 +45,7 @@ L_\epsilon(J_\epsilon)
 T_5=16t^5-20t^3+5t .
 $$
 
-$T_5(\cos\theta)=\cos(5\theta)$。第二项括号的绝对值至多 $3/2$，在 $t=-\operatorname{sign}\epsilon$ 两项同号取等。因此 $u=|\epsilon|$ 时误差恰为 $u^3(1/8+3u/2)$。
+$T_5(\cos\theta)=\cos(5\theta)$。第二项括号的绝对值至多 $3/2$，在 $t=-\mathrm{sign}\epsilon$ 两项同号取等。因此 $u=|\epsilon|$ 时误差恰为 $u^3(1/8+3u/2)$。
 
 **如何让矩阵真降秩？** 沿 $H=A+sJ_\epsilon$ 移动。若 $0\preceq A\preceq I$ 已经奇异，取 $s=0$；否则走到第一次奇异即停。因 $J_\epsilon$ 第二个对角元恒为 $-1$，所需步长至多 1，且到达时仍半正定。事实上这类问题的最坏输入总可取 $I$：任何把 $I$ 送到半正定边界的改变量，从 $A\preceq I$ 出发，沿同一方向不晚于原步长就会触及边界。这条论证适用于任意维数的**降一秩**和任意线性读数范数。
 

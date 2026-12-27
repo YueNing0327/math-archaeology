@@ -24,7 +24,7 @@
 按[切平面公式](tangent.md)，固定符号 $`s`$、正概率 $`p`$，设 $`u_i=s_i v_{x_i}`$，$`Uz=\sum z_i u_i`$，$`H=U^*U`$，$`Q=H^{-1}`$，$`F=\|Up\|`$。对给定有限个互异位置，严格正定性由线性无关性给出：若 $`\sum c_i v_{x_i}=0`$，逐次在 $`t=0`$ 求导，导数中的 $`\sum_{a\ge1}a^j/a!`$ 每阶都正，得到 Vandermonde 方程 $`\sum c_i x_i^j=0`$。令
 
 ```math
- r_m(p)=\min_{q\ge0,\ \mathbf1^\top q=1,\ |\operatorname{supp}q|\le m}
+ r_m(p)=\min_{q\ge0,\ \mathbf1^\top q=1,\ |\mathrm{supp}q|\le m}
  \left(\|Uq\|-\frac{p^\top Hq}{F}\right). \tag{1}
 ```
 
@@ -81,10 +81,10 @@
 
 这里 $`D_0`$ 只是逆矩阵对角平方根之和，不是误差。
 
-证明：令 $`P=\operatorname{diag}(d_i/D_0)`$，$`K=P^{1/2}HP^{1/2}`$，其最小两个特征值记为 $`\alpha\le\beta`$。因将 $`UP^{1/2}`$ 的列投向所给空间，余量平方和不超过 $`\delta^2`$，且被投向的矩阵零空间至少二维，故 $`\alpha+\beta\le\delta^2`$。又
+证明：令 $`P=\mathrm{diag}(d_i/D_0)`$，$`K=P^{1/2}HP^{1/2}`$，其最小两个特征值记为 $`\alpha\le\beta`$。因将 $`UP^{1/2}`$ 的列投向所给空间，余量平方和不超过 $`\delta^2`$，且被投向的矩阵零空间至少二维，故 $`\alpha+\beta\le\delta^2`$。又
 
 ```math
- \operatorname{tr}K^{-1}=D_0^2,\qquad
+ \mathrm{tr}K^{-1}=D_0^2,\qquad
  C=(P^{1/2}\mathbf1)^\top K^{-1}(P^{1/2}\mathbf1)\le1/\alpha .
 ```
 

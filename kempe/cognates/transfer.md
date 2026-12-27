@@ -26,7 +26,7 @@ $$
 P_t(x)&=\mathbb E\left|\sum_i e^{i\phi_{ti}}\sqrt{p_i(x)}E_i\right|^2,\\
 y_t(x)&=\frac{P_t(x)-\sum_i C_{ii}p_i(x)}2\\
 &=\sum_{i<j}\sqrt{p_i(x)p_j(x)}\,
-\operatorname{Re}\!\left(e^{i(\phi_{ti}-\phi_{tj})} C_{ij}\right).
+\mathrm{Re}\!\left(e^{i(\phi_{ti}-\phi_{tj})} C_{ij}\right).
 \end{aligned}
 $$
 

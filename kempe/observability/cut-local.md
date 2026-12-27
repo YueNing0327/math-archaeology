@@ -166,7 +166,7 @@ $$
 $\zeta=1$ 时特征值为 $-1,3s,2-3s$。另外两块各有
 
 $$
-\operatorname{tr} H_\zeta=1,\qquad
+\mathrm{tr} H_\zeta=1,\qquad
 \det H_\zeta=-3s^2(1-2s).
 $$
 

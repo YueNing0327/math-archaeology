@@ -98,7 +98,7 @@ S=a^\mathsf{T}z-(\epsilon_-+\eta)m .
 
 ```math
 u=Ga,\quad \|u-y\|_\infty\le\epsilon,\qquad
-a_i\ne0\ \Longrightarrow\ y_i-u_i=\epsilon\,\operatorname{sign}(a_i),
+a_i\ne0\ \Longrightarrow\ y_i-u_i=\epsilon\,\mathrm{sign}(a_i),
 \tag{2}
 ```
 

@@ -23,7 +23,7 @@ $`\Delta_m`$ 是允许根据 $`h`$ 自由选择 $`m`$ 个位置时，仍可能�
 ```math
 C_m(p;U)=
 \min_{\substack{\sum_J z^J=p,\ z^J\ge0\\
-\operatorname{supp}(z^J)\subset J,\ 1\le |J|\le m}}
+\mathrm{supp}(z^J)\subset J,\ 1\le |J|\le m}}
 \sum_J\|Uz^J\|.
 ```
 
@@ -51,7 +51,7 @@ D_X(h)=\max_{\sum_i|c_i|\le1}
 
 由预算球的取值像与误差盒作凸分离即可，见[九点误差半径](nine-radius.md)。整段 $`D`$ 是 $`D_X`$ 对有限 $`X`$ 的上确界：取不断加密的网格，用 $`h,v`$ 在紧区间上的一致连续性即可。
 
-若 $`D_X>0`$，最大方向可选 $`\sum|c_i|=1`$。取 $`p_i=|c_i|`$，$`s_i=\operatorname{sign}c_i`$，零项删去。对任何一份 $`z^J`$，由 (2) 及齐次性，
+若 $`D_X>0`$，最大方向可选 $`\sum|c_i|=1`$。取 $`p_i=|c_i|`$，$`s_i=\mathrm{sign}c_i`$，零项删去。对任何一份 $`z^J`$，由 (2) 及齐次性，
 
 ```math
 \sum_i z^J_i s_i h(x_i)\le R\|Uz^J\|+\|z^J\|_1 D_m(h).
@@ -68,7 +68,7 @@ D_X(h)=\max_{\sum_i|c_i|\le1}
 ```math
 \beta\cdot p=C_m(p;U),\qquad
 |\beta_i|\le M,\qquad
-\beta\cdot z\le \|Uz\|\quad(z\ge0,\ |\operatorname{supp}z|\le m).
+\beta\cdot z\le \|Uz\|\quad(z\ge0,\ |\mathrm{supp}z|\le m).
 ```
 
 最后一式表明：对任一组 $`J,\ |J|\le m`$，有 $`\|f_J\|\le R`$，使 $`\langle f_J,u_i\rangle\ge R\beta_i`$（$`i\in J`$）。否则将有限维紧凸取值像与 $`R\beta_J+\mathbb R_+^J`$ 分离，所得法向量非负，恰与最后一式矛盾。
@@ -113,7 +113,7 @@ W(X)\le \Delta_m/R\le W(X)+2\omega_v(b).
 令
 
 ```math
-w_q=\inf_{\dim V\le q}\sup_{x\in I}\operatorname{dist}(v_x,V)
+w_q=\inf_{\dim V\le q}\sup_{x\in I}\mathrm{dist}(v_x,V)
 ```
 
 为位置响应集合的 Kolmogorov 宽度。令 $`n=m+1`$，则
@@ -157,7 +157,7 @@ r_i=\|(1-P_{-i})v_i\|,\qquad u_i=(1-P_{-i})v_i/r_i .
 下面这一步对任何互异且线性无关的节点，以及系数均非零的任意 $`w=\sum c_i v_i`$ 都成立。设 $`q\ge q_*`$ 且 $`q<B`$。令
 
 ```math
-h_i=\operatorname{sign}(c_i)\tau+R\langle w,v_i\rangle/q,\qquad \tau>RM .
+h_i=\mathrm{sign}(c_i)\tau+R\langle w,v_i\rangle/q,\qquad \tau>RM .
 ```
 
 每删去一个 $`i`$，取 $`R P_{-i}w/q`$ 就在其余位置达到误差 $`\tau`$。仍按第 2 节作帽子延拓，保证整段任取至多 $`m`$ 点也都通过。全部中心则用 $`c/\sum|c_i|`$ 见证

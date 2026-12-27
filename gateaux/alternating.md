@@ -92,7 +92,7 @@ $`E`$ 可以不连通。任取其中 $`k+1`$ 个有序点 $`t_1<\cdots<t_{k+1}`$
 
 ```math
  P_a=\sum_j
- \operatorname{round}\!\big(\omega_j Q(j)(A^{-1}X_j)_a\big) V(j).
+ \mathrm{round}\!\big(\omega_j Q(j)(A^{-1}X_j)_a\big) V(j).
 ```
 
 取整直接定义所用多项式，后面验证真实残差，不把取整当作小误差忽略。

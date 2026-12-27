@@ -60,7 +60,7 @@ $$
 
 ## 2　不只数接触阶，还要消掉外层大幂
 
-设非恒定多项式弧沿一列非零的 $t\to0$ 满足 (1)。若有一个坐标恒零，(1) 迫使另一坐标也在该列上全零，矛盾。以下可假定两个坐标在足够小的去心邻域都非零。记 $\operatorname{ord}$ 为在零点的消失阶，对有理函数允许为负。
+设非恒定多项式弧沿一列非零的 $t\to0$ 满足 (1)。若有一个坐标恒零，(1) 迫使另一坐标也在该列上全零，矛盾。以下可假定两个坐标在足够小的去心邻域都非零。记 $\mathrm{ord}$ 为在零点的消失阶，对有理函数允许为负。
 
 除以 $y^p$ 并取绝对值，沿该列得到
 
@@ -72,9 +72,9 @@ $$
 所以 $x^q/y^p\to1$，且该商不是常数。由 $p,q$ 互素，有正整数 $m$ 使
 
 $$
-\operatorname{ord}x=pm,\qquad
-\operatorname{ord}y=qm,\qquad
-\operatorname{ord}\left(\frac{x^q}{y^p}-1\right)=Lm .
+\mathrm{ord}x=pm,\qquad
+\mathrm{ord}y=qm,\qquad
+\mathrm{ord}\left(\frac{x^q}{y^p}-1\right)=Lm .
 $$
 
 这里沿一列就够，因为非零有理函数的最低项决定了沿任何趋零序列的绝对值量级。偶数 $p$ 时最后的阶为 $p^2m$；奇数 $p$ 时为 $((p-1)p+q)m=(p^2+1)m$。
@@ -90,13 +90,13 @@ $$
 左侧的阶为 $Lm-1$，前因子的阶为 $-(p+q)m$。因此 $H$ 是非零多项式，并且
 
 $$
-(L+p+q)m-1=\operatorname{ord}H
+(L+p+q)m-1=\mathrm{ord}H
 \le \deg H\le\deg x+\deg y-1 .
 $$
 
 于是 $2d\ge L+p+q$，取整即得 $d\ge q+L/2=d_p$。证明同时给出额外限制：若刚好达到最低次数，则 $m=1$，且两个坐标的次数都至少是 $d_p-1$。不能只让其中一个坐标负责高阶修正。
 
-这一步可单独搬用：只要沿弧有 $x^q/y^p=1+O(t^a)$ 且不恒为 1，正整数幂 $p,q$ 无须相邻，就有 $\deg x+\deg y\ge a+\operatorname{ord}x+\operatorname{ord}y$。真正起作用的是求导后留下的低次交叉项。
+这一步可单独搬用：只要沿弧有 $x^q/y^p=1+O(t^a)$ 且不恒为 1，正整数幂 $p,q$ 无须相邻，就有 $\deg x+\deg y\ge a+\mathrm{ord}x+\mathrm{ord}y$。真正起作用的是求导后留下的低次交叉项。
 
 ## 3　两个低项相消，恰好进入缝里
 

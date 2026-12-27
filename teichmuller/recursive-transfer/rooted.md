@@ -72,7 +72,7 @@ B_4(v)=\inf_{0<L\le1}\{2L/v+D_3(L)-1\},
 \int_0^1 \beta_0 D_d(\beta_0)\,dt\ge\int_0^1\beta D_d(\beta)\,dt.
 \qquad (5)
 ```
-确实，对 $`|A|=s`$ 有 $`\int_A\beta_0\le\int_D\min(s,f)=\int_0^s\beta`$，总积分相同。故 $`\int(\beta_0-a)_+\le\int(\beta-a)_+`$ 对每个 $`a`$ 成立，对连续凹函数用分段线性逼近。$`d=1`$ 在零点有跳跃，直接用真实非空列的总长至少为 $`\operatorname*{ess\,sup} f`$。这里各自压低的是积分下界，不要求在同一形状上同时实现几种压缩。
+确实，对 $`|A|=s`$ 有 $`\int_A\beta_0\le\int_D\min(s,f)=\int_0^s\beta`$，总积分相同。故 $`\int(\beta_0-a)_+\le\int(\beta-a)_+`$ 对每个 $`a`$ 成立，对连续凹函数用分段线性逼近。$`d=1`$ 在零点有跳跃，直接用真实非空列的总长至少为 $`\mathop{\mathrm{ess\,sup}} f`$。这里各自压低的是积分下界，不要求在同一形状上同时实现几种压缩。
 
 ## 3. 角度超额只出现在部分高度层
 

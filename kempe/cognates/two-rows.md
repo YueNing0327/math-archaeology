@@ -34,7 +34,7 @@ $$
 令 $S$ 为 $t\times m$ 的符号矩阵，第 $j$ 列 $s_j$ 记录第 $j$ 列两肘上下符号的乘积。任一 $S$ 都可实现：上排肘不动，下排照表。设
 
 $$
-B=\begin{pmatrix}S\\ S\operatorname{diag}(U_j)\end{pmatrix},\qquad
+B=\begin{pmatrix}S\\ S\mathrm{diag}(U_j)\end{pmatrix},\qquad
 V_j=\binom{1}{r_j U_j}.
 $$
 
@@ -90,7 +90,7 @@ $$
 \begin{pmatrix}I&T\\X&TY\end{pmatrix}
 $$
 
-可逆，消元只剩 $TY-XT$。它等于 $\operatorname{diag}(x_i-y_i)+b y^\top-Xb\mathbf 1^\top$，是对角阵加秩至多二的修正。写
+可逆，消元只剩 $TY-XT$。它等于 $\mathrm{diag}(x_i-y_i)+b y^\top-Xb\mathbf 1^\top$，是对角阵加秩至多二的修正。写
 
 $$
 w_i=\frac{b_i}{x_i-y_i}>0,\quad

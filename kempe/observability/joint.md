@@ -46,10 +46,10 @@ $$
 D_j\le(12e\,s/\sqrt j)^j\qquad(1\le j<N). \tag{3}
 $$
 
-先看它怎样用。令 $X=\operatorname{diag}(1,B(x))$，首位的 1 让仿射参数无损地嵌入射影空间。它的射影线性包由 $N-m$ 个左侧一次方程切出。在这个坐标片、$P\ne0$ 时，取 $Y=\operatorname{diag}(1,B(x)^{-1})$，则
+先看它怎样用。令 $X=\mathrm{diag}(1,B(x))$，首位的 1 让仿射参数无损地嵌入射影空间。它的射影线性包由 $N-m$ 个左侧一次方程切出。在这个坐标片、$P\ne0$ 时，取 $Y=\mathrm{diag}(1,B(x)^{-1})$，则
 
 $$
-\partial_iP/P=\operatorname{tr}(Y\operatorname{diag}(0,B_i)).
+\partial_iP/P=\mathrm{tr}(Y\mathrm{diag}(0,B_i)).
 $$
 
 故 (2) 的 $m-1$ 个极式各用一个双次数 $(1,1)$ 的方程就够；$P=v$ 用一个左侧 $d$ 次方程（用首位坐标齐次化）。在这个开片，参数点和图上的点一一对应，且局部代数同构。于是 (2) 的孤立点数至多为
@@ -63,19 +63,19 @@ $$
 
 ## 3　求逆图的边界为什么省钱？
 
-在 $\Gamma$ 上，$XY=YX=cI$，其中 $c=\operatorname{tr}(XY)/s$ 是双次数 $(1,1)$ 的截面。$c=0$ 就是边界。其除子是下列各层闭包之和，**每层重数一**：
+在 $\Gamma$ 上，$XY=YX=cI$，其中 $c=\mathrm{tr}(XY)/s$ 是双次数 $(1,1)$ 的截面。$c=0$ 就是边界。其除子是下列各层闭包之和，**每层重数一**：
 
 $$
-Z_r=\overline{\{XY=YX=0,\ \operatorname{rank}X=s-r,\ \operatorname{rank}Y=r\}},
+Z_r=\overline{\{XY=YX=0,\ \mathrm{rank}X=s-r,\ \mathrm{rank}Y=r\}},
 \qquad 1\le r<s .
 $$
 
 这是一般矩阵的已知求逆图几何。可对照 [Manivel 等，JEMS 2024，§6.A–B，命题 6.5、6.6](https://ems.press/content/serial-article-files/47814#page=26)；在其记号下把边界类逐个相加，中间项抵消，剩下 $L_1+L_{s-1}$。下面直接核对所需的重数。
 
-- 设秩分别为 $p,r$。固定秩 $r$ 的 $Y$，$X$ 是从 $\mathbb C^s/\operatorname{im}Y$ 到 $\ker Y$ 的秩 $p$ 映射。各秩层不可约（先选像、核再选可逆映射；也可看成左右换基的一个轨道），两侧射影化后维数为
+- 设秩分别为 $p,r$。固定秩 $r$ 的 $Y$，$X$ 是从 $\mathbb C^s/\mathrm{im}Y$ 到 $\ker Y$ 的秩 $p$ 映射。各秩层不可约（先选像、核再选可逆映射；也可看成左右换基的一个轨道），两侧射影化后维数为
   $r(2s-r)+p(2s-2r-p)-2=s^2-(s-p-r)^2-2$。因此只有 $p+r=s$ 能贡献除子。
-- 在互补秩层换基，使 $X$ 左上块 $A$ 与 $Y$ 右下块 $H$ 可逆。写 $X=L\operatorname{diag}(A,S)R$，其中 $L,R$ 分别是下、上单位块三角阵，$S$ 是 Schur 补。置 $Y'=RYL$，则其右下块仍为 $H$。条件 $XY=YX=cI$ 恰化成
-  $Y'=\operatorname{diag}(cA^{-1},H),\ S=cH^{-1}$。因此 $A,X_{12},X_{21},H,c$ 可自由选取，射影化只要在 $A,H$ 各固定一个非零坐标为 1。$c\ne0$ 稠密，$c=0$ 是一个普通坐标超平面。这同时证明此层在图闭包中且只出现一次。
+- 在互补秩层换基，使 $X$ 左上块 $A$ 与 $Y$ 右下块 $H$ 可逆。写 $X=L\mathrm{diag}(A,S)R$，其中 $L,R$ 分别是下、上单位块三角阵，$S$ 是 Schur 补。置 $Y'=RYL$，则其右下块仍为 $H$。条件 $XY=YX=cI$ 恰化成
+  $Y'=\mathrm{diag}(cA^{-1},H),\ S=cH^{-1}$。因此 $A,X_{12},X_{21},H,c$ 可自由选取，射影化只要在 $A,H$ 各固定一个非零坐标为 1。$c\ne0$ 稠密，$c=0$ 是一个普通坐标超平面。这同时证明此层在图闭包中且只出现一次。
 
 于是对 $1\le j<N$，有
 

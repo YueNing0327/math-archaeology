@@ -14,7 +14,7 @@
 h(x)=T\varphi(x)=\sum_{n\ge1}\frac{\varphi(nx)}{n!}\quad(x\in I),
 ```
 
-其中 $`\varphi`$ 在 $`|\operatorname{Im}z|<1`$ 全纯，每条更窄的闭子带上有界，实轴取实值。可另要求上下两线皆为自然边界。
+其中 $`\varphi`$ 在 $`|\mathrm{Im}z|<1`$ 全纯，每条更窄的闭子带上有界，实轴取实值。可另要求上下两线皆为自然边界。
 
 选择一个在 $`I`$ 中稠密的点列，例如每次把原网格的各小段二等分。对 $`t\in\mathbb R`$ 定义一处取值对频率的响应
 
@@ -96,7 +96,7 @@ X_d=\{f:\|f\|_d^2=\int |f(t)|^2 e^{2d|t|}dt<\infty\},
 A(u,t)=\int_{\mathbb R}\varphi(v)e^{-(v-u)^2}e^{-itv}\,dv.
 ```
 
-对任意 $`0<q<1`$，积分线平移到 $`-iq\operatorname{sgn}t+\mathbb R`$，得 $`|A(u,t)|\le C_q e^{-q|t|}`$，对 $`u`$ 一致。竖边由高斯衰减消失。反演后乘上同一高斯并对 $`u`$ 积分，得
+对任意 $`0<q<1`$，积分线平移到 $`-iq\mathrm{sgn}t+\mathbb R`$，得 $`|A(u,t)|\le C_q e^{-q|t|}`$，对 $`u`$ 一致。竖边由高斯衰减消失。反演后乘上同一高斯并对 $`u`$ 积分，得
 
 ```math
 \varphi(z)=\frac{1}{2\pi\sqrt{\pi/2}}\iint
@@ -108,7 +108,7 @@ A(u,t)=\int_{\mathbb R}\varphi(v)e^{-(v-u)^2}e^{-itv}\,dv.
 
 **第二步：按频率相对位置的大小分割。** 把 $`|t|>\sqrt{1+|u|}`$ 的部分记为 $`F_{\rm fast}`$，余下记 $`F_{\rm slow}`$。
 
-- 固定 $`0<d<q<1`$，在 $`|\operatorname{Im}z|\le d`$、$`x=\operatorname{Re}z`$ 上，
+- 固定 $`0<d<q<1`$，在 $`|\mathrm{Im}z|\le d`$、$`x=\mathrm{Re}z`$ 上，
 
 ```math
 |F_{\rm fast}(z)|\le C_{d,q}\int e^{-(x-u)^2-(q-d)\sqrt{1+|u|}}du
@@ -145,7 +145,7 @@ A(u,t)=\int_{\mathbb R}\varphi(v)e^{-(v-u)^2}e^{-itv}\,dv.
 
 ```math
 \exists\, f\in X_{<1},\qquad
-h(x)=\operatorname{Re}\int f(t)\overline{U_x(t)}\,dt
+h(x)=\mathrm{Re}\int f(t)\overline{U_x(t)}\,dt
 \quad(x\in I).
 \tag{4}
 ```
@@ -203,7 +203,7 @@ d=0.9995,\qquad X_m=\{1/4+15i/(4m):0\le i\le m\}.
 
 第一式用 $`g_0`$ 的区间实现和 (4)。第二式是一个渐近下界，**未声称中小网格就够大**，也未使用数值反演病态大矩阵来证明它。
 
-**从网格插值到一致误差。** 令 $`F_m`$ 为 (5) 的最小能量插值核，$`N_m=\sqrt{E_d(X_m;g_1)}`$。它是有限多个表示函数的线性组合，每一项为 $`\sum_n 4d^2/[(4d^2+(z-nx_i)^2)n!]`$，故全纯带的半宽至少为 $`2d>1`$（开带）。记 $`B_\rho(F)=\sup_{|\operatorname{Im}z|\le\rho}|F(z)|`$。由柯西–施瓦茨不等式 $`B_{0.999}(F_m)\le C N_m`$，$`C`$ 与 $`m`$ 无关。设 $`u_m=TF_m-g_1`$。对 $`F_m`$ 用半径 $`1/2`$ 的柯西圆，对 $`g_1`$ 用其 $`D_I=1/2`$，得
+**从网格插值到一致误差。** 令 $`F_m`$ 为 (5) 的最小能量插值核，$`N_m=\sqrt{E_d(X_m;g_1)}`$。它是有限多个表示函数的线性组合，每一项为 $`\sum_n 4d^2/[(4d^2+(z-nx_i)^2)n!]`$，故全纯带的半宽至少为 $`2d>1`$（开带）。记 $`B_\rho(F)=\sup_{|\mathrm{Im}z|\le\rho}|F(z)|`$。由柯西–施瓦茨不等式 $`B_{0.999}(F_m)\le C N_m`$，$`C`$ 与 $`m`$ 无关。设 $`u_m=TF_m-g_1`$。对 $`F_m`$ 用半径 $`1/2`$ 的柯西圆，对 $`g_1`$ 用其 $`D_I=1/2`$，得
 
 ```math
 \sup_I|u_m^{(k)}|\le C(1+N_m)\,2^k k! M_k

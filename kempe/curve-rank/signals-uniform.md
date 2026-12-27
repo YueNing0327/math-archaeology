@@ -23,7 +23,7 @@ $$
 
 ## 工具：逆热演化把复零点推回实轴
 
-设 $H$ 为次数恰为 $D\ge1$ 的实三角多项式，其 $2D$ 个零点（复角度模 $2\pi$）均简单，且 $|\operatorname{Im}z|\le a$。在有限频带里可直接定义 $H_s=P_{-s}H$。则
+设 $H$ 为次数恰为 $D\ge1$ 的实三角多项式，其 $2D$ 个零点（复角度模 $2\pi$）均简单，且 $|\mathrm{Im}z|\le a$。在有限频带里可直接定义 $H_s=P_{-s}H$。则
 
 $$
 s>a/\sqrt{2D-1}
@@ -40,7 +40,7 @@ z_i'=\frac{H_s''(z_i)}{H_s'(z_i)}
 =\sum_{k\ne i}\cot\frac{z_i-z_k}{2}.
 $$
 
-因 $\operatorname{Im}\cot((u+iv)/2)=-\sinh v/(\cosh v-\cos u)$，每项虚部都非正。共轭根一项恰为 $-\coth M$；另有至少 $D-1$ 个虚部非正的根，每个贡献至多 $-\tanh(M/2)$。令 $b=\tanh(M/2)$，得
+因 $\mathrm{Im}\cot((u+iv)/2)=-\sinh v/(\cosh v-\cos u)$，每项虚部都非正。共轭根一项恰为 $-\coth M$；另有至少 $D-1$ 个虚部非正的根，每个贡献至多 $-\tanh(M/2)$。令 $b=\tanh(M/2)$，得
 
 $$
 M'\le-\coth M-(D-1)\tanh(M/2)

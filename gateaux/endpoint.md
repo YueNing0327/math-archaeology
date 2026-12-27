@@ -8,7 +8,7 @@
 
 ## 1. 精确陈述
 
-设 $`0<l<r`$，$`I=[l,r]\subset\operatorname{int}J`$，$`J`$ 是正紧区间。写
+设 $`0<l<r`$，$`I=[l,r]\subset\mathrm{int}J`$，$`J`$ 是正紧区间。写
 
 ```math
 A=\log l,\quad B=\log r,\quad \Delta=B-A,\quad
@@ -23,7 +23,7 @@ D_J(h)=\limsup_{k\to\infty}
 \tag{1}
 ```
 
-则有实轴实值的 $`\varphi`$，在 $`|\operatorname{Im}z|<1`$ 内全纯、在每条更窄闭子带上有界、上下两线都是自然边界，并且 $`T\varphi=h`$ 于整个 $`I`$。这里只保证开带内每条较窄闭子带分别有界，不要求整个开带上一致有界。
+则有实轴实值的 $`\varphi`$，在 $`|\mathrm{Im}z|<1`$ 内全纯、在每条更窄闭子带上有界、上下两线都是自然边界，并且 $`T\varphi=h`$ 于整个 $`I`$。这里只保证开带内每条较窄闭子带分别有界，不要求整个开带上一致有界。
 
 取
 
@@ -52,7 +52,7 @@ z(t)=t-i a s(t),\qquad
 
 ## 2. 临界目标的频谱与路径反演
 
-用紧支 $`4/3`$ 阶 Gevrey 窗 $`\rho`$，使其在 $`[A,B]`$ 上为 1、支于 $`\operatorname{int}(\log J)`$，令 $`H(y)=\rho(y)h(e^y)`$，延零。约定 $`\widehat H(z)=\int H(y)e^{-izy}\,dy`$。
+用紧支 $`4/3`$ 阶 Gevrey 窗 $`\rho`$，使其在 $`[A,B]`$ 上为 1、支于 $`\mathrm{int}(\log J)`$，令 $`H(y)=\rho(y)h(e^y)`$，延零。约定 $`\widehat H(z)=\int H(y)e^{-izy}\,dy`$。
 
 **锐界。** 当 $`|t|\to\infty`$，对 $`0\le\lambda\le a`$ 一致有
 
@@ -139,7 +139,7 @@ $`C\exp(C|\sigma-a s(t)|-c_1|t-\tau|^\gamma)`$。这里 $`c`$ 的符号不固定
 |\int Tf\,d\mu|&\ge L\exp[(p(a)+c-\kappa\eta/4)s],\\
 \|f\|_{\mathcal H_{1-\eta}}&\le
  \exp[(p(a)+c-3\kappa\eta/4)s],\\
-\operatorname{supp}\widehat f&\subset[-C_0s,C_0s].
+\mathrm{supp}\widehat f&\subset[-C_0s,C_0s].
 \end{aligned}\tag{8}
 ```
 
@@ -159,7 +159,7 @@ $`C\exp(C|\sigma-a s(t)|-c_1|t-\tau|^\gamma)`$。这里 $`c`$ 的符号不固定
  C_\theta L \exp[(p(a)+c-\kappa_\theta+O(\epsilon)+o(1))s].
 ```
 
-3. 如严格版第 5 节，将 $`\chi`$ 细分成 $`v^+/v^-\le e^\theta`$ 的小片，分别在频率 $`(1+\theta)R/v^-`$ 后开始截断，至 $`(1+2\theta)R/v^-`$ 为零，再把自变量除以 $`b`$。这些 $`v^-`$ 都不小于 $`2a e^{A-3\theta}`$，取 $`\theta<1/8`$ 可统一选 $`C_0`$。相位 $`v-(\operatorname{Im}\zeta/\xi)\log v`$ 的换元导数在被截的频率区域离开零，故 Fourier 尾为 $`C_\theta e^{C_\theta s-c_\theta|\xi|^\gamma}`$。对有界 $`n/b`$ 用 (7)，对很大的 $`n/b`$ 用低通卷积核的空间衰减，再对对数频率高于 $`C_\theta Rn/b`$ 的部分用非驻相界。与严格版式 (12) 唯一差异是 (5) 的移路：对低频多出 $`e^{C s(t')}`$，高频也多出同样因子，其中 $`t'`$ 是积分频率；在 $`|t'|\le C_\theta Rn/b`$ 时它被空间衰减 $`e^{-c_\theta(Rn/b)^\gamma}`$ 吸收，在高频被 $`e^{-c_\theta|t'|^\gamma}`$ 吸收。低频使用实轴上 $`e^{-a s(t')y}`$ 的模界，高频把它作为解析振幅。故总配对误差仍至多 $`C_\theta L e^{-c'_\theta R^\gamma}`$。
+3. 如严格版第 5 节，将 $`\chi`$ 细分成 $`v^+/v^-\le e^\theta`$ 的小片，分别在频率 $`(1+\theta)R/v^-`$ 后开始截断，至 $`(1+2\theta)R/v^-`$ 为零，再把自变量除以 $`b`$。这些 $`v^-`$ 都不小于 $`2a e^{A-3\theta}`$，取 $`\theta<1/8`$ 可统一选 $`C_0`$。相位 $`v-(\mathrm{Im}\zeta/\xi)\log v`$ 的换元导数在被截的频率区域离开零，故 Fourier 尾为 $`C_\theta e^{C_\theta s-c_\theta|\xi|^\gamma}`$。对有界 $`n/b`$ 用 (7)，对很大的 $`n/b`$ 用低通卷积核的空间衰减，再对对数频率高于 $`C_\theta Rn/b`$ 的部分用非驻相界。与严格版式 (12) 唯一差异是 (5) 的移路：对低频多出 $`e^{C s(t')}`$，高频也多出同样因子，其中 $`t'`$ 是积分频率；在 $`|t'|\le C_\theta Rn/b`$ 时它被空间衰减 $`e^{-c_\theta(Rn/b)^\gamma}`$ 吸收，在高频被 $`e^{-c_\theta|t'|^\gamma}`$ 吸收。低频使用实轴上 $`e^{-a s(t')y}`$ 的模界，高频把它作为解析振幅。故总配对误差仍至多 $`C_\theta L e^{-c'_\theta R^\gamma}`$。
 
 4. 对生成的 $`f`$，严格版式 (10) 的带限 Hilbert 范数估计给
 
@@ -203,7 +203,7 @@ w(\xi)=e^{-2(1-\delta(|\xi|))|\xi|},\quad
 
 若 $`L\le C E_w`$ 不成立，取 $`L_j=1`$、$`E_w(\mu_j)\to0`$。由高频部分，其最大点 $`t_j`$ 有界。由 (6) 取子列，使 $`M_j`$ 局部一致收敛至整函数 $`M_*`$，且 $`t_j\to t_*`$。极限在 $`a s(t_*)+it_*`$ 处模为 $`e^{cs(t_*)-q(s(t_*))}>0`$。
 
-每个固定的高斯 $`F_v(z)=e^{-v z^2}`$（$`v>0`$）属于 $`\mathcal H_w`$，故 $`\int T F_v\,d\mu_j\to0`$。在 $`\log I`$ 的固定小复邻域内，$`\operatorname{Re} e^{2y}\ge c_1>0`$，高斯和的模至多 $`(e-1)e^{-c_1 v}`$。乘固定窗后，(5) 中的 Fourier 变换模至多 $`C e^{-c_1 v+C s(t)-c_2|t|^\gamma}`$。据此得到对 $`j`$ 一致的配对界 $`C'e^{-c_1 v}`$。乘 $`v^{p-1}`$ 积分并支配收敛，和[区间校正第 5 节](interval.md)一样得到
+每个固定的高斯 $`F_v(z)=e^{-v z^2}`$（$`v>0`$）属于 $`\mathcal H_w`$，故 $`\int T F_v\,d\mu_j\to0`$。在 $`\log I`$ 的固定小复邻域内，$`\mathrm{Re} e^{2y}\ge c_1>0`$，高斯和的模至多 $`(e-1)e^{-c_1 v}`$。乘固定窗后，(5) 中的 Fourier 变换模至多 $`C e^{-c_1 v+C s(t)-c_2|t|^\gamma}`$。据此得到对 $`j`$ 一致的配对界 $`C'e^{-c_1 v}`$。乘 $`v^{p-1}`$ 积分并支配收敛，和[区间校正第 5 节](interval.md)一样得到
 
 ```math
 0=\Gamma(p)\left(\sum_{n\ge1} n^{-2p}/n!\right)M_*(-2p)\qquad(p>0).

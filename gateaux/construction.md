@@ -26,8 +26,8 @@ F_{v_0}(z)=\int_{\mathbb R} e^{itz} v_0(t)p(t)\,dt,\qquad
 傅里叶变换的唯一性保证记号无歧义。由柯西–施瓦茨不等式，
 
 ```math
-|F_{v_0}(z)|\le \frac{2\|v_0\|_{L^2(p)}}{\sqrt{4-(\operatorname{Im}z)^2}},
-\qquad |\operatorname{Im}z|<2.
+|F_{v_0}(z)|\le \frac{2\|v_0\|_{L^2(p)}}{\sqrt{4-(\mathrm{Im}z)^2}},
+\qquad |\mathrm{Im}z|<2.
 ```
 
 紧子带内也可在积分下求导。这里不要求整个开带上的统一有界性，尤其不把 $`\mathcal H`$ 当成 $`H^\infty(S_2)`$。

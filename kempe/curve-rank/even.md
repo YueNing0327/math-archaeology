@@ -2,7 +2,7 @@
 
 [连续选择的精确分界](continuous.md) · [奇数时的证明](odd.md) · [四次式例外](quartic.md)
 
-设 $d\ge2$ 为偶数，$v=(X^d,X^{d-1}Y,\ldots,Y^d)^\top$，$\pi(H)=v^\top H v$。用系数欧氏单位球面 $\mathbb S\subset V_{2d}$，它是 $2d$ 维球面。设 $S:\mathbb S\to\operatorname{Sym}_{d+1}(\mathbb R)$ 连续，假设每个输出秩至多二。
+设 $d\ge2$ 为偶数，$v=(X^d,X^{d-1}Y,\ldots,Y^d)^\top$，$\pi(H)=v^\top H v$。用系数欧氏单位球面 $\mathbb S\subset V_{2d}$，它是 $2d$ 维球面。设 $S:\mathbb S\to\mathrm{Sym}_{d+1}(\mathbb R)$ 连续，假设每个输出秩至多二。
 
 **定理。** 若 $\pi S$ 处处非零，归一化后所得球面自映射 $\psi$ 的拓扑度必为下列整数的倍数：
 

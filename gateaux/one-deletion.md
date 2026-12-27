@@ -19,7 +19,7 @@ B(G)=\sup_h\left(D_{\{1,\ldots,n\}}(h)-\max_{1\le i\le n}D_{\{1,\ldots,n\}\setmi
 取任意符号 $`s_i=\pm1`$，设
 
 ```math
-H=\operatorname{diag}(s)G\operatorname{diag}(s),\quad
+H=\mathrm{diag}(s)G\mathrm{diag}(s),\quad
 Q=H^{-1},\quad d_i=\sqrt{Q_{ii}},\quad C=\mathbf1^\top Q\mathbf1 .
 ```
 

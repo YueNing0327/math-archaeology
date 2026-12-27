@@ -37,8 +37,8 @@ $$
 在原点附近，$v$ 上的二次主块 $H(p)=I+O(\|p\|)$ 正定。消去它等价于对 $v$ 取最小值。此后 $t$ 的二次系数接近 $-1$，再消去它就是对 $t$ 取最大值。已消去的主元中只有一个负数，因此
 
 $$
-\boxed{\quad \operatorname{sign}\lambda_2^\uparrow(M(p))
-=\operatorname{sign}\left(\max_t\min_v L(p;v,t)\right).\quad}\tag{1}
+\boxed{\quad \mathrm{sign}\lambda_2^\uparrow(M(p))
+=\mathrm{sign}\left(\max_t\min_v L(p;v,t)\right).\quad}\tag{1}
 $$
 
 最大化的 $t=O(\|p\|)$，因为消元后它的一次系数在 $p=0$ 消失。$t$ 不是另一个可调参数。

@@ -91,7 +91,7 @@ B_j(R_j)\ge B_j(v_j)-P(v_j)\log(R_j/v_j)
 ```
 的唯一非负解。左式的左边严格递增，右边连续非增，所以定义良好，包括空线取零。有
 ```math
-|A|\le\Lambda_u(A)\le\min\big\{|A|/(1-u),\ \operatorname*{ess\,sup} A\big\},
+|A|\le\Lambda_u(A)\le\min\big\{|A|/(1-u),\ \mathop{\mathrm{ess\,sup}} A\big\},
 \qquad \Lambda_u(sA)=s\Lambda_u(A)\quad(s>0)
 ```
 （空线的上端按零计）。截线为 $`(a,b)`$ 时，$`\Lambda_u=\min((b-a)/(1-u),b)`$，所以初始区间保持原长，右移后的同长区间一般得到更大的长度。任意截线的 $`\Lambda_u`$ 随 $`u`$ 非减，这从 (3) 的第二式及唯一交点可见。可测性也可直接由

@@ -12,7 +12,7 @@
 
 ```math
 I=[l,r]\subset(0,\infty),\qquad l<r,\qquad
-(Tf)(x)=\sum_{n\ge1}\frac{f(nx)}{n!},\qquad S_d=\{z:|\operatorname{Im}z|<d\}.
+(Tf)(x)=\sum_{n\ge1}\frac{f(nx)}{n!},\qquad S_d=\{z:|\mathrm{Im}z|<d\}.
 ```
 
 给定实连续函数 $`h`$ 于 $`I`$，要求 $`Tf=h`$ 于 $`I`$，其中 $`f`$ 在 $`S_1`$ 全纯，在实轴实值，每条更窄闭子带上有界。若还要求上下边界均为自然边界，可在最后处理（第 5 节）。
@@ -49,8 +49,8 @@ R_{m+1}+\frac1{(m+1)!}\le R_m.
 对 $`s,t\in X_m`$，定义正定矩阵
 
 ```math
-K_j(s,t)=\operatorname{sech}\!\left(\frac{\pi(s-t)}{4d_j}\right),
-\qquad D_u=\operatorname{diag}(u_s)_{s\in X_m}.
+K_j(s,t)=\mathrm{sech}\!\left(\frac{\pi(s-t)}{4d_j}\right),
+\qquad D_u=\mathrm{diag}(u_s)_{s\in X_m}.
 ```
 
 省略了 $`K_j`$ 对 $`m`$ 的依赖。记 $`h_m=(h(x_i))_{i=1}^m`$，求下面的实半正定规划（SDP）：
@@ -137,7 +137,7 @@ U=\begin{pmatrix}\alpha&b\\ c&D\end{pmatrix}.
 
 在节点处 $`p_s=c+w_sDp_s`$，故确有 $`p(w_s)=p_s,\ F(w_s)=v_s`$，且系数实，实对称性成立。矩阵奇异或零秩时这套论证同样有效。
 
-**改成 (1)。** 令 $`H_{st}=1/(1-w_sw_t)`$。各 $`k_s`$ 的前若干坐标组成可逆的 Vandermonde 矩阵，故 $`H`$ 正定。把行列分别乘 $`\sqrt{1-w_s^2}`$ 和 $`\sqrt{1-w_t^2}`$，就将 $`H`$ 化成 $`K(s,t)=\operatorname{sech}(\pi(s-t)/(4d))`$。同一合同变换将 (4) 化为 $`B^2K-D_uKD_u\succeq0`$。对 (1) 分块矩阵右下角的 $`BK`$ 取 Schur 补即得此式。直接用 $`\operatorname{sech}`$ 还避免了大节点的 $`\tanh`$ 被舍入成 1 的问题。
+**改成 (1)。** 令 $`H_{st}=1/(1-w_sw_t)`$。各 $`k_s`$ 的前若干坐标组成可逆的 Vandermonde 矩阵，故 $`H`$ 正定。把行列分别乘 $`\sqrt{1-w_s^2}`$ 和 $`\sqrt{1-w_t^2}`$，就将 $`H`$ 化成 $`K(s,t)=\mathrm{sech}(\pi(s-t)/(4d))`$。同一合同变换将 (4) 化为 $`B^2K-D_uKD_u\succeq0`$。对 (1) 分块矩阵右下角的 $`BK`$ 取 Schur 补即得此式。直接用 $`\mathrm{sech}`$ 还避免了大节点的 $`\tanh`$ 被舍入成 1 的问题。
 
 ## 4　消掉中间取值：不同位置、不同带宽如何一起计费
 
@@ -189,7 +189,7 @@ A_m\big(\bigcap_j B_j C_j\big)
 
 取 $`\lambda=0`$ 已保证右边非负。(5) 中只需有理 $`\lambda`$、有理前 $`m-1`$ 份 $`\gamma_j`$，最后一份由总和决定；其余方向用连续性得到。
 
-**怎样证明某个费用上界。** 记单位界的分块矩阵为 $`L_{j,0}+\sum_s u_s L_{j,s}`$。若能给出 $`Z_j\succeq0`$，且 $`\operatorname{tr}(Z_j L_{j,s})=-(\gamma_j)_s`$，则由两半正定矩阵的乘积迹非负，$`E_j(\gamma_j)\le\operatorname{tr}(Z_j L_{j,0})`$。这是可单独复核的上界证书，不必单凭求解器的“不可行”标签下结论。
+**怎样证明某个费用上界。** 记单位界的分块矩阵为 $`L_{j,0}+\sum_s u_s L_{j,s}`$。若能给出 $`Z_j\succeq0`$，且 $`\mathrm{tr}(Z_j L_{j,s})=-(\gamma_j)_s`$，则由两半正定矩阵的乘积迹非负，$`E_j(\gamma_j)\le\mathrm{tr}(Z_j L_{j,0})`$。这是可单独复核的上界证书，不必单凭求解器的“不可行”标签下结论。
 
 可取 $`d_j`$ 全有理，稠密点从 $`(4\log 2/\pi)\mathbb Q\cap I`$ 中选。此时各 $`K_j`$ 的元素为 $`2/(2^q+2^{-q})`$（$`q`$ 有理），都是实代数数。若采样值也给成实代数数，单层可行性可完全写成实代数不等式系统。若只有测量误差 $`|h(x_i)-\widetilde h_i|\le e_i`$，要用近似值否证时应在 (5) 右边再加 $`\sum_i|\lambda_i|e_i`$。
 
@@ -229,7 +229,7 @@ x=2\log2/\pi,\qquad
 
 直接代入 $`h=(u_1+u_2/2,u_2+u_4/2)`$ 即可复核。
 
-- 窄带：矩阵 $`K_1-D_uK_1D_u`$ 的对角元至少 $`55/784`$；非对角 $`K_1(s,t)\le\operatorname{sech}(8\log2)<1/128`$，每行非对角元绝对值之和至多 $`1/32`$。故正定。
+- 窄带：矩阵 $`K_1-D_uK_1D_u`$ 的对角元至少 $`55/784`$；非对角 $`K_1(s,t)\le\mathrm{sech}(8\log2)<1/128`$，每行非对角元绝对值之和至多 $`1/32`$。故正定。
 - 宽带：令 $`w(z)=\tanh(\pi(z-x)/(4d_2))`$，在三点分别为 $`0,3/5,63/65`$。取
 
 ```math
@@ -319,7 +319,7 @@ h'(t)=\sum_{n\ge1}\frac{n\varphi_2'(nt)}{n!}
 
 ```math
 J=[0.9x_0,2.1x_0],\qquad I'=[0.95x_0,2.05x_0],
-\qquad I\subset\operatorname{int} I'\subset I'\subset\operatorname{int}J.
+\qquad I\subset\mathrm{int} I'\subset I'\subset\mathrm{int}J.
 ```
 
 取 $`0\le\eta\le1`$，支于 $`[x_0/2,5x_0/2]`$、在 $`J`$ 上恒为 1 的 $`4/3`$ 阶 Gevrey 窗，即有 $`\|\eta^{(k)}\|_\infty\le C^{k+1}(k!)^{4/3}`$。窗的构造和下文所用的复合、傅里叶衰减见[区间校正第 2 节](interval.md)。令
@@ -328,7 +328,7 @@ J=[0.9x_0,2.1x_0],\qquad I'=[0.95x_0,2.05x_0],
 f(y)=\eta(y)\left[h(y)-\tfrac12\eta(2y)h(2y)\right]\quad(y>0),
 ```
 
-其余处补零。$`h`$ 在右半平面全纯：若 $`\operatorname{Re}z\ge a>0`$，每项 $`\tanh(\pi n z/2)`$ 的模不超过 $`\coth(\pi a/2)`$，故正常收敛。于是 $`f`$ 是实轴紧支 $`4/3`$ 阶 Gevrey 函数。实 $`y>0`$ 上 $`0\le h(y)\le(\pi e/2)y`$，所以
+其余处补零。$`h`$ 在右半平面全纯：若 $`\mathrm{Re}z\ge a>0`$，每项 $`\tanh(\pi n z/2)`$ 的模不超过 $`\coth(\pi a/2)`$，故正常收敛。于是 $`f`$ 是实轴紧支 $`4/3`$ 阶 Gevrey 函数。实 $`y>0`$ 上 $`0\le h(y)\le(\pi e/2)y`$，所以
 
 ```math
 \|f\|_{\infty,\mathbb R}\le \tfrac52\pi e x_0<0.003.
@@ -354,13 +354,13 @@ f_\epsilon(z)=\frac1{\sqrt\pi\,\epsilon}
 它是整函数，在实轴实值，且
 
 ```math
-|f_\epsilon(z)|\le e^{(\operatorname{Im}z)^2/\epsilon^2}\|f\|_{\infty,\mathbb R}.
+|f_\epsilon(z)|\le e^{(\mathrm{Im}z)^2/\epsilon^2}\|f\|_{\infty,\mathbb R}.
 \tag{7}
 ```
 
 实轴上的各阶导数由 $`f^{(k)}`$ 与概率密度卷积得到，故有与 $`\epsilon`$ 无关的 $`4/3`$ 阶界，且每一固定阶一致趋于 $`f^{(k)}`$。
 
-取 $`4/3`$ 阶窗 $`\rho`$，在 $`\log I'`$ 上为 1，支集紧含于 $`\operatorname{int}(\log J)`$。在对数坐标中记
+取 $`4/3`$ 阶窗 $`\rho`$，在 $`\log I'`$ 上为 1，支集紧含于 $`\mathrm{int}(\log J)`$。在对数坐标中记
 
 ```math
 U_\epsilon(y)=\rho(y)\,[h(e^y)-(Tf_\epsilon)(e^y)]
@@ -380,14 +380,14 @@ e^{|\xi|^\beta}\,d\xi\longrightarrow0,\qquad
 对 $`1\le n<8`$，将前述实轴导数界与解析函数 $`y\mapsto ne^y`$ 在固定紧区间上复合，乘上 $`\rho`$，仍有一致的 $`4/3`$ 阶界，且各项一致趋零。对全部 $`n\ge8`$，不能简单把 $`n^k`$ 当一致常数。取固定小 $`\delta>0`$，使 $`y\in\log J,\ |w|\le\delta`$ 时
 
 ```math
-\operatorname{Re}e^{y+w}\ge3x_0/4,\qquad
-|\operatorname{Im}e^{y+w}|\le x_0/8 .
+\mathrm{Re}e^{y+w}\ge3x_0/4,\qquad
+|\mathrm{Im}e^{y+w}|\le x_0/8 .
 ```
 
-于是在 $`u\in\operatorname{supp}f`$、$`n\ge8`$ 时，
+于是在 $`u\in\mathrm{supp}f`$、$`n\ge8`$ 时，
 
 ```math
-\operatorname{Re}\big[(ne^{y+w}-u)^2\big]\ge
+\mathrm{Re}\big[(ne^{y+w}-u)^2\big]\ge
 \left[(7/16)^2-(1/8)^2\right]n^2x_0^2 .
 ```
 

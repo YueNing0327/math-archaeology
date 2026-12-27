@@ -15,7 +15,7 @@ b=r+1,\qquad k=n-b,\qquad
 E_w(x)=\sum_{e=ij} w_e\left(\frac{x_i-x_j}{\ell_e}\right)^2.
 $$
 
-在非负预算中可以完全不测某条边。令 $M=\operatorname{diag}(\mu_i)$，$L_w$ 为 $E_w$ 的矩阵。变坐标 $y=M^{1/2}x$，信息矩阵为 $A_w=M^{-1/2}L_w M^{-1/2}$。总和约束排除的是常量对应的一个零方向。再设计 $r$ 条先验，恰好可在其正交补中任选 $k$ 维子空间。由极小极大原理，最优的最坏响应平方是
+在非负预算中可以完全不测某条边。令 $M=\mathrm{diag}(\mu_i)$，$L_w$ 为 $E_w$ 的矩阵。变坐标 $y=M^{1/2}x$，信息矩阵为 $A_w=M^{-1/2}L_w M^{-1/2}$。总和约束排除的是常量对应的一个零方向。再设计 $r$ 条先验，恰好可在其正交补中任选 $k$ 维子空间。由极小极大原理，最优的最坏响应平方是
 
 $$
 \Gamma^2=\max_w\lambda_k^\downarrow(A_w)
@@ -87,7 +87,7 @@ $$
 枚举块内一条候选边，从左端沿边量 $s\in[0,\ell]$。删开它后，左侧每站距离形如 $a_i+s$，右侧形如 $a_i-s$。分别令 $\sigma_i=1,-1$，则该边上最好的位置是
 
 $$
-s=\operatorname{clip}_{[0,\ell]}
+s=\mathrm{clip}_{[0,\ell]}
 \left(-\frac{\sum_i\mu_i a_i\sigma_i}{\sum_i\mu_i}\right).
 $$
 

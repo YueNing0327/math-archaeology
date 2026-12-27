@@ -65,18 +65,18 @@ $$
 \Phi_\sigma(\epsilon,H,C)=(\det A_\sigma-F_*)/\epsilon^2 .
 $$
 
-一次项为零，所以这是多项式映射，在 $\epsilon=0$ 仍有定义。记 $J_i=\operatorname{adj}(\sigma_iL_i)$，$F_{\hat i}$ 表示去掉因子 $F_i$ 的乘积，$F_{\hat i\hat j}$ 类似。则
+一次项为零，所以这是多项式映射，在 $\epsilon=0$ 仍有定义。记 $J_i=\mathrm{adj}(\sigma_iL_i)$，$F_{\hat i}$ 表示去掉因子 $F_i$ 的乘积，$F_{\hat i\hat j}$ 类似。则
 
 $$
 \begin{aligned}
 \Phi_\sigma(0,H,C)
-={}&\sum_i F_{\hat i}\operatorname{tr}(J_iH_i)\\
+={}&\sum_i F_{\hat i}\mathrm{tr}(J_iH_i)\\
 &-w^2\sum_{i<j}F_{\hat i\hat j}
- \operatorname{tr}(J_i C_{ij}J_j C_{ij}^{\top}).
+ \mathrm{tr}(J_i C_{ij}J_j C_{ij}^{\top}).
 \end{aligned}\tag{1}
 $$
 
-先在各块可逆处将块对角阵提出，对剩下的 $I+\epsilon D+\epsilon^2 E$ 用二次系数 $\operatorname{tr}E+((\operatorname{tr}D)^2-\operatorname{tr}(D^2))/2$。这里 $D$ 对角块为零，每对块在 $\operatorname{tr}(D^2)$ 出现两次，故得 (1)，再按多项式恒等式延拓。
+先在各块可逆处将块对角阵提出，对剩下的 $I+\epsilon D+\epsilon^2 E$ 用二次系数 $\mathrm{tr}E+((\mathrm{tr}D)^2-\mathrm{tr}(D^2))/2$。这里 $D$ 对角块为零，每对块在 $\mathrm{tr}(D^2)$ 出现两次，故得 (1)，再按多项式恒等式延拓。
 
 ### 2.2　为什么每对块恰补四个维度
 
@@ -106,7 +106,7 @@ $$
 
 ### 2.3　剩下的系数由块内扰动补齐
 
-$\operatorname{tr}(J_i H_i)$ 可遍历全部二次齐次式，因为 $J_i$ 的三个独立位置张成 $x,y,w$，而 $H_i$ 的对应位置可取任意线性式。因此 (1) 的第一行遍历
+$\mathrm{tr}(J_i H_i)$ 可遍历全部二次齐次式，因为 $J_i$ 的三个独立位置张成 $x,y,w$，而 $H_i$ 的对应位置可取任意线性式。因此 (1) 的第一行遍历
 
 $$
 \mathcal H=\left\{\sum_i F_{\hat i}G_i:\ G_i\text{ 为二次齐次式}\right\}.
@@ -168,7 +168,7 @@ $$
 
 即得单侧严格改善弧。
 
-反过来，若沿某条非恒定 $D$ 次弧有非零 $t$ 趋零的一列点不下降，记两坐标为 $X,Y$。若 $X$ 恒零，则在这列点上 $Y$ 也必须为零，矛盾。否则写 $s=\operatorname{ord}_0X\ge1$，按正比例缩放参数使 $[t^s]X=\pm1$。沿该列有
+反过来，若沿某条非恒定 $D$ 次弧有非零 $t$ 趋零的一列点不下降，记两坐标为 $X,Y$。若 $X$ 恒零，则在这列点上 $Y$ 也必须为零，矛盾。否则写 $s=\mathrm{ord}_0X\ge1$，按正比例缩放参数使 $[t^s]X=\pm1$。沿该列有
 
 $$
 Y-\sum_{i=1}^{m-1}c_iX^i=O(|X|^m)=O(|t|^{sm}).

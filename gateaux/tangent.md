@@ -26,7 +26,7 @@
 
 ```math
  F=\|Up\|,\qquad a=Hp/F,\qquad
- r_m(p)=\min_{\substack{q\ge0,\ \sum q_i=1\\|\operatorname{supp}q|\le m}}
+ r_m(p)=\min_{\substack{q\ge0,\ \sum q_i=1\\|\mathrm{supp}q|\le m}}
            \left(\|Uq\|-a^\top q\right). \tag{1}
 ```
 
@@ -37,7 +37,7 @@
 证明：对任意单位球内的拟合向量 $`f`$，误差绝对值就是 $`\tau+a_i-\langle f,u_i\rangle`$，因为该式正。固定子集 $`J`$，把最大值写成对其上概率 $`q`$ 的上确界，交换紧凸集上的双线性极大极小（$`f`$ 限在有限维张成空间即可），最佳误差即
 
 ```math
- \tau-\min_{\operatorname{supp}q\subseteq J}\left(\|Uq\|-a^\top q\right).
+ \tau-\min_{\mathrm{supp}q\subseteq J}\left(\|Uq\|-a^\top q\right).
 ```
 
 用全体位置时取 $`q=p`$，用至多 $`m`$ 个位置时取 (1)，即得结论。
@@ -110,7 +110,7 @@ $`\theta E+(1-\theta)(M+2\rho)\le E`$，帽外也成立。整段拟合取 $`E=10
  {d^\top w+\sqrt{(d^\top w)^2-w^\top Q w}}, \tag{3}
 ```
 
-其中 $`d_i=\sqrt{Q_{ii}}`$，$`\gamma`$ 是带符号的最小相关 $`\min_{i<j}Q_{ij}/(d_i d_j)`$ 的任一小于 1 的上界。确实，列缩放后逆矩阵变为 $`\operatorname{diag}(w)Q\operatorname{diag}(w)`$；原证明中取最小相关的那一对即可，不需要其非负。
+其中 $`d_i=\sqrt{Q_{ii}}`$，$`\gamma`$ 是带符号的最小相关 $`\min_{i<j}Q_{ij}/(d_i d_j)`$ 的任一小于 1 的上界。确实，列缩放后逆矩阵变为 $`\mathrm{diag}(w)Q\mathrm{diag}(w)`$；原证明中取最小相关的那一对即可，不需要其非负。
 
 已知 $`\beta`$ 在七稀疏非负方向上满足不等式。若对每个八点子集 $`J`$，(3) 用 $`w_J`$ 得 $`K_J(w_J)\le1`$，则 $`\beta-w`$ 通过所有八点检验。再在九点上用 $`T\mathbf1-w>0`$，若 $`K(T\mathbf1-w)\le1`$，则 $`\beta-T\mathbf1`$ 通过全体检验。取 $`\beta_i=s_i h_i-D_7`$ 即得到任意数据的漏差上界 $`T`$：这里 $`D_7`$ 指给定有限配置上的值，稀疏检验由相应拟合向量给出，再对全体使用最优带符号见证。
 

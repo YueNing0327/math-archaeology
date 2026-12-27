@@ -37,7 +37,7 @@
 在本模型中，若 $`\Delta_7>0.001`$，可以要求最坏目标同时满足
 
 ```math
- \|h\|_\infty\le3.44,\quad \operatorname{Lip}(h)\le3681.87,\quad
+ \|h\|_\infty\le3.44,\quad \mathrm{Lip}(h)\le3681.87,\quad
  D_7(h)=1.72,\quad D(h)=1.72+\Delta_7 .
 ```
 

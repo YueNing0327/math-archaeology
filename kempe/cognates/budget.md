@@ -55,7 +55,7 @@ $$
 **有一个共同端值。** 固定两行，$z_j$ 为第 $j$ 个上限。同列两臂的根式都可提出 $z_j-x$，留下相同的双端值根式。于是要检验
 
 $$
-V\operatorname{diag}(x-z_j)c(x)=0,\qquad
+V\mathrm{diag}(x-z_j)c(x)=0,\qquad
 v_j=\left(1,(-1)^{w_{j,1}},\ldots,(-1)^{w_{j,T-1}}\right)^\top .
 \tag{1}
 $$

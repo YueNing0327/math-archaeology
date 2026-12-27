@@ -15,7 +15,7 @@ D_J(h)=\limsup_{k\to\infty}
  \left(\frac{\sup_{x\in J}|h^{(k)}(x)|}{k!M_k}\right)^{1/k}.
 ```
 
-称核满足带条件，指它在 $`|\operatorname{Im}z|<1`$ 上全纯，在每条更窄的闭子带上有界。暂不要求自然边界，因此不可实现结论也适用于加托的原条件。
+称核满足带条件，指它在 $`|\mathrm{Im}z|<1`$ 上全纯，在每条更窄的闭子带上有界。暂不要求自然边界，因此不可实现结论也适用于加托的原条件。
 
 令
 
@@ -55,7 +55,7 @@ D_J(h)=\limsup_{k\to\infty}
 
 ```math
  q_A(w)=Aw-e^w/2,\qquad
- \max_w q_A(w)=Q(A),\qquad \operatorname*{argmax}_w q_A(w)=w_A.
+ \max_w q_A(w)=Q(A),\qquad \mathop{\mathrm{argmax}}_w q_A(w)=w_A.
 ```
 
 以后反复使用两条估计。若 $`\lambda=o(s)`$ 为实数，$`\nu_n=\log(n/b)`$，则
@@ -133,7 +133,7 @@ D_J(h)=\limsup_{k\to\infty}
  F(y)=e^{\lambda_0 s y}\theta_0(y)U(y),\qquad S=\|F\|_\infty\ge e^{-C s},
 ```
 
-其中 $`\lambda_0`$ 是固定实数，$`\theta_0`$ 是固定 Gevrey 分片，在 $`[\ell,r]`$ 外的值无关。存在复数 $`\xi`$，$`|\operatorname{Im}\xi|=o(s)`$，使
+其中 $`\lambda_0`$ 是固定实数，$`\theta_0`$ 是固定 Gevrey 分片，在 $`[\ell,r]`$ 外的值无关。存在复数 $`\xi`$，$`|\mathrm{Im}\xi|=o(s)`$，使
 
 ```math
  \left|\int e^{-i\xi v}(\mathcal B_A F)(v)\,dv\right|
@@ -207,7 +207,7 @@ D_J(h)=\limsup_{k\to\infty}
  V=[\ell+w_A-\eta_1,\ y_*-\rho+w_A+\eta_1]\subset J_\varepsilon .
 ```
 
-对 (5) 取得的 $`\xi`$，记 $`\lambda=\operatorname{Im}\xi=o(s)`$。分两段估计其左侧：
+对 (5) 取得的 $`\xi`$，记 $`\lambda=\mathrm{Im}\xi=o(s)`$。分两段估计其左侧：
 
 - **在 $`V`$ 外。** 若输入 $`y\le y_*-\rho`$ 且 $`|\nu_n-w_A|<\eta_1`$，则 $`v=y+\nu_n`$ 必在 $`V`$。故 $`V`$ 外的贡献要么由 (6) 指数压小，要么由 (1) 的 $`c_{\eta_1}`$ 压小。严格地，逐项换回 $`y`$，绝对积分的额外权为 $`e^{\lambda y} e^{\lambda\nu_n}`$；前者在 $`[\ell,r]`$ 上为 $`e^{o(s)}`$，后者已经包含在 (1) 中。因此对某个 $`c'>0`$，总量至多 $`S\exp[s(Q(A)-c')+o(s)]`$。
 - **在 $`V`$ 内。** 由 (3)、(7)，$`F_L`$ 与 $`F_R`$ 的输出之和超指数小。$`F_R`$ 只在 $`y\ge y_*-\rho/2`$ 可能非零；若 $`v\in V`$，则 $`\nu_n=v-y\le w_A-\rho/4`$。所以 $`F_R`$ 的绝对积分至多 $`S\exp[s(Q(A)-c_{\rho/4}+\lambda_0\Delta)+o(s)]`$，仍有严格亏损。同样的估计加上超指数小项即控制 $`F_L`$。
@@ -296,7 +296,7 @@ $`C_{\eta_2}e^{-asv_1+o(s)} k!\delta^{-k}`$。对 $`e^{-i(t-\omega)v}`$ 分部�
 
 ```math
  h_0(e^y)=\psi(y)\sum_{j\ge1}e^{-c s_j}
- \operatorname{Re}\!\left[\overline{P_j(y)}e^{it_j y}\right].
+ \mathrm{Re}\!\left[\overline{P_j(y)}e^{it_j y}\right].
  \tag{11}
 ```
 

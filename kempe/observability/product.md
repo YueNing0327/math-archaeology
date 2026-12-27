@@ -29,7 +29,7 @@ W_1=\begin{pmatrix}R&E\\E^\top&T\end{pmatrix}
 W_2\in\mathbb S^c,\qquad P=\binom{P_A}{P_B}\in\mathbb R^{2a\times c}.
 $$
 
-$\mathbb S^k$ 表示 $k$ 阶实对称矩阵空间。共 $2+a(2a+1)+c(c+1)/2+2ac=8a^2-2a+2$ 个参数。记 $z=E_{aa}$，$\tau=\operatorname{tr}W_1+\operatorname{tr}W_2$。
+$\mathbb S^k$ 表示 $k$ 阶实对称矩阵空间。共 $2+a(2a+1)+c(c+1)/2+2ac=8a^2-2a+2$ 个参数。记 $z=E_{aa}$，$\tau=\mathrm{tr}W_1+\mathrm{tr}W_2$。
 
 令 $U,V$ 为 $x,E$ 的任意**齐次线性**矩阵函数，各为 $a\times c$。置 $Q=\binom{U}{V}$。以下恒等式唯一确定关于 $P$ 的线性函数 $\alpha$ 和 $a\times a$ 矩阵函数 $B_0$：
 
@@ -73,7 +73,7 @@ $$
 
 $$
 \boxed{\quad
-\operatorname{tr}(H S_1)+\operatorname{tr}S_2+
+\mathrm{tr}(H S_1)+\mathrm{tr}S_2+
 \big\|H^{-1/2}(P-HQ)\big\|_F^2+\gamma+\beta=z^2.
 \quad}\tag{2}
 $$
@@ -81,7 +81,7 @@ $$
 事实上，左边前三项展开恰为
 
 $$
-\operatorname{tr}(H W_1)+\operatorname{tr}W_2-2\langle P,Q\rangle_F
+\mathrm{tr}(H W_1)+\mathrm{tr}W_2-2\langle P,Q\rangle_F
 =\tau+2\langle B,E\rangle_F-2\langle P,Q\rangle_F
 =\tau-2x\alpha+2z^2 .
 $$
@@ -92,7 +92,7 @@ $$
 
 $$
 z^2\le w\le 2z^2,\qquad
-\|S_1\|_F\le\operatorname{tr}S_1\le 2z^2,\qquad
+\|S_1\|_F\le\mathrm{tr}S_1\le 2z^2,\qquad
 \|S_2\|_F\le z^2,\qquad P-HQ=O(|z|).
 \tag{3}
 $$
@@ -189,7 +189,7 @@ w=(1+\sigma)t^D.
 \tag{6}
 $$
 
-这里 $P$ 按 §1 的线性方程求解。$P^\top Q=Q^\top H Q$ 对称；$W_1$ 右上角仍为指定的 $E$。两项 Schur 补均恰为 $\sigma t^D I$。又 $\operatorname{tr}H=2a$，所以由 (2)
+这里 $P$ 按 §1 的线性方程求解。$P^\top Q=Q^\top H Q$ 对称；$W_1$ 右上角仍为指定的 $E$。两项 Schur 补均恰为 $\sigma t^D I$。又 $\mathrm{tr}H=2a$，所以由 (2)
 
 $$
 \beta=(\sigma+O(|t|))t^D,\qquad
@@ -215,7 +215,7 @@ $$
 \frac{\max_{\|p\|_2=\rho}F(p)}{(\rho/\sqrt3)^D}=\frac1{N+2}.
 $$
 
-沿 $F>0$ 的点，令 $\eta$ 为两个 Schur 补最小根和 $\gamma,\beta$ 中的最小值。由 (2) 和 $\operatorname{tr}H=2a$ 得 $(N+2)\eta\le z^2$；合同消元给 $F=(1+o(1))\eta$。又 (3)、(5) 给出 $Q=O(|x|)$，$P=Q+o(|x|)$，$W_1,W_2,w=O(x^2)$。$Q$ 中恰有两个位置为 $x$，其余是 $O(x^2)$，故 $\|p\|_2\sim\sqrt3\,|x|$。这证明上界。(6) 截断后达到同一首项，并由连续性经过每个充分小的球面，得下界。
+沿 $F>0$ 的点，令 $\eta$ 为两个 Schur 补最小根和 $\gamma,\beta$ 中的最小值。由 (2) 和 $\mathrm{tr}H=2a$ 得 $(N+2)\eta\le z^2$；合同消元给 $F=(1+o(1))\eta$。又 (3)、(5) 给出 $Q=O(|x|)$，$P=Q+o(|x|)$，$W_1,W_2,w=O(x^2)$。$Q$ 中恰有两个位置为 $x$，其余是 $O(x^2)$，故 $\|p\|_2\sim\sqrt3\,|x|$。这证明上界。(6) 截断后达到同一首项，并由连续性经过每个充分小的球面，得下界。
 
 ## 5　复算与边界
 

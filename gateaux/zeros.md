@@ -78,10 +78,10 @@ e^{-i(T+v)\log m}P(\sigma+i(T+v)).
 在右半平面置
 
 ```math
-u(z)=A(\operatorname{Re}z)-\log|P(z)|\ge0 .
+u(z)=A(\mathrm{Re}z)-\log|P(z)|\ge0 .
 ```
 
-零点处允许 $`+\infty`$，但对数奇点局部可积。记 $`D(z,r)`$ 为圆盘，$`\fint`$ 表示面积平均。取 $`r=64a(\sigma)`$。凡 $`\operatorname{Re}z\in[3\sigma/4,5\sigma/4]`$，由 (2) 可找到实部相同的 $`w`$，满足 $`|z-w|\le r`$，$`u(w)=O(\log\sigma)`$。这里用了 $`a(5\sigma/4)<2a(\sigma)`$。
+零点处允许 $`+\infty`$，但对数奇点局部可积。记 $`D(z,r)`$ 为圆盘，$`\fint`$ 表示面积平均。取 $`r=64a(\sigma)`$。凡 $`\mathrm{Re}z\in[3\sigma/4,5\sigma/4]`$，由 (2) 可找到实部相同的 $`w`$，满足 $`|z-w|\le r`$，$`u(w)=O(\log\sigma)`$。这里用了 $`a(5\sigma/4)<2a(\sigma)`$。
 
 由于 $`\log|P|`$ 次调和，在 $`D(w,2r)`$ 上取平均，并用 (1) 对 $`A`$ 作二阶估计，一次项的平均为零，故
 
@@ -115,7 +115,7 @@ u(z)=A(\operatorname{Re}z)-\log|P(z)|\ge0 .
 设 $`\nu`$ 为 $`P`$ 的按重数计零点测度。分布意义下
 
 ```math
-2\pi\nu=A''(\operatorname{Re}z)\,dA_z-\Delta u .
+2\pi\nu=A''(\mathrm{Re}z)\,dA_z-\Delta u .
 \tag{4}
 ```
 

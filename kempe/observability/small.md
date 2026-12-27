@@ -11,7 +11,7 @@ $$
 
 ## 一个可复用的证书
 
-设中心化点列为矩阵 $X$ 的各行，$G=XX^\top$，$T=\lambda_{\max}(G)$。最优直线经过重心，最多投走 $T$ 的平方和，故残差 $P(X)=\operatorname{tr}G-T$。
+设中心化点列为矩阵 $X$ 的各行，$G=XX^\top$，$T=\lambda_{\max}(G)$。最优直线经过重心，最多投走 $T$ 的平方和，故残差 $P(X)=\mathrm{tr}G-T$。
 
 给开链各边任取正权 $w_i$，拉普拉斯矩阵 $L$ 的二次型为 $\sum_i w_i(z_i-z_{i+1})^2$。在去常数空间取它的正交归一特征基，特征值升序为 $\alpha,\beta,\lambda_3,\ldots$，记前两个向量为 $u,v$，$G$ 在该基的对角元为 $g_j$。令 $S=\alpha+\beta$，各边长度上限为 $\ell_i$，$W=\sum_i w_i\ell_i^2$。直接展开得
 

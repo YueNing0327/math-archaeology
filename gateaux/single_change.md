@@ -14,13 +14,13 @@
 
 ```math
 s_i\langle f,v_{x_i}\rangle\ge d(x_i)\ge0,\qquad
-\operatorname{dist}(v_x,W)^2\le T^2+2T d(x)
+\mathrm{dist}(v_x,W)^2\le T^2+2T d(x)
 ```
 
 （第二式只需在支撑上成立），那么 $`B\ge\sum p_i d(x_i)`$，由[正交余量方差界](widths.md)
 
 ```math
-C_7^2\le B^2+\sum p_i\operatorname{dist}(v_{x_i},W)^2\le(B+T)^2 .
+C_7^2\le B^2+\sum p_i\mathrm{dist}(v_{x_i},W)^2\le(B+T)^2 .
 ```
 
 关键是不用处处把误差压到 $`T`$。只须在分界附近很准；在两边，符号分隔已经保证原向量有长度，容许逼近稍粗。
@@ -58,7 +58,7 @@ c(u)=(1-u)v_2-u v_1 .
 
 ## 3　用同一张网格处理任意分界
 
-用[六维宽度例](widths.md)的七个节点 $`a_i`$，取 $`b_i=v_{a_i}+v_{a_{i+1}}`$，$`V=\operatorname{span}(b_i)`$，$`H=\sum b_i`$，$`g(x)=\langle v_x,H\rangle`$。记 $`v_j=v_{x_j},g_j=g(x_j)`$。在 $`V`$ 内选网格近似 $`V_j`$，余量 $`E_j=v_j-V_j`$。以波浪线表示各量的分段线性插值。用到的离散证书是
+用[六维宽度例](widths.md)的七个节点 $`a_i`$，取 $`b_i=v_{a_i}+v_{a_{i+1}}`$，$`V=\mathrm{span}(b_i)`$，$`H=\sum b_i`$，$`g(x)=\langle v_x,H\rangle`$。记 $`v_j=v_{x_j},g_j=g(x_j)`$。在 $`V`$ 内选网格近似 $`V_j`$，余量 $`E_j=v_j-V_j`$。以波浪线表示各量的分段线性插值。用到的离散证书是
 
 ```math
 \begin{gathered}
@@ -80,7 +80,7 @@ W_r=\{z+\langle z,H\rangle k_r:z\in V\}.
 取 $`z=\widetilde V(x)`$，则 $`\langle z,H\rangle=\widetilde g(x)`$，故
 
 ```math
-\operatorname{dist}(v_x,W_r)
+\mathrm{dist}(v_x,W_r)
 \le e+\|\widetilde E(x)-\widetilde g(x) k_r\| .\tag{2}
 ```
 
@@ -103,7 +103,7 @@ $`\widetilde E(x)\widetilde g(r)-\widetilde E(r)\widetilde g(x)`$
 两种情况合并，令 $`e'=(1+21\cdot0.003/23)e`$。由 Cauchy–Schwarz，
 
 ```math
-\operatorname{dist}(v_x,W_r)^2
+\mathrm{dist}(v_x,W_r)^2
 \le \left(e'+\sqrt{1.015 K |x-r|}\right)^2
 \le\left[\frac{(e')^2}{T^2}+\frac{1.015 K}{2\cdot0.53 T}\right]
  (T^2+2T d(x)).

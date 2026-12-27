@@ -52,7 +52,7 @@ $$
 
 ### 1.2　用一个非零坐标消去乘子
 
-沿子列固定 $(Qx)_j\ne0$，并固定 $\sigma=\operatorname{sign}P(x)$。记 $T=\sigma P(x)$。在 $(Qx)_j\partial_jP\ne0$ 的开集，(3) 等价于 $N-1$ 个方程
+沿子列固定 $(Qx)_j\ne0$，并固定 $\sigma=\mathrm{sign}P(x)$。记 $T=\sigma P(x)$。在 $(Qx)_j\partial_jP\ne0$ 的开集，(3) 等价于 $N-1$ 个方程
 
 $$
 (Qx)_j\partial_i P-(Qx)_i\partial_jP=0,\qquad i\ne j ,
@@ -84,7 +84,7 @@ $$
 
 ## 2　变成四次：带符号三角分解，再留出严格间隔
 
-设目标为第 $r+1$ 小特征值，$0\le r<n$。从矩阵族减去原点目标值乘单位阵，写成 $A_0+\mathcal A(x)$，其中 $\lambda_{r+1}^{\uparrow}(A_0)=0$，$L=\operatorname{im}\mathcal A$。若 $I\in L$，沿 $tI$ 即可单侧改善。否则取直和 $W=L\oplus\mathbb RI$。这里直和本身不必正交。
+设目标为第 $r+1$ 小特征值，$0\le r<n$。从矩阵族减去原点目标值乘单位阵，写成 $A_0+\mathcal A(x)$，其中 $\lambda_{r+1}^{\uparrow}(A_0)=0$，$L=\mathrm{im}\mathcal A$。若 $I\in L$，沿 $tI$ 即可单侧改善。否则取直和 $W=L\oplus\mathbb RI$。这里直和本身不必正交。
 
 取一列趋于 $A_0$ 的改善矩阵 $A_j$。逐个选
 
@@ -100,7 +100,7 @@ $$
 
 $$
 B^\top M B=TJT^\top,\qquad
-J=\operatorname{diag}(\pm1,\ldots,\pm1),
+J=\mathrm{diag}(\pm1,\ldots,\pm1),
 \qquad \|T\|_{\max}\le C_n\sqrt{\|M\|_{\max}}.
 $$
 
@@ -115,11 +115,11 @@ B_1^\top M B_1=
 \|c\|_{\max}\le2a,\quad \|D_0\|_{\max}\le a.
 $$
 
-Schur 补 $S=D_0-cc^\top/\gamma$ 非奇异，最大元模至多 $5a$。递归取 $B_2^\top S B_2=T_2J_2T_2^\top$。令 $\eta=\operatorname{sign}\gamma$，则
+Schur 补 $S=D_0-cc^\top/\gamma$ 非奇异，最大元模至多 $5a$。递归取 $B_2^\top S B_2=T_2J_2T_2^\top$。令 $\eta=\mathrm{sign}\gamma$，则
 
 $$
-B=B_1\operatorname{diag}(1,B_2),\quad
-J=\operatorname{diag}(\eta,J_2),\quad
+B=B_1\mathrm{diag}(1,B_2),\quad
+J=\mathrm{diag}(\eta,J_2),\quad
 T=\begin{pmatrix}
 \sqrt{|\gamma|}&0\\
 \eta B_2^\top c/\sqrt{|\gamma|}&T_2

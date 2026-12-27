@@ -20,7 +20,7 @@
 记 $V_d=\mathbb R[t]_{\le d}$，$d\ge1$。一个读头是 $h\in V_d$；对同一组读头，每路允许自己的任意实二次型。把读头的线性张成记作 $W$，则可解码的输出空间为
 
 $$
-W^2=\operatorname{span}_{\mathbb R}\{uv:u,v\in W\}\subseteq V_{2d}.
+W^2=\mathrm{span}_{\mathbb R}\{uv:u,v\in W\}\subseteq V_{2d}.
 $$
 
 线性相关的读头可以删掉。指定 $s$ 路 $f_i$ 时，定义

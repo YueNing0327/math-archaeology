@@ -32,7 +32,7 @@ $$
 
 $$
 \Delta_k=\inf_{\dim E\le k}
-\max_{25\le x\le81}\operatorname{dist}(h(x),E).
+\max_{25\le x\le81}\mathrm{dist}(h(x),E).
 $$
 
 这是曲线像集的 Kolmogorov 线性宽度。闭端点只为方便计算，连续性保证和开区间上的上确界一致。
@@ -99,7 +99,7 @@ $\gamma^2\le\sum_s W_s\eta_s^2/(m-r-\sum_s k_s)$，只要求分母为正。无�
 
 $$
 \sigma_{\min}(F)\le \|u^\top F\|
-\le\|F-F'\|_{\rm F}\le\max_i\operatorname{dist}(h(x_i),E)
+\le\|F-F'\|_{\rm F}\le\max_i\mathrm{dist}(h(x_i),E)
 $$
 
 （取各行的正交投影；$\sigma_{\min}$ 在行空间一侧计 $k+1$ 个值，秩不足时为 0）。故 $\Delta_k$ 至少是这个最小奇异值。个别位置恰在行程端点，也可由开区间取极限得到这个下界。

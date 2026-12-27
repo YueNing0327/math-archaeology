@@ -15,7 +15,7 @@
 
 $$
 r(s)=(1,s,\ldots,s^q)^\top,\quad
-D=\operatorname{diag}\bigl(\tbinom q0,\ldots,\tbinom qq\bigr),
+D=\mathrm{diag}\bigl(\tbinom q0,\ldots,\tbinom qq\bigr),
 \quad
 a_{2i}=\binom mi,\quad a_{2i+1}=0,\qquad J=D-aa^\top.
 $$
@@ -119,7 +119,7 @@ $$
 $y-y^2-x^2=-t^{2d}/4$。
 所取的根都在上半平面，故 $x'(0)>0$。因为 $2d=h+1$，这就给出 $u=o(|s|^h)$，两侧都严格改善。
 
-**六阶例。** $m=2$ 时 $D=\operatorname{diag}(1,4,6,4,1)$，$a=(1,0,2,0,1)^\top$，$h=5$。三次弧 $(t-t^3/2,t^2)$ 的圆偏差为 $-t^6/4$，而去掉三次修正后的偏差为 $-t^4$，恰好分居门槛两侧。
+**六阶例。** $m=2$ 时 $D=\mathrm{diag}(1,4,6,4,1)$，$a=(1,0,2,0,1)^\top$，$h=5$。三次弧 $(t-t^3/2,t^2)$ 的圆偏差为 $-t^6/4$，而去掉三次修正后的偏差为 $-t^4$，恰好分居门槛两侧。
 
 ## 复算
 

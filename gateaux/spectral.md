@@ -36,7 +36,7 @@ K=\sum_i p_i u_i u_i^*,\quad C=\left\|\sum_i w_i\right\|^2 .
 
 ```math
 K^{-1}=\sum_i w_i w_i^*/p_i,\qquad
-\operatorname{tr}K^{-1}=\sum d_i^2/p_i=R^2 .
+\mathrm{tr}K^{-1}=\sum d_i^2/p_i=R^2 .
 ```
 
 又由加权 Cauchy–Schwarz，$`(\sum w_i)(\sum w_i)^*\preceq K^{-1}`$，所以 $`C\le1/\lambda_1`$。故
@@ -74,7 +74,7 @@ F_7=\left(\sum_{i=2}^8\lambda_i^{-1}\right)^{1/2}.
 取一个覆盖所有位置的区间 $`J`$。若自伴算子 $`0\preceq A\preceq I`$ 满足 $`\|A^{1/2}v_x\|\le h`$ 于整个 $`J`$，且其限制到任意八维空间后的特征值从大到小至少为 $`w_1,\dots,w_8`$，则
 
 ```math
- \sum_i w_i\lambda_i \ \le\ \operatorname{tr}(AK)
+ \sum_i w_i\lambda_i \ \le\ \mathrm{tr}(AK)
  =\sum_i p_i\|A^{1/2}v_{x_i}\|^2\le h^2 .
 \tag{3}
 ```

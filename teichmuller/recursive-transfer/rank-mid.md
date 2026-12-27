@@ -84,7 +84,7 @@ $`D_2(Lq)-D_2(L)\ge D_2(q)`$。由 (3)，
 
 令 $`x\gt L`$。定义
 ```math
- t(x)=\operatorname*{arg\,min}_{0<t\le1}\{t+x[D_2(t)-1]\}
+ t(x)=\mathop{\mathrm{arg\,min}}_{0<t\le1}\{t+x[D_2(t)-1]\}
  =\begin{cases}
  2^{1/3}x^{2/3},&0<x\le1/4,\\
  \sqrt x,&1/4\le x\le1 .

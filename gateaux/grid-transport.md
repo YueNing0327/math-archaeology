@@ -30,10 +30,10 @@
 \phi(x)=(b^2/a)\|x\|-\|Ax\|
 ```
 
-是凸函数。对 $`x\ne0`$，范数在方向 $`h`$ 上的二阶导数是 $`\operatorname{dist}(h,\mathbb R x)^2/\|x\|`$。又
+是凸函数。对 $`x\ne0`$，范数在方向 $`h`$ 上的二阶导数是 $`\mathrm{dist}(h,\mathbb R x)^2/\|x\|`$。又
 
 ```math
-\operatorname{dist}(Ah,\mathbb R Ax)\le b\operatorname{dist}(h,\mathbb R x).
+\mathrm{dist}(Ah,\mathbb R Ax)\le b\mathrm{dist}(h,\mathbb R x).
 ```
 
 故 $`\phi`$ 沿每条不经过原点的直线二阶导数非负；经过原点时，它是绝对值的非负倍数。因此 $`\phi`$ 凸且正齐次，从而次可加。对任一组向量 $`z_j`$ 得
@@ -75,7 +75,7 @@
 
 ```math
  G(x_i,x_j)=\sum_{n,m\ge1}\frac1{n!m!}
- \operatorname{Re}\frac{32}{32-\mathrm i(A+(Bu+Cv)/200)}
+ \mathrm{Re}\frac{32}{32-\mathrm i(A+(Bu+Cv)/200)}
 ```
 
 其中 $`\mathrm i^2=-1`$，$`A=(16+i)n-(16+j)m`$，$`B=(16-i)n-(16-j)m`$，$`C=jm-in`$。这是把 $`4/(4+(nx_i-mx_j)^2)`$ 写成复数实部，$`i,j`$ 始终是节点下标。

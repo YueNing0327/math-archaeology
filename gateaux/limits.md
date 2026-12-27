@@ -16,7 +16,7 @@
 h(x)=\sum_{n\ge1}\frac{\varphi(nx)}{n!}\quad (x\in I).
 ```
 
-核在 $`|\operatorname{Im}z|<1`$ 内全纯，在每条更窄的闭子带上有界，实轴实值，并可要求原带两边都是自然边界。
+核在 $`|\mathrm{Im}z|<1`$ 内全纯，在每条更窄的闭子带上有界，实轴实值，并可要求原带两边都是自然边界。
 
 固定 $`0<d_1<d_2<\cdots\uparrow1`$，例如 $`d_j=1-1/(j+1)`$。以下各个加权 $`L^2`$ 空间都取满足 $`v(-t)=\overline{v(t)}`$（几乎处处）的**实**子空间。写
 
@@ -27,7 +27,7 @@ X_j=L^2(e^{2d_j|t|}dt),\qquad Y_j=L^2(e^{-2d_j|t|}dt).
 有范数不增的包含 $`X_{j+1}\subset X_j`$、$`Y_j\subset Y_{j+1}`$。不同层共用同一个实对偶配对
 
 ```math
-[f,u]=\operatorname{Re}\int_{\mathbb R} f(t)\overline{u(t)}\,dt,
+[f,u]=\mathrm{Re}\int_{\mathbb R} f(t)\overline{u(t)}\,dt,
 \qquad |[f,u]|\le\|f\|_{X_j}\|u\|_{Y_j}.
 ```
 
@@ -114,7 +114,7 @@ Z_j=\{(f,c)\in X_j\times\mathbb R:[f,u]+cb=0\text{ 对每个 }(u,b)\in W_j\}.
 第 3 节允许尝试各种树。下面换一种写法：**先只处理响应向量，不读 $`h`$**。对每个 $`j`$ 建一行闭子空间。行号 $`j`$ 表示带宽，列号 $`\alpha`$ 表示补入了多少层极限。初始列为
 
 ```math
-V_j^0=\overline{\operatorname{span}_{\mathbb R}\{U_{x_i}:i\ge1\}}^{\,Y_j}.
+V_j^0=\overline{\mathrm{span}_{\mathbb R}\{U_{x_i}:i\ge1\}}^{\,Y_j}.
 ```
 
 按两条规则加列：
@@ -207,7 +207,7 @@ b_j(e)=
 
 ```math
 P_j^{\alpha+1}
-=\operatorname*{s-lim}_{n\to\infty}
+=\mathop{\mathrm{s-lim}}_{n\to\infty}
 \left(I-J_j^*(I-P_{j+1}^\alpha)J_j\right)^n .
 \tag{8}
 ```

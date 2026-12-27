@@ -146,7 +146,7 @@ $$
 **为什么能从合同恢复首项？** 写 $M=\begin{pmatrix}H&B\\B^\top&C\end{pmatrix}$，$H$ 为主元组。则
 
 $$
-M=U^\top\operatorname{diag}(H,S)U,\qquad
+M=U^\top\mathrm{diag}(H,S)U,\qquad
 U=\begin{pmatrix} I&H^{-1}B\\0&I\end{pmatrix}
 =I+O(\|p\|_2).
 $$

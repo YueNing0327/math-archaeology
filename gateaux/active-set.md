@@ -20,7 +20,7 @@
 \quad\Delta_m=\sup_{h\in C(X,\mathbb R)}(D(h)-D_m(h)).
 ```
 
-令 $`b(x)=(\max_{g\in K}g(x)+\min_{g\in K}g(x))/2`$，$`M=\operatorname{diam}_\infty(K)/2`$。于是 $`\|g-b\|_\infty\le M`$。也允许用更大的 $`M`$。定义
+令 $`b(x)=(\max_{g\in K}g(x)+\min_{g\in K}g(x))/2`$，$`M=\mathrm{diam}_\infty(K)/2`$。于是 $`\|g-b\|_\infty\le M`$。也允许用更大的 $`M`$。定义
 
 ```math
  \omega(x,y)=\max_{g\in K}|g(x)-g(y)|.

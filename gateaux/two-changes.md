@@ -36,7 +36,7 @@
 **带位置权重的六维逼近。** 对任意这样的 $`r,s`$，存在维数至多六的空间 $`W`$，全段满足
 
 ```math
- \operatorname{dist}(v_x,W)^2
+ \mathrm{dist}(v_x,W)^2
  \le\epsilon^2+\tfrac{2\epsilon}5|x-r||x-s|.
  \tag{3}
 ```
@@ -104,10 +104,10 @@
 
 ### (4) 的连续算术证明
 
-用网格 $`x_i=1+i/128`$。按[原有核截尾](compress.md)取整数近似 $`K_{ij}`$，倍率 $`D=10^{38}`$，有 $`|G(x_i,x_j)-K_{ij}/D|\le 2/D`$。令 $`A`$ 为网格下标 $`\operatorname{round}(128h/20)`$，$`h=0,\ldots,20`$。记 $`M_0=10^{15}`$，按下式取整数系数后直接定义真实向量：
+用网格 $`x_i=1+i/128`$。按[原有核截尾](compress.md)取整数近似 $`K_{ij}`$，倍率 $`D=10^{38}`$，有 $`|G(x_i,x_j)-K_{ij}/D|\le 2/D`$。令 $`A`$ 为网格下标 $`\mathrm{round}(128h/20)`$，$`h=0,\ldots,20`$。记 $`M_0=10^{15}`$，按下式取整数系数后直接定义真实向量：
 
 ```math
- c^{(j)}=\operatorname{round}\!\left(M_0(K_{AA}/D)^{-1}
+ c^{(j)}=\mathrm{round}\!\left(M_0(K_{AA}/D)^{-1}
                  ((x_i-3/2)^j)_{i\in A}\right),\qquad
  f_j=\sum_{i\in A} c_i^{(j)} v_{x_i}/M_0 .
 ```
@@ -156,7 +156,7 @@
 ```math
  \|u\|^2/d^2\le(0.999)^2
  \left(\epsilon^2+\frac{2\epsilon}{5\cdot128^2}
- \operatorname{dist}(J,J_a)\operatorname{dist}(J,J_b)\right),
+ \mathrm{dist}(J,J_a)\mathrm{dist}(J,J_b)\right),
  \tag{6}
 ```
 

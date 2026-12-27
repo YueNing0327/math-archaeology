@@ -6,10 +6,10 @@
 
 ## 1　问题、口径和结果
 
-设 $A\subseteq\{0,\ldots,d\}$，保留首尾，$d\ge1$。记 $E_j=\mathbb R[t]_{\le j}$，$V=\operatorname{span}\{t^i:i\in A\}$，$v=(t^i)_{i\in A}$。$V^2$ 指乘积的**线性张成**，也就是指数集 $A+A$ 对应的多项式空间。定义
+设 $A\subseteq\{0,\ldots,d\}$，保留首尾，$d\ge1$。记 $E_j=\mathbb R[t]_{\le j}$，$V=\mathrm{span}\{t^i:i\in A\}$，$v=(t^i)_{i\in A}$。$V^2$ 指乘积的**线性张成**，也就是指数集 $A+A$ 对应的多项式空间。定义
 
 $$
-R(A)=\max_{f\in V^2}\ \min_{f=v^\top Gv,\ G=G^\top\ \text{实}}\operatorname{rank}G .
+R(A)=\max_{f\in V^2}\ \min_{f=v^\top Gv,\ G=G^\top\ \text{实}}\mathrm{rank}G .
 $$
 
 允许正负特征值，不要求半正定。若实际坐标共享一个分母，把目标乘以分母平方后即可套用。坐标有冗余也无妨：将实际坐标与一组基互相线性表达，两边作矩阵合同或矩形拉回都不增加秩。缺的是首项或末项时，先提出共同单项式、去掉无用的最高次数即可。
@@ -46,7 +46,7 @@ $$
 取一个线性输入子空间 $\mathcal L\subseteq V^3$，$\Phi(\mathcal L)$ 落在目标空间 $\mathcal F$。若 $P\in\mathcal L,\ \Phi(P)=0$，记微分为 $D_P$。
 
 - 若 $D_P$ 满射到 $\mathcal F$，则每个 $f\in\mathcal F$ 可由 $\Phi$ 表示。因为像包含零的邻域，再用二次齐次性放大。
-- 若微分差几维，取 $H\in\ker D_P$，使 $\Phi(H)$ 与 $f$ 在商空间 $\mathcal F/\operatorname{im}D_P$ 中相等，并使 $H'\mapsto D_H H'$ 从 $\ker D_P$ 到此商空间满射，则同样能表示该 $f$。
+- 若微分差几维，取 $H\in\ker D_P$，使 $\Phi(H)$ 与 $f$ 在商空间 $\mathcal F/\mathrm{im}D_P$ 中相等，并使 $H'\mapsto D_H H'$ 从 $\ker D_P$ 到此商空间满射，则同样能表示该 $f$。
 
 第二条的证明：取 $Z$ 使 $D_P Z+\Phi(H)=f$。在 $\epsilon=0$ 附近解
 

@@ -65,7 +65,7 @@ $$
 \frac1{\Gamma^2}=\min_{\text{独立的 } k\text{ 项}}\mathbf1^\top G^{-1}\mathbf1.\quad}
 $$
 
-第一式是该支撑的未归一预算。证法：把读数向量作为列组成 $V$，把输入写成 $Vc$。要 $V\operatorname{diag}(w)V^\top$ 在其像上至少为恒等，等价于 $\operatorname{diag}(w)\succeq G^{-1}$。对全一向量取二次型得成本下界；等号迫使差矩阵以全一为核向量，给出所示权重。它也可行，因为取 $s\ge\lambda_{\max}(G)$，则 $G^{-1}=s^{-1}\sum_{j\ge0}(I-G/s)^j$ 逐项非负，故 $\operatorname{diag}(G^{-1}\mathbf1)-G^{-1}$ 是非负加权图的 Laplacian。
+第一式是该支撑的未归一预算。证法：把读数向量作为列组成 $V$，把输入写成 $Vc$。要 $V\mathrm{diag}(w)V^\top$ 在其像上至少为恒等，等价于 $\mathrm{diag}(w)\succeq G^{-1}$。对全一向量取二次型得成本下界；等号迫使差矩阵以全一为核向量，给出所示权重。它也可行，因为取 $s\ge\lambda_{\max}(G)$，则 $G^{-1}=s^{-1}\sum_{j\ge0}(I-G/s)^j$ 逐项非负，故 $\mathrm{diag}(G^{-1}\mathbf1)-G^{-1}$ 是非负加权图的 Laplacian。
 
 ## 5　每一个环都能迫使多测
 
@@ -81,7 +81,7 @@ $$
 G_\delta=(1-\delta)G_0+\delta I+\delta^2 A.
 $$
 
-当 $0<\delta<1/m$ 时正定，且对角为 1，非零图样正是指定图。按单位总预算看，第 $k$ 大特征值等于 $\operatorname{diag}(\sqrt p)G_\delta\operatorname{diag}(\sqrt p)$ 的第 $k$ 大特征值，对 $p,\delta$ 连续。全单纯形及其边界都紧，它们各自的最大值也连续。因此充分小的正 $\delta$ 保留严格差距。此时所有最优表都必须在内部。证毕。
+当 $0<\delta<1/m$ 时正定，且对角为 1，非零图样正是指定图。按单位总预算看，第 $k$ 大特征值等于 $\mathrm{diag}(\sqrt p)G_\delta\mathrm{diag}(\sqrt p)$ 的第 $k$ 大特征值，对 $p,\delta$ 连续。全单纯形及其边界都紧，它们各自的最大值也连续。因此充分小的正 $\delta$ 保留严格差距。此时所有最优表都必须在内部。证毕。
 
 ## 复算和输入
 

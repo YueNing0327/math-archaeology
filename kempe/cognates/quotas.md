@@ -22,7 +22,7 @@
 这一节不限于连杆。设有 $T$ 类实解析行向量函数 $a_t(x)$，每行含 $N$ 个数，$x$ 在开区间上。对任一类集 $S$ 定义
 
 $$
-\rho(S)=\dim\operatorname{span}\{a_t(x):t\in S,\ x\text{ 遍历区间}\}.
+\rho(S)=\dim\mathrm{span}\{a_t(x):t\in S,\ x\text{ 遍历区间}\}.
 $$
 
 每类取 $n_t$ 个位置，各自可自由选择。要求这些行能取到独立的充要条件是对所有 $S$ 都有 $\sum_{t\in S} n_t\le\rho(S)$。这就是 [Rado 独立代表定理，推论 41.1c](https://page.math.tu-berlin.de/~felsner/Lehre/SemMatS/Literatur/Schrijver-41%3AMatIntersection.pdf#page=3)：把第 $t$ 类的候选集合复制 $n_t$ 次，每个副本挑一个向量。必要时可先从各类中抽有限基。只查整类子集已够，因为同一类多加一份并不改变可选空间。

@@ -28,7 +28,7 @@ Uz=\sum_i z_i s_i v_{x_i}.
 **消去一维的引理。** 令 $`P`$ 为秩至多 $`m`$ 的正交投影，$`\delta=\sup_x\|(1-P)v_x\|\le T_*`$。若每个满足
 
 ```math
-w\ge0,\qquad \sum_i w_i=1,\qquad PUw=0,\qquad |\operatorname{supp}w|=m+1
+w\ge0,\qquad \sum_i w_i=1,\qquad PUw=0,\qquad |\mathrm{supp}w|=m+1
 ```
 
 的 $`w`$ 都有 $`C_m(w)\le T_*`$，则对任意 $`z\ge0`$，
@@ -131,7 +131,7 @@ z_i^\pm=\frac{1\pm\chi_i}{2}w_i .
 在网格上取下文的有理近似 $`\widehat G`$。令 $`H_{ji}=\widehat G(\xi_j,\alpha_i)`$，$`W`$ 为权重对角矩阵。程序取
 
 ```math
- a^0=(H^\mathsf T WH)^{-1}H^\mathsf T W,\qquad b^0=a^0\operatorname{diag}(Y_j),
+ a^0=(H^\mathsf T WH)^{-1}H^\mathsf T W,\qquad b^0=a^0\mathrm{diag}(Y_j),
 ```
 
 各自逐项向下取到 $`10^{-13}`$ 的整数倍得到 $`a,b`$。取整后就是算子的定义，**不需要**假设近似矩阵的逆接近真逆。每组都核对了 $`S=\sum_{ij}(|a_{ij}|+|b_{ij}|)\le10^{11}`$。

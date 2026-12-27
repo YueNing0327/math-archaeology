@@ -50,7 +50,7 @@ $n\ge3$ 个站围成一圈。若某个最优预算漏掉至少一条边，已经
 方程 $Lu=tDu$ 在任意两个相邻站给定数值，即可依次递推，所以重数只能是 2，且任意相邻两值都可指定（二维解空间到两坐标是单射）。因此可挑到一个各站都非零的实解 $u$。令 $z$ 为绕环一圈的变号次数，必为偶数。由特征方程有恒等式
 
 $$
-\operatorname{diag}(u)(L-tD)\operatorname{diag}(u)
+\mathrm{diag}(u)(L-tD)\mathrm{diag}(u)
 \quad\text{的二次型为}\quad
 \sum_{ij} c_{ij}u_i u_j (h_i-h_j)^2.
 $$

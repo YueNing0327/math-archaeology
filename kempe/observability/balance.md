@@ -70,7 +70,7 @@ $$
 
 $$
 X=\begin{pmatrix}0&U\\ U^\top&0\end{pmatrix},
-\qquad Y=\operatorname{diag}(Y_1,Y_2).
+\qquad Y=\mathrm{diag}(Y_1,Y_2).
 $$
 
 取三个块的直和
@@ -80,7 +80,7 @@ $$
 M(p)=
 \begin{pmatrix}I+Y&X\\ X&Y\end{pmatrix}
 \ \oplus\
-\begin{pmatrix}-1&x_1\\ x_1&-\operatorname{tr}Y/2-w\end{pmatrix}
+\begin{pmatrix}-1&x_1\\ x_1&-\mathrm{tr}Y/2-w\end{pmatrix}
 \ \oplus\
 \begin{pmatrix}1&z/2\\ z/2&w\end{pmatrix}.}\tag{2}
 $$
@@ -89,7 +89,7 @@ $$
 
 $$
 S=Y-X(I+Y)^{-1}X,\qquad
-\alpha=x_1^2-\tfrac12\operatorname{tr}Y-w,\qquad
+\alpha=x_1^2-\tfrac12\mathrm{tr}Y-w,\qquad
 \beta=w-z^2/4 .
 $$
 
@@ -107,7 +107,7 @@ $$
 
 $$
 \boxed{\quad
-\tfrac12\operatorname{tr}Y=x_1^2-z^2+\tfrac12\operatorname{tr}S
+\tfrac12\mathrm{tr}Y=x_1^2-z^2+\tfrac12\mathrm{tr}S
           +O(\epsilon\|S\|_F),\qquad
 Y_1+Y_1^2-UU^\top=O(\|S\|_F).
 \quad}\tag{4}
@@ -117,15 +117,15 @@ $$
 
 $$
 f(s)=\tfrac12(\sqrt{1+4s}-1),\qquad
-Y^\circ=f(X^2)=\operatorname{diag}(Y_1^\circ,Y_2^\circ).
+Y^\circ=f(X^2)=\mathrm{diag}(Y_1^\circ,Y_2^\circ).
 $$
 
 此处矩阵函数按特征值定义。$Y^\circ$ 与 $X$ 对易，且
 $Y^\circ+(Y^\circ)^2=X^2$，故 $Y^\circ=X(I+Y^\circ)^{-1}X$。两块分别是 $f(UU^\top)$ 与 $f(U^\top U)$。因 $f(0)=0$，两块迹相等，所以
 
 $$
-\tfrac12\operatorname{tr}Y^\circ
-=\operatorname{tr}Y_1^\circ=\|U\|_F^2-\|Y_1^\circ\|_F^2.
+\tfrac12\mathrm{tr}Y^\circ
+=\mathrm{tr}Y_1^\circ=\|U\|_F^2-\|Y_1^\circ\|_F^2.
 $$
 
 注意不能直接假定真实的 $Y$ 也与 $X$ 对易。记 $\Delta=Y-Y^\circ$，逆矩阵之差给出精确等式
@@ -137,11 +137,11 @@ $$
 因 $X=O(\epsilon)$、两逆矩阵有界，可吸收 $O(\epsilon^2\|\Delta\|_F)$，得到 $\Delta=S+O(\epsilon^2\|S\|_F)$。于是
 $\|Y_1\|_F^2-\|Y_1^\circ\|_F^2=O(\epsilon\|S\|_F)$。与 (1) 合并给出 (4) 第一式；第二式由 $Y_1^\circ+(Y_1^\circ)^2=UU^\top$ 和 $\Delta=O(\|S\|_F)$ 直接得出。∎
 
-现在要求 (3)。半正定使 $\|S\|_F\le\operatorname{tr}S$，故由 (4) 在足够小的邻域中有
+现在要求 (3)。半正定使 $\|S\|_F\le\mathrm{tr}S$，故由 (4) 在足够小的邻域中有
 
 $$
 \boxed{\qquad
-z^2/4\le w,\qquad w+\tfrac14\operatorname{tr}S\le z^2 .
+z^2/4\le w,\qquad w+\tfrac14\mathrm{tr}S\le z^2 .
 \qquad}\tag{5}
 $$
 
@@ -235,7 +235,7 @@ $$
 
 $$
 (N/2+2)\theta
-\le\tfrac12\operatorname{tr}S+\alpha+\beta
+\le\tfrac12\mathrm{tr}S+\alpha+\beta
 =\tfrac34 z^2+O(\epsilon z^2)
 \le (3+o(1))(\|p\|_2/2)^D .
 $$
@@ -302,7 +302,7 @@ python -B kempe/observability/balance.py
 
 1. 对每个 $i$，把 $U$ 中 $L(R),L(T)$ 的第 $i$ 个对角元分别换成
    $(R_{ii}+T_{ii})/\sqrt2$ 与 $(R_{ii}-T_{ii})/\sqrt2$。这是一对正交换元，故 (1) 不变。第 4 节中 $UU^\top$ 右上块第 $(i,j)$ 格的改变量仍含因子 $A_{ij}$，因此 (6) 及全部次数证明仍成立。
-2. 换后 $\sqrt2 U$ 的条目都是整数系数线性式。把 (2) 的第一个块用 $\operatorname{diag}(\sqrt2 I,I)$ 作合同，即换成
+2. 换后 $\sqrt2 U$ 的条目都是整数系数线性式。把 (2) 的第一个块用 $\mathrm{diag}(\sqrt2 I,I)$ 作合同，即换成
    $$
    \begin{pmatrix}2(I+Y)&\sqrt2 X\\\sqrt2 X&Y\end{pmatrix}.
    $$

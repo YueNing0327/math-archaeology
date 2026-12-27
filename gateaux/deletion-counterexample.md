@@ -25,7 +25,7 @@
 ```math
  B_7(X)=\sup_{s,p}\left(C_7(p;U)-\|Up\|\right),\qquad
  C_7(p;U)=
- \min_{\substack{\sum_j z^j=p,\ z^j\ge0\\|\operatorname{supp}z^j|\le7}}
+ \min_{\substack{\sum_j z^j=p,\ z^j\ge0\\|\mathrm{supp}z^j|\le7}}
  \sum_j\|Uz^j\|.
 ```
 
@@ -73,7 +73,7 @@
 
 **断言：无论方向是否重复，$`B_7\le0.034\gamma`$。** 可由连续性先设 $`t_j>0`$。全部除以 $`\gamma`$，记 $`w_j=a e_0+t_j e_{k_j}`$，$`a=1/\gamma`$。下文在这一尺度证明 $`B_7\le0.034`$。
 
-当 $`G=(\langle w_i,w_j\rangle)`$ 可逆时，使用[单删公式 (1)](one-deletion.md)。记 $`S=\operatorname{diag}(s)`$，$`H=SGS`$，$`Q=H^{-1}`$，$`d_i=\sqrt{Q_{ii}}`$。对每个 $`\lambda_i\ge d_i`$，置
+当 $`G=(\langle w_i,w_j\rangle)`$ 可逆时，使用[单删公式 (1)](one-deletion.md)。记 $`S=\mathrm{diag}(s)`$，$`H=SGS`$，$`Q=H^{-1}`$，$`d_i=\sqrt{Q_{ii}}`$。对每个 $`\lambda_i\ge d_i`$，置
 
 ```math
  b=\lambda^\top H\lambda-1,\qquad L=\sum\lambda_i,\qquad C=\mathbf1^\top Q\mathbf1.
@@ -89,7 +89,7 @@
 
 ### 八个方向互异
 
-令 $`D=\operatorname{diag}(t_i^2)`$，则 $`G=D+a^2\mathbf1\mathbf1^\top`$。秩一求逆给出
+令 $`D=\mathrm{diag}(t_i^2)`$，则 $`G=D+a^2\mathbf1\mathbf1^\top`$。秩一求逆给出
 
 ```math
  G^{-1}=D^{-1}-

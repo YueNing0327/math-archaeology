@@ -28,9 +28,9 @@ A=\log l,\quad B=\log r,\quad \Delta=B-A,\qquad
 \boxed{d\,D_J(h)< C_\Delta,}
 ```
 
-则有 $`f`$ 在 $`|\operatorname{Im}z|<d`$ 上有界全纯，使 $`Tf=h`$ 于整个 $`I`$。也可另选 $`f`$ 属于第 7 节的 Hilbert 空间，因而能用嵌套网格的最小范数插值构造。实目标可取实轴实值的解。
+则有 $`f`$ 在 $`|\mathrm{Im}z|<d`$ 上有界全纯，使 $`Tf=h`$ 于整个 $`I`$。也可另选 $`f`$ 属于第 7 节的 Hilbert 空间，因而能用嵌套网格的最小范数插值构造。实目标可取实轴实值的解。
 
-**保留加托的两条自然边界。** 若 $`D_J(h)<C_\Delta`$，取略大于 1 的 $`d`$ 仍有 $`dD_J(h)<C_\Delta`$。用上轮种子 $`\varphi_0(z)=e^{-z^2}\sum_{j\ge1}e^{-j!}\cos(j!z)`$。$`D_J(T\varphi_0)=0`$，故对 $`h-T\varphi_0`$ 应用定理。所得 $`\varphi=\varphi_0+f`$ 在每条闭子带 $`|\operatorname{Im}z|\le q<1`$ 上有界，两条自然边界仍在，且 $`T\varphi=h`$ 于 $`I`$。
+**保留加托的两条自然边界。** 若 $`D_J(h)<C_\Delta`$，取略大于 1 的 $`d`$ 仍有 $`dD_J(h)<C_\Delta`$。用上轮种子 $`\varphi_0(z)=e^{-z^2}\sum_{j\ge1}e^{-j!}\cos(j!z)`$。$`D_J(T\varphi_0)=0`$，故对 $`h-T\varphi_0`$ 应用定理。所得 $`\varphi=\varphi_0+f`$ 在每条闭子带 $`|\mathrm{Im}z|\le q<1`$ 上有界，两条自然边界仍在，且 $`T\varphi=h`$ 于 $`I`$。
 
 **短区间。** $`C_\Delta<1`$，且 $`C_\Delta=1-\Delta^2/8+O(\Delta^4)`$。所以只要 $`D_J(h)<1`$，在 $`J`$ 内任意一点附近取一段充分短的正区间，都能找到加托条件内的一个核。这里换区间可以换核；没有用一条局部结论拼成全区间结论。
 
@@ -42,7 +42,7 @@ A=\log l,\quad B=\log r,\quad \Delta=B-A,\qquad
 s(R)=\sqrt{R\log(e+R)},\qquad s=s(R),\qquad b=R/s
 ```
 
-（$`b`$ 只在 $`R`$ 足够大时使用）。有 $`b\log b/s\to1/2`$。在 $`y=\log x`$ 坐标，用幂函数 $`(z/b)^\zeta`$ 试探，其中 $`\operatorname{Re}\zeta\approx as`$，$`\operatorname{Im}\zeta\approx t`$，固定 $`a>0`$。第 $`n`$ 项的伸缩倍数写成 $`u=n/b`$；其代价指数为
+（$`b`$ 只在 $`R`$ 足够大时使用）。有 $`b\log b/s\to1/2`$。在 $`y=\log x`$ 坐标，用幂函数 $`(z/b)^\zeta`$ 试探，其中 $`\mathrm{Re}\zeta\approx as`$，$`\mathrm{Im}\zeta\approx t`$，固定 $`a>0`$。第 $`n`$ 项的伸缩倍数写成 $`u=n/b`$；其代价指数为
 
 ```math
 \frac1s\log\left(\frac{u^{as}}{n!}\right)
@@ -90,7 +90,7 @@ L=\max_{j,t}e^{-A_j s(|t|)}|M_j(it)|.
 
 ```math
 L\le C E,\qquad
-E=\sup_{\|f\|_{H^\infty(|\operatorname{Im}z|<d)}\le1}
+E=\sup_{\|f\|_{H^\infty(|\mathrm{Im}z|<d)}\le1}
 \left|\int Tf\,d\mu\right|.
 \tag{2}
 ```
@@ -234,7 +234,7 @@ f(z)=\sum_k J_k(z/b).
 
 ```math
 \begin{aligned}
-\|f\|_{H^\infty(|\operatorname{Im}z|<d)}
+\|f\|_{H^\infty(|\mathrm{Im}z|<d)}
 &\le C_\eta R\max_k
 \exp\left(\sigma\log v_k^++\frac{d(1+2\eta)R}{b v_k^-}\right)\\
 &\le\exp\{[p(a)+c_d(a)+O(\epsilon+\eta)+o(1)]s\}.
@@ -276,7 +276,7 @@ E\ge \frac{|\int Tf\,d\mu|}{\|f\|_{H^\infty}}
 \ge L .
 ```
 
-对剩余的有界频率，反设 (2) 不成立，取 $`\mu^{(k)}`$ 满足 $`L=1,\ E\to0`$。最大点的频率序列有界。由 (5)，取子列使 $`M^{(k)}`$ 局部一致收敛到一个整函数。用上轮第 5 节的高斯 $`e^{-v z^2}`$ 逐个 $`v>0`$ 测试，$`y`$ 紧区间上 $`\operatorname{Re}(e^{2y})`$ 在小复邻域有正下界；故用各 $`\rho_j`$ 和 (3) 仍得对 $`k`$ 一致的配对上界 $`C e^{-c_1 v}`$。在 $`v`$ 上乘 $`v^{p-1}`$ 积分、支配收敛，得极限整函数在每个 $`-2p`$（$`p>0`$）处为 0，故恒零。
+对剩余的有界频率，反设 (2) 不成立，取 $`\mu^{(k)}`$ 满足 $`L=1,\ E\to0`$。最大点的频率序列有界。由 (5)，取子列使 $`M^{(k)}`$ 局部一致收敛到一个整函数。用上轮第 5 节的高斯 $`e^{-v z^2}`$ 逐个 $`v>0`$ 测试，$`y`$ 紧区间上 $`\mathrm{Re}(e^{2y})`$ 在小复邻域有正下界；故用各 $`\rho_j`$ 和 (3) 仍得对 $`k`$ 一致的配对上界 $`C e^{-c_1 v}`$。在 $`v`$ 上乘 $`v^{p-1}`$ 积分、支配收敛，得极限整函数在每个 $`-2p`$（$`p>0`$）处为 0，故恒零。
 
 为什么这也排除了**分窗**的有界频率峰？因为
 

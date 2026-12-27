@@ -299,7 +299,7 @@ D_2(l)=
 ```math
 \int_A\beta_0(x)\,dx\le\int\min(s,f(y))\,dy=\int_0^s\beta(x)\,dx ,
 ```
-且整段积分相同。因此对凹函数 $`lD_2(l)`$，压底只会降低列价：例如先用上式比较 $`\int(\beta_0-c)_+`$ 与 $`\int(\beta-c)_+`$，再用分段线性凹函数逼近。对 $`D_1`$，另注意真实非空列集长度至少为 $`\operatorname*{ess\,sup}f`$。所以两者都满足
+且整段积分相同。因此对凹函数 $`lD_2(l)`$，压底只会降低列价：例如先用上式比较 $`\int(\beta_0-c)_+`$ 与 $`\int(\beta-c)_+`$，再用分段线性凹函数逼近。对 $`D_1`$，另注意真实非空列集长度至少为 $`\mathop{\mathrm{ess\,sup}}f`$。所以两者都满足
 ```math
 \Pi_d(j)\ \ge\ \int dy_{\widehat j}\int_0^1 \beta(x)D_d(\beta(x))\,dx .
 \qquad (13)

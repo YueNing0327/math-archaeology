@@ -8,10 +8,10 @@
 
 $$
 v=(X^2+Y^2,\ X^2-Y^2,\ 2XY)^\top,\qquad
-\pi(H)=v^\top H v,\qquad H\in\operatorname{Sym}_3(\mathbb R).
+\pi(H)=v^\top H v,\qquad H\in\mathrm{Sym}_3(\mathbb R).
 $$
 
-乘积张成实二元四次式空间 $V_4$，故核恰为 $\mathbb R J$，其中 $J=\operatorname{diag}(-1,1,1)$。逐点能精确表示的一个理由是：对任一原像 $M$，$\det(M+sJ)$ 是实三次多项式，必有实根。
+乘积张成实二元四次式空间 $V_4$，故核恰为 $\mathbb R J$，其中 $J=\mathrm{diag}(-1,1,1)$。逐点能精确表示的一个理由是：对任一原像 $M$，$\det(M+sJ)$ 是实三次多项式，必有实根。
 
 本文取**上述基**下的 Frobenius 商范数
 
@@ -31,14 +31,14 @@ $$
 以下均把输入写作 $A$。置
 
 $$
-P=\operatorname{diag}(2,1,1)/\sqrt6,\qquad W=\{J,P\}^\perp,\qquad E=e_1e_1^\top.
+P=\mathrm{diag}(2,1,1)/\sqrt6,\qquad W=\{J,P\}^\perp,\qquad E=e_1e_1^\top.
 $$
 
 $P$ 是单位阵 $I$ 在商空间中的方向。$W$ 是四维水平空间，其元素和单位球面的纬度坐标为
 
 $$
 B=\begin{pmatrix}0&u^\top\\u&S\end{pmatrix},\qquad
-\operatorname{tr}S=0,\qquad
+\mathrm{tr}S=0,\qquad
 A=\cos\alpha\,B+\sin\alpha\,P,\qquad
 \|B\|_F=1,\quad -\pi/2\le\alpha\le\pi/2 .
 $$
@@ -82,9 +82,9 @@ $$
 
 但这不可能。理由如下：
 
-1. 秩二不定阵的水平投影一定非零，因为 $W^\perp$ 只含 $\operatorname{diag}(a,b,b)$，其中没有秩二不定阵。因此可连续地把正、负特征值分别改到 $1,-1$，保持各特征空间不变，再做水平投影和归一化。全过程给出同伦。
-2. 改完后的矩阵都可写成 $Q\operatorname{diag}(1,0,-1)Q^\top$，$Q\in SO(3)$。三个特征值互异，所以局部可连续选有向正交特征标架，恰有四种符号选择。这是一个四重覆盖。由于**参数赤道 $S^3$ 单连通**，映射可整体提升为一个连续的 $Q:S^3\to SO(3)$。
-3. 余下从 $SO(3)$ 到水平单位球面的映射，对右乘 $\operatorname{diag}(-1,-1,1)$ 不变。这个对合无不动点，故该映射经过一个二重覆盖，模 2 度数为零。复合后也必须为零，与恒等映射矛盾。
+1. 秩二不定阵的水平投影一定非零，因为 $W^\perp$ 只含 $\mathrm{diag}(a,b,b)$，其中没有秩二不定阵。因此可连续地把正、负特征值分别改到 $1,-1$，保持各特征空间不变，再做水平投影和归一化。全过程给出同伦。
+2. 改完后的矩阵都可写成 $Q\mathrm{diag}(1,0,-1)Q^\top$，$Q\in SO(3)$。三个特征值互异，所以局部可连续选有向正交特征标架，恰有四种符号选择。这是一个四重覆盖。由于**参数赤道 $S^3$ 单连通**，映射可整体提升为一个连续的 $Q:S^3\to SO(3)$。
+3. 余下从 $SO(3)$ 到水平单位球面的映射，对右乘 $\mathrm{diag}(-1,-1,1)$ 不变。这个对合无不动点，故该映射经过一个二重覆盖，模 2 度数为零。复合后也必须为零，与恒等映射矛盾。
 
 这里的模 2 度数也可直接理解为闭连通三维流形最高维模 2 同调上的乘数。二重覆盖把基本类推成两份，模 2 就是零。覆盖提升与度数的背景参见 [Hatcher，命题 1.33](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=70) 与 [Robbin–Salamon，模 2 度数](https://people.math.ethz.ch/~salamon/PREPRINTS/difftop.pdf#page=50)。论证没有要求原来的全体输出都能连续选取特征向量，只在移过的赤道上这么做。
 
@@ -128,7 +128,7 @@ $$
 \le2\arctan\left(\sqrt{2/3}\,r\right)\le\pi/3 .\tag{3}
 $$
 
-端点由连续性包含。这个估计恰能取等：令 $u=0,\ S=\operatorname{diag}(1,-1)/\sqrt2$，中间根就是把 $c$ 截到 $[-r,r]$，于是辅助角从 $-\pi/6$ 增加到 $\pi/6$，输出纬度恰好从 $\pi/6$ 降到 $-\pi/6$。
+端点由连续性包含。这个估计恰能取等：令 $u=0,\ S=\mathrm{diag}(1,-1)/\sqrt2$，中间根就是把 $c$ 截到 $[-r,r]$，于是辅助角从 $-\pi/6$ 增加到 $\pi/6$，输出纬度恰好从 $\pi/6$ 降到 $-\pi/6$。
 
 ### 3.2　一维修正
 
@@ -192,7 +192,7 @@ python -B kempe/curve-rank/quartic.py
 给 $V_4$ 任意固定内积，令 $A=\pi^*f$，矩阵端用 Frobenius 内积。此时 $A$ 是对偶向量，不一定是最小范数原像。取任意生成核的矩阵 $K$，$\kappa=\lambda_{\rm mid}(K)\ne0$（核元可逆）。写
 
 $$
-\tau=\operatorname{tr}A,\qquad B=A-\tau K/\kappa,\qquad
+\tau=\mathrm{tr}A,\qquad B=A-\tau K/\kappa,\qquad
 H=B-\lambda_{\rm mid}(B)I .
 $$
 
@@ -205,6 +205,6 @@ $$
 \ge\tfrac34\|A\|_F^2>0
 $$
 
-对每个非零 $f$ 成立，最后用到 $\pi$ 满射。于是单位球面上将 $H$ 乘以同一个充分小的正数即可使最坏误差严格小于 1。直接取 $A-\lambda_{\rm mid}(A)I$ 则未必奏效：$A=\operatorname{diag}(1,1,0)\in J^\perp$ 时与 $A$ 的内积恰为零。
+对每个非零 $f$ 成立，最后用到 $\pi$ 满射。于是单位球面上将 $H$ 乘以同一个充分小的正数即可使最坏误差严格小于 1。直接取 $A-\lambda_{\rm mid}(A)I$ 则未必奏效：$A=\mathrm{diag}(1,1,0)\in J^\perp$ 时与 $A$ 的内积恰为零。
 
 这里计算的是特定商范数下的连续近似下确界。特征值交错、覆盖提升和度数都是标准工具；不把此处组合论证视作已完成查新。

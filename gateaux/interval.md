@@ -4,7 +4,7 @@
 
 取 $`\mathcal T f(x)=\sum_{m\ge1} f(mx)/m!`$。在[加托 1919 年刊本第二篇，§§45–46，印刷 pp.94–96](https://www.numdam.org/item/10.24033/bsmf.995.pdf#page=26) 的条件下，原点的泰勒半径必为零（见[第一轮](dilations.md)）。但离开原点，情形可以完全不同。
 
-**结论。** 给定任意 $`I=[l,r]\subset(0,\infty)`$，$`l<r`$，存在一个在 $`|\operatorname{Im}z|<1`$ 全纯、在每条闭子带上有界、上下两边都是自然边界的核 $`\varphi`$，在实轴上取实值，且
+**结论。** 给定任意 $`I=[l,r]\subset(0,\infty)`$，$`l<r`$，存在一个在 $`|\mathrm{Im}z|<1`$ 全纯、在每条闭子带上有界、上下两边都是自然边界的核 $`\varphi`$，在实轴上取实值，且
 
 ```math
                      \mathcal T\varphi(x)=0\quad(x\in I).
@@ -14,7 +14,7 @@
 
 ## 1　更一般的工具与证明路线
 
-设 $`S_2=\{z:|\operatorname{Im}z|<2\}`$，$`H^\infty(S_2)`$ 以带上上确界为范数。称函数在某紧区间上有 $`p`$ 阶 Gevrey 界，若其各阶导数满足 $`\sup |u^{(k)}|\le C^{k+1}(k!)^p`$。
+设 $`S_2=\{z:|\mathrm{Im}z|<2\}`$，$`H^\infty(S_2)`$ 以带上上确界为范数。称函数在某紧区间上有 $`p`$ 阶 Gevrey 界，若其各阶导数满足 $`\sup |u^{(k)}|\le C^{k+1}(k!)^p`$。
 
 **区间校正引理。** 若 $`h(e^y)`$ 在 $`\log I`$ 的实邻域上有 $`3/2`$ 阶 Gevrey 界，就有 $`f\in H^\infty(S_2)`$ 使 $`\mathcal T f=h`$ 于 $`I`$。若 $`h`$ 实值，$`f`$ 可在实轴上取实值。
 
@@ -67,7 +67,7 @@ $`\eta_0(v)=\int_{-\infty}^v q(w)q(1-w)\,dw/\int_0^1 q(w)q(1-w)\,dw`$。
  \quad (|\xi|\ge C_0(1+|\omega|)),\qquad \omega\in\mathbb R . \tag{3}
 ```
 
-为证此式，取半径 $`\rho=c_0 k/(k+|\omega|)`$ 的圆，$`|\operatorname{Im}P|\le C\rho`$。对 $`0\le j\le k`$，柯西估计给
+为证此式，取半径 $`\rho=c_0 k/(k+|\omega|)`$ 的圆，$`|\mathrm{Im}P|\le C\rho`$。对 $`0\le j\le k`$，柯西估计给
 $`|(b_0 e^{i\omega P})^{(j)}|\le B e^{Ck}[C(k+|\omega|)]^j`$。
 乘上 $`a_0`$ 后的 $`k`$ 阶导数至多 $`C B[C(k^{1/\gamma}+|\omega|)]^k`$。分部积分 $`k=\lfloor\epsilon|\xi|^\gamma\rfloor`$ 次，先取 $`C_0`$ 大再取 $`\epsilon`$ 小，即得 (3)。
 
@@ -84,7 +84,7 @@ $`|(b_0 e^{i\omega P})^{(j)}|\le B e^{Ck}[C(k+|\omega|)]^j`$。
 
 ```math
  s=\sqrt T,\quad z_0=s+it,\qquad
- a\in\operatorname*{argmax}_{m\ge1} m^s/m! .
+ a\in\mathop{\mathrm{argmax}}_{m\ge1} m^s/m! .
 ```
 
 因相邻项之比 $`(1+1/m)^s/(m+1)`$ 单调递减，在 $`m\sim c s/\log s`$ 时其对数为 $`(1/c-1+o(1))\log s`$，故 $`a\sim s/\log s`$。定义整函数
@@ -96,7 +96,7 @@ $`|(b_0 e^{i\omega P})^{(j)}|\le B e^{Ck}[C(k+|\omega|)]^j`$。
 
 **第一因子。** 圆盘 $`D_1=\{|\zeta-it|<2s\}`$ 上，由 (4) 和 $`|t+O(s)|^\beta-T^\beta=o(s)`$ 有 $`|F|\le e^{Cs}`$，且 $`|F(it)|=1`$。由 $`\log|F|`$ 的次调和面积均值不等式，$`\log^-|F|=\max\{0,-\log|F|\}`$ 在 $`D_1`$ 上的面积平均值至多 $`Cs`$。
 
-**第二因子。** 在 $`|\zeta-z_0|\le s/2`$ 内，$`\sigma=\operatorname{Re}\zeta\in[s/2,3s/2]`$。最大化 $`m^\sigma e^{-m\log a}`$，有
+**第二因子。** 在 $`|\zeta-z_0|\le s/2`$ 内，$`\sigma=\mathrm{Re}\zeta\in[s/2,3s/2]`$。最大化 $`m^\sigma e^{-m\log a}`$，有
 
 ```math
  |G(\zeta)|\le e^a\left(\frac{\sigma}{e a\log a}\right)^\sigma\le e^{Cs}.
@@ -206,7 +206,7 @@ $`[(4/3)\log(U+1)-U+o(1)]s`$，由 $`\log(m!)=m\log m-m+O(\log m)`$ 即得。因
  A_j(v)=\int\sum_{m\ge1}\frac{e^{-v m^2x^2}}{m!}\,d\mu_j(x)\longrightarrow0 .
 ```
 
-在 $`[-R,R]`$ 的一个固定小复邻域，$`\operatorname{Re}e^{2y}\ge c>0`$。故把 $`x=e^y`$ 代入被积和，它在这个邻域全纯，模至多 $`(e-1)e^{-cv}`$。乘以 $`\rho_0`$ 后用第 2 节及 (2)，得到 $`|A_j(v)|\le C e^{-cv}`$，与 $`j`$ 无关。对任意 $`p>0`$ 现在可支配收敛：
+在 $`[-R,R]`$ 的一个固定小复邻域，$`\mathrm{Re}e^{2y}\ge c>0`$。故把 $`x=e^y`$ 代入被积和，它在这个邻域全纯，模至多 $`(e-1)e^{-cv}`$。乘以 $`\rho_0`$ 后用第 2 节及 (2)，得到 $`|A_j(v)|\le C e^{-cv}`$，与 $`j`$ 无关。对任意 $`p>0`$ 现在可支配收敛：
 
 ```math
  0=\lim_j \int_0^\infty v^{p-1} A_j(v)\,dv
@@ -238,13 +238,13 @@ $`[(4/3)\log(U+1)-U+o(1)]s`$，由 $`\log(m!)=m\log m-m+O(\log m)`$ 即得。因
  \varphi_0(z)=e^{-z^2}\psi(z).
 ```
 
-在每条 $`|\operatorname{Im}z|\le q<1`$ 上，$`\psi`$ 受 $`\sum_j e^{-(1-q)j!}`$ 控制。若 $`x=2\pi p/d`$，对充分大的 $`j`$，$`\cos(j!(x\pm iy))=\cosh(j!y)`$；当 $`y\uparrow1`$，这些加权项逐项趋向至少 $`1/2`$，实部发散。故两条边界线上各有稠密的奇点，均为自然边界。乘以整且无零的高斯不改变这一点，闭子带上仍有界。
+在每条 $`|\mathrm{Im}z|\le q<1`$ 上，$`\psi`$ 受 $`\sum_j e^{-(1-q)j!}`$ 控制。若 $`x=2\pi p/d`$，对充分大的 $`j`$，$`\cos(j!(x\pm iy))=\cosh(j!y)`$；当 $`y\uparrow1`$，这些加权项逐项趋向至少 $`1/2`$，实部发散。故两条边界线上各有稠密的奇点，均为自然边界。乘以整且无零的高斯不改变这一点，闭子带上仍有界。
 
 令 $`h(x)=-\mathcal T\varphi_0(x)`$。在包含 $`\log I`$ 的任一固定实紧区间上，对实中心 $`y`$ 使用半径 $`\delta/m`$ 的复圆，取 $`\delta>0`$ 充分小可在圆盘内同时保证
 
 ```math
- |\operatorname{Im}(me^{y+w})|\le1/2,\qquad
- \operatorname{Re}((me^{y+w})^2)\ge c m^2,\qquad |w|\le\delta/m .
+ |\mathrm{Im}(me^{y+w})|\le1/2,\qquad
+ \mathrm{Re}((me^{y+w})^2)\ge c m^2,\qquad |w|\le\delta/m .
 ```
 
 所以

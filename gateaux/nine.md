@@ -17,7 +17,7 @@ p(t)=e^{-2|t|},\quad F(z)=\int_{\mathbb R}e^{itz}V(t)p(t)\,dt,\qquad
 \|F\|_{\mathcal H}^2=\int_{\mathbb R}|V(t)|^2p(t)\,dt.
 ```
 
-函数在开带 $`|\operatorname{Im}z|<1`$ 内全纯，在每条更窄的闭子带上一致有界。这里暂不要求原带两边都是自然边界。对伸缩和
+函数在开带 $`|\mathrm{Im}z|<1`$ 内全纯，在每条更窄的闭子带上一致有界。这里暂不要求原带两边都是自然边界。对伸缩和
 
 ```math
 TF(x)=\sum_{n\ge1}F(nx)/n!
