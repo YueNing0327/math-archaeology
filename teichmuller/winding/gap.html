@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缝隙与绕数 · 固定半径实验</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+section{background:var(--pane);border:1px solid var(--line);border-radius:19px;overflow:hidden;margin:20px 0}
+.controls{background:var(--soft);padding:17px 25px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+input{width:100%;height:30px;margin:6px 0;accent-color:var(--s)}button{background:var(--pane);color:inherit;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;cursor:pointer;padding:6px 12px}button:hover,button[aria-pressed=true]{border-color:var(--s);color:var(--s)}
+output{font-size:22px;font-weight:600}nav{display:flex;gap:7px;flex-wrap:wrap}
+.plot{padding:18px 25px}.read{border-block:1px solid var(--line);padding:16px 25px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ratio,#sigma{font:600 clamp(18px,2.3vw,25px)/1.6 Consolas,monospace;color:var(--s)}
+.drawing{display:block;width:100%;height:187px}
+#graph{display:block;width:100%;height:235px}
+svg text{font:13px system-ui,sans-serif;fill:var(--muted)}
+svg .num{font:600 18px system-ui;fill:var(--ink)}svg .key{fill:var(--ink);font-weight:600}
+.legend{display:flex;gap:20px;flex-wrap:wrap}.swatch{border-left:15px solid var(--s);padding-left:6px}.swatch:last-child{border-color:var(--a)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:28px}.notes p{margin-top:6px}
+footer{padding:15px 0 0;border-top:1px solid var(--line);margin-top:20px}a{color:var(--s);text-underline-offset:3px}
+@media(max-width:650px){.notes,.read{grid-template-columns:1fr;gap:14px}.controls,.plot,.read{padding:15px}button{min-height:40px;font-size:13px;padding:5px 10px}nav{gap:5px}.drawing{height:170px}svg .num{font-size:15px}.legend{gap:9px}.notes{font-size:15px}#graph{height:205px}}
+</style></head>
+<body><main>
+<header><small>多洞半圈问题 · 定理 A</small>
+<h1>固定半径，能让它绕多少圈？</h1>
+<p>三个洞都要求半圈。外圆半径为 1，洞半径固定为 ε = e⁻¹⁶。改变目标整数，观察能实现它的参数范围。</p></header>
+<section>
+<div class="controls">
+<div class="row"><label for="logN">指定互补绕法中的大绕数 N</label><output for="logN" id="n"></output></div>
+<input id="logN" type="range" min="0" max="10000" step="1" value="0">
+<div class="row"><nav id="presets"><button>5</button><button>10</button><button>100</button><button>10,000</button><button>1,000,000</button></nav>
+<button id="flip" aria-pressed="false">看互补解</button></div>
+</div>
+<div class="plot">
+<div class="row"><h2>最优绕数 · 按实际位置排列</h2><div class="legend muted"><span class="swatch">正误差</span><span class="swatch">负误差</span></div></div>
+<svg class="drawing" id="scheme" role="img" aria-label="共线三洞的绕数示意"></svg>
+<p class="dim" id="reading" aria-live="polite"></p>
+</div>
+<div class="read">
+<div><p class="dim">净缝宽 ÷ 洞半径　g / ε</p><div id="ratio"></div></div>
+<div><p class="dim">双极坐标参数　σ</p><div id="sigma"></div></div>
+</div>
+<div class="plot"><h2>大绕数区：绕数变十倍，缝宽约变百分之一</h2>
+<svg id="graph" role="img" aria-label="横轴为目标绕数，纵轴为净缝宽与半径之比，两轴均取对数"></svg>
+<p class="dim">双对数坐标。上下两条线是存在性区间的边界，位置很接近。十字线取参数区间中点作示意，不是数值求得的等号点。</p></div>
+</section>
+<div class="notes"><div><h2>为什么外面仍只差半圈？</h2><p>近对的绕数之和恰好为 1，等于两个半圈的目标。缝隙中的两边却取相反的误差，缝越窄，两洞各自的通量可以越大。按区域外法向计，绕数等于 ½ 减去归一化通量。</p></div>
+<div><h2>区间该怎样读？</h2><p>还要微调两近洞的中点 a，使 a / √ε 在 0.97124 至 1.02962 之间。定理保证参数框内至少有一组位置和缝宽命中目标，不是框内任一点都成立。</p></div></div>
+<footer>圆圈和缝宽不按比例。滑块为对数刻度；实时数字仅为浮点估算，严格区间请看复算脚本。<br>
+<a href="gap.md">固定半径定理</a> · <a href="interior.md">最佳系数与必要尺度</a> · <a href="dipole.md">固定位置族</a> · <a href="verify_gap.py">定向区间复算</a></footer>
+</main>
+<script>
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id), slider=$("logN"), figure=$("scheme"), plot=$("graph");
+const presets=[5,10,100,10000,1000000], gamma=Math.exp(-7), logRange=Math.log(1e6/5);
+let N=100, flip=false;
+const number=n=>n.toLocaleString("en-US").replace("-","−");
+const level=(n,s=0)=>4*(1+s*21*gamma)/(n-.5);
+const gap=(n,s=0)=>4*Math.sinh(level(n,s)/2)**2;
+function interval(low,high){
+  const k=Math.floor(Math.log10(high)), factor=k< -2?10**k:1;
+  return "≈ "+(factor===1?"":"(")+(low/factor).toPrecision(4)+" – "+(high/factor).toPrecision(4)+
+    (factor===1?"":") × 10<sup>"+String(k).replace("-","−")+"</sup>");
+}
+function text(x,y,s,css="",anchor="middle"){
+  return '<text class="'+css+'" text-anchor="'+anchor+'" x="'+x+'" y="'+y+'">'+s+'</text>';
+}
+function line(x,y,u,v,color="var(--line)",dash="none"){
+  return '<path d="M'+x+" "+y+"L"+u+" "+v+'" fill="none" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+}
+function scheme(){
+  const w=figure.clientWidth, h=figure.clientHeight;
+  const narrow=w<440, r=Math.min(45,.116*w), y=h*.5-2;
+  const size=Math.log(N/5)/logRange;
+  const g=Math.min(w*.125,62)*(1-.72*size);
+  const last=w*.79+r+g/2, near=last-2*r-g;
+  const end=Math.min(last,w-Math.max(45,r+7)), mid=end-2*r-g, start=Math.max(36,.128*w);
+  const values=flip?[1,1-N,N]:[0,N,1-N];
+  let svg=line(start,y,mid-r,y,"var(--line)","5 4");
+  [start,mid,end].forEach((x,i)=>{
+    const ink=(i===1)===flip?"var(--s)":"var(--a)";
+    const value=number(values[i]);
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="var(--soft)" stroke="'+ink+'" stroke-width="3"/>';
+    const font=Math.min(20,(r*1.62)/(Math.max(1,value.length)*.59));
+    svg+=text(x,y+font*.33,value,"num").replace('<text ','<text style="font-size:'+font+'px" ');
+    svg+=text(x,y+r+25,["孤立洞 0","内侧洞 2","外侧洞 1"][i]);
+  });
+  const left=mid+r,right=end-r;
+  svg+=line(left,y-5,left,31,"var(--muted)")+line(right,y-5,right,31,"var(--muted)")+
+    line(left,34,right,34,"var(--muted)")+text((mid+end)/2,22,"缝宽 g","key");
+  figure.innerHTML=svg;
+  figure.setAttribute("aria-label","从左到右三个洞的绕数为 "+values.join("，"));
+  $("reading").textContent="两近洞："+number(values[1])+" + "+(values[2]<0?"("+number(values[2])+")":number(values[2]))+
+    " = 1。"+(narrow?"示意图不按比例。":"它们合起来刚好抵消偏差。缝隙为便于辨认而放大。");
+}
+function graph(){
+  const w=plot.clientWidth,h=plot.clientHeight,l=59,r=w-19,top=24,bottom=h-30;
+  const X=n=>l+(r-l)*Math.log(n/5)/logRange;
+  const Y=y=>top+(bottom-top)*(-Math.log10(y))/12;
+  let svg="";
+  for(const [k,v] of [[0,"1"],[3,"10⁻³"],[6,"10⁻⁶"],[9,"10⁻⁹"],[12,"10⁻¹²"]]){
+    const y=Y(10**(-k));
+    svg+=line(l,y,r,y)+text(l-9,y+4,v,"","end");
+  }
+  for(const n of (w<430?[5,100,10000,1e6]:[5,100,1000,10000,100000,1e6])){
+    svg+=line(X(n),top,X(n),bottom)+text(X(n),bottom+20,n===1e6?"10⁶":number(n));
+  }
+  for(const sign of [-1,1]){
+    const data=Array.from({length:181},(_,i)=>5*Math.exp(logRange*i/180));
+    svg+='<path fill="none" stroke="var(--s)" stroke-width="1.8" d="M'+data.map(n=>X(n)+" "+Y(gap(n,sign))).join("L")+'"/>';
+  }
+  const x=X(N),y=Y(gap(N));
+  svg+=line(x,top,x,bottom,"var(--a)","4 4")+line(l,y,x,y,"var(--a)","4 4")+
+    '<circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--a)" stroke="var(--pane)" stroke-width="1.5"/>';
+  svg+=text(l-9,15,"g / ε","key","end")+text(r,15,"N = "+number(N),"key","end");
+  plot.innerHTML=svg;
+}
+function render(){
+  $("n").textContent=number(N);
+  slider.setAttribute("aria-valuetext",String(N));
+  $("ratio").innerHTML=interval(gap(N,-1),gap(N,1));
+  $("sigma").innerHTML=interval(level(N,-1),level(N,1));
+  $("flip").setAttribute("aria-pressed",String(flip));
+  $("flip").textContent=flip?"返回原解":"看互补解";
+  [...$("presets").children].forEach((el,i)=>el.setAttribute("aria-pressed",String(presets[i]===N)));
+  scheme();graph();
+}
+function set(n){
+  N=n; slider.value=Math.round(10000*Math.log(n/5)/logRange); render();
+}
+[...$("presets").children].forEach((btn,i)=>btn.onclick=()=>set(presets[i]));
+slider.oninput=()=>{N=Math.round(5*Math.exp(logRange*slider.value/10000));render()};
+$("flip").onclick=()=>{flip=!flip;render()};
+new ResizeObserver(()=>{scheme();graph()}).observe(figure);
+set(N);
+})();
+</script></body></html>

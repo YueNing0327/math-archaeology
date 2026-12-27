@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无限多洞 · 逐层放大</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin-bottom:22px}section{border:1px solid var(--line);border-radius:18px;background:var(--pane);overflow:hidden}
+.nav,.row{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nav{background:var(--soft);padding:15px 20px;border-bottom:1px solid var(--line)}
+button{color:inherit;background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--s);color:var(--s)}button:disabled{opacity:.45;cursor:default}
+#depth{width:100%;margin:0;accent-color:var(--s)}input{height:26px;width:100%;accent-color:var(--s);margin:7px 0}
+.grid{display:grid;grid-template-columns:1.25fr 1fr}figure{margin:0;padding:19px}canvas{display:block;width:100%;height:auto;border-radius:12px}
+aside{display:flex;flex-direction:column;justify-content:center;padding:20px 23px 20px 6px;gap:12px}
+.legend{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.legend i{height:8px;border-radius:8px;background:linear-gradient(90deg,#b74d2e,#f4eee4,#116a72)}
+.panel{background:var(--soft);padding:13px 15px;border-radius:10px}
+strong,output{font-weight:650;color:var(--s)}.big{font:600 22px/1.5 Consolas,monospace}
+#kind{font-size:20px}#choices{display:flex;gap:6px;flex-wrap:wrap}#choices button{flex:auto}
+.shelf{border-top:1px solid var(--line);padding:16px 21px}#saved{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#saved button{font-size:13px;line-height:1.5;flex:1;white-space:nowrap}
+.notes{margin:20px 0}footer{padding-top:14px;border-top:1px solid var(--line)}a{color:var(--s);text-underline-offset:3px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}aside{padding:0 15px 16px}figure,.shelf,.nav{padding:14px}button{min-height:40px}figure{max-width:470px;margin:auto}.big{font-size:19px}}
+</style></head>
+<body><main>
+<header><small>多洞半圈问题 · 可数无穷</small>
+<h1>往边界走，还有下一对</h1><p>每前进一层，这对洞的中点到边界的距离缩至 ¼，洞半径缩至 1/16。奇数层把最优误差定在 1，偶数层留给你选择绕数。</p></header>
+<section>
+<div class="nav"><button id="prev">← 上一层</button><label for="depth">第 <strong id="n"></strong> 层 · 共展示前 40 层</label><button id="next">下一层 →</button>
+<input id="depth" type="range" min="1" max="40" step="1" value="2"></div>
+<div class="grid"><figure>
+<canvas id="field" width="680" height="680" role="img" aria-label="放大后上下两个洞的实际绕数，以及本对的对数误差分布"></canvas>
+<div class="legend"><span>−1</span><i></i><span>+1</span></div>
+<figcaption class="dim">图中数字是实际绕数。颜色按本对的解析公式计算，未叠加其他层；每层单独放大，极细的缝可能小于一个像素。</figcaption></figure>
+<aside>
+<h2 id="kind"></h2>
+<div class="panel"><div class="row"><span>洞半径</span><strong id="radius"></strong></div><div class="row"><span>净缝宽 / 半径</span><strong id="gap"></strong></div></div>
+<div><div class="row"><label for="k">下洞绕数 k</label><output class="big" id="number"></output></div>
+<input type="range" id="k" min="-2" max="3" step="1" value="2">
+<div id="choices"><button>最小</button><button>0</button><button>1</button><button>最大</button></div></div>
+<p id="story" class="dim"></p>
+<div class="panel" aria-live="polite">
+<div class="row"><span>本对最大绝对误差</span><strong id="local"></strong></div>
+<div class="row"><span>其余层影响小于</span><strong id="other"></strong></div>
+<div class="row"><span>全域最小一致误差</span><strong class="big">1</strong></div>
+</div></aside></div>
+<div class="shelf"><h2>前六组可调绕数 · 点击切换</h2>
+<div id="saved"></div><p class="dim">依次列出（下洞，上洞）。各层的选择独立保留，切换时不改变洞的位置和大小。</p></div>
+</section>
+<div class="notes"><h2>同一个区域，为什么这么多解能并列？</h2>
+<p>任何拟合都要经过无穷多层几乎用满误差 1 的奇数层。偶数层每对的误差最多只用掉 ½，其他层的影响又足够小。即使把每个偶数层都调到最大，整体误差也不会超过 1。</p></div>
+<footer>这里取第 j 个可调上限 M = 2<sup>j</sup>。未展示的层同样存在，后续绕数可任选允许范围内的整数。有限画面不是无穷结论的证明。<br>
+<a href="infinite-choice.md">精确等号与证明</a> · <a href="infinite.md">无限域基础</a> · <a href="comb-bound.md">有限多对严格指定</a></footer></main>
+<script>
+"use strict";
+(()=>{
+  const $=id=>document.getElementById(id),depth=$("depth"),control=$("k"),canvas=$("field");
+  const ctx=canvas.getContext("2d"), W=canvas.width;
+  let n=2, M=2,lambda,delta;
+  const choices=Array.from({length:21},(_,j)=>j?2**j:1);
+  const num=x=>String(x).replace("-","−");
+  const pretty=x=>x<.0001?x.toExponential(3).replace('e-',' × 10<sup>−')+'</sup>':x.toPrecision(5);
+  function diagram(k){
+    const A=Math.cosh(lambda),b=Math.sinh(lambda),J=k-.5,scale=W/(2*(A+1.48));
+    const data=ctx.createImageData(W,W), pix=data.data;
+    for(let v=0,i=0;v<W;v++){
+      const y=(W/2-v-.5)/scale;
+      for(let u=0;u<W;u++,i+=4){
+        const x=(u+.5-W/2)/scale;
+        const hole=x*x+(Math.abs(y)-A)**2<=1;
+        if(hole){pix[i]=255;pix[i+1]=254;pix[i+2]=249}else{
+          const f=J*.5*Math.log1p(4*y*b/(x*x+(y-b)**2));
+          const t=Math.min(1,Math.abs(f));
+          pix[i]=244+t*((f<0?183:17)-244);
+          pix[i+1]=238+t*((f<0?77:106)-238);
+          pix[i+2]=228+t*((f<0?46:114)-228);
+        }
+        pix[i+3]=255;
+      }
+    }
+    ctx.putImageData(data,0,0);
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    for(const s of [-1,1]){
+      const v=W/2-s*A*scale;
+      ctx.beginPath();ctx.arc(W/2,v,scale,0,2*Math.PI);ctx.strokeStyle=J*s<0?"#b74d2e":"#116a72";ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle="#172e34";ctx.font="600 "+Math.min(52,scale*.62)+"px system-ui";
+      ctx.fillText(num(s>0?1-k:k),W/2,v,1.8*scale);
+    }
+  }
+  function refresh(){
+    const fixed=n%2===1, k=fixed?1:choices[n/2];
+    let local=Math.abs(k-.5)*lambda;
+    $("number").textContent=num(k);
+    $("local").textContent=fixed?"1 − "+(n*delta).toPrecision(3):local.toPrecision(5);
+    $("other").innerHTML=pretty(.020*n*delta);
+    [...$("saved").children].forEach((el,i)=>{
+      const v=choices[i+1];
+      el.innerText="层 "+(2*i+2)+"\n("+num(v)+", "+num(1-v)+")";
+      el.setAttribute("aria-pressed",String(n===2*i+2));
+    });
+    [...$("choices").children].forEach((el,i)=>{
+      el.disabled=fixed;
+      el.setAttribute("aria-pressed",String(!fixed&&k===[-M,0,1,M+1][i]));
+    });
+    diagram(k);
+  }
+  function select(value){
+    n=value;depth.value=value;delta=4**(-n);
+    const fixed=n%2===1;
+    M=fixed?1:2**(n/2);lambda=fixed?2*(1-n*delta):1/(2*M+1);
+    $("n").textContent=n;
+    $("prev").disabled=n===1;$("next").disabled=n===40;
+    $("kind").textContent=fixed?"奇数层 · 固定绕法":"偶数层 · 任选整数";
+    $("radius").innerHTML=pretty(delta*delta/1000);
+    $("gap").innerHTML=pretty(4*Math.sinh(lambda/2)**2);
+    control.min=-M;control.max=M+1;
+    control.disabled=fixed;control.value=fixed?1:choices[n/2];
+    $("story").textContent=fixed?"这里固定为下洞 1、上洞 0。沿奇数层放大，极限双洞的几何给出任何解都逃不过的下界 1。":"下洞可取 "+num(-M)+" 至 "+(M+1)+" 的任意整数；上洞自动取 1 − k，两洞的偏差正好抵消。";
+    refresh();
+  }
+  function choose(k){if(n%2)return;choices[n/2]=k;control.value=k;refresh()}
+  for(let j=1;j<=6;j++){
+    const btn=document.createElement("button");btn.onclick=()=>select(j*2);$("saved").append(btn)
+  }
+  $("prev").onclick=()=>select(n-1);$("next").onclick=()=>select(n+1);
+  [...$("choices").children].forEach((el,i)=>el.onclick=()=>choose([-M,0,1,M+1][i]));
+  depth.oninput=()=>select(+depth.value);
+  control.oninput=()=>choose(+control.value);
+  select(2);
+})();
+</script></body></html>

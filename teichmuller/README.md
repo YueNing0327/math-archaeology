@@ -12,7 +12,7 @@
 | 03 的跨尺度方法 | [两两投影](binary-transfer/README.md) · [四维](cross-scale/README.md) · [五维](recursive-transfer/README.md) |
 | [04 共同拆环](routes.md#t04) | [漏一点](simultaneous/README.md) · [漏两点](omit-two/README.md) |
 | [05 高维临界指数](routes.md#t05) | [全维结论与依赖](all-dimensions/local/README.md) · [五维证明](all-dimensions/packing/five.md) · [盒容量公式](all-dimensions/packing/transport-box.md) · [最优盒与投影查新](../prior-art/geometry.md) |
-| [06 半圈与多尺度树](routes.md#t06) | [双洞判据](winding/README.md) · [三洞相变](winding/triangle.md) · [最大空隙定理](winding/tree.md) · [十洞实验](winding/tree.html) · [绕数查新](../prior-art/winding.md) |
+| [06 半圈与多尺度树](routes.md#t06) | [双洞判据](winding/README.md) · [三洞相变](winding/triangle.md) · [最大空隙定理](winding/tree.md) · [十洞实验](winding/tree.html) · [无限多洞](winding/infinite.md) · [绕数查新](../prior-art/winding.md) |
 
 后续的高维几何、拆环与临界指数按问题的来源归入此组，并非泰希米勒原作中的结论。
 
@@ -29,6 +29,8 @@
 | 相邻标点缩进同一小团，约束是否消失？ | [多尺度点簇与有限树](lab/scale-laws.md) | [近点放大镜](lab/scales.html) | [23：高阶标记与有限采样](notes/jets-prior.md) |
 | 旧的零极点重排规则能否直接搬到高亏格？ | [局部反例及余项界](lab/rearrangement.md) | — | [第 17 篇](catalog.md#paper-17) · [第 33 篇](catalog.md#paper-33) |
 | 每个洞各欠半圈，先两两抵消总是最好吗？ | [单尺度奇偶规律](winding/cluster.md) · [十洞反例](winding/ten-holes.md) | [双洞](winding/index.html) · [三洞](winding/triangle.html) · [分团与绕数](winding/tree.html) | [第 15 篇](catalog.md#paper-15)的延伸问题 |
+| 三个洞就能迫使最优绕数任意大吗？ | [固定半径与缝宽](winding/gap.md) · [线性最佳系数](winding/interior.md) · [贴壁反例](winding/wall.md) | [固定半径实验](winding/gap.html) | 自设的逼近问题 |
+| 可以分别指定多少条缝？同一布局里能有无穷多种选择吗？ | [有限多对](winding/comb-bound.md) · [无限域并列最优](winding/infinite-choice.md) | [逐层放大](winding/infinite.html) | 有限指定与无限并列是两个结论 |
 
 HTML 是不依赖服务器的单页工具。下载后用浏览器打开，保留目录结构以便同时查阅推导。网页上可调参数的读数是浮点估算，双点默认例另标出了由脚本预先核验的区间。
 
