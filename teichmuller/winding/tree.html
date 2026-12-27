@@ -165,10 +165,10 @@ svg text{font-size:13px}#tree{height:214px}.flex,nav{gap:7px}}
     const name=zero===5?"五对全部抵消":Math.abs(total)===10?"十洞同号":zero?zero+" 对抵消":"各对都有净偏差";
     $('status').textContent=best===width?"最优 · "+name:"还可降低 "+score(width-best);
     $('why').textContent=best!==width?"当前是"+name+"。改变一个洞，会同时影响它所在的对子、大团和共同树干。":
-      cuts.length===3&&choices.length===34?"三个最大空隙并列。两种全同号和 32 种对内抵消的误差完全一样。":
+      choices.includes(0)&&choices.includes(341)&&choices.length===34?"三个最大空隙并列。两种全同号和 32 种对内抵消的误差完全一样。":
       zero===5?"每对一个绕、一个不绕。保留哪一个都行，五对可以独立交换。":
-      Math.abs(total)===10?"虽然每一对都能清零，全部同号却更省误差。只传递奇偶余量会漏掉它。":
-      "这次两团不再同步。只有部分对子需要抵消；整棵树只取一个共同的切口。";
+      Math.abs(total)===10?"每对都可以清零，但全部同号也能达到最优。只传递奇偶余量会漏掉这种绕法。":
+      "这是另一种最优分配。各对是否抵消，要连同大团和共同树干上的偏差一起比较。";
   }
   function update(){
     a=+sliders[0].value;
