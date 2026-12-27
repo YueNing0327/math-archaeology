@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小矩阵里的高次门槛 · 分层路径实验</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#445f68; --line:#c9d3cb;
+  --green:#006859; --rust:#a93c1c; --blue:#234e8d; --wash:#e1f0e9;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1110px,94%); margin:auto; padding:16px 0 26px }
+header,footer,.row,.controls,.option,.legend,.route-list { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.8vw,43px)/1.4 var(--serif); margin:14px 0 6px; text-wrap:balance }
+h1 span { display:inline-block }
+h2 { font:bold 19px/1.45 var(--serif) }
+header span,.soft,footer,small,.hint { color:var(--soft) }
+small,.hint { font-size:14px }
+.math { font:1.16em var(--math) }
+sup,sub { font-size:.72em; line-height:0 }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font:inherit; font-size:15px; min-height:36px; cursor:pointer; padding:4px 11px; color:var(--ink) }
+button:hover { background:#e7eee8; border-color:var(--green) }
+button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+a { color:var(--green); text-underline-offset:3px }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.controls { margin:15px 0 12px; gap:10px 18px; justify-content:flex-start }
+.option { gap:7px; font-size:14px; font-weight:600 }
+.switch { display:flex; background:var(--sheet); border:1px solid #a9bdb5; border-radius:6px }
+.switch button { border:none; min-width:40px }
+#reset { margin-left:auto }
+.board { border:1px solid #b8c8c1; border-radius:8px; overflow:hidden; background:var(--sheet) }
+.wiring { display:grid; grid-template-columns:268px minmax(0,1fr) }
+.selector { border-right:1px solid var(--line); padding:15px 17px }
+#grid { display:grid; gap:5px; text-align:center; margin:10px 0 12px; align-items:center; font-size:13px; color:var(--soft) }
+#grid button { padding:3px 0; min-height:53px; background:#eef2ef; border-color:transparent; color:var(--ink) }
+#grid button:hover { border-color:var(--green) }
+#grid button[aria-pressed=true] { background:var(--green); color:white }
+#grid button .math { font-size:23px; line-height:1.2 }
+#equation { padding-top:8px; margin-top:10px; border-top:1px solid var(--line) }
+#equation .math { font-size:21px; display:block; line-height:1.6 }
+#sum { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:5px; font:20px/1.7 var(--math) }
+#sum .chosen { color:var(--rust); font-weight:bold }
+.diagram { padding:15px 17px 9px; min-width:0 }
+#wire { display:block; width:100%; user-select:none; font-family:system-ui,"Microsoft YaHei",sans-serif }
+.legend { justify-content:flex-start; font-size:14px; color:var(--soft); gap:3px 18px }
+.legend span { display:flex; align-items:center; gap:5px }
+.legend i { display:inline-block; width:15px; height:3px; background:currentColor }
+.legend .joint { width:11px; height:11px; border-radius:50%; border:2px solid var(--rust); background:#fff3df }
+.paths { border-top:1px solid var(--line); padding:11px 16px 12px }
+.route-list { justify-content:flex-start; gap:6px 9px }
+.route-list button { display:flex; align-items:center; gap:7px; font-size:14px; min-height:39px }
+.route-list button .math { font-size:18px }
+.route-list button[aria-pressed=true] { background:var(--green) }
+.route-list button.other[aria-pressed=true] { background:var(--rust); border-color:var(--rust) }
+#factors { margin-top:8px; font:19px/1.5 var(--math); overflow-wrap:anywhere }
+#explanation { margin-top:3px; font-size:15px }
+.ladder { padding:16px 0 13px }
+.ladder p { margin-top:4px }
+#powers { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:10px 0 }
+#powers button,#powers .last { min-width:70px; border-radius:6px; padding:6px 10px; display:grid; text-align:center; gap:4px; font:19px/1.33 var(--math) }
+#powers button[aria-pressed=true] { background:var(--green); border-color:var(--green) }
+#powers .last { border:1px solid #c6927f; background:#fae9df; color:var(--rust) }
+#powers .last strong { font-weight:700 }
+#powers .arrow { color:#527374; font-size:16px }
+#powers .hop { display:inline-flex; align-items:center; gap:6px }
+#orders { color:var(--soft); font-size:14px }
+#example { padding:7px 10px; border-left:3px solid var(--rust); margin-top:8px; font-size:15px }
+.takeaway { border-left:3px solid var(--green); padding-left:12px; margin-top:12px }
+.takeaway p { font-size:15px }
+.count { display:grid; grid-template-columns:1.05fr 1fr 1fr; background:var(--sheet); border:1px solid #bac9c0; border-radius:7px; margin-top:2px }
+.count div { padding:11px 15px }
+.count div+div { border-left:1px solid var(--line) }
+.count b { display:block; font-size:14px; font-weight:600; color:var(--soft) }
+.count output { font:600 21px/1.6 var(--math) }
+details { border-top:1px solid var(--line); padding:11px 0 }
+.notes { margin-top:15px }
+summary { font-weight:700; cursor:pointer }
+details p { margin:7px 0 }
+.matrix-row { display:grid; grid-template-columns: minmax(200px,360px) 1fr; gap:14px 20px; margin:12px 0; align-items:center }
+#matrix { width:100%; background:var(--sheet); border:1px solid #c0cbc5 }
+.swatch { display:inline-block; width:11px; height:11px; margin-right:5px }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+@media(max-width:910px) {
+  .wiring { grid-template-columns:228px minmax(0,1fr) }
+  .selector,.diagram { padding:12px }
+  .controls { gap:9px 14px }
+  .switch button { min-width:34px; padding:4px 9px }
+  #powers { gap:5px }
+  #powers button,#powers .last { min-width:61px }
+  .count div { padding:9px 11px }
+  .count output { font-size:18px }
+}
+@media(max-width:755px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:11px }
+  h2 { font-size:18px }
+  .controls { margin:11px 0 }
+  .wiring { grid-template-columns:minmax(0,1fr) }
+  .selector { border-right:0; border-bottom:1px solid var(--line); padding:10px 12px;
+              display:grid; grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr); gap:6px 16px }
+  .selector h2 { grid-column:1/-1 }
+  #grid { grid-row:2/4; gap:3px; margin:0; align-self:center }
+  #grid button { min-height:36px }
+  #grid button .math { font-size:19px }
+  #equation { padding-top:4px; margin-top:0; align-self:start }
+  #equation .math,#sum { font-size:17px }
+  .diagram { padding:10px 7px 6px }
+  .paths { padding:10px 11px }
+  .legend { gap:4px 9px; font-size:13px }
+  small,.hint,#explanation,#orders { font-size:13px }
+  .count { grid-template-columns:1fr }
+  .count div,.count div+div { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; border-left:0; padding:6px 12px }
+  .count div+div { border-top:1px solid var(--line) }
+  .matrix-row { grid-template-columns:1fr }
+  #matrix { max-width:360px; margin:auto }
+}
+@media(max-width:640px) {
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px }
+  .option { gap:3px }
+  .option .switch { flex:1 }
+  .switch button { flex:1; min-width:28px; padding:3px }
+  #reset { width:100%; font-size:14px }
+  .option:nth-child(3) { grid-column:1/-1 }
+  #reset { grid-column:1/-1 }
+  #powers .arrow { font-size:13px }
+  #powers { gap:3px }
+  #powers .hop { gap:3px }
+  #powers button,#powers .last { min-width:45px; padding:5px; font-size:17px }
+}
+@media(max-width:385px) {
+  .selector { padding:9px 7px; gap:4px 8px }
+  .selector .hint { font-size:12px }
+  #grid button .math { font-size:17px }
+  #grid button { min-height:32px }
+  .legend { font-size:12px; gap:3px 7px }
+  .legend i { width:12px }
+  .legend span { gap:3px }
+  #powers button,#powers .last { min-width:42px; padding:4px; font-size:16px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　分层路径</strong><span>仿射矩阵 · 多项式试探</span></header>
+<h1><span id="titleStart"></span><span id="titleEnd"></span></h1>
+<p id="intro"></p>
+<div class="controls">
+  <div class="option"><span>行数 r</span><div class="switch" role="group" aria-label="行数"><button data-r="2">2</button><button data-r="3">3</button></div></div>
+  <div class="option"><span>列数 s</span><div class="switch" role="group" aria-label="列数"><button data-s="2">2</button><button data-s="3">3</button></div></div>
+  <div class="option"><span>每条路走 d 步</span><div class="switch" role="group" aria-label="步数"><button data-d="2">2</button><button data-d="3">3</button><button data-d="4">4</button><button data-d="5">5</button></div></div>
+  <button id="reset">恢复 2 × 2，走 4 步</button>
+</div>
+<div class="board">
+  <div class="wiring">
+    <section class="selector">
+      <h2>选一格，找它的所有路径</h2>
+      <div id="grid" role="group" aria-label="选择行列对应的路径"></div>
+      <p class="hint">每格有一个变量。按行往下，每行<strong>从右往左</strong>编号。行和列从 0 开始。</p>
+      <div id="equation">
+        <p class="hint">这格的路径乘积之和</p>
+        <div id="relation" class="math"></div>
+        <div id="sum"></div>
+      </div>
+    </section>
+    <figure class="diagram">
+      <figcaption class="row"><h2 id="direction"></h2><span class="hint" id="nodes"></span></figcaption>
+      <svg id="wire" role="img" aria-label="分层路径图，线段从左往右，每段标记一个变量"></svg>
+      <div class="legend">
+        <span class="green"><i></i>原格变量</span><span class="rust"><i></i>换线走的路</span>
+        <span><i class="joint"></i>共用节点</span><span>仅交叉不换线</span>
+      </div>
+    </figure>
+  </div>
+  <section class="paths">
+    <div class="route-list" id="routes" role="group" aria-label="高亮一条路径"></div>
+    <div id="factors"></div>
+    <p id="explanation" aria-live="polite"></p>
+  </section>
+</div>
+<section class="ladder">
+  <h2>从第一格到最后一格，首项次数怎样长大？</h2>
+  <p id="sequenceIntro"></p>
+  <div id="powers" aria-label="各变量的最低非零幂次"></div>
+  <p id="orders"></p>
+</section>
+<section class="count" aria-label="构造规模">
+  <div><b>内部节点总数 W</b><output id="sizeW"></output></div>
+  <div><b>矩阵阶数 n</b><output id="sizeN"></output></div>
+  <div><b>单侧最低次数 D</b><output class="green" id="sizeD"></output></div>
+</section>
+<section class="takeaway">
+  <h2>这和特征值有什么关系？</h2>
+  <p id="threshold"></p>
+  <p class="soft" id="twoSides"></p>
+</section>
+<div class="notes">
+  <details>
+    <summary>为什么换线后必遇到编号更大的变量？</summary>
+    <p>给格 (i, j) 连一条路。它在第 k 层的位置为 <span class="math">hₖ = (d − k)i + kj</span>，共 d + 1 层。同一层只有位置完全相同的节点才能合并。左右两端的位置分别是 di、dj，所以刚好按行出发、按列到达。</p>
+    <p>假设从行 i 走向列 j，却只用编号不大于这格的变量。第一步所在格的列只能是 j 或更大。以后每一步所在格的行号 a 都不超过 i。</p>
+    <p>对走过的节点令 <span class="math">vₖ = [hₖ − (d − k)i] / k</span>（k ≥ 1）。第一步的 v₁ 就是出发格的列号。若下一段取自行 a，则
+      <span class="math">vₖ₊₁ − vₖ = d(i − a) / [k(k + 1)] ≥ 0</span>。
+      终点必须是 v<sub>d</sub> = j，所以一开始就要取 j，之后也不能离开行 i。这条路从头到尾只能用原格变量。</p>
+  </details>
+  <details id="matrixPanel">
+    <summary id="matrixTitle"></summary>
+    <div class="matrix-row">
+      <svg id="matrix" role="img" aria-label="仿射实对称矩阵的非零位置，主对角线两侧互为镜像"></svg>
+      <div>
+        <p id="matrixDescription"></p>
+        <p class="hint"><i class="swatch" style="background:#9aa8ad"></i>常数 1&emsp;
+          <i class="swatch" style="background:#234e8d"></i>其他变量项&emsp;
+          <i class="swatch" style="background:#006859"></i>选中变量项</p>
+        <p>图中已减去原点的目标特征值乘单位阵，空白是零。着色只标位置，不表示数值大小或正负。</p>
+        <p>每个内部节点在对称矩阵里占两个位置。消去这些位置，路径乘积自然出现：从一个入口走到出口，每走一段就乘一个因子，合流时把各路相加。</p>
+      </div>
+    </div>
+  </details>
+  <details>
+    <summary>从首项到最低次数，还差哪一步？</summary>
+    <p>令每格应写入的下一个变量减去该格的路径和，拼成误差矩阵 R。消元后剩余两块对角阵都是 (z/2)I，两个非对角块为 R 和它的转置。要严格改善，必须 <span class="math">z &gt; 0</span> 且 <span class="math">‖R‖₂ &lt; z/2</span>，这里用最大奇异值。</p>
+    <p>这说明真正的改善只需<strong>近似</strong>满足各格关系，并不要求它们严格相等。低次曲线为什么连近似也做不到，必须另证；上面的首项示意本身不能排除其他参数化。反过来，将精确关系的局部解一起截断到 D 次，误差就比 z 的首项更小。</p>
+    <p id="example"></p>
+    <p>曲线次数指每个参数都是 t 的实多项式，所有这些多项式的次数取最大值。门槛只对本页构造成立，不是说同阶的任意矩阵都需要这么高的次数。</p>
+  </details>
+</div>
+<footer>
+  <span>分层图中可走的每一条路径均由页面枚举。次数结论见证明。</span>
+  <span><a href="layers.md">分层构造与证明</a>　·　<a href="layers.py">精确复算</a>　·　<a href="escape.md">总问题</a></span>
+</footer>
+<noscript>请启用浏览器内置 JavaScript。此页无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const format=n=>n.toLocaleString("en-US");
+const color={ink:"#142f3e",soft:"#536b73",line:"#dde4df",green:"#006859",rust:"#a93c1c",blue:"#234e8d"};
+const controls=[...document.querySelectorAll("[data-r],[data-s],[data-d]")];
+const settings={r:2,s:2,d:4};
+let model,selected=1,active=1;
+function construct(r,s,d) {
+  const cells=Array.from({length:r*s},(_,index)=>({
+    index,i:Math.floor(index/s),j:s-1-index%s,order:d**index
+  }));
+  const levels=Array.from({length:d+1},(_,k)=>cells.map(({i,j})=>(d-k)*i+k*j));
+  const states=levels.map(layer=>[...new Set(layer)].sort((a,b)=>a-b));
+  const widths=states.slice(1,-1).map(arr=>arr.length);
+  const W=widths.reduce((sum,v)=>sum+v,0);
+  for(const cell of cells) {
+    const paths=[];
+    function visit(layer,height,indices) {
+      if(layer===d){
+        if(height===d*cell.j)paths.push(indices);
+        return;
+      }
+      for(const variable of cells){
+        const v=variable.index;
+        if(levels[layer][v]===height)visit(layer+1,levels[layer+1][v],[...indices,v]);
+      }
+    }
+    visit(0,d*cell.i,[]);
+    cell.paths=paths.map(indices=>({
+      indices,
+      direct:indices.every(k=>k===cell.index),
+      order:indices.reduce((sum,k)=>sum+d**k,0),
+      latest:Math.max(...indices)
+    })).sort((a,b)=>a.order-b.order);
+  }
+  return {r,s,d,cells,levels,states,widths,W,n:r+s+2*W,D:d**(r*s)};
+}
+const variable=k=>k===model.cells.length?"z":"x<sub>"+(k+1)+"</sub>";
+const power=k=>"t<sup>"+format(k)+"</sup>";
+function product(path){
+  const counts=new Map();
+  for(const k of path.indices)counts.set(k,(counts.get(k)||0)+1);
+  return [...counts.keys()].sort((x,y)=>x-y).map(k=>variable(k)+
+    (counts.get(k)>1?"<sup>"+counts.get(k)+"</sup>":"")).join(" ");
+}
+function gridButtons(){
+  const {r,s,cells}=model;
+  const result=['<span>行＼列</span>'];
+  for(let j=0;j<s;j++)result.push("<span>"+j+"</span>");
+  for(let i=0;i<r;i++){
+    result.push("<span>"+i+"</span>");
+    for(let j=0;j<s;j++){
+      const cell=cells[i*s+s-1-j];
+      result.push('<button data-cell="'+cell.index+'" aria-pressed="'+(cell.index===selected)+
+        '" aria-label="行 '+i+' 列 '+j+'，变量 '+(cell.index+1)+'"><span class="math">'+variable(cell.index)+'</span></button>');
+    }
+  }
+  el("grid").style.gridTemplateColumns="auto repeat("+s+",minmax(0,1fr))";
+  el("grid").innerHTML=result.join("");
+}
+// Pick a label location within each interval where distinct wires are
+// vertically far apart. The lines themselves keep their exact linear heights.
+function labelSites(from,to){
+  let place=.5,space=-1;
+  for(let percent=28;percent<=72;percent++){
+    const f=percent/100;
+    const values=from.map((v,k)=>v+(to[k]-v)*f).sort((a,b)=>a-b);
+    const gap=Math.min(...values.slice(1).map((v,i)=>v-values[i]));
+    const score=gap-.2*Math.abs(.5-f);
+    if(score>space){space=score;place=f;}
+  }
+  return place;
+}
+function diagram(){
+  const svg=el("wire");
+  const {d,r,s,levels,cells,states}=model;
+  const path=cells[selected].paths[active];
+  const width=Math.max(266,svg.clientWidth);
+  const compact=width<440;
+  const extent=d*(Math.max(r,s)-1);
+  const perLevel=d%2===0?34:(compact?37:44);
+  const height=Math.max(compact?209:224,extent*perLevel);
+  const top=36,margin=compact?21:31;
+  const x=k=>margin+(width-2*margin)*k/d;
+  const y=h=>top+height*h/extent;
+  const parts=[];
+  const fil=(a,b,c,e,stroke,weight,extra="")=>'<path d="M'+a+' '+b+'L'+c+' '+e+'" stroke="'+stroke+'" stroke-width="'+weight+'" fill="none" '+extra+'/>';
+  const word=(a,b,t,attr)=>'<text x="'+a+'" y="'+b+'" dominant-baseline="central" text-anchor="middle" '+attr+'>'+t+'</text>';
+  const circle=(a,b,radius,fill,stroke,weight)=>'<circle cx="'+a+'" cy="'+b+'" r="'+radius+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+weight+'"/>';
+  const titleStyle='fill="'+color.soft+'" font-size="'+(compact?11:13)+'"';
+  const total=height+top+27;
+  svg.style.height=total+"px";
+  svg.setAttribute("viewBox","0 0 "+width+" "+total);
+  svg.setAttribute("aria-label","从行 "+cells[selected].i+" 到列 "+cells[selected].j+"。所选路径依次经过的变量编号是 "+path.indices.map(v=>v+1).join("、")+"。");
+  for(let k=0;k<=d;k++){
+    parts.push(fil(x(k),top-10,x(k),top+height+9,color.line,1.2,'stroke-dasharray="3 4"'));
+    parts.push(word(x(k),12,k===0?"入口":k===d?"出口":"层 "+k,titleStyle));
+    parts.push(word(x(k),top+height+18,states[k].length+" 点",titleStyle));
+  }
+  const edges=[],labels=[];
+  for(let k=0;k<d;k++){
+    const f=labelSites(levels[k],levels[k+1]);
+    for(let v=0;v<cells.length;v++){
+      const onPath=path.indices[k]===v;
+      const stroke=onPath?(path.direct?color.green:color.rust):v===selected?color.green:"#b9c6c4";
+      const begin=levels[k][v],end=levels[k+1][v];
+      edges.push({onPath,v,svg:fil(x(k),y(begin),x(k+1),y(end),stroke,onPath?3.7:v===selected?2.1:1.35)});
+      const attribute='data-segment="'+k+':'+v+'" fill="'+(onPath||v===selected?stroke:color.soft)+
+        '" font-family="Georgia,Times New Roman,serif" font-size="'+(compact?13:16)+
+        '" font-weight="'+(onPath?"bold":"normal")+'" stroke="#fffef8" stroke-width="3.8" paint-order="stroke"';
+      labels.push(word(x(k+f),y(begin+(end-begin)*f),'x'+String.fromCharCode(8321+v),attribute));
+    }
+  }
+  edges.sort((a,b)=>Number(a.onPath)-Number(b.onPath)||Number(a.v===selected)-Number(b.v===selected));
+  parts.push(...edges.map(e=>e.svg));
+  for(let k=0;k<=d;k++){
+    const picked=levels[k][path.indices[Math.min(k,d-1)]];
+    for(const h of states[k]) {
+      const here=h===picked;
+      const shared=k>0&&k<d&&levels[k].filter(v=>v===h).length>1;
+      const change=here&&k>0&&k<d&&path.indices[k-1]!==path.indices[k];
+      const tint=here?(path.direct?color.green:color.rust):color.soft;
+      if(shared)parts.push(circle(x(k),y(h),compact?7:8.5,change?"#f8be70":"#fff3df",color.rust,1.6));
+      parts.push(circle(x(k),y(h),here?4.5:3.4,here?tint:"#fffef8",tint,here?1.1:1.2));
+      if(k===0||k===d){
+        const dx=compact?13:18;
+        parts.push(word(x(k)+(k===0?-dx:dx),y(h),h/d,'fill="'+tint+'" font-size="13" font-weight="600"'));
+      }
+    }
+  }
+  parts.push(...labels);
+  svg.innerHTML=parts.join("");
+}
+function routeDetails(){
+  const {d,cells}=model,cell=cells[selected],path=cell.paths[active],direct=cell.paths[0];
+  el("direction").textContent="行 "+cell.i+" → 列 "+cell.j+"　共 "+cell.paths.length+" 条路";
+  el("nodes").textContent="从左向右，走 "+d+" 步";
+  el("relation").innerHTML=variable(selected+1)+" = P<sub>"+cell.i+","+cell.j+"</sub> =";
+  el("sum").innerHTML=cell.paths.map((p,index)=>
+    (index?'<span>+</span>':'')+'<span class="'+(index===active?(p.direct?"green":"chosen"):"")+'">'+product(p)+'</span>').join("");
+  el("routes").innerHTML='<strong>点一条路径</strong>'+cell.paths.map((p,index)=>
+    '<button data-path="'+index+'" class="'+(p.direct?"":"other")+'" aria-pressed="'+(index===active)+'">'+
+    (p.direct?"直通":"换线 "+index)+'<span class="math">'+product(p)+'</span></button>').join("");
+  el("factors").innerHTML=path.indices.map(v=>'<span class="'+(v>selected?"rust":v===selected?"green":"")+'">'+variable(v)+'</span>').join(" × ")+
+    "　→　"+power(path.order);
+  const note=path.direct?
+    ("直通路每一步都用 "+variable(selected)+"，原来的 "+format(cell.order)+" 阶乘 "+d+"，得到 "+format(direct.order)+" 阶。"+
+      (cell.paths.length===1?"这对入口、出口之间没有别的路。":"切换到旁边的路径，看为什么它改不了首项。")):
+    ("这条路用了编号更大的 <b class='rust'>"+variable(path.latest)+"</b>。各段的次数相加为 "+
+     path.indices.map(v=>format(cells[v].order)).join(" + ")+" = "+format(path.order)+"，晚于直通路的 "+format(direct.order)+" 阶。");
+  el("explanation").innerHTML=note;
+  diagram();
+}
+function powers(){
+  const {cells,D,d}=model;
+  const terms=cells.map(({index,order})=>'<button data-cell="'+index+'" aria-pressed="'+(index===selected)+'">'+
+    '<span>'+variable(index)+'</span><span>'+(index===0?"t":power(order))+'</span></button>');
+  terms.push('<div class="last"><strong>z</strong><span>'+power(D)+'</span></div>');
+  el("powers").innerHTML=terms.map((term,index)=>index?
+    '<div class="hop"><span class="arrow">→</span>'+term+'</div>':term).join("");
+  el("sequenceIntro").innerHTML="令 "+variable(0)+" = t，把每格的路径和写入下一个变量，最后写入 z。沿原点附近的解，每过一格，首项次数就乘 "+d+"。";
+  el("orders").textContent="下排只列首项，不是完整多项式。共有 "+cells.length+" 格，因此 z 的首项次数达到 "+format(D)+"。";
+  const example=el("example");
+  example.hidden=!(model.r===2&&model.s===2&&d===4);
+  if(!example.hidden)example.innerHTML="在这组 2 × 2 的四步图里，截到 256 次后，"+
+    '<span class="math">'+variable(2)+" = "+power(16)+" + "+power(130)+" + 2"+power(196)+" + 8"+power(244)+
+    "</span>。点击 "+variable(1)+" 的换线路径，就能看见第二项 "+power(130)+" 从哪来。";
+}
+function structure(){
+  if(!el("matrixPanel").open)return;
+  const {n,r,W,d,levels,cells,states}=model;
+  const matrix=Array.from({length:n},()=>Array(n).fill(null));
+  const put=(i,j,term)=>{matrix[i][j]=matrix[j][i]=term;};
+  for(let i=0;i<W;i++)put(i,W+i,"1");
+  for(let i=2*W;i<n;i++)put(i,i,"z/2");
+  for(const cell of cells)put(2*W+cell.i,2*W+r+cell.j,cell.index===cells.length-1?"z":"x"+(cell.index+2));
+  for(let k=0;k<d;k++){
+    const left=k===0?2*W:W+states.slice(1,k).reduce((total,items)=>total+items.length,0);
+    const right=k===d-1?2*W+r:states.slice(1,k+1).reduce((total,items)=>total+items.length,0);
+    for(let v=0;v<cells.length;v++){
+      put(left+states[k].indexOf(levels[k][v]),right+states[k+1].indexOf(levels[k+1][v]),
+          (k===0||k===d-1?"":"−")+"x"+(v+1));
+    }
+  }
+  const svg=el("matrix");
+  svg.setAttribute("viewBox","-1 -1 "+(n+2)+" "+(n+2));
+  const parts=[];
+  let used=0;
+  matrix.forEach((row,i)=>row.forEach((value,j)=>{
+    if(value===null)return;
+    used++;
+    const tint=value==="1"?"#9aa8ad":value.replace("−","")==="x"+(selected+1)?color.green:color.blue;
+    parts.push('<rect x="'+j+'" y="'+i+'" width=".93" height=".93" fill="'+tint+'"><title>第 '+(i+1)+' 行，第 '+(j+1)+' 列：'+value+'</title></rect>');
+  }));
+  for(const size of [W,2*W,2*W+r]){
+    parts.push('<path d="M0 '+size+'H'+n+'M'+size+' 0V'+n+'" stroke="#8a9ea5" stroke-width=".09" fill="none"/>');
+  }
+  svg.innerHTML=parts.join("");
+  el("matrixDescription").innerHTML="这张实对称矩阵有 "+n+" 行，"+format(n*n)+" 个位置中只有 "+used+" 个不是恒零。选中的 "+variable(selected)+" 用绿色显示。";
+}
+function selectCell(index){
+  selected=index;
+  active=0;
+  for(const button of document.querySelectorAll("[data-cell]"))button.setAttribute("aria-pressed",String(Number(button.dataset.cell)===index));
+  routeDetails();structure();
+}
+function render(){
+  const {r,s,d}=settings;
+  model=construct(r,s,d);
+  const {n,D,cells,W,widths}=model;
+  selected=cells.findIndex(c=>c.paths.length>1);
+  if(selected<0)selected=1;
+  active=cells[selected].paths.length>1?1:0;
+  controls.forEach(button=>{
+    const key=Object.keys(button.dataset)[0];
+    button.setAttribute("aria-pressed",String(settings[key]===Number(button.dataset[key])));
+  });
+  el("titleStart").textContent=n+" 阶矩阵，";
+  el("titleEnd").textContent="为什么要试到 "+format(D)+" 次？";
+  el("intro").innerHTML="矩阵里只有常数和一次项。要让它的<strong>第 "+(W+1)+" 小特征值</strong>从原点向一侧走时严格升高，至少得用 <b class='green'>"+format(D)+" 次</b>的多项式曲线。关键是让许多短路径共用节点。";
+  el("sizeW").textContent=widths.length===1?String(W):widths.join(" + ")+" = "+W;
+  el("sizeN").textContent=r+" + "+s+" + 2 × "+W+" = "+n;
+  el("sizeD").innerHTML=d+"<sup>"+cells.length+"</sup> = "+format(D);
+  el("matrixTitle").textContent="打开 "+n+" × "+n+" 矩阵，看路径藏在哪里";
+  el("threshold").innerHTML="消去 "+W+" 对内部位置后，原来的第 "+(W+1)+" 小特征值能否超过 7，取决于路径和与下一变量的误差能否被 z 压住。低于 "+format(D)+" 次做不到；把局部解截断到 "+format(D)+" 次，向正侧走已经够用。";
+  el("twoSides").textContent=d%2===0?"若要求从原点往两侧走都改善，步数 d 为偶数，门槛仍是 "+format(D)+" 次。":
+    "若要求从原点往两侧走都改善，步数 d 为奇数，门槛翻倍为 "+format(2*D)+" 次；把 t 换成 t² 就能做到。";
+  gridButtons();routeDetails();powers();structure();
+}
+controls.forEach(button=>button.addEventListener("click",()=>{
+  const key=Object.keys(button.dataset)[0];
+  settings[key]=Number(button.dataset[key]);render();
+}));
+el("reset").addEventListener("click",()=>{Object.assign(settings,{r:2,s:2,d:4});render();});
+for(const id of ["grid","powers"])el(id).addEventListener("click",e=>{
+  const button=e.target.closest("button[data-cell]");
+  if(button)selectCell(Number(button.dataset.cell));
+});
+el("routes").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-path]");
+  if(!button)return;
+  active=Number(button.dataset.path);
+  routeDetails();
+  el("routes").querySelector('[data-path="'+active+'"]').focus({preventScroll:true});
+});
+el("matrixPanel").addEventListener("toggle",structure);
+window.addEventListener("resize",diagram);
+render();
+</script>
+</body>
+</html>

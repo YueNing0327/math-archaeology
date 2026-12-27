@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从圆顶出发，几次曲线才能挤出去？ · 圆外窄带</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#455e68; --line:#c9d3cb;
+  --green:#006859; --rust:#a73a18; --blue:#254f8b; --mint:#d5eee3;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.62 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1060px,94%); margin:auto; padding:16px 0 28px }
+header,footer,.row,.choice,.legend { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.7vw,40px)/1.4 var(--serif); margin:15px 0 5px }
+h1 span { display:inline-block }
+h2 { font:bold 20px/1.4 var(--serif) }
+header span,.soft,footer,.hint { color:var(--soft) }
+.hint { font-size:14px }
+.math { font:1.16em var(--math) }
+sup,sub { font-size:.72em; line-height:0 }
+sup { letter-spacing:.005em }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:15px; padding:4px 10px; min-height:36px; cursor:pointer }
+button:hover { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink) }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.controls { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:20px 40px; margin:15px 0 12px }
+.choice { justify-content:flex-start; font-size:15px }
+.switch { display:flex; background:var(--sheet); border:1px solid #a7b9b4; border-radius:6px }
+.switch button { border:0; min-width:41px; font-weight:600 }
+.slider { display:grid; grid-template-columns:auto minmax(0,1fr) 76px; align-items:center; gap:10px; font-size:15px }
+input[type=range] { margin:0; width:100%; height:26px; cursor:pointer; accent-color:var(--green) }
+#stepValue { color:var(--green); font:bold 21px var(--math); text-align:center }
+.board { border:1px solid #b9c8c1; border-radius:9px; overflow:hidden; background:var(--sheet) }
+.stats { display:grid; grid-template-columns:.95fr 1fr 1.15fr; padding:13px 0; border-bottom:1px solid var(--line) }
+.stats article { padding:0 18px }
+.stats article + article { border-left:1px solid var(--line) }
+.stats p { color:var(--soft); font-size:14px }
+.stats output { font:700 clamp(25px,3.1vw,34px)/1.4 var(--math) }
+.stats b { font-size:16px }
+.panels { display:grid; grid-template-columns:1fr 1.03fr }
+figure,.precision { padding:15px 18px; min-width:0 }
+figure { display:flex; flex-direction:column; justify-content:space-between }
+.precision { border-left:1px solid var(--line) }
+svg { display:block; width:100%; height:auto; font-family:system-ui,"Microsoft YaHei",sans-serif }
+.legend { justify-content:center; gap:3px 16px; font-size:14px }
+.legend i { display:inline-block; vertical-align:middle; width:19px; border-top:3px solid currentColor; margin-right:5px }
+.legend .dash { border-top-style:dashed }
+#share { text-align:center; margin-top:8px; font-size:14px }
+#share strong { white-space:nowrap }
+.axisLabel { font:italic 17px var(--math) }
+.sample { border-left:3px solid var(--green); padding:3px 0 3px 11px; margin:11px 0 7px }
+.sample p { font-size:14px }
+.sample strong { font:700 clamp(26px,2.8vw,31px)/1.6 var(--math); color:var(--green); white-space:nowrap }
+.decimal { font:18px/1.55 "Cascadia Mono",Consolas,monospace; letter-spacing:.04em }
+.digits { display:flex; align-items:center; gap:1px; margin:7px 0 11px; justify-content:flex-start }
+.digits span { background:#edf1eb; color:var(--soft); font:16px/1.8 Consolas,monospace; flex-basis:23px; text-align:center; border-radius:2px }
+.digits .nz { background:var(--green); color:white }
+.digits .skip { flex-basis:27px; background:transparent }
+.small-result { display:flex; flex-wrap:wrap; gap:3px 8px; align-items:center; padding-top:7px; border-top:1px solid var(--line) }
+.small-result .math { font-size:20px }
+.numerics { margin-top:9px }
+.story { margin:13px 0 16px; color:var(--soft); font-size:15px; padding-left:11px; border-left:3px solid var(--rust) }
+.story strong { color:var(--ink) }
+.steps { display:grid; grid-template-columns:1.07fr 1fr; gap:12px 27px; padding-top:14px; border-top:1px solid #acbdb5 }
+.steps p { font-size:15px; margin-top:5px }
+.step-label { color:var(--green); font-family:var(--math); margin-right:6px }
+.equation { display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin:9px 0 6px; font:20px/1.6 var(--math) }
+.equation span { white-space:nowrap }
+.arrow { color:#6d8583 }
+.certificate { display:flex; flex-wrap:wrap; gap:5px 7px; margin:9px 0 }
+.certificate button { font-size:14px; min-height:33px }
+#reason { font-weight:600 }
+details { border-top:1px solid var(--line); padding:11px 0; margin-top:15px }
+summary { cursor:pointer; font-weight:700 }
+details p { margin:8px 0 }
+footer { border-top:1px solid var(--line); padding-top:12px; font-size:14px }
+@media(max-width:880px) {
+  .controls { column-gap:24px }
+  .stats article,figure,.precision { padding:11px 13px }
+  .stats { padding:0 }
+  .legend { font-size:13px; gap:3px 10px }
+  h2 { font-size:18px }
+  .steps { column-gap:16px }
+  .digits span { font-size:14px }
+}
+@media(max-width:710px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:12px }
+  .controls { grid-template-columns:1fr; gap:7px; margin:11px 0 }
+  .choice { gap:9px }
+  .switch { flex:1 }
+  .switch button { min-width:0; flex:1 }
+  .slider { gap:8px; grid-template-columns:auto minmax(40px,1fr) 63px }
+  .stats { grid-template-columns:.9fr 1.05fr 1.05fr }
+  .stats article { padding:7px }
+  .stats p { font-size:12px }
+  .stats b { font-size:13px }
+  .stats output { font-size:clamp(18px,5.2vw,26px); line-height:1.65 }
+  .stats .wide { display:none }
+  .panels,.steps { grid-template-columns:1fr }
+  .precision { border-left:0; border-top:1px solid var(--line) }
+  figure,.precision { padding:11px 10px }
+  svg { max-height:224px; margin:0 auto }
+  .legend { gap:4px 10px }
+  .hint,.story { font-size:14px }
+  .sample strong { font-size:25px }
+  .steps p { font-size:14px }
+}
+@media(max-width:415px) {
+  .stats output { font-size:17px }
+  .stats article { padding:6px 4px }
+  .stats b { font-size:12px }
+  .stats.large b { display:none }
+  .stats.large output { font-size:clamp(14px,4.3vw,17px) }
+  .stats p { font-size:11.8px }
+  .legend i { width:14px; margin-right:4px }
+  .legend { font-size:12px }
+  .hint { font-size:13px }
+  .equation { font-size:18px }
+}
+@media(max-width:355px) {
+  .stats output { font-size:15px }
+  .stats b { font-size:11.6px }
+  .choice,.slider { font-size:14px }
+  .sample strong { font-size:22px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　圆外窄带</strong><span>光滑凸边界 · 多项式路径</span></header>
+<h1><span>从圆顶出发，</span><span>几次曲线才能挤出去？</span></h1>
+<p>单位圆和一条凸集边界在北极相切，连曲率都一样。从这里往左或往右，要走到<strong>圆外</strong>，又不能越出<strong>凸集</strong>，多项式路径最低要几次？</p>
+<section class="controls" aria-label="接触阶与尺度">
+  <div class="choice"><b id="sizeLabel">网格边长 a</b>
+    <div class="switch" role="group" aria-labelledby="sizeLabel">
+      <button data-size="1">1</button><button data-size="2" aria-pressed="true">2</button>
+      <button data-size="3">3</button><button data-size="4">4</button><button data-size="5">5</button>
+    </div>
+  </div>
+  <div class="slider">
+    <label for="step">靠近北极　|t|</label>
+    <input id="step" type="range" min="1" max="8" value="1" step="1" aria-label="边界参数绝对值，每格缩小十倍">
+    <output id="stepValue" for="step"></output>
+  </div>
+</section>
+<div class="board">
+  <div class="stats" aria-live="polite">
+    <article><p>提升矩阵<span class="wide">阶数</span> n</p><output id="matrixSize"></output><b> 阶</b></article>
+    <article><p>接触阶 D</p><output id="contactOrder" class="green"></output><b> 阶</b></article>
+    <article><p>最低出圆次数 q</p><output id="leastDegree" class="rust"></output><b> 次</b></article>
+  </div>
+  <div class="panels">
+    <figure>
+      <figcaption class="row"><h2>路必须走在绿带里</h2><span class="hint">示意 · 间距夸张</span></figcaption>
+      <svg id="geometry" viewBox="0 0 460 237" role="img" aria-label="北极处凸集上边界与单位圆相切，边界在两旁略高于圆。出圆路径在圆上方、凸集上边界下方。图不按真实比例。">
+        <defs>
+          <pattern id="grid" width="32" height="32" x="6" y="17" patternUnits="userSpaceOnUse">
+            <path d="M32 0H0V32" fill="none" stroke="#d9e2da" stroke-width=".8"/>
+          </pattern>
+          <marker id="arrow" markerWidth="6" markerHeight="6" refX="2.6" refY="3" orient="auto-start-reverse">
+            <path d="M0 0L5 3L0 6Z" fill="#254f8b"/>
+          </marker>
+        </defs>
+        <rect x="13" y="18" width="434" height="199" fill="url(#grid)"/>
+        <path id="disk" fill="#eff2eb"/>
+        <path id="strip" fill="#b5e3ce"/>
+        <path d="M17 49H443 M230 17V215" stroke="#879e9b" stroke-dasharray="5 4" fill="none"/>
+        <path id="circle" stroke="#142f3e" stroke-width="2.6" fill="none"/>
+        <path id="top" stroke="#006859" stroke-width="2.7" fill="none"/>
+        <path id="escape" stroke="#a73a18" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>
+        <circle cx="230" cy="49" r="5" fill="#142f3e" stroke="#fffef8" stroke-width="2"/>
+        <text x="230" y="31" fill="#142f3e" stroke="#fffef8" stroke-width="5" paint-order="stroke" font-size="17" text-anchor="middle">北极 (0, 1)</text>
+        <text x="20" y="41" font-size="15" fill="#455e68">共同切线</text>
+        <text x="239" y="162" fill="#455e68" font-size="17">单位圆内</text>
+        <path id="gap" stroke="#254f8b" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <path id="leader" stroke="#254f8b" stroke-width="1.2" fill="none"/>
+        <text x="382" y="70" fill="#254f8b" font-size="16" text-anchor="middle">竖直间距 ΔV</text>
+        <text x="34" y="77" fill="#006859" font-size="16">凸集外</text>
+        <text x="230" y="232" text-anchor="middle" font-size="14" fill="#455e68">左右都可出圆 · 不对应具体步长</text>
+      </svg>
+      <div class="legend"><span class="green"><i></i>凸集上边界</span><span class="rust"><i class="dash"></i>出圆路径</span><span><i></i>单位圆</span></div>
+      <p id="share" class="hint"></p>
+    </figure>
+    <section class="precision">
+      <div class="row"><h2>窄带有多窄？</h2><span class="hint">只计算渐近首项</span></div>
+      <p class="hint">边界上取 x = 2t，横坐标 X ∼ t。下列估计不代表这个步长下的精确值。</p>
+      <div class="sample">
+        <p>竖直间距 ΔV 的首项　<span class="math">⅜ |t|<sup id="gapPower"></sup></span></p>
+        <strong id="distance"></strong>
+      </div>
+      <div class="row"><span class="hint">保留 8 位小数</span><span id="rounded" class="decimal"></span></div>
+      <div class="digits" id="digits" aria-hidden="true"></div>
+      <p class="hint" id="digitInfo"></p>
+      <div class="small-result numerics">
+        <span class="hint">圆方程残差 R 的首项</span><span id="residual" class="math"></span>
+      </div>
+    </section>
+  </div>
+</div>
+<p class="story" id="message"></p>
+<div class="steps">
+  <section>
+    <h2><span class="step-label">01</span>把差异推到很高次</h2>
+    <p id="cascade"></p>
+    <div id="powers" class="equation"></div>
+    <p id="edgeOrder"></p>
+    <p class="hint">这里的接触阶，是两条边界的纵坐标之差第一次出现非零项的次数。</p>
+  </section>
+  <section>
+    <h2><span class="step-label">02</span>为什么出圆只要一半？</h2>
+    <p>用另一个参数 s 走路。若 X(s)、V(s) 最高为 p 次，圆方程残差 <span class="math">R = X² + V² − 1</span> 至多 2p 次。走在窄带里，R 必须为正，又要到至少第 D 次才出现。</p>
+    <div class="certificate" role="group" aria-label="比较临界次数和低一次">
+      <button data-test="short">少一次</button><button data-test="enough" aria-pressed="true">刚好够</button>
+    </div>
+    <p id="reason" aria-live="polite"></p>
+  </section>
+</div>
+<details>
+  <summary>看精确的出圆路径与首项推导</summary>
+  <p><b>真实边界。</b>在原坐标中，最低费用为
+    <span class="math">g(x) = x² − ¾ z̄(x)²</span>。令 u = g(x)，作分式变换
+    <span class="math">X = x/[2(1 + u/16)]</span>、
+    <span class="math">V = (1 − u/16)/(1 + u/16)</span>，
+    就有 <span class="math">R = (x² − u)/[4(1 + u/16)²]</span>。
+    因此在北极附近，<span class="math">R<sub>顶</sub> = ¾ X<sup>D</sup> + o(X<sup>D</sup>)</span>。
+    除以 <span class="math">V + √(1 − X²)</span>，得到
+    <span class="math">ΔV = ⅜ X<sup>D</sup> + o(X<sup>D</sup>)</span>。</p>
+  <p><b>次数下界。</b>任何从北极出发的多项式路径都有 X(s) = O(s)。若它进入圆外窄带，
+    <span class="math">0 &lt; R(s) ≤ R<sub>顶</sub>(X(s)) = O(|s|<sup>D</sup>)</span>，
+    所以这个非零多项式不可能低于 D 次。并未要求它的横坐标恰好是 s，也不要求隐藏变量是多项式。</p>
+  <p><b>恰好够用的构造。</b>取 −1 的 D 次方根中位于上半平面的 q 个，即
+    <span class="math">ω<sub>j</sub> = exp(i(2j + 1)π/D)</span>，j = 0, …, q − 1。
+    令 <span class="math">V(s) − iX(s) = ∏<sub>j</sub>(1 − ω<sub>j</sub>s)</span>。
+    乘上共轭多项式，恰好得到 <span class="math">1 + s<sup>D</sup></span>。
+    因此 <span class="math">R(s) = s<sup>D</sup></span> 是恒等式，不是首项估计。</p>
+  <p>由于 <span class="math">X′(0) = 1/sin(π/D)</span>，
+    <span class="math">R(s)/X(s)<sup>D</sup> → sin<sup>D</sup>(π/D) ≤ ¼ &lt; ¾</span>，
+    所以上述曲线在北极附近两侧都严格位于窄带里。用同一横坐标比较，路径超出单位圆的高度除以窄带全高，极限是
+    <span class="math">(4/3) sin<sup>D</sup>(π/D)</span>。这个证明只保证<strong>充分靠近</strong>时成立，不给出具体可走步长。</p>
+  <p id="formulaExample"></p>
+</details>
+<footer>
+  <span>只讨论这族凸集在北极附近的性质。示意图不是数值求解的边界。</span>
+  <span><a href="contact.md">圆外窄带证明</a>　·　<a href="balance.md">网格构造</a>　·　<a href="fixed-second.md">第二小特征值</a></span>
+</footer>
+</main>
+<noscript>请启用浏览器内置 JavaScript。此页无需联网。</noscript>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+const power=(symbol,n)=>symbol+"<sup>"+fmt(n)+"</sup>";
+const sizeButtons=[...document.querySelectorAll("[data-size]")];
+const trials=[...document.querySelectorAll("[data-test]")];
+let a=2,step=1,trial="enough";
+
+// Qualitative sketch only. No optimization or evaluation of the projected
+// spectrahedron is performed here. The circle has geometric radius 222.
+function sketch(){
+  const center=230,radius=222;
+  const arc=(x,factor)=>[center+radius*x,49+radius*(1-Math.sqrt(1-x*x)-factor*x**4)];
+  const points=factor=>Array.from({length:321},(_,i)=>arc(.94*(i-160)/160,factor));
+  const round=points(0),boundary=points(.34),escape=points(.14);
+  const trace=arr=>"M"+arr.join("L");
+  el("disk").setAttribute("d",trace(round)+"V217H"+round[0][0]+"Z");
+  el("strip").setAttribute("d",trace(boundary)+"L"+round.slice().reverse().join("L")+"Z");
+  for(const [id,curve] of [["circle",round],["top",boundary],["escape",escape]])
+    el(id).setAttribute("d",trace(curve));
+  const [x,y]=arc(.88,.34),bottom=arc(.88,0)[1];
+  el("gap").setAttribute("d","M"+x+" "+(y+5)+"V"+(bottom-5));
+  el("leader").setAttribute("d","M"+x+" 78V"+(y-4));
+}
+
+// Integer exponents, not Math.pow(t,D). Even the largest settings stay well
+// inside Number's exact integer range.  3/8 * 10^-m is 375 * 10^-(m+3).
+function values(size,step){
+  const cells=size*size, q=2**cells, D=q*2;
+  return {cells,q,D,n:12*size+2,first:step*D+1};
+}
+function digits(first) {
+  const visible=first<=10;
+  const leading=visible?first-1:6;
+  const boxes=['<span class="skip">0.</span>',...Array(leading).fill("<span>0</span>")];
+  if(!visible)boxes.push('<span class="skip">…</span>',"<span>0</span>");
+  for(const digit of "375")boxes.push('<span class="nz">'+digit+"</span>");
+  el("digits").innerHTML=boxes.join("");
+  // The first possible omitted digit is 3 when first=9, so no rounding up.
+  const decimals="0".repeat(Math.min(first-1,8))+"37500000";
+  el("rounded").textContent="0."+decimals.slice(0,8);
+  el("digitInfo").innerHTML="要到小数点后第 <b class='green'>"+fmt(first)+"</b> 位才出现第一个非零数字。";
+}
+function render(){
+  const {n,cells,q,D,first}=values(a,step);
+  for(const button of sizeButtons)button.setAttribute("aria-pressed",String(+button.dataset.size===a));
+  for(const button of trials)button.setAttribute("aria-pressed",String(button.dataset.test===trial));
+  el("stepValue").innerHTML=power("10","−"+step);
+  el("step").setAttribute("aria-valuetext","10 的负 "+step+" 次方");
+  el("matrixSize").textContent=fmt(n);
+  document.querySelector(".stats").classList.toggle("large",a===5);
+  el("contactOrder").textContent=fmt(D);
+  el("leastDegree").textContent=fmt(q);
+  el("gapPower").textContent=fmt(D);
+  el("distance").innerHTML="3.75 × "+power("10","−"+fmt(first));
+  el("residual").innerHTML="7.5 × "+power("10","−"+fmt(first));
+  // The polynomial path's fraction of the vertical gap in the limit.
+  const logShare=Math.log10(4/3)+D*Math.log10(Math.sin(Math.PI/D));
+  const exponent=Math.floor(logShare);
+  const share=a===1?"1/3":"约 "+(10**(logShare-exponent)).toFixed(2)+" × "+power("10","−"+fmt(-exponent));
+  el("share").innerHTML="靠近北极时，按同一横坐标比较，路径高出圆弧的高度与窄带全高之比趋于 <strong class='rust'>"+share+"</strong>。";
+  digits(first);
+  el("message").innerHTML="把 |t| 再缩小 10 倍，间距首项的第一个非零数字还要<strong>向后移 "+fmt(D)+" 位</strong>。这里比较的是首项，不是对真实边界或可走步长的误差保证。";
+  el("cascade").innerHTML="一张 "+a+" × "+a+" 网格藏在 "+n+" 阶矩阵不等式里。从 x = 2t 开始，每格把前一项平方再除以 2，只看首项就得到：";
+  const ladder=["2t",power("2t",2)];
+  if(cells>1)ladder.push("…",power("2t",q));
+  el("powers").innerHTML=ladder.map(v=>"<span>"+v+"</span>").join('<span class="arrow">→</span>');
+  el("edgeOrder").innerHTML="终端 z 的首项是 <span class='math'>"+power("2t",q)+"</span>。边界偏离量又取了它的平方，所以 <b>D = 2<sup>a² + 1</sup> = "+fmt(D)+"</b>，出圆次数 <b>q = D/2</b>。";
+  const short=trial==="short",p=short?q-1:q;
+  el("reason").className=short?"rust":"green";
+  el("reason").innerHTML=short?
+    "试 "+fmt(p)+" 次：R 最高 "+fmt(2*p)+" 次，低于 "+fmt(D)+"，不可能。":
+    "试 "+fmt(q)+" 次：有一条路径让 R 恰好等于 <span class='math'>"+power("s",D)+"</span>，左右都能走。";
+  el("formulaExample").innerHTML="当前构造：a = "+a+"，网格有 "+cells+" 格。矩阵阶数 12a + 2 = "+n+
+    "；q = 2<sup>"+cells+"</sup> = "+fmt(q)+"，D = 2q = "+fmt(D)+"。"+
+    (a===1?"此时直接取 V(s) = 1 − s²，X(s) = √2 s，便有 R(s) = s⁴。":"");
+}
+for(const button of sizeButtons)button.addEventListener("click",()=>{
+  a=Number(button.dataset.size); render();
+});
+for(const button of trials)button.addEventListener("click",()=>{
+  trial=button.dataset.test; render();
+});
+el("step").addEventListener("input",()=>{step=Number(el("step").value);render();});
+sketch();
+render();
+</script>
+</body>
+</html>

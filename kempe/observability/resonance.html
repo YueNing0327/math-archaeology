@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直走先下坡，拐弯能上去吗？ · 22 站环</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#445f68; --line:#c9d3cb;
+  --green:#006859; --rust:#aa3e1d; --blue:#234e8d; --wash:#e2f2ea;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1100px,94%); margin:auto; padding:16px 0 28px }
+header,footer,.row,.toggle,.controls,.choices,.legend,.edge { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.8vw,42px)/1.35 var(--serif); margin:15px 0 5px; text-wrap:balance }
+h1 span { display:inline-block }
+h2 { font:bold 20px/1.45 var(--serif) }
+header span,.soft,footer,small,.hint { color:var(--soft) }
+small,.hint { font-size:14px }
+.math { font:1.13em var(--math) }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:14px; min-height:35px;
+         padding:4px 10px; cursor:pointer }
+button:hover:not(:disabled) { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--ink); color:white; border-color:var(--ink) }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.blue { color:var(--blue) }
+.controls { margin:15px 0 9px; gap:10px 20px }
+.slide { display:grid; align-items:center; grid-template-columns:auto minmax(70px,1fr) 56px; gap:10px; flex:1; font-size:15px }
+.slide output { font-weight:700; text-align:right }
+input[type=range] { width:100%; height:28px; margin:0; accent-color:var(--ink); cursor:pointer }
+.choices { gap:5px }
+.choices button { line-height:1.2 }
+.scores { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.score { display:grid; grid-template-columns:auto 1fr; gap:0 8px; align-items:center; text-align:left;
+         padding:10px 15px; border-radius:7px; border:1px solid #becac6; background:var(--sheet) }
+.score strong { font-size:17px }
+.score .equation { grid-column:1; font:18px var(--math) }
+.score .value { grid-column:2; grid-row:1/3; text-align:right; font:700 clamp(26px,3.15vw,36px)/1.1 var(--math) }
+.value small { color:inherit; font:500 14px system-ui,sans-serif }
+.score[data-route="bend"] { color:var(--green) }
+.score[data-route="line"] { color:var(--rust) }
+.score[data-route="bend"][aria-pressed=true] { background:#e6f2ea; border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
+.score[data-route="line"][aria-pressed=true] { background:#fff0e7; border-color:var(--rust); box-shadow:inset 0 0 0 1px var(--rust) }
+.rule { display:inline-block; vertical-align:middle; width:24px; border-top:3px solid currentColor; margin-right:7px }
+.rule.dashed { border-top:2px dashed currentColor }
+.explain { margin:7px 0 12px; font-size:14px; color:var(--soft) }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); background:var(--sheet); border:1px solid #bbc8c1; border-radius:9px }
+figure { padding:12px 16px 13px; min-width:0 }
+figure+figure { border-left:1px solid var(--line) }
+figcaption { font-size:14px; color:var(--soft) }
+figure h2 { color:var(--ink) }
+svg { width:100%; display:block; touch-action:pan-y; user-select:none; font-family:system-ui,"Microsoft YaHei",sans-serif }
+.plot { height:238px; cursor:crosshair; margin:4px 0 }
+.legend { justify-content:flex-start; font-size:13px; gap:5px 14px }
+.patch { display:inline-block; width:17px; height:11px; border:1px solid #379b85; background:#b7e0cc; margin-right:5px }
+.caption { margin-top:3px; font-size:14px; color:var(--soft) }
+#probeReadout { font-size:14px; color:var(--blue) }
+.probe { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:7px; font-size:14px }
+.probe button { min-height:29px; padding:2px 7px }
+.probe input { accent-color:var(--blue) }
+.message { margin:13px 0 16px; padding-left:12px; border-left:3px solid var(--green) }
+.message p:first-child { font-size:17px; font-weight:650 }
+.message p+p { color:var(--soft); margin-top:2px }
+.budget { border-top:1px solid #a9bbb6; padding-top:12px }
+.toggle { gap:0; border-radius:6px; border:1px solid #a7b9b4; background:var(--sheet) }
+.toggle button { border:0; padding:4px 13px }
+#views button { min-height:29px; font-size:13px; padding:3px 8px }
+#weights { height:129px; margin:4px 0; cursor:crosshair }
+.edge { justify-content:flex-start; gap:4px 9px; font-size:14px }
+.edge button { min-height:31px; padding:3px 9px }
+.edge output { font-weight:650; min-width:5.3em; text-align:center }
+details { border-top:1px solid var(--line); padding:11px 0; margin-top:14px }
+summary { font-weight:700; cursor:pointer }
+details p { margin:8px 0 }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+@media(max-width:885px) {
+  .score { padding:10px; column-gap:4px }
+  .score strong { font-size:16px }
+  .score .value { font-size:25px }
+  figure { padding:11px 10px }
+  .plot { height:216px }
+  .slide { min-width:280px }
+  .choices button { padding:4px 7px }
+}
+@media(max-width:720px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:12px }
+  h2 { font-size:18px }
+  .controls { display:block; margin:10px 0 }
+  .choices { display:grid; grid-template-columns:repeat(5,1fr); margin-top:6px; gap:4px }
+  .choices button { padding:3px 1px; font-size:13px; min-height:34px }
+  .scores { gap:6px }
+  .score { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; padding:8px }
+  .score .equation { font-size:16px }
+  .score .value { margin-top:5px; font-size:clamp(20px,5.55vw,27px); white-space:nowrap }
+  .value small { font-size:12px }
+  .two { grid-template-columns:minmax(0,1fr) }
+  figure+figure { border-left:0; border-top:1px solid var(--line) }
+  .plot { height:200px }
+  .caption,.explain,.hint,figcaption,#probeReadout { font-size:13px }
+  .message p:first-child { font-size:16px }
+  .message { padding-left:9px }
+  .toggle button { font-size:13px; padding:3px 8px }
+  .edge { gap:4px 7px }
+  .edge .soft { flex-basis:100% }
+}
+@media(max-width:365px) {
+  .score .value { font-size:19px }
+  .score { padding:6px }
+  .value small { font-size:11px }
+  .score strong { font-size:15px }
+  .probe button { font-size:13px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　22 站环</strong><span>6 条自选信息 · 局部方向</span></header>
+<h1><span>直走先下坡，</span><span>拐弯能上去吗？</span></h1>
+<p>从 22 条边平分测量次数开始，沿<strong>任何固定方向</strong>重新分配，足够小的一步都会变差。可换成一条抛物线，刚起步就能变好。这里用两个参数 t、u 控制配重。</p>
+<div class="controls">
+  <div class="slide">
+    <label for="progress">走到哪了</label>
+    <input type="range" min="0" max="1000" step="1" id="progress" value="500" aria-label="从等权起点到共同终点的进度">
+    <output id="percent" for="progress"></output>
+  </div>
+  <div class="choices" role="group" aria-label="跳到指定进度">
+    <button data-stop="0">起点</button><button data-stop="10">1%</button><button data-stop="500">一半</button><button data-stop="990">99%</button><button data-stop="1000">终点</button>
+  </div>
+</div>
+<div class="scores" role="group" aria-label="切换重点路线和下方预算">
+  <button class="score" data-route="bend" aria-pressed="true">
+    <strong><i class="rule"></i>抛物线</strong><span class="equation">u = kt²</span>
+    <span class="value"><span id="bendGain"></span> <small>ppm</small></span>
+  </button>
+  <button class="score" data-route="line" aria-pressed="false">
+    <strong><i class="rule dashed"></i>直线（割线）</strong><span class="equation">u = kTt</span>
+    <span class="value"><span id="lineGain"></span> <small>ppm</small></span>
+  </button>
+</div>
+<p class="explain">比较的是最弱响应的<strong>平方</strong>相对等权起点的变化，越高越好。1 ppm 是百万分之一。终点 T = 0.024，k ≈ 1.413。点击路线切换下方的预算。</p>
+<div class="two">
+  <figure>
+    <figcaption>
+      <div class="row"><h2>同起点，同终点</h2>
+        <div id="views" class="toggle" role="group" aria-label="图形模式">
+          <button data-view="params" aria-pressed="true">看路线</button><button data-view="gains" aria-pressed="false">看增益</button>
+        </div>
+      </div>
+      <span>沿横轴拖动。当前 <b id="location" class="math"></b></span>
+    </figcaption>
+    <svg id="paths" class="plot" role="img" aria-label="两条路径在参数平面中围出弓形，狭窄的改善区沿抛物线弯曲"></svg>
+    <div class="legend">
+      <span class="green"><i class="rule"></i>抛物线</span>
+      <span class="rust"><i class="rule dashed"></i>直线</span>
+      <span id="bandKey"><i class="patch"></i>超过起点的窄带</span>
+    </div>
+    <p class="caption" id="coordinates"></p>
+  </figure>
+  <figure>
+    <figcaption>
+      <div class="row"><h2>切开窄带，放大看</h2><span class="blue">蓝点可拖动</span></div>
+      <span>固定 t，把 u 从抛物线上的值上下微调。绿区胜过起点。</span>
+    </figcaption>
+    <svg id="section" class="plot" role="img" aria-label="横轴是 u 的相对偏移，纵轴是响应平方相对起点的变化"></svg>
+    <div class="probe">
+      <label for="offset">微调 u</label>
+      <input type="range" id="offset" min="-400" max="400" step="1" value="0" aria-label="相对抛物线的偏移百分比">
+      <button id="center">回到曲线</button>
+    </div>
+    <p id="probeReadout" aria-live="polite"></p>
+  </figure>
+</div>
+<div class="message">
+  <p id="verdict"></p>
+  <p id="observation"></p>
+</div>
+<section class="budget">
+  <div class="row">
+    <h2>22 条边，预算怎么变？</h2>
+    <div id="routes" class="toggle" role="group" aria-label="查看配重">
+      <button data-route="bend">抛物线</button><button data-route="line">直线</button><button data-route="probe">蓝点</button>
+    </div>
+  </div>
+  <p class="hint" id="budgetLabel"></p>
+  <svg id="weights" role="img" aria-label="22 条边分配到的测量次数相对等权的增减，点击查看某条边的占比"></svg>
+  <div class="edge">
+    <button id="previous" aria-label="上一条边">←</button>
+    <output id="edgeNumber"></output>
+    <button id="next" aria-label="下一条边">→</button>
+    <strong id="edgePercent"></strong>
+    <span class="soft" id="edgeChange"></span>
+  </div>
+</section>
+<details>
+  <summary>为什么看第 8 个特征值？图上怎么算的？</summary>
+  <p>22 个站的质量与相邻距离均为 1，站号 0 至 21，末站接回 0 号站。所有偏差的总和已知，还能精确知道 6 条自行选择的独立线性信息。每个预算下都允许重新选择这 6 条信息。</p>
+  <p>边 i 测站 i 和下一站的偏差之差。它分到的测量次数比例是
+    <span class="math">pᵢ = [1 + 2t cos(2π·7i/22) + 2u cos(2π·8i/22)] / 22</span>。
+    总和恒为 1，本页范围内每条边都分到正预算。抛物线取
+    <span class="math">k = 2 / [1 + cos(2π·4/22)]</span>。</p>
+  <p>令 L 为加权环的拉普拉斯矩阵，使
+    <span class="math">xᵀLx = ∑ pᵢ(xᵢ₊₁ − xᵢ)²</span>。
+    总和排除常量方向，再排除六个最弱方向。按从小到大、含零且重复计数，最优的最弱均方读数就等于第 8 个特征值 λ₈。等权时
+    <span class="math">λ₀ = [2 − 2 cos(2π·4/22)] / 22</span>（这里下标 0 指起点）。页面显示
+    <span class="math">10⁶(λ₈/λ₀ − 1)</span>。</p>
+  <p>因 pᵢ 与 p₋ᵢ 相等，按站号 i ↔ 1 − i 镜像把矩阵分成两个 11 阶三对角块。用顺序主子式的变号数合计小于试值的特征值个数，再二分第 8 个。曲线、散点和带边界都来自完整矩阵的数值计算，不是用二阶近似画的。</p>
+  <p>等权时，第 8 和第 9 个特征值相等。它们一旦分开，决定成败的是较小的那个。抛物线上的二次修正用来抵消主导的分裂，让这个较小值也有机会上升。该修正只在局部起效：沿相同的抛物线走到 t = 0.05，结果又低于起点。</p>
+  <p><strong>这里只作数值演示。</strong> 图中窄带是对每个截面在抛物线附近找两处变号点再连线，不能证明整个参数平面的形状。结论说每条固定直线各有一段下坡路，不是所有方向共用一个下坡半径，也不是直线永远不能超过起点。</p>
+</details>
+<footer>
+  <span>这是二维截面的数值演示，不代替所有方向的证明。</span>
+  <span><a href="resonance.md">严格推导与适用范围</a>　·　<a href="resonance.py">有理数复核</a></span>
+</footer>
+<noscript>请启用浏览器内置 JavaScript。所有计算都在本地完成，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const N=22, T=.024, angle=2*Math.PI/N;
+const k=2/(1+Math.cos(4*angle));
+const baseline=2-2*Math.cos(4*angle); // eigenvalue of 22 L at t=u=0
+const endpoint=k*T*T, micro=1e6;
+const color={ink:"#142f3e",soft:"#455e68",line:"#d8e1da",green:"#006859",rust:"#aa3e1d",blue:"#234e8d",mint:"#b7e0cc"};
+const a=Array.from({length:N},(_,i)=>2*Math.cos(7*angle*i));
+const b=Array.from({length:N},(_,i)=>2*Math.cos(8*angle*i));
+const conductance=new Float64Array(12);
+const diagonal=new Float64Array(11);
+const negativeSquare=new Float64Array(11);
+
+// Edge i joins i and i+1. Reflection in edges 0 and 11 exchanges j and 1-j.
+// Representatives 1..11 form a path, with two endpoint penalties in the odd block.
+function countBelow(value,odd){
+  let previous=1, current=1, sign=1, changes=0;
+  for(let j=0;j<11;j++){
+    let d=diagonal[j]-value;
+    if(odd && j===0)d+=2*conductance[0];
+    if(odd && j===10)d+=2*conductance[11];
+    const next=d*current+negativeSquare[j]*previous;
+    previous=current;
+    current=next;
+    if(next!==0){
+      const s=next<0?-1:1;
+      if(s!==sign)changes++;
+      sign=s;
+    }
+  }
+  return changes;
+}
+function scaledEighth(t,u){
+  let radius=0;
+  for(let j=0;j<=11;j++){
+    const change=t*a[j]+u*b[j];
+    radius=Math.max(radius,Math.abs(change));
+    conductance[j]=1+change;
+  }
+  if(radius===0)return baseline;
+  for(let j=0;j<11;j++){
+    diagonal[j]=(j===0?0:conductance[j])+(j===10?0:conductance[j+1]);
+    negativeSquare[j]=j===0?0:-conductance[j]*conductance[j];
+  }
+  // Edgewise comparison with the equal-weight quadratic form bounds every eigenvalue.
+  let low=baseline*(1-radius)-1e-14, high=baseline*(1+radius)+1e-14;
+  for(let iteration=0;iteration<55;iteration++){
+    const middle=(low+high)/2;
+    if(middle===low||middle===high)break;
+    if(countBelow(middle,false)+countBelow(middle,true)<8)low=middle;
+    else high=middle;
+  }
+  return (low+high)/2;
+}
+const gain=(t,u)=>micro*(scaledEighth(t,u)-baseline)/baseline;
+function cross(t){
+  const center=k*t*t;
+  if(t===0)return [0,0];
+  // Search on each side of the parabola inside the displayed four percent window.
+  return [-1,1].map(direction=>{
+    let outside=4*direction, inside=0;
+    if(gain(t,center)<=0||gain(t,center*(1+outside/100))>=0)throw Error("Invalid bracket");
+    for(let j=0;j<27;j++){
+      const mid=(inside+outside)/2;
+      if(gain(t,center*(1+mid/100))>0)inside=mid;
+      else outside=mid;
+    }
+    return (outside+inside)/2;
+  });
+}
+const band=Array.from({length:97},(_,i)=>{
+  const t=T*i/96, center=k*t*t;
+  const [low,high]=cross(t);
+  return {t,center,low:center*(1+low/100),high:center*(1+high/100)};
+});
+const historySamples=Array.from({length:401},(_,i)=>{
+  const t=T*i/400;
+  return {t,bend:gain(t,k*t*t),line:gain(t,k*T*t)};
+});
+let step=500, route="bend",edge=0,offset=0,state,view="params";
+const stops=[...document.querySelectorAll("[data-stop]")];
+const buttons=[...document.querySelectorAll("[data-route]")];
+const signed=(value,digits)=>Math.abs(value)<1e-10?"0":(value>0?"+":"−")+Math.abs(value).toFixed(digits);
+const ppm=value=>signed(value,Math.abs(value)<.001?6:Math.abs(value)<.1?4:3);
+const microValue=value=>value===0?"0":(value*micro).toFixed(value*micro<.1?6:3);
+const label=(x,y,text,anchor="middle",fill=color.soft,size=12,extra="")=>
+  '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+fill+'" '+extra+'>'+text+'</text>';
+const line=(x1,y1,x2,y2,stroke=color.line,width=1,extra="")=>
+  '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+const circle=(x,y,r,fill,stroke="#fffef8",w=1.7)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+const path=(points,stroke,width=2,extra="")=>'<path d="M'+points.join("L")+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
+function size(id,left,right,bottom){
+  // A hidden tab or transient resize can report a one-pixel drawing box.
+  const svg=el(id),w=Math.max(258,svg.clientWidth),h=Math.max(120,svg.clientHeight);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const span=w-left-right;
+  svg.dataset.left=left;
+  svg.dataset.span=span;
+  return {svg,w,h,left,right:w-right,bottom:h-bottom,span};
+}
+function drawPaths(){
+  el("bandKey").hidden=view!=="params";
+  if(view==="gains"){drawGains();return;}
+  const {svg,w,left,right,bottom,span}=size("paths",36,20,29);
+  svg.setAttribute("aria-label","两条路线在参数平面中围出弓形，狭窄的改善区沿抛物线弯曲");
+  const x=t=>left+t/T*span, y=u=>bottom-(bottom-23)*u/.00084;
+  const marks=[];
+  for(const value of [0,.006,.012,.018,.024]){
+    const px=x(value);
+    marks.push(line(px,20,px,bottom),label(px,bottom+17,value?value.toFixed(3):"0"));
+  }
+  for(const v of [0,200,400,600,800]){
+    const py=y(v/micro);
+    marks.push(line(left,py,right,py),label(left-6,py+4,v,"end"));
+  }
+  marks.push(label(4,12,"u × 10⁶","start",color.ink),label(w-3,bottom+5,"t","end",color.ink,14));
+  const envelope=band.map(row=>[x(row.t),y(row.high)]).concat(band.slice().reverse().map(row=>[x(row.t),y(row.low)]));
+  marks.push('<path d="M'+envelope.join("L")+'Z" fill="'+color.mint+'" stroke="#72b69a" stroke-width=".75"/>');
+  const px=x(state.t);
+  marks.push(line(px,20,px,bottom,"#8a9498",1.25,'stroke-dasharray="3 3"'));
+  marks.push(path(band.map(row=>[x(row.t),y(row.center)]),color.green,route==="bend"?2.4:1.6));
+  marks.push(line(left,bottom,right,y(endpoint),color.rust,route==="line"?2.6:1.8,'stroke-dasharray="6 4"'));
+  marks.push(circle(left,bottom,3.7,color.ink),circle(right,y(endpoint),3.7,color.ink));
+  for(const key of ["line","bend"]){
+    const cy=y(state[key].u);
+    marks.push(circle(px,cy,route===key?5.9:4.5,key==="line"?color.rust:color.green));
+  }
+  if(route==="probe")marks.push(circle(px,y(state.probe.u),5,color.blue));
+  svg.innerHTML=marks.join("");
+  el("coordinates").textContent="u × 10⁶：弯路 "+microValue(state.bend.u)+"，直线 "+microValue(state.line.u)+"。";
+}
+function drawGains(){
+  const {svg,w,left,right,bottom,span}=size("paths",39,20,29);
+  svg.setAttribute("aria-label","抛物线从起点直接上升；直线先降到约负两百 ppm，接近终点才超过起点。两图纵轴刻度不同。");
+  const x=t=>left+t/T*span;
+  const marks=[];
+  const half=(bottom-30)/2;
+  for(const value of [0,.006,.012,.018,.024]){
+    marks.push(line(x(value),16,x(value),bottom),label(x(value),bottom+18,value?value.toFixed(3):"0"));
+  }
+  marks.push(label(w-3,bottom+5,"t","end",color.ink,14));
+  for(const [key,top,maximum,minimum,ticks,tint] of [
+      ["bend",14,10,0,[10,5,0],color.green],
+      ["line",bottom-half,20,-210,[0,-100,-200],color.rust]]){
+    const y=v=>top+half*(maximum-v)/(maximum-minimum);
+    for(const tick of ticks)marks.push(line(left,y(tick),right,y(tick),tick===0?"#7a9195":color.line),label(left-5,y(tick)+4,tick,"end"));
+    marks.push(path(historySamples.map(d=>[x(d.t),y(d[key])]),tint,2.3,key==="line"?'stroke-dasharray="6 3"':""));
+    marks.push(line(x(state.t),top,x(state.t),top+half,color.ink,1,'stroke-dasharray="3 3"'));
+    marks.push(circle(x(state.t),y(state[key].g),4.7,tint));
+  }
+  svg.innerHTML=marks.join("");
+  el("coordinates").textContent="纵轴均为 ppm，刻度不同。直线到接近终点才超过起点。";
+}
+function drawSection(){
+  const {svg,w,h,left,right,span,bottom}=size("section",46,18,31);
+  if(step===0){
+    svg.innerHTML=label(w/2,h/2-7,"起点重合，u = 0", "middle",color.ink,16)+
+      label(w/2,h/2+20,"把进度往右拖一点，就能放大截面。");
+    return;
+  }
+  const getGain=q=>gain(state.t,state.bend.u*(1+q/100));
+  const [lo,hi]=state.limits;
+  const samples=Array.from({length:161},(_,j)=>-4+j/20);
+  samples.push(lo,hi,offset);
+  const values=samples.sort((a,b)=>a-b).map(q=>[q,getGain(q)]);
+  const upper=Math.max(...values.map(p=>p[1])),lower=Math.min(...values.map(p=>p[1]));
+  const unit=Math.max(upper,-lower)<.01 ? .001 : 1;
+  const ceilUnit=value=>{
+    const power=10**Math.floor(Math.log10(value));
+    return Math.ceil(value/power*2)*power/2;
+  };
+  const top=ceilUnit(upper*1.1),floor=-ceilUnit(-lower*1.07);
+  const x=q=>left+span*(q+4)/8;
+  const y=v=>bottom-(bottom-24)*(v-floor)/(top-floor);
+  const marks=[label(4,13,unit===1?"增益 · ppm":"增益 · 0.001 ppm","start",color.ink)];
+  for(const tick of [-4,-2,0,2,4]){
+    marks.push(line(x(tick),24,x(tick),bottom),label(x(tick),bottom+18,signed(tick,0)+"%"));
+  }
+  for(const tick of [floor,0,top]){
+    marks.push(line(left,y(tick),right,y(tick),tick===0?"#677c83":color.line,tick===0?1.5:1),
+      label(left-5,y(tick)+4,Number((tick/unit).toPrecision(3)),"end",color.soft,11.5));
+  }
+  const positive=values.filter(([q])=>q>=lo&&q<=hi).map(([q,g])=>[x(q),y(g)]);
+  marks.push('<path d="M'+positive.join("L")+'Z" fill="'+color.mint+'"/>');
+  marks.push(path(values.map(([q,g])=>[x(q),y(g)]),color.ink,1.8),path(positive,color.green,2.6));
+  for(const v of [lo,hi])marks.push(circle(x(v),y(0),3,color.green));
+  const deltaLine=100*(T/state.t-1);
+  if(deltaLine<=4)marks.push(circle(x(deltaLine),y(state.line.g),4.8,color.rust));
+  marks.push(circle(x(0),y(state.bend.g),5.3,color.green));
+  marks.push(line(x(offset),y(state.probe.g),x(offset),bottom,color.blue,1.2,'stroke-dasharray="3 3"'));
+  marks.push(circle(x(offset),y(state.probe.g),5.7,"#fffef8",color.blue,2.4));
+  svg.innerHTML=marks.join("");
+}
+function drawBudget(){
+  const {svg,w,span,left,right}=size("weights",12,12,0);
+  const {u,g}=state[route];
+  const change=a.map((v,i)=>v*state.t+b[i]*u);
+  const center=53,interval=span/N;
+  const x=i=>left+(i+.5)*interval;
+  const marks=[];
+  marks.push(line(left,center,right,center,"#708387",1.4));
+  for(let i=0;i<N;i++){
+    const d=change[i],height=45*Math.abs(d)/.05;
+    const bx=x(i),by=d>=0?center-height:center;
+    const active=i===edge;
+    if(active)marks.push('<rect x="'+(bx-.48*interval)+'" y="1" width="'+.96*interval+'" height="119" rx="3" fill="#d7e3ed" opacity=".65"/>');
+    const barWidth=Math.min(28,.68*interval);
+    marks.push('<rect x="'+(bx-barWidth/2)+'" y="'+by+'" width="'+barWidth+'" height="'+height+
+      '" rx="1.4" fill="'+(d>=0?color.green:color.rust)+'"/>');
+    marks.push(label(bx,interval<23&&i%2!==0?118:106,i,"middle",active?color.blue:color.soft,interval<20?11:13,active?'font-weight="bold"':""));
+  }
+  svg.innerHTML=marks.join("");
+  const d=change[edge];
+  const names={bend:"抛物线",line:"直线（割线）",probe:"蓝点微调"};
+  el("budgetLabel").textContent=names[route]+" · 相对等权的增减（上增下减），横轴是边号。当前增益 "+ppm(g)+" ppm。";
+  el("edgeNumber").textContent="边 "+edge+" → "+((edge+1)%N);
+  el("edgePercent").textContent="占总次数 "+(100*(1+d)/N).toFixed(6)+"%";
+  el("edgeChange").textContent="等权为 "+(100/N).toFixed(6)+"%，相对等权 "+signed(100*d,5)+"%。";
+}
+function render(){
+  const t=T*step/1000;
+  const make=u=>({u,g:gain(t,u)});
+  const bend=make(k*t*t),secant=make(k*T*t);
+  state={t,bend,line:secant,probe:make(bend.u*(1+offset/100)),limits:cross(t)};
+  el("progress").value=step;
+  el("percent").textContent=Number((step/10).toFixed(1))+"%";
+  el("progress").setAttribute("aria-valuetext",el("percent").textContent);
+  el("location").textContent="t = "+Number(t.toFixed(6));
+  el("bendGain").textContent=ppm(bend.g);
+  el("lineGain").textContent=ppm(secant.g);
+  el("offset").value=Math.round(offset*100);
+  el("offset").disabled=el("center").disabled=step===0;
+  el("offset").setAttribute("aria-valuetext",signed(offset,2)+"%");
+  el("probeReadout").textContent=step===0?"起点处不能按比例微调。":
+    "蓝点偏移 "+signed(offset,2)+"%，相对起点 "+ppm(state.probe.g)+" ppm。";
+  stops.forEach(button=>button.setAttribute("aria-pressed",String(Number(button.dataset.stop)===step)));
+  buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.route===route)));
+  let headline,note;
+  if(step===0){
+    headline="这里是等权起点。点 1%，看直线和弯路先往哪边走。";
+    note="割线不是随进度调整的方向，它始终指向同一个终点。";
+  }else{
+    const [lo,hi]=state.limits;
+    const excess=100*(T/t-1);
+    headline=step===1000?"两条路终于相遇。直线先跌，最后也能超过起点。":
+      secant.g>0?"直线现在也变好了。先下坡，不代表一直下坡。":
+      "同一个 t，抛物线已上升，直线还在起点之下。";
+    note="这一截里，u 相对弯路值偏移约在 "+signed(lo,2)+"% 与 "+signed(hi,2)+"% 之间才有改善。"+
+      (step===1000?"直线恰好也到了带内。":("直线的 u 高出 "+excess.toFixed(2)+"%"+(excess>4?"，已在放大图之外。":"。")));
+  }
+  el("verdict").textContent=headline;
+  el("observation").textContent=note;
+  drawPaths();
+  drawSection();
+  drawBudget();
+}
+function setProgress(value){
+  step=Math.max(0,Math.min(1000,Math.round(value)));
+  render();
+}
+function setOffset(value){
+  if(step===0)return;
+  offset=Math.max(-4,Math.min(4,Math.round(100*value)/100));
+  route="probe";
+  render();
+}
+function draggable(id,select){
+  const svg=el(id);
+  const update=event=>{
+    const box=svg.getBoundingClientRect();
+    const x=(event.clientX-box.left)*svg.clientWidth/box.width;
+    const fraction=(x-Number(svg.dataset.left))/Number(svg.dataset.span);
+    select(Math.max(0,Math.min(1,fraction)));
+  };
+  svg.addEventListener("pointerdown",event=>{
+    if(event.button!==0)return;
+    svg.setPointerCapture(event.pointerId);
+    update(event);
+  });
+  svg.addEventListener("pointermove",event=>{
+    if(svg.hasPointerCapture(event.pointerId))update(event);
+  });
+}
+stops.forEach(button=>button.addEventListener("click",()=>setProgress(Number(button.dataset.stop))));
+buttons.forEach(button=>button.addEventListener("click",()=>{route=button.dataset.route;render();}));
+const views=[...document.querySelectorAll("[data-view]")];
+views.forEach(button=>button.addEventListener("click",()=>{
+  view=button.dataset.view;
+  views.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+  drawPaths();
+}));
+el("progress").addEventListener("input",()=>setProgress(Number(el("progress").value)));
+el("offset").addEventListener("input",()=>setOffset(Number(el("offset").value)/100));
+el("center").addEventListener("click",()=>setOffset(0));
+el("previous").addEventListener("click",()=>{edge=(edge+N-1)%N;drawBudget();});
+el("next").addEventListener("click",()=>{edge=(edge+1)%N;drawBudget();});
+draggable("paths",f=>setProgress(1000*f));
+draggable("section",f=>setOffset(8*f-4));
+draggable("weights",f=>{edge=Math.min(N-1,Math.floor(f*N));drawBudget();});
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>

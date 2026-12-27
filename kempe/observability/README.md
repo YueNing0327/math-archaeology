@@ -1,8 +1,27 @@
 # 把连杆拿掉：批量寻找观测盲点
 
-[十二站互动实验](chain.html) · [从链读起](chain.md) · [共同证书](certificate.md) · [半圈判据](half-turn.md) · [回到 Kempe](../README.md)
+[十二站互动实验](chain.html) · [22 站的弯路](resonance.html) · [任意次数的陷阱](degree.md) · [从链读起](chain.md) · [共同证书](certificate.md) · [半圈判据](half-turn.md) · [回到 Kempe](../README.md)
 
 **如果只准测相邻两站的偏差之差，首尾接成环后，值得在新边上花预算吗？** 答案有时不取决于站数、仪器或钱，而只取决于你已经知道的两条信息究竟是什么。
+
+## 给定矩阵大小，试到几次曲线才保险？
+
+**[最低改善次数：结论、适用范围与复算](escape.md)**。上次从两个参数得到线性下界；现在允许目标序号变化，两个参数的最坏次数已经夹到平方量级。参数数目不受限时，仅 16 阶就有一例恰需 65,536 次。[分层路径互动实验](layers.html) · [二参数尖点](cusp.md) · [始终看第二小根](fixed-second.md) · [矩阵求逆与联合上界](joint.md)
+
+**[即使只看第二小根，难度仍是同一量级](fixed-second.md)**。单个负方向可以控制整张乘积表。只用 27 阶整系数矩阵，就能让所有低于 1,024 次的多项式路径都在起点附近严格变差。[关键恒等式](product.md) · [圆外窄带实验](contact.html) · [两个参数的平方下界](pair-second.md)
+
+## 如果每个方向都试过了，能放心停下吗？
+
+[看 22 站实验：直走先跌，拐弯能涨](resonance.html)。单环的所有等权起点中，恰有一个会骗过**每条固定直线**的局部检查。再把环拿掉，可以让任意预先指定的多项式次数都不够。
+
+| 问题 | 在本文模型下的答案 |
+|---|---|
+| 等权附近能否改进？ | [所有站数与信息条数的完整分类](resonance.md)。只有 22 站、总和外六条先验，沿每条直线都严格局部下降却有弯路上升。 |
+| 要多大矩阵才会这样？ | [四阶就够，三阶不行](bending.md)。另给出固定半径下的最佳二阶收益公式，兼顾预算已有零项的情况。 |
+| 再加二次、三次路径能否保证发现改进？ | [逃离次数可以任意指定](degree.md)。只需两个参数；对每个 $q\ge3$，有一个 $q+2$ 阶例子，最低次数恰为 $q$。 |
+| 断边最优表能否迈出第一步？ | [半圈判据的自由先验版本](cut-local.md)。超过半圈是真正的局部最大；恰好半圈只有九站三段，重选先验有二阶改善。 |
+| 全局最优何时一定断边？ | [用闭合等边折线排除全正权重](polygon.md)。含总和共 $b$ 条信息，奇数 $b\ge11$，$b<n\le3b$ 时最优必断 $b$ 条边。 |
+| 怎样寻找值得测全的表？ | [离散中心力轨道与三边补齐](free_search.md)。57 站九段中，一张小整数表配自由先验，严格胜过所有均衡段和配任意预算。 |
 
 ## 三十七站，只挪一个截止点
 
@@ -48,13 +67,15 @@
 
 ## 先例和仍未解的地方
 
+[前一版的逐项文献对照](../../prior-art/observability.md)覆盖共同证书、森林、半圈、拟合与测温。后续的 22 站分类和多项式路径构造另在各篇中列出近邻。
+
 共同证书的内层函数在 [Lo–Popescu 的纠缠转化公式 (7)](https://arxiv.org/pdf/quant-ph/9707038#page=5) 中已经出现，归一化后完全同式。树上单中心有 [Fiedler 的先例](https://www.tandfonline.com/doi/abs/10.1080/03081089008817967)，固定正边权的多域谱等式见 [Miclo，定理 25](https://perso.math.univ-toulouse.fr/miclo/files/2012/04/trees.pdf#page=29)。各篇分开标明已知部件和本次独立推导，未做穷尽式优先权调查。
 
-最值得继续追的是**哪些环必须全测**。现在能排除所有偶数 $b$，解决固定均衡段和的情形，并证明每个奇数 $b$ 在站数充分大时必全测。但当允许自由选先验、等权又打不过链时，尚没有全尺寸的充要判据。63 站例说明不能拿等权失败当作答案。
+仍未解的是**哪些环必须全测**的显式全局分类。局部上升不保证能赢过所有断边表，等权输了也不能断言其他全正表都输。现在已能把后一个问题等价改写成[指定绕数的闭合轨道问题](free_search.md)，但三个初值仍是连续变量。以 34 站、含总和七条精确信息为例，所找到的一张双根表已经优于等权，却只达到最佳断边值的约 99.9282%。它不够好，并不排除还有更好的轨道。
 
 ## 复算
 
-所有程序只用 Python 3.11+ 标准库。仓库根目录运行，不加优化开关。前五项含有理数、整数或精确惯性检验；后三项分开标出严格证书和浮点交叉核验。
+程序只用 Python 3.11+ 标准库。仓库根目录运行，不加优化开关。数值搜索用于提出候选，文中区分数学证明、精确证书和浮点交叉核验。
 
 ~~~sh
 python -B kempe/observability/chain.py --check
@@ -65,6 +86,11 @@ python -B kempe/observability/half_turn.py
 python -B kempe/observability/gap.py
 python -B kempe/observability/small.py
 python -B kempe/observability/field.py
+python -B kempe/observability/resonance.py --sweep
+python -B kempe/observability/degree.py
+python -B kempe/observability/cut_local.py
+python -B kempe/observability/polygon.py
+python -B kempe/observability/free_search.py
 ~~~
 
 直接复核十二站与六十三站的桥接设计，第二个数字是包括总和的 $b$：
