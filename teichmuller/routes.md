@@ -1,10 +1,10 @@
-# 泰希米勒研究路线：从平面变化率到高维临界指数
+# 泰希米勒研究路线：平面变化率、高维临界指数与多洞绕数
 
 [数学考古首页](../README.md) · [作品与工具](README.md) · [34 项原作目录](catalog.md) · [文献对照](../prior-art/README.md)
 
-01 从原作出发。02–05 是由平面围线问题引出的研究笔记，不代表这些结论出自泰希米勒。各节的复算命令均从仓库根目录运行。
+01 从原作出发。02–05 是由平面围线问题引出的研究笔记。06 另从环域的整数绕数出发。延伸结论不代表泰希米勒原作中的命题。各节的复算命令均从仓库根目录运行。
 
-[01 平面问题](#t01) · [02 高维立方体](#t02) · [03 方向定价](#t03) · [04 共同拆环](#t04) · [05 高维临界指数](#t05)
+[01 平面问题](#t01) · [02 高维立方体](#t02) · [03 方向定价](#t03) · [04 共同拆环](#t04) · [05 高维临界指数](#t05) · [06 半圈与多尺度树](#t06)
 
 <a name="t01"></a>
 
@@ -110,4 +110,22 @@ python -B teichmuller/omit-two/diagnose.py teichmuller/omit-two/face-six-proof.j
 ~~~sh
 python -B teichmuller/all-dimensions/packing/verify_five.py --refine 2
 python -B teichmuller/all-dimensions/local/verify.py --refine 2 --side
+~~~
+
+<a name="t06"></a>
+
+## 06　半圈与多尺度树
+
+[第 15 篇《三圆定理的加强》](catalog.md#paper-15)启发了一个不同的问题：用单值无零点全纯函数拟合每个洞要求半圈的目标模长，最小一致对数误差是多少？不是原三圆定理的直接推广。
+
+- **从两个洞开始。** [周期变分式与电流判据](winding/README.md) · [小洞唯一切换及修正](winding/transition.md) · [双洞实验](winding/index.html)
+- **三角形。** [选出一个洞，再换一条边界](winding/triangle.md) · [极限与数值区间](winding/triangle-transition.md) · [三洞实验](winding/triangle.html)
+- **任意固定洞数。** [单尺度奇偶平台与最长边规则](winding/cluster.md) · [多尺度最大空隙定理](winding/tree.md) · [十洞的 34 种并列](winding/ten-holes.md) · [十洞实验](winding/tree.html)
+
+树上的排序公式是精确的；回到等半径洞共同收拢的解析问题，通常只给出首阶渐近。网格枚举不替代一般证明。以下使用 Python 3.11 或更高版本及标准库。HTML 下载后可离线运行。
+
+~~~sh
+python -B teichmuller/winding/verify_winding.py --refine 1
+python -B teichmuller/winding/verify_triangle.py
+python -B teichmuller/winding/verify_tree.py
 ~~~

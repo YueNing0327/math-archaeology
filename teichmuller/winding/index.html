@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半圈的代价 · 双洞绕数实验</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--soft:#2a4045}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:clamp(14px,4vw,48px)}
+header{display:flex;gap:22px;align-items:center;justify-content:space-between;margin-bottom:24px}
+small,footer,.dim{color:var(--muted);font-size:14px}
+small{letter-spacing:.12em}
+h1{font:600 clamp(30px,4vw,42px)/1.3 "Songti SC","SimSun",serif;margin:6px 0 10px}
+h2{font-size:17px;margin:0}
+p{margin:0}
+aside,figure{margin:0}
+.formula{font:italic 27px/1.5 Georgia,serif;white-space:nowrap;letter-spacing:.02em;color:var(--s);padding:0 12px}
+article{border:1px solid var(--line);border-radius:20px;background:var(--pane);overflow:hidden}
+.graph{padding:22px 26px 14px}
+.row{display:flex;gap:10px 20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.key{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:14px}
+.s{color:var(--s)}.a{color:var(--a)}.s::before,.a::before{content:"";display:inline-block;width:20px;vertical-align:middle;margin-right:7px;border-top:3px solid}
+.a::before{border-top-style:dashed}
+#plot{display:block;width:100%;height:clamp(255px,32vw,325px);touch-action:pan-y;cursor:crosshair}
+#plot text{font:13px system-ui,sans-serif;fill:var(--muted)}
+#plot .label{font-weight:600;fill:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;border-top:1px solid var(--line);padding:18px 26px;background:var(--soft)}
+.controls>div{min-width:0}
+label{display:flex;justify-content:space-between;align-items:center;font-size:15px;gap:8px}
+output{font-weight:650}
+input{width:100%;margin:5px 0 0;min-height:28px;accent-color:var(--s)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-start}
+button{border:1px solid var(--line);background:var(--pane);color:inherit;font:inherit;font-size:13px;cursor:pointer;border-radius:8px;padding:6px 11px}
+button:hover,button:focus-visible{border-color:var(--s);color:var(--s)}
+.readout{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:15px;padding:20px 26px;border-top:1px solid var(--line)}
+.measure strong{display:block;font:500 clamp(22px,3vw,31px)/1.6 ui-monospace,Consolas,monospace}
+.outcome{border-left:1px solid var(--line);padding-left:20px}
+#status{font-size:19px;font-weight:650}
+#detail{margin:4px 0;font-size:14px}
+.note{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center;padding:20px 0}
+.note svg{width:155px;max-height:80px}
+.note strong{font-size:17px}
+.note p{font-size:15px}
+footer{padding-top:12px;border-top:1px solid var(--line)}
+a{color:var(--s);text-underline-offset:3px}
+@media(max-width:700px){
+header{display:block;margin-bottom:15px}.formula{display:none}
+.graph,.controls,.readout{padding:16px}
+.controls{grid-template-columns:1fr;gap:12px}.readout{grid-template-columns:1fr 1fr;gap:10px}.outcome{grid-column:1/-1;padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}
+.note{grid-template-columns:1fr;gap:10px}.note svg{width:135px}button{min-height:42px}
+#plot text{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><small>泰希米勒 · 第 15 篇延伸研究</small>
+<h1>半圈的代价</h1>
+<p class="dim">单位圆盘里的两个小洞，各要求半圈。把它们拉开，哪种整数绕法更接近目标？</p></div>
+<div class="formula">| f(z) | ≈ √| z² − d² |</div>
+</header>
+<article>
+<figure class="graph">
+<div class="row"><h2>两类绕数的最小对数误差</h2>
+<div class="key"><span class="s">同号 S</span><span class="a">异号 A</span></div></div>
+<svg id="plot" role="img" aria-label="最小一致对数误差随归一化半间距变化；两条曲线交于唯一的切换点"></svg>
+<figcaption class="dim">横轴为半间距与 ∛ε 的比值。误差越低越好，粗线标出胜方。可点选曲线附近的位置。</figcaption>
+</figure>
+<div class="controls">
+<div>
+<label for="radius">小洞半径 ε <output id="ev"></output></label>
+<input id="radius" type="range" min="6" max="18" step="1" value="6">
+<div class="dim">两洞圆心在 −d 和 +d，间距为 2d。</div>
+</div>
+<div>
+<label for="position">半间距 d / ∛ε <output id="cv"></output></label>
+<input id="position" type="range" min="0.25" max="1" value="0.5" step="0.000000001">
+<div class="actions">
+<button id="half">首项预测 ½</button><button id="tie">定位交点</button><button id="third">取 τ = ⅓</button>
+</div>
+</div>
+</div>
+<div class="readout" aria-live="polite">
+<div class="measure"><span class="s">同号误差</span><strong id="sv"></strong></div>
+<div class="measure"><span class="a">异号误差</span><strong id="av"></strong></div>
+<div class="outcome"><div id="status"></div><p id="detail"></p><p class="dim" id="dx"></p></div>
+</div>
+</article>
+<div class="note">
+<svg viewBox="0 0 164 80" role="img" aria-label="两洞代表绕数示意图，图中数字为各洞实际绕数相对半圈目标的偏差，非按比例绘制">
+<rect x="1" y="4" width="162" height="72" rx="36" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+<g stroke-width="2" fill="none" id="rings"><circle cx="44" cy="40" r="23"/><circle cx="120" cy="40" r="23"/></g>
+<g font-size="21" fill="var(--ink)" text-anchor="middle"><text id="left" x="44" y="47"></text><text id="right" x="120" y="47"></text></g></svg>
+<div><strong id="cross"></strong>
+<p id="why"></p><p class="dim">圆圈标出绕数相对半圈的偏差。左右互换或同时变号，最优值不变。</p></div>
+</div>
+<footer>数值演示 · 三阶泊松迭代与浮点二分，展示过渡窗口；严格包围以
+<a href="verify_winding.py">复算脚本</a>为准。<a href="README.md">双洞定理</a> · <a href="transition.md">唯一性证明</a></footer>
+</main>
+
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const plot = $("plot"), pos = $("position"), rad = $("radius");
+  const first = .25, last = 1;
+  let k, eps, t, root, c = .5, samples, lo, hi, left, right;
+  // Evaluate the first four terms in transition.md, eq. (4), on the real diameter.
+  function pair(x){
+    const d = t*x;
+    function average(sign, fn){
+      function term(n,p){
+        const z = d + eps*p;
+        if(n===0) return fn(z);
+        return term(n-1, eps*z/(1-d*z))-term(n-1, 0)
+           + sign*(term(n-1, -eps*z/(1+d*z))-term(n-1, -eps/(d+z)));
+      }
+      return term(0,0)+term(1,0)+term(2,0)+term(3,0);
+    }
+    const potential = sign => average(sign, z =>
+      Math.log((1-d*z)/eps) + sign*Math.log((1+d*z)/(d+z)));
+    const w = average(-1,z => 4/Math.PI*Math.atan(z));
+    return {x, s:potential(1)/4, a:potential(-1)/(2*(1+w))};
+  }
+  function solve(){
+    k = +rad.value;
+    eps = 10**(-k);
+    t = Math.cbrt(eps);
+    let l = first, h = last;
+    for(let i=0; i<50; ++i){
+      const m = (l+h)/2, v = pair(m);
+      if(v.a<v.s) l=m; else h=m;
+    }
+    root = pair((l+h)/2);
+    samples = Array.from({length:201}, (_,i) => pair(first+i*(last-first)/200));
+    const ends = [samples[0].a,samples[0].s,samples[200].a,samples[200].s];
+    lo = Math.floor((Math.min(...ends)-.02)*10)/10;
+    hi = Math.ceil((Math.max(...ends)+.02)*10)/10;
+    $("ev").textContent = "10" + String(-k).split("").map(v=>"⁰¹²³⁴⁵⁶⁷⁸⁹⁻"["0123456789-".indexOf(v)]).join("");
+    rad.setAttribute("aria-valuetext", "10 的负 "+k+" 次方");
+    $("cross").textContent = "临界半间距 d ≈ "+(t*root.x).toPrecision(9)+"，临界指数 τ ≈ "+(-Math.log(t*root.x)/(k*Math.LN10)).toFixed(8);
+    draw();
+  }
+  function graph(v){
+    const width = plot.clientWidth, height = plot.clientHeight;
+    if(!width||!height) return;
+    const top = 34, bottom = height-31, slim = width<430;
+    left = slim ? 39 : 53; right = width-14;
+    const X = x => left+(right-left)*(x-first)/(last-first);
+    const Y = y => bottom-(bottom-top)*(y-lo)/(hi-lo);
+    const line = (x1,y1,x2,y2,stroke="var(--line)",dash="") =>
+      '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>';
+    const label = (x,y,txt,anchor="middle",style="") =>
+      '<text x="'+x+'" y="'+y+'" class="'+style+'" text-anchor="'+anchor+'">'+txt+'</text>';
+    const circle = (x,y,r,col) =>
+      '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="var(--pane)" stroke-width="1.7" fill="'+col+'"/>';
+    let svg="";
+    for(let i=0;i<=4;i++){
+      const y = lo + (hi-lo)*i/4;
+      svg+=line(left,Y(y),right,Y(y))+label(left-7,Y(y)+4,y.toFixed(2),"end");
+    }
+    for(const tick of [first,.5,.75,1]){
+      svg+=label(X(tick),bottom+21,String(tick));
+    }
+    const rx=X(root.x), ry=Y(root.s);
+    svg+=line(rx,top,rx,bottom,"var(--muted)","4 4");
+    svg+=label(Math.min(right-50,Math.max(56,rx)),20,"交点 "+root.x.toFixed(slim?5:7),"middle","label");
+    svg+=line(X(c),top,X(c),bottom,"var(--ink)");
+    for(const key of ["s","a"]){
+      const curve=(points,active) => '<path stroke="var(--'+key+')" stroke-width="'+(active?3.6:1.6)+'" fill="none" opacity="'+(active?1:.62)+'" stroke-dasharray="'+(key==="a"?"8 5":"none")+'" d="M'+points.map(p=>X(p.x).toFixed(2)+" "+Y(p[key]).toFixed(2)).join("L")+'"/>';
+      svg+=curve([...samples.filter(p=>p.x<root.x),root],key==="a");
+      svg+=curve([root,...samples.filter(p=>p.x>root.x)],key==="s");
+    }
+    if(c!==root.x){
+      svg+=circle(X(c),Y(v.s),5,"var(--s)")+circle(X(c),Y(v.a),5,"var(--a)");
+    }
+    svg+=circle(rx,ry,c===root.x?6:4.5,"var(--ink)");
+    plot.innerHTML=svg;
+  }
+  function draw(){
+    const v = pair(c), gap = v.a-v.s, tie = c===root.x, same=gap>0;
+    const winner = tie ? "var(--ink)" : same ? "var(--s)" : "var(--a)";
+    pos.value=c;
+    $("cv").textContent=c.toFixed(10);
+    $("sv").textContent=v.s.toFixed(7);
+    $("av").textContent=v.a.toFixed(7);
+    $("status").textContent=tie?"两类平局":same?"同号更好":"异号更好";
+    $("status").style.color=winner;
+    $("detail").textContent=tie?"两种绕法在临界点同时最优。":"误差相差约 "+Math.abs(gap).toPrecision(5);
+    $("dx").textContent="d ≈ "+(c*t).toPrecision(8)+" · τ ≈ "+(-Math.log(t*c)/(k*Math.LN10)).toFixed(6);
+    $("left").textContent=tie?"±½":"−½";
+    $("right").textContent=tie?"±½":same?"−½":"+½";
+    $("rings").setAttribute("stroke",winner);
+    $("why").textContent=tie?"两洞都少绕半圈，或一多一少，代价相等。":same?
+      "两洞较远。选两边都不绕，或两边都绕一圈，让两个半圈偏差同号。":
+      "两洞较近。只绕其中一个洞一圈，两个半圈偏差正好抵消，外面看总圈数是对的。";
+    graph(v);
+  }
+  function select(x){
+    c = Math.max(first,Math.min(last,x));
+    draw();
+  }
+  rad.addEventListener("input",solve);
+  pos.addEventListener("input",()=>select(+pos.value));
+  $("half").onclick=()=>select(.5);
+  $("tie").onclick=()=>select(root.x);
+  $("third").onclick=()=>select(1);
+  function pick(e){
+    const u = e.clientX-plot.getBoundingClientRect().left;
+    const x = first+(last-first)*(u-left)/(right-left);
+    select(Math.abs(x-root.x)<3*(last-first)/(right-left)?root.x:x);
+  }
+  plot.addEventListener("pointerdown",e=>{plot.setPointerCapture(e.pointerId);pick(e)});
+  plot.addEventListener("pointermove",e=>{if(plot.hasPointerCapture(e.pointerId))pick(e)});
+  new ResizeObserver(()=>graph(pair(c))).observe(plot);
+  solve();
+})();
+</script>
+</body>
+</html>

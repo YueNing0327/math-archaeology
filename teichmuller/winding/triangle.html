@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三个洞各欠半圈 · 临界点实验</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;padding:clamp(14px,4vw,42px);margin:auto}h1{font:600 clamp(28px,4vw,42px)/1.3 SimSun,serif;margin:6px 0 10px}
+p,h2{margin:0}h2{font-size:19px}.dim,footer,small{color:var(--muted);font-size:14px}
+small{letter-spacing:.12em}header{margin-bottom:20px}
+section{border:1px solid var(--line);border-radius:20px;background:var(--pane);overflow:hidden}
+nav,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:16px 23px;border-bottom:1px solid var(--line)}
+button,select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--pane);color:var(--ink);padding:6px 11px;cursor:pointer;border-radius:9px}
+button:hover,button:focus-visible,select:focus-visible{color:var(--s);border-color:var(--s)}button[aria-pressed=true]{background:var(--soft);border-color:var(--s);color:var(--s)}
+#special{margin-left:auto}#explain{padding:15px 26px;display:grid;align-items:center;gap:24px;grid-template-columns:1fr 1.45fr}
+#disk{display:block;width:100%;max-width:325px;margin:auto}#disk text{fill:var(--ink);font:600 21px system-ui;text-anchor:middle}
+#phase{font-size:23px}#explain p{margin:10px 0}#story{min-height:3.3em}
+.tag{padding:0 9px;border-left:3px solid;font-weight:600}
+#numbers{margin:13px 0 5px;font:500 19px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.controls{padding:18px 26px;border-top:1px solid var(--line);background:var(--soft)}
+.between{justify-content:space-between}output{color:var(--s);font-weight:650}input{margin:0;width:100%;accent-color:var(--s);height:27px}
+#strip{display:flex;height:34px;border-radius:6px;margin:12px 7px 4px;position:relative}
+#strip span{display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--pane);white-space:nowrap}
+#strip span:first-child{border-radius:7px 0 0 7px}#strip span:last-of-type{border-radius:0 7px 7px 0}
+#strip i{position:absolute;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--ink);top:-6px;border-radius:3px;transform:translateX(-50%)}
+#buttons{margin:15px 0 8px}#key{margin:12px 0;font-size:14px}#key b:before{display:inline-block;content:"";width:19px;margin-right:7px;border-top:3px solid;vertical-align:middle}
+#key b:last-child:before{border-top-style:dashed}
+.bottom{margin-top:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}.bottom p{margin-top:8px}
+#chart{width:100%;display:block}#chart text{font:13px system-ui;fill:var(--muted)}
+a{color:var(--s);text-underline-offset:3px}
+footer{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:690px){#special{margin:0}#explain,.bottom{grid-template-columns:1fr;gap:5px}#disk{max-width:235px}nav,#explain,.controls{padding:15px}#phase{font-size:20px}#strip span{font-size:12px}button,select{min-height:41px}#numbers{font-size:17px}#story{min-height:0}.flex,nav{gap:7px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>泰希米勒 · 三洞延伸研究</small><h1>三个洞各欠半圈</h1>
+<p>相同的洞摆成正三角形。把它们一起往中心收，什么时候必须挑出一个特殊的洞？</p></header>
+<section>
+<nav><label for="size">洞半径 ε</label>
+<select id="size"><option value="6">10⁻⁶</option><option value="8">10⁻⁸</option><option value="12">10⁻¹²</option><option value="16">10⁻¹⁶</option><option value="big" hidden>0.464</option></select>
+<button id="special" aria-pressed="false">换成大洞 ε = 0.464</button></nav>
+<div id="explain">
+<svg id="disk" viewBox="0 0 320 320" role="img" aria-label="各洞绕数和误差边界示意"></svg>
+<div aria-live="polite"><h2 id="phase"></h2><div id="numbers"></div>
+<p id="story"></p><div id="key" class="flex"><b style="color:var(--s)">正误差</b><b style="color:var(--a)">负误差</b></div>
+<p class="dim" id="legend"></p><button id="turn">轮换特殊洞</button></div>
+</div>
+<div class="controls">
+<div class="flex between"><label id="axis" for="tau"></label><output id="read" for="tau"></output></div>
+<div id="strip" aria-hidden="true"></div><input id="tau" type="range" min="0.05" max="0.95" step="0.0001" value="0.4">
+<div class="flex between dim"><span>靠外壁</span><span>向中心收 →</span></div>
+<div id="buttons" class="flex"></div><p class="dim" id="bounds"></p>
+</div>
+</section>
+<div class="bottom">
+<svg viewBox="0 0 375 171" id="chart" role="img" aria-label="归一化最优误差的极限曲线，先升后降再持平">
+<path d="M40 17V137H361M40 77H361M120 17V137M200 17V137" fill="none" stroke="var(--line)"/>
+<g text-anchor="end"><text x="34" y="22">⅜</text><text x="34" y="82">¼</text><text x="34" y="141">⅛</text></g>
+<g text-anchor="middle"><text x="40" y="156">0</text><text x="120" y="156">¼</text><text x="200" y="156">½</text><text x="360" y="156">1</text></g>
+<g fill="none" stroke-width="4"><path d="M40 77L120 17" stroke="var(--s)"/><path d="M120 17L200 77" stroke="var(--a)"/><path d="M200 77H360" stroke="var(--m)"/></g>
+<circle id="here" r="5.5" fill="var(--ink)" stroke="var(--pane)" stroke-width="1.5"/>
+<text x="314" y="128">指数 τ</text></svg>
+<div><h2>把洞缩到极限</h2><p>横轴是指数 τ，纵轴是最小对数误差除以 log(1/ε) 的极限。两处拐点分别在 ¼ 和 ½。</p>
+<p class="dim">这是极限曲线，不是上方有限半径下的误差。上下两图的换色位置一般不重合。</p></div>
+</div>
+<footer>有限半径的第一分界取自严格包围区间的中点，第二分界用反演精确式。圆圈大小、间距和变号弧长仅作示意。<br>
+<a href="triangle.md">三洞判据</a> · <a href="triangle-transition.md">小洞证明</a> · <a href="verify_triangle.py">数值证书</a> · <a href="index.html">双洞实验</a></footer>
+</main>
+<script>
+"use strict";
+(()=>{
+  const $=id=>document.getElementById(id), pos=$("tau"), choices=$("size");
+  // Midpoints of directed intervals in verify_triangle.py.
+  const brackets={6:[.28356041055,.28356041291],8:[.27796495087159,.27796495087333],
+    12:[.26970009228000325555,.26970009228000325670],16:[.26489212229876996967,.26489212229876996968]};
+  let big=false, rot=0, e, t1, t2, mark="", minD, maxD;
+  const teal="var(--s)", clay="var(--a)", ink="var(--m)";
+  function drawDiagram(z,same,where){
+    const shift = big ? 83-7*z : 113-53*z;
+    const r=big?56:24;
+    function ring(x,y,r,col){
+      return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke-width="4" stroke="'+col+
+        '" fill="var(--pane)" '+(col===clay?'stroke-dasharray="7 3"':'')+'/>';
+    }
+    function arc(x,y,r,h){
+      const off=r*Math.sin(h),p=x+r*Math.cos(h),d="M"+p+" "+(y-off)+" A"+r+" "+r+" 0 0 1 "+p+" "+(y+off);
+      return '<path fill="none" d="'+d+'" stroke="var(--pane)" stroke-width="6"/>'+
+        '<path fill="none" d="'+d+'" stroke="'+clay+'" stroke-width="4" stroke-dasharray="6 2"/>'+
+        [y-off,y+off].map(a=>'<circle cx="'+p+'" cy="'+a+'" r="4.3" fill="var(--ink)"/>').join("");
+    }
+    let svg=ring(160,160,150,teal);
+    const phi=rot*120;
+    for(let j=0;j<3;j++){
+      const a=2*Math.PI*j/3, x=160+shift*Math.cos(a), y=160+shift*Math.sin(a);
+      const chosen=!same&&j===rot;
+      svg+=ring(x,y,r,chosen?teal:clay);
+      svg+='<text x="'+x+'" y="'+(y+7)+'">'+(chosen?"0":"1")+'</text>';
+    }
+    let line="";
+    if(where==="outer")line=arc(160,160,150,Math.PI/3*Math.sqrt((t2-z)/(t2-(big?0:t1))));
+    if(where==="inner")line=arc(160+shift,160,r,.2+1.2*Math.sqrt((z-t2)/(1-t2)));
+    $("disk").innerHTML=svg+'<g transform="rotate('+phi+' 160 160)">'+line+'</g>';
+  }
+  function show(){
+    const z=mark==="one"?t1:mark==="two"?t2:+pos.value;
+    const d=big?maxD-z*(maxD-minD):e**z;
+    const same=z<t1, first=z===t1, second=z===t2, where=same||second?"none":z<t2?"outer":"inner";
+    const title=first?"第一分界 · 两类打平":second?"反演点 · 每圈各自同号":
+       same?"同号 · 不用挑一个洞":where==="outer"?"混合 · 外圆变号":"混合 · 特殊洞变号";
+    $("phase").textContent=title;
+    $("phase").style.color=same?teal:where==="outer"?clay:ink;
+    $("story").textContent=first?"全绕一圈与只绕两个洞都最优。图中画出后一种，外圆上恰有 120° 的负误差弧。":
+       second?"此时把外圆与特殊洞互换的圆反演保持另外两洞不变。混合绕法的误差恰是同号的一半。":
+       same?"三个洞都绕一圈，或三个都不绕。转动 120° 后，绕法仍保持不变。":
+       where==="outer"?"必须挑出一个洞，让它和另外两洞绕法不同。误差在外圆上变号，三个内圈各自同号。":
+       "仍然是同一组整数绕法。但现在外圆的误差全为正，变号的两点出现在那个没绕的洞上。";
+    $("numbers").textContent="d ≈ "+d.toPrecision(7);
+    $("turn").disabled=same;$("turn").style.visibility=same?"hidden":"visible";
+    $("legend").textContent="数字是绕数，黑点示意变号处。d 是洞心到原点的距离，洞心间距为 √3 d。";
+    $("read").textContent=(big?"收拢 ":"τ ≈ ")+(big?(z*100).toFixed(2)+"%":z.toFixed(7));
+    pos.setAttribute("aria-valuetext",$("read").textContent);
+    $("strip").querySelector("i").style.left=((z-.05)/.9*100)+"%";
+    $("buttons").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.value===mark)));
+    const y=Math.min((1+2*z)/4,Math.max((1-z)/2,.25));
+    $("here").setAttribute("cx",40+320*z); $("here").setAttribute("cy",137-480*(y-.125));
+    $("here").style.visibility=big?"hidden":"visible";
+    drawDiagram(z,same,where);
+  }
+  function choose(v){
+    mark=v;pos.value=v==="one"?t1:v==="two"?t2:+v;
+    show();
+  }
+  function setup(){
+    const k=big?6:+choices.value;
+    e=big ? .464:10**(-k);
+    minD=2*e/Math.sqrt(3);maxD=1-e;
+    const critical=(1+e)*Math.sqrt(e/(3+e));
+    t1=big?-1:(brackets[k][0]+brackets[k][1])/2;
+    t2=big?(maxD-critical)/(maxD-minD):Math.log(critical)/Math.log(e);
+    $("axis").textContent=big?"可行间距的收拢比例":"指数 τ，d = ε 的 τ 次方";
+    $("special").textContent=big?"返回小洞实验":"换成大洞 ε = 0.464";
+    $("special").setAttribute("aria-pressed",String(big));
+    choices.disabled=big;
+    const parts=big?[[t2-.05,clay,"外圆变号"],[.95-t2,ink,"内圈"]]:
+      [[t1-.05,teal,"同号"],[t2-t1,clay,"外圆变号"],[.95-t2,ink,"内圈变号"]];
+    $("strip").innerHTML=parts.map(v=>'<span style="width:'+v[0]*100/.9+'%;background:'+v[1]+'">'+v[2]+'</span>').join("")+'<i></i>';
+    const stops=big?[["0.1","靠外壁"],["two","反演点"],["0.94","靠近相碰"]]:
+      [["0.12","同号"],["one","第一分界"],["0.4","混合"],["two","第二分界"],["0.75","靠近中心"]];
+    $("buttons").replaceChildren();
+    for(const [v,name] of stops){
+      const b=document.createElement("button");b.textContent=name;b.dataset.value=v;
+      b.onclick=()=>choose(v);$("buttons").append(b);
+    }
+    $("bounds").textContent=big?"大洞反例：可行 d 只在 0.535781… 到 0.536 之间，绕法始终混合。反演点 d ≈ "+critical.toFixed(9)+"。":
+      "有限半径下：第一分界 τ ≈ "+t1.toFixed(7)+"，第二分界 τ ≈ "+t2.toFixed(7)+"。";
+    choose(big?"0.1":"0.4");
+  }
+  let lastSize="6";
+  $("special").onclick=()=>{if(!big)lastSize=choices.value;big=!big;choices.value=big?"big":lastSize;setup()};
+  $("turn").onclick=()=>{rot=(rot+1)%3;show()};
+  choices.onchange=setup;
+  pos.oninput=()=>{mark="";show()};
+  setup();
+})();
+</script>
+</body>
+</html>

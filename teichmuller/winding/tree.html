@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五个对子，谁该抵消？ · 多尺度树实验</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--pane:#fffef9;--soft:#e9eee9;--wash:#ffdfbd}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--soft:#2a4045;--wash:#694630}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:clamp(14px,4vw,44px)}
+p,h2{margin:0}h1{font:600 clamp(26px,4vw,42px)/1.3 SimSun,serif;margin:6px 0 10px}h2{font-size:19px}
+small,footer,.dim{color:var(--muted);font-size:14px}small{letter-spacing:.12em}
+section{background:var(--pane);border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:20px 0}
+header{margin-bottom:20px}.flex,nav{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+button{border-radius:8px;cursor:pointer;font:inherit;font-size:14px;color:inherit;border:1px solid var(--line);padding:7px 12px;background:var(--pane)}
+button:hover,button[aria-pressed=true]{color:var(--s);border-color:var(--s);background:var(--soft)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:17px 24px;background:var(--soft);border-bottom:1px solid var(--line)}
+label{display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px}
+input{display:block;margin:0;accent-color:var(--s);width:100%;height:30px}output{font-weight:650}
+#tree,#line{display:block;width:100%;height:214px}#line{height:100px}
+svg text{font:14px system-ui,sans-serif;fill:var(--ink)}svg text.minor{font-size:13px;fill:var(--muted)}
+.stage,.summary{padding:19px 24px}.summary{border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.card{background:var(--soft);border-radius:11px;padding:14px 17px}
+#status{font-size:19px;margin-bottom:8px}#why{margin:8px 0 12px}
+#next{color:var(--s)}#count{margin-top:10px}
+#leaves{display:grid;grid-template-columns:repeat(10,1fr);align-items:center;justify-items:center;margin-top:-1px}
+#leaves button{display:grid;width:min(40px,7.3vw);height:min(40px,7.3vw);border:2px solid;border-radius:100%;font:600 18px/1 system-ui;place-items:center;padding:0}
+#leaves button:hover{box-shadow:0 0 0 3px var(--line)}
+#leaves button[data-v="1"]{background:var(--s);color:var(--pane);border-color:var(--s)}
+#leaves button[data-v="0"]{background:var(--pane);color:var(--a);border-color:var(--a);border-style:dashed}
+#legend{margin:13px 0 22px;text-align:center}.stat{font-size:25px;font-weight:600;color:var(--s)}
+#check{margin-top:7px}.cold{color:var(--s)}.hot{color:var(--a)}
+footer{padding:14px 0 0;border-top:1px solid var(--line)}a{color:var(--s);text-underline-offset:3px}
+@media(max-width:700px){.controls,.summary{grid-template-columns:1fr;gap:11px}.controls,.stage,.summary{padding:15px}
+.controls>div{display:grid;grid-template-columns:135px 1fr;gap:10px}.controls label{font-size:14px}
+#leaves button{font-size:15px}button{min-height:40px;padding:6px 8px}#leaves button{min-height:0}
+svg text{font-size:13px}#tree{height:214px}.flex,nav{gap:7px}}
+</style>
+</head><body><main>
+<header><small>泰希米勒 · 多尺度半圈问题</small><h1>五个对子，谁该抵消？</h1>
+<p>十个洞先两两成对，再分成六洞团和四洞团。每个洞只能绕整数圈，目标却是半圈。</p></header>
+<nav id="cases"><button>全同号</button><button>34 种并列</button><button>每对抵消</button><button>只有一团抵消</button></nav>
+<section>
+<div class="controls">
+<div><label for="alpha">大团 α <output id="oa"></output></label><input id="alpha" type="range" min="3" max="19" value="8"></div>
+<div><label for="beta">左三对 β₁ <output id="ob"></output></label><input id="beta" type="range" min="9" max="85" value="20"></div>
+<div><label for="other">右两对 β₂ <output id="oc"></output></label><input id="other" type="range" min="9" max="85" value="20"></div>
+</div>
+<div class="stage">
+<p class="dim">指数越大，洞心越近。共同树干 γ = 0.02。树仅示意层级，沿边的数字是合计偏差，单位为半圈。</p>
+<svg id="tree" role="img" aria-label="十个洞的分团和各条边的总偏差"></svg>
+<div id="leaves"></div><p id="legend" class="dim">点圆圈可改绕数。<span class="cold">实心 1 多半圈</span>，<span class="hot">虚线 0 少半圈</span>。</p>
+<div class="flex between"><h2>根上的最大空隙</h2><span id="gap" class="hot"></span></div>
+<svg id="line" role="img" aria-label="逐层排序得到的阈值，底色标记最大的空隙"></svg>
+<p class="dim" id="bounds"></p>
+</div>
+<div class="summary">
+<div class="card"><div class="flex between"><span>最优误差系数</span><span class="stat" id="optimal"></span></div>
+<div class="flex between"><span>当前绕法</span><span class="stat" id="current"></span></div>
+<p class="dim" id="check"></p>
+<p class="dim" id="count"></p></div>
+<div aria-live="polite"><h2 id="status"></h2><p id="why"></p><div class="flex"><button id="reset">恢复最优</button><button id="next">下一种最优绕法</button></div></div>
+</div>
+</section>
+<footer>这里算的是 ε 趋零时，最小对数误差除以 log(1/ε) 的极限，不是有限半径下的精确误差。最大空隙法允许任意整数绕数；下方计数只枚举每个洞绕 0 或 1 圈的 1024 种选法。<br>
+<a href="tree.md">一般定理</a> · <a href="ten-holes.md">十洞详解</a> · <a href="verify_tree.py">复核脚本</a> · <a href="triangle.html">三洞实验</a></footer>
+</main>
+<script>
+"use strict";
+(()=>{
+  const $=id=>document.getElementById(id), sliders=['alpha','beta','other'].map($);
+  const cases=[[3,20,20],[8,20,20],[13,20,20],[6,10,69]];
+  const signs=mask=>Array.from({length:10},(_,i)=>mask>>i&1?1:-1);
+  const fmt=n=>(n/100).toFixed(2).replace('-','−');
+  const score=w=>(w/400).toFixed(4);
+  let a,b,c,mask,choices,best,marks,cuts,widest,center;
+  // All lengths are in hundredths; the diagram and the score are integer calculations.
+  function currents(m){
+    const q=signs(m), pairs=Array.from({length:5},(_,i)=>q[2*i]+q[2*i+1]);
+    const left=pairs[0]+pairs[1]+pairs[2], right=pairs[3]+pairs[4], total=left+right;
+    const V=q.map((s,i)=>{
+      const t=i<6?b:c;
+      return 2*total+(a-2)*(i<6?left:right)+(t-a)*pairs[i>>1]+(100-t)*s;
+    });
+    return {q,pairs,left,right,total,width:Math.max(0,...V)-Math.min(0,...V)};
+  }
+  function up(values,len){
+    values.sort((v,w)=>v.t-w.t||v.i-w.i);
+    return values.map(({i,t},j)=>({i,t:t+len*(2*j+1-values.length)}));
+  }
+  function solve(){
+    const pair=Array.from({length:5},(_,j)=>up([{i:2*j,t:0},{i:2*j+1,t:0}],(j<3?b:c)-a));
+    marks=up([...up(pair.slice(0,3).flat(),a-2),...up(pair.slice(3).flat(),a-2)],2);
+    const pts=[-100,...marks.map(v=>Math.max(-100,Math.min(100,v.t))),100];
+    const gaps=pts.slice(1).map((v,i)=>v-pts[i]);
+    widest=Math.max(...gaps);best=200-widest;cuts=[];
+    gaps.forEach((gap,i)=>{
+      if(gap===widest){
+        const m=marks.slice(0,i).reduce((v,r)=>v|(1<<r.i),0);
+        if(currents(m).width!==best)throw Error("Wrong cut");
+        cuts.push({l:pts[i],r:pts[i+1],m});
+      }
+    });
+    let min=Infinity;choices=[];
+    for(let i=0;i<1024;i++){
+      const w=currents(i).width;
+      if(w<min){min=w;choices=[]}
+      if(w===min)choices.push(i);
+    }
+    if(min!==best)throw Error("Tree and enumeration disagree");
+    center=cuts.find(v=>v.l<0&&v.r>0)||cuts[cuts.length-1];
+    mask=center.m;
+  }
+  const label=(x,y,t,cls="")=>'<text text-anchor="middle" class="'+cls+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+  function tree(){
+    const w=$('tree').clientWidth, data=currents(mask);
+    function edge(x,y,u,v,n){
+      const color=n>0?'var(--s)':n<0?'var(--a)':'var(--muted)';
+      const dash=n<0?'5 3':'none', q=n>0?'+'+n:String(n).replace('-','−');
+      return '<path d="M'+x+' '+y+'V'+(y+11)+'H'+u+'V'+v+'" stroke="'+color+'" stroke-dasharray="'+dash+'" stroke-width="2" fill="none"/>'+
+        '<rect x="'+(u-15)+'" y="'+(v-23)+'" width="30" height="19" fill="var(--pane)"/>'+label(u,v-9,q);
+    }
+    let svg=label(w*.5,17,"根 · 深度 0");
+    svg+=edge(w*.5,20,w*.5,58,data.total);
+    svg+=edge(w*.5,58,w*.30,111,data.left)+edge(w*.5,58,w*.80,111,data.right);
+    for(let i=0;i<5;i++){
+      const x=w*(2*i+1)/10, z=i<3?.30:.80;
+      svg+=edge(w*z,111,x,169,data.pairs[i]);
+      for(const p of [2*i,2*i+1]){
+        const u=w*(p+.5)/10;
+        svg+='<path d="M'+x+' 169V183H'+u+'V212" fill="none" stroke-width="2" stroke="'+(data.q[p]>0?'var(--s)':'var(--a)')+'"/>';
+      }
+    }
+    $('tree').innerHTML=svg;
+    [...$('leaves').children].forEach((btn,i)=>{
+      btn.dataset.v=btn.textContent=String((data.q[i]+1)/2);
+      btn.setAttribute("aria-label","洞 "+(i+1)+" 的绕数 "+btn.textContent);
+    });
+  }
+  function axis(){
+    const w=$('line').clientWidth,x=n=>18+(w-36)*(n+100)/200;
+    let svg='';
+    for(const g of cuts){
+      const mid=(g.l+g.r)/2;
+      svg+='<rect x="'+x(g.l)+'" y="19" width="'+(x(g.r)-x(g.l))+'" height="42" rx="4" fill="var(--wash)"/>';
+      if(x(g.r)-x(g.l)>40)svg+=label(x(mid),15,fmt(widest));
+    }
+    svg+='<path d="M18 40H'+(w-18)+'" fill="none" stroke="var(--ink)"/>';
+    for(const n of [-100,-50,0,50,100]){
+      svg+='<path d="M'+x(n)+' 40v25" stroke="var(--line)"/>'+label(x(n),83,String(n/100),"minor");
+    }
+    for(const {t} of marks)if(Math.abs(t)<=100)svg+='<path stroke="var(--s)" stroke-width="2" d="M'+x(t)+' 28v24"/>';
+    $('line').innerHTML=svg;
+  }
+
+  function draw(){
+    const {width,total,pairs}=currents(mask), zero=pairs.filter(p=>!p).length;
+    tree();axis();
+    $('current').textContent=score(width);
+    $('current').style.color=best===width?'var(--s)':'var(--a)';
+    $('optimal').textContent=score(best);
+    $('check').textContent="最大空隙法：(2 − "+fmt(widest)+") ÷ 4 = "+score(best);
+    $('gap').textContent="最大间距 "+fmt(widest);
+    $('count').textContent="二元枚举：共 "+choices.length+" 种最优绕法，分属 "+cuts.length+" 种总偏差。";
+    $('bounds').textContent="十个阈值："+marks.map(o=>fmt(o.t)).join("，")+"。橙色标出 [−1, 1] 内并列最大的空隙。";
+    const name=zero===5?"五对全部抵消":Math.abs(total)===10?"十洞同号":zero?zero+" 对抵消":"各对都有净偏差";
+    $('status').textContent=best===width?"最优 · "+name:"还可降低 "+score(width-best);
+    $('why').textContent=best!==width?"当前是"+name+"。改变一个洞，会同时影响它所在的对子、大团和共同树干。":
+      cuts.length===3&&choices.length===34?"三个最大空隙并列。两种全同号和 32 种对内抵消的误差完全一样。":
+      zero===5?"每对一个绕、一个不绕。保留哪一个都行，五对可以独立交换。":
+      Math.abs(total)===10?"虽然每一对都能清零，全部同号却更省误差。只传递奇偶余量会漏掉它。":
+      "这次两团不再同步。只有部分对子需要抵消；整棵树只取一个共同的切口。";
+  }
+  function update(){
+    a=+sliders[0].value;
+    sliders[1].min=sliders[2].min=a+1;
+    b=+sliders[1].value;c=+sliders[2].value;
+    [a,b,c].forEach((v,i)=>$('o'+'abc'[i]).textContent=fmt(v));
+    [...$('cases').children].forEach((node,i)=>node.setAttribute('aria-pressed',String(cases[i].join()===[a,b,c].join())));
+    solve();draw();
+  }
+  function choose(i){
+    for(const s of sliders)s.min=3;
+    cases[i].forEach((v,j)=>sliders[j].value=v);
+    update();
+  }
+  for(let i=0;i<10;i++){
+    const btn=document.createElement("button");
+    btn.onclick=()=>{mask^=1<<i;draw()};
+    $('leaves').append(btn);
+  }
+  [...$('cases').children].forEach((node,i)=>node.onclick=()=>choose(i));
+  $('reset').onclick=()=>{mask=center.m;draw()};
+  $('next').onclick=()=>{mask=choices[(choices.indexOf(mask)+1)%choices.length];draw()};
+  sliders.forEach(el=>el.addEventListener('input',update));
+  choose(1);
+  new ResizeObserver(()=>{tree();axis()}).observe($('tree'));
+})();
+</script>
+</body></html>
