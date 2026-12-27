@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读数一直在变，矩阵为什么突然跳了？ · 抛物线实验</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#455e68; --line:#c9d3cb;
+  --green:#006859; --rust:#a93c19; --blue:#234e8d; --wash:#e2f1e9;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1080px,94%); margin:auto; padding:16px 0 28px }
+header,footer,.row,.choice,.legend,.controls,.presets,.sample { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.8vw,41px)/1.4 var(--serif); margin:14px 0 5px }
+h1 span { display:inline-block }
+h2 { font:bold 19px/1.45 var(--serif) }
+header span,.soft,footer,.hint { color:var(--soft) }
+.hint { font-size:14px }
+.math { font:1.15em var(--math) }
+sup,sub { font-size:.72em; line-height:0 }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:14px; min-height:35px; cursor:pointer; padding:4px 10px }
+button:hover { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:white }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+input[type=range] { width:100%; height:27px; margin:0; accent-color:var(--green); cursor:pointer }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.blue { color:var(--blue) }
+.choose { display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; margin:15px 0 13px }
+.choice { justify-content:flex-start; gap:4px 9px }
+.choice b { font-size:14px }
+.switch { display:flex; flex:1; background:var(--sheet); border:1px solid #a7b9b4; border-radius:6px }
+.switch button { flex:1; border:0; padding:4px 2px; font-weight:600; white-space:nowrap }
+.controls { padding:9px 13px; border:1px solid #bac8bf; border-radius:8px 8px 0 0; background:var(--sheet) }
+.slider { flex:1; display:grid; grid-template-columns:auto minmax(80px,1fr) 76px; align-items:center; gap:10px; font-size:15px }
+.slider output { font:bold 18px var(--math); text-align:center }
+.presets { gap:5px }
+.presets button { min-height:31px; padding:3px 9px }
+.charts { background:var(--sheet); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); border:1px solid #bac8bf; border-top:0; border-radius:0 0 8px 8px }
+figure { margin:0; padding:11px 15px 12px; min-width:0 }
+figure+figure { border-left:1px solid var(--line) }
+svg { display:block; width:100%; font-family:system-ui,"Microsoft YaHei",sans-serif; user-select:none }
+#roots,#branches { height:225px }
+#branches { touch-action:pan-y; cursor:crosshair }
+.legend { justify-content:flex-start; font-size:13px; color:var(--soft); gap:3px 14px }
+.legend i { display:inline-block; width:19px; vertical-align:middle; margin-right:5px; border-top:3px solid currentColor }
+.legend .dash { border-top:2px dashed currentColor }
+#phase,#h { font-size:14px; font-weight:650 }
+#polynomial { font:18px/1.5 var(--math) }
+.description { font-size:14px; margin-top:4px }
+.finding { padding-left:12px; margin:14px 0 16px; border-left:3px solid var(--green) }
+.finding.jump { border-color:var(--rust) }
+#verdict { font-size:17px; font-weight:bold }
+#reason { color:var(--soft); font-size:15px }
+.readings { padding-top:12px; border-top:1px solid #aabdb5 }
+.sample { flex:1; justify-content:flex-end; font-size:15px; gap:7px }
+.sample input { width:min(215px,45%) }
+.sample output { min-width:4em; text-align:right; font-weight:bold; color:var(--blue) }
+#matrices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0 }
+#matrices.two { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.card { border:1px solid #c2cec6; border-radius:7px; background:var(--sheet); padding:9px 8px 11px; text-align:center; font-size:14px }
+.card.tracked { border:1px solid var(--green); box-shadow:inset 0 0 0 1px var(--green); background:#f1f8f1 }
+.card.fixed { border-color:#7393b6; background:#f1f5fb }
+.card p { font-size:14px; line-height:1.4 }
+.card .badge { font-size:13px; color:var(--soft); min-height:21px; margin:2px 0 }
+.matrix { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 1px; padding:2px; max-width:243px; margin:10px auto; border:1.8px solid var(--ink); border-width:0 2px; border-radius:7px; font:15px/1.65 var(--math) }
+.matrix span { white-space:nowrap; min-width:0 }
+.matrix span.entry { color:var(--green); background:#dcece0; font-weight:bold; border-radius:2px }
+.card.fixed span.entry { background:#dde8f6; color:var(--blue) }
+.read { padding-top:6px; border-top:1px solid var(--line); display:flex; justify-content:center; flex-wrap:wrap; gap:0 6px; align-items:baseline }
+.read b { font:600 18px var(--math) }
+.caption { font-size:14px; color:var(--soft) }
+.all { display:grid; grid-template-columns:1fr 1.12fr; gap:15px 28px; border-top:1px solid var(--line); padding:14px 0; margin-top:14px; align-items:center }
+.all p { margin-top:5px; font-size:15px }
+.grid { display:grid; grid-template-columns:1.2fr repeat(3,minmax(0,1fr)); gap:4px; text-align:center; align-items:center }
+.grid strong { font-size:14px }
+.grid button { background:#e3f0e9; color:var(--green); border:1px solid transparent }
+.grid .bad { background:#fae7dd; color:var(--rust) }
+.grid button:hover { border-color:var(--ink) }
+.grid button[aria-pressed=true] { border:1px solid var(--ink); box-shadow:inset 0 0 0 1px var(--ink) }
+details { border-top:1px solid var(--line); padding:11px 0 }
+summary { font-weight:700; cursor:pointer }
+details p { margin:7px 0 }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+@media(max-width:920px) {
+  .choose { gap:10px }
+  .choice { flex-direction:column; align-items:stretch }
+  .choice b { align-self:flex-start }
+  .slider { flex-basis:100% }
+  .presets { width:100%; justify-content:center }
+  .presets button { flex:1 }
+  .controls { gap:6px 10px }
+  .matrix { font-size:14px }
+  .card { padding:9px 5px }
+  #matrices { gap:5px }
+  .card .badge { font-size:12px }
+}
+@media(max-width:800px) {
+  #matrices { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .card { padding:10px }
+  .matrix { font-size:15px }
+  .all { grid-template-columns:1fr }
+}
+@media(max-width:735px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:12px }
+  h2 { font-size:18px }
+  .charts { grid-template-columns:minmax(0,1fr) }
+  figure { padding:10px }
+  figure+figure { border-left:0; border-top:1px solid var(--line) }
+  #roots { height:183px }
+  #branches { height:195px }
+  .sample { flex-basis:100%; justify-content:flex-start }
+  .sample input { width:auto; flex:1 }
+  #reason,.all p { font-size:14px }
+  .hint,.description,.caption { font-size:13px }
+}
+@media(max-width:590px) {
+  .choose { grid-template-columns:minmax(0,1fr); margin:10px 0 }
+  .choice { display:grid; grid-template-columns:72px minmax(0,1fr); align-items:center; gap:6px }
+  .choice b { align-self:center; font-size:13px }
+  .switch button { font-size:13px }
+  .controls { padding:8px 9px }
+  .slider { grid-template-columns:auto minmax(58px,1fr) 67px; font-size:14px; gap:5px }
+  .slider output { font-size:17px }
+  .presets button { padding:3px 2px; font-size:13px }
+  .legend { gap:3px 9px }
+  .legend i { width:14px }
+  #polynomial { font-size:16px }
+  .card { padding:8px 4px }
+  .matrix { font-size:13px }
+  .grid button { padding:4px 3px }
+  .read b { font-size:16px }
+  .card p { font-size:13px }
+  .grid strong { font-size:13px }
+}
+@media(max-width:395px) {
+  .matrix { font-size:11.5px }
+  .card .badge { font-size:11.5px }
+  .card p { font-size:12px }
+  .legend { font-size:12px }
+  .legend i { width:12px; margin-right:3px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　抛物线上的读数</strong><span>实对称矩阵 · 连续选择</span></header>
+<h1><span>读数没有跳，</span><span>矩阵为什么跳了？</span></h1>
+<p>只沿 <span class="math">v = (1, t, t²)ᵀ</span> 读取 <span class="math">vᵀHv</span>。同一个四次式，起初有三张秩 2 的实对称矩阵可以表示。选一张，看看两个根相撞时，它还能不能连续地跟下去。</p>
+<section class="choose" aria-label="选起始配对和碰撞">
+  <div class="choice"><b id="pairLabel">起始配对</b>
+    <div class="switch" id="pairButtons" role="group" aria-labelledby="pairLabel"></div>
+  </div>
+  <div class="choice"><b id="edgeLabel">让两根相撞</b>
+    <div class="switch" id="edgeButtons" role="group" aria-labelledby="edgeLabel"></div>
+  </div>
+</section>
+<div class="controls">
+  <div class="slider">
+    <label for="stage">变形参数 s</label>
+    <input type="range" min="-1000" max="1000" step="1" value="-1000" id="stage">
+    <output id="stageNumber" for="stage"></output>
+  </div>
+  <div class="presets" role="group" aria-label="切换碰撞前后">
+    <button data-stage="-1000">起点</button><button data-stage="-10">碰前</button>
+    <button data-stage="0">相撞</button><button data-stage="10">碰后</button><button data-stage="1000">终点</button>
+  </div>
+</div>
+<div class="hint" style="padding:5px 13px;border:1px solid #bac8bf;border-top:none;background:#fffef8">例：12｜34 把根 1、2 分为一组，根 3、4 分为另一组。拖动 s 或下图的竖线，穿过 s = 0。</div>
+<div class="charts">
+  <figure>
+    <figcaption class="row"><h2>四个根怎么走</h2><span id="phase"></span></figcaption>
+    <svg id="roots" role="img" aria-label="复平面上两根沿实轴靠拢，再沿虚轴方向离开"></svg>
+    <div id="polynomial"></div>
+    <p id="rootNote" class="description soft"></p>
+  </figure>
+  <figure>
+    <figcaption class="row"><h2>只盯右上角 h</h2><span class="green" id="h"></span></figcaption>
+    <svg id="branches" role="img" aria-label="右上角矩阵元随变形的曲线，可水平拖动"></svg>
+    <div class="legend">
+      <span class="green"><i></i>跟踪的秩 2 解</span>
+      <span><i style="color:#a3b2b4"></i>其他配对</span>
+      <span class="blue"><i class="dash"></i>固定秩 3</span>
+    </div>
+    <p class="description soft" id="jump"></p>
+  </figure>
+</div>
+<section class="finding" id="finding" aria-live="polite">
+  <p id="verdict"></p>
+  <p id="reason"></p>
+</section>
+<section class="readings">
+  <div class="row">
+    <h2>同一条抛物线，换个位置读</h2>
+    <div class="sample">
+      <label for="sample">读数位置 t</label>
+      <input id="sample" type="range" min="-300" max="300" step="1" value="50">
+      <output id="t" for="sample"></output>
+    </div>
+  </div>
+  <div id="matrices"></div>
+  <p class="caption" id="agreement"></p>
+</section>
+<section class="all">
+  <div>
+    <h2>换个起点配对，能避开所有跳变吗？</h2>
+    <p>三条路都从同一个四次式 <span class="math">t⁴ − 10t² + 9</span> 出发。每一行都至少有一个“跳”：无论起初选哪张秩 2 矩阵，总有一条路不能连续延拓。</p>
+    <p class="hint">点任一格试走。一次跳变只排除一种选择，不能单独证明全局结论。</p>
+  </div>
+  <div class="grid" id="overview" role="group" aria-label="三种起始配对和三种碰撞的九种组合"></div>
+</section>
+<details>
+  <summary>为什么碰撞以后只剩一张秩 2 的实矩阵？</summary>
+  <p>起点的四个根从左到右为 −3、−1、1、3。选相邻两个，记其中点为 m，另外两个为 a、b。变形采用
+    <span class="math">fₛ(t) = [(t − m)² + s](t − a)(t − b)</span>，其中 −1 ≤ s ≤ 1。s &lt; 0 时两根为 m ± √(−s)，s &gt; 0 时变成 m ± i√s。</p>
+  <p>任意时刻都有两个未动的简单实根，读数会变号，因此秩 1 不可能，秩 2 就必须一正一负。两个实线性式的平方差可以分解成两个实线性式的乘积，代入 v 就是两个实二次多项式的乘积。</p>
+  <p>四个实根互异时，二次因子只能两两配对。设两因子 A、B 的系数按常数、一次、二次排列成列向量 α、β，则
+    <span class="math">H = (αβᵀ + βαᵀ)/2</span>。调换两个因子，或给两边乘互为倒数的常数，H 都不变。三张表在相撞前始终不同，连续选择不能中途偷偷换表。</p>
+  <p>刚相撞时还有两张表：把两个重合的根分开配，或让它们互配。过了相撞点，实系数二次式必须把共轭根配在一起，因此只能留下后一张。若原来分开，左右极限的 h 相差 <span class="math">(m − a)(m − b)/2</span>（右减左），不可能接上。</p>
+</details>
+<details>
+  <summary>为什么固定线性规则能一直给出连续的秩 3 矩阵？</summary>
+  <p>把四次式写成 <span class="math">f(t) = c₀ + c₁t + c₂t² + c₃t³ + c₄t⁴</span>。所有实对称表示只差一个数 h：右上角和左下角都填 h，中心填 c₂ − 2h；左上、右下填 c₀、c₄，另两对对称位置填 c₁/2、c₃/2。沿抛物线读取时，h 的贡献恰好抵消。</p>
+  <p>取固定的线性规则 <span class="math">h = −6c₄</span>，完全不需要选根。本例中 c₄ = 1、c₃ = 0、c₂ = s − 9，且 c₀ ≤ 15。这张矩阵的行列式为
+    <span class="math">(c₀ − 36)(s + 3) − (c₁/2)² &lt; 0</span>，
+    因而三条路上都是秩 3。对任意四次式，这条规则也连续且秩至多为 3，不保证处处恰为 3。</p>
+</details>
+<footer>
+  <span>这里比较的是整条轨迹上的恒等读数，不是从有限样本拟合。</span>
+  <span><a href="README.md">曲线上的秩</a>　·　<a href="continuous.md">连续选择的证明</a></span>
+</footer>
+<noscript>请启用浏览器内置 JavaScript。全页可离线运行。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const ink="#142f3e",soft="#455e68",green="#006859",blue="#234e8d",rust="#a93c19",grid="#d8e2db";
+const initial=[-3,-1,1,3];
+const pairings=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+const pairName=i=>pairings[i].map(pair=>pair.map(n=>n+1).join("")).join("｜");
+const edgeName=j=>(j+1)+" 和 "+(j+2);
+const required=j=>pairings.findIndex(p=>p.some(([a,b])=>a===j&&b===j+1));
+let chosen=0,edge=1,stage=-1000,t=.5;
+let current=null;
+function pretty(x,digits=3){
+  return Number(x.toFixed(digits)).toString().replace("-","−");
+}
+const fixed=(x,digits)=>x.toFixed(digits).replace("-","−");
+const factor=(x,y)=>[x*y,-x-y,1];
+const multiply=(A,B)=>[A[0]*B[0], A[0]*B[1]+A[1]*B[0], A[0]+B[0]+A[1]*B[1], A[1]+B[1],1];
+const symmetrize=(A,B)=>A.map((x,i)=>B.map((y,j)=>(x*y+A[j]*B[i])/2));
+const lift=(c,h)=>[[c[0],c[1]/2,h],[c[1]/2,c[2]-2*h,c[3]/2],[h,c[3]/2,c[4]]];
+function family(e,s){
+  const m=(initial[e]+initial[e+1])/2;
+  const [a,b]=initial.filter((_,i)=>i!==e&&i!==e+1);
+  const moving=[m*m+s,-2*m,1],stationary=factor(a,b);
+  const c=multiply(moving,stationary);
+  const roots=initial.map(x=>[x,0]);
+  const spread=Math.sqrt(Math.abs(s));
+  for(const sign of [-1,1]){
+    const i=e+(sign===1?1:0);
+    roots[i]=s<=0?[m+sign*spread,0]:[m,sign*spread];
+  }
+  const forced=required(e);
+  const solutions=pairings.map((pairs,index)=>{
+    if(index===forced)return symmetrize(moving,stationary);
+    if(s>0)return null;
+    return symmetrize(...pairs.map(([i,j])=>factor(roots[i][0],roots[j][0])));
+  });
+  return {m,a,b,c,roots,solutions,forced,linear:lift(c,-6*c[4])};
+}
+const text=(x,y,v,color=ink,size=13,extra="")=>
+  '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+color+'" '+extra+'>'+v+'</text>';
+const line=(x,y,u,v,color=grid,size=1,attr="")=>
+  '<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="'+color+'" stroke-width="'+size+'" '+attr+'/>';
+const circle=(x,y,r,fill,stroke="#fffef8",width=1.6)=>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const path=(list,color,width=2)=>
+  '<path d="M'+list.join("L")+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>';
+function view(id){
+  const svg=el(id),w=Math.max(255,svg.clientWidth),h=Math.max(170,svg.clientHeight);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  return {svg,w,h};
+}
+function drawRoots(){
+  const {m,roots,actual}=current;
+  const {svg,w,h}=view("roots");
+  const scale=Math.min((w-40)/6.6,(h-36)/2.45);
+  const X=v=>w/2+scale*v,Y=v=>h/2-scale*v;
+  const parts=[],ticks=[];
+  for(let n=-3;n<=3;n++){
+    parts.push(line(X(n),Y(0)-5,X(n),Y(0)+5,soft));
+    if(n!==m||stage<=0)ticks.push(text(X(n),Y(0)+23,n,soft,12,'stroke="#fffef8" stroke-width="3" paint-order="stroke"'));
+  }
+  parts.push(line(9,Y(0),w-9,Y(0),soft,1.3),line(X(0),13,X(0),h-14,grid));
+  parts.push(line(X(m),Y(1),X(m),Y(-1),rust,1.45,'stroke-dasharray="4 4"'));
+  parts.push(line(X(m-1),Y(0),X(m+1),Y(0),rust,2.4,'stroke-dasharray="5 4"'));
+  parts.push(text(w-13,Y(0)-10,"实",soft,12),text(X(m),13,"虚",rust,12));
+  const points=[];
+  pairings[actual].forEach((pair,index)=>{
+    const col=index===0?green:blue;
+    const [a,b]=pair.map(i=>roots[i]);
+    const [x1,y1,x2,y2]=[X(a[0]),Y(a[1]),X(b[0]),Y(b[1])];
+    if(x1===x2&&y1!==y2){
+      parts.push(line(x1,y1,x2,y2,col,2.5));
+    }else if(x1!==x2){
+      const rise=Math.min(h*.4,Math.max(31,23+Math.abs(x1-x2)*.25))*(index===0?-1:1);
+      parts.push('<path d="M'+x1+' '+y1+'C'+x1+' '+(y1+rise)+' '+x2+' '+(y2+rise)+' '+x2+' '+y2+
+        '" stroke="'+col+'" stroke-width="2.4" fill="none"/>');
+    }
+    for(const root of pair)points.push({root,x:X(roots[root][0]),y:Y(roots[root][1]),col});
+  });
+  parts.push(...ticks);
+  const collision=Math.hypot(roots[edge][0]-roots[edge+1][0],roots[edge][1]-roots[edge+1][1])*scale;
+  for(const p of points){
+    const inPair=p.root===edge||p.root===edge+1;
+    if(inPair&&collision<25)continue;
+    parts.push(circle(p.x,p.y,11,p.col),text(p.x,p.y+4,p.root+1,"#fff",12,'font-weight="700"'));
+  }
+  if(collision<25){
+    for(let i=edge;i<=edge+1;i++){
+      const p=points.find(v=>v.root===i);
+      const direction=i===edge?-1:1;
+      const cx=X(m)+direction*17,cy=Y(0)-32;
+      parts.push(line(p.x,p.y,cx,cy,p.col,1.2),circle(p.x,p.y,3.7,p.col,ink,.8),
+        circle(cx,cy,10.5,p.col),text(cx,cy+4,p.root+1,"#fff",12,'font-weight="700"'));
+    }
+    if(stage===0)parts.push(circle(X(m),Y(0),5.7,rust));
+  }
+  svg.innerHTML=parts.join("");
+}
+function drawBranches(){
+  const {actual,s,forced,solutions}=current;
+  const {svg,w,h}=view("branches");
+  const left=30,right=w-15,top=15,bottom=h-30;
+  const X=u=>left+(u+1)*(right-left)/2,Y=v=>top+(5-v)*(bottom-top)/12;
+  svg.dataset.left=left;svg.dataset.right=right;
+  const parts=[];
+  for(const value of [-6,-3,0,3]){
+    parts.push(line(left,Y(value),right,Y(value)),text(14,Y(value)+4,value,soft,12));
+  }
+  for(const u of [-1,-.5,0,.5,1]){
+    parts.push(line(X(u),top,X(u),bottom,u===0?"#83979c":grid,1,u===0?'stroke-dasharray="4 3"':""),
+      text(X(u),bottom+18,pretty(u),soft,12));
+  }
+  parts.push(text(12,14,"h",ink,14),text(w-5,bottom+6,"s",ink,14));
+  parts.push(line(left,Y(-6),right,Y(-6),blue,2.1,'stroke-dasharray="6 4"'));
+  const start=family(edge,-1).solutions,meet=family(edge,0).solutions;
+  const rightValue=meet[forced][0][2],leftValue=meet[chosen][0][2];
+  for(const j of [0,1,2].filter(i=>i!==chosen).concat(chosen)){
+    const points=[];
+    // Uniform in sqrt(-s) resolves the square-root branches near collision.
+    for(let i=80;i>=0;i--){
+      const u=-(i*i)/6400;
+      points.push([X(u),Y(family(edge,u).solutions[j][0][2])]);
+    }
+    parts.push(path(points,j===chosen?green:"#9dafb2",j===chosen?3:1.7),
+      circle(left,Y(start[j][0][2]),3.5,j===chosen?green:"#9dafb2"));
+  }
+  parts.push(line(X(0),Y(rightValue),right,Y(family(edge,1).solutions[forced][0][2]),green,3));
+  if(chosen!==forced){
+    parts.push(line(X(0),Y(leftValue),X(0),Y(rightValue),rust,2,'stroke-dasharray="4 4"'),
+      circle(X(0),Y(rightValue),4.4,"#fffef8",rust,2),
+      text(X(0)+(edge===1?29:31),Y((leftValue+rightValue)/2)+4,"跳 "+pretty(Math.abs(rightValue-leftValue)),rust,13,
+        'font-weight="700" stroke="#fffef8" stroke-width="4" paint-order="stroke"'));
+  }
+  parts.push(circle(X(0),Y(leftValue),4.1,green));
+  parts.unshift(line(X(s),top,X(s),bottom,ink,1.1,'stroke-dasharray="2 3"'));
+  parts.push(circle(X(s),Y(-6),4.4,blue),circle(X(s),Y(solutions[actual][0][2]),6,green));
+  svg.innerHTML=parts.join("");
+}
+function cards(){
+  const {solutions,actual,s,forced,linear}=current;
+  const holder=el("matrices");
+  holder.classList.toggle("two",s>0);
+  function card(H,i){
+    const locked=i===3,tracked=i===actual;
+    const title=locked?"固定线性规则":"配对 "+pairName(i);
+    let subtitle=locked?"秩 3 · 不用选根":tracked?"秩 2 · 当前跟踪":"秩 2 · 另一种表示";
+    if(s===0&&!locked&&i!==forced)subtitle=tracked?"当前跟踪 · 两张重合":"两张重合 · 不同于互配";
+    const values=H.flatMap((row,j)=>row.map((entry,k)=>
+      '<span class="'+(Math.abs(j-k)===2?"entry":"")+'">'+pretty(entry)+'</span>'));
+    return '<article class="card '+(locked?"fixed":tracked?"tracked":"")+'"><p><b>'+title+'</b></p><div class="badge">'+subtitle+
+      '</div><div class="matrix">'+values.join("")+'</div><div class="read"><span class="math">vᵀHv =</span><b data-read="'+i+'"></b></div></article>';
+  }
+  holder.innerHTML=solutions.map((H,j)=>H?card(H,j):"").join("")+card(linear,3);
+  read();
+}
+function read(){
+  const {s,c,solutions,linear}=current;
+  const v=[1,t,t*t];
+  const expected=c.reduceRight((a,x)=>a*t+x,0);
+  for(const output of document.querySelectorAll("[data-read]")){
+    const index=Number(output.dataset.read);
+    const H=index===3?linear:solutions[index];
+    const y=H.reduce((a,row,i)=>a+v[i]*row.reduce((b,entry,j)=>b+entry*v[j],0),0);
+    if(Math.abs(y-expected)>1e-9)throw Error("matrix identity");
+    // With t in hundredths and s in thousandths all exact readings are
+    // multiples of 10^-8. Remove roundoff from the irrational matrix entries
+    // before rounding to the five displayed decimals.
+    const units=Math.round(y*1e8);
+    output.textContent=fixed(Math.sign(units)*Math.round(Math.abs(units)/1000)/1e5,5);
+  }
+  el("t").textContent=fixed(t,2);
+  el("agreement").textContent=(s<0?"三张秩 2 表互不相同。":s===0?"相撞时，两种拆开配的结果重合，还有两张不同的秩 2 表。":
+    "共轭根出现后，只剩一张实对称的秩 2 表。")+"矩阵元素最多显示三位小数，读数用未舍入的值计算。";
+}
+function render(){
+  const s=stage/1000;
+  const values=family(edge,s);
+  const {m,c,forced,solutions}=values;
+  const actual=s>0?forced:chosen;
+  current={...values,s,actual};
+  el("stage").value=stage;
+  el("stageNumber").textContent=fixed(s,3);
+  el("stage").setAttribute("aria-valuetext","s = "+fixed(s,3));
+  for(const button of document.querySelectorAll("[data-pair]"))button.setAttribute("aria-pressed",String(Number(button.dataset.pair)===chosen));
+  for(const button of document.querySelectorAll("[data-edge]"))button.setAttribute("aria-pressed",String(Number(button.dataset.edge)===edge));
+  for(const button of document.querySelectorAll("[data-stage]"))button.setAttribute("aria-pressed",String(Number(button.dataset.stage)===stage));
+  for(const button of document.querySelectorAll("[data-case]"))button.setAttribute("aria-pressed",String(button.dataset.case===chosen+","+edge));
+  const jumping=chosen!==forced;
+  el("phase").textContent=s<0?"四个不同的实根":s===0?"一个二重根":"两实根 + 共轭根";
+  const term=(x,variable)=>x===0?"":(x<0?" − ":" + ")+(Math.abs(x)===1&&variable?"":pretty(Math.abs(x)))+variable;
+  el("polynomial").textContent="fₛ(t) = t⁴"+term(c[2],"t²")+term(c[1],"t")+term(c[0],"");
+  el("rootNote").textContent="圆点内是根的编号。"+(s===0?"根 "+edgeName(edge)+" 在 "+m+" 重合。":
+    "根 "+edgeName(edge)+" 在 "+m+" ± "+pretty(Math.sqrt(Math.abs(s)),4)+(s>0?"i":"")+"。")+"同色为一组。";
+  el("h").textContent="h = "+pretty(solutions[actual][0][2],5);
+  const left=family(edge,0).solutions[chosen][0][2],right=family(edge,0).solutions[forced][0][2];
+  el("jump").textContent="s = 0 的左极限 "+pretty(left)+"，右极限 "+pretty(right)+"。"+(jumping?"红虚线表示跳变，不是可沿着走的解。":"两侧接上了。");
+  el("finding").classList.toggle("jump",jumping);
+  el("verdict").textContent=jumping?"这一次接不上。两根原本分属不同组，过了碰撞却必须同组。":"这一次能接上。相撞的两根原本就在同一组。";
+  el("reason").textContent="起始配对 "+pairName(chosen)+"；碰后唯一的配对是 "+pairName(forced)+"。"+
+    (jumping?"右上角必须从 "+pretty(left)+" 跳到 "+pretty(right)+"，而四次式的系数一直连续。":"这条路不需要换配对。试试另外一对相邻根。");
+  drawRoots();drawBranches();cards();
+}
+el("pairButtons").innerHTML=pairings.map((_,i)=>'<button data-pair="'+i+'">'+pairName(i)+'</button>').join("");
+el("edgeButtons").innerHTML=[0,1,2].map(j=>'<button data-edge="'+j+'">'+edgeName(j)+'</button>').join("");
+const cells=['<strong>配对＼碰撞</strong>',...[0,1,2].map(j=>'<strong>'+edgeName(j)+'</strong>')];
+for(let i=0;i<3;i++){
+  cells.push('<strong>'+pairName(i)+'</strong>');
+  for(let j=0;j<3;j++)cells.push('<button data-case="'+i+','+j+'" class="'+(i===required(j)?"":"bad")+
+    '" aria-label="配对 '+pairName(i)+'，根 '+edgeName(j)+' 相撞">'+(i===required(j)?"可接":"跳")+'</button>');
+}
+el("overview").innerHTML=cells.join("");
+for(const button of document.querySelectorAll("[data-pair]"))button.addEventListener("click",()=>{chosen=Number(button.dataset.pair);render();});
+for(const button of document.querySelectorAll("[data-edge]"))button.addEventListener("click",()=>{edge=Number(button.dataset.edge);render();});
+for(const button of document.querySelectorAll("[data-stage]"))button.addEventListener("click",()=>{stage=Number(button.dataset.stage);render();});
+for(const button of document.querySelectorAll("[data-case]"))button.addEventListener("click",()=>{
+  [chosen,edge]=button.dataset.case.split(",").map(Number);stage=0;render();
+  document.querySelector(".controls").scrollIntoView({block:"start"});
+});
+el("stage").addEventListener("input",()=>{stage=Number(el("stage").value);render();});
+el("sample").addEventListener("input",()=>{t=Number(el("sample").value)/100;read();});
+const chart=el("branches");
+function scrub(e){
+  const box=chart.getBoundingClientRect();
+  const x=(e.clientX-box.left)*chart.clientWidth/box.width;
+  const left=Number(chart.dataset.left),right=Number(chart.dataset.right);
+  stage=Math.round(Math.max(-1,Math.min(1,2*(x-left)/(right-left)-1))*1000);
+  if(Math.abs(stage)<8)stage=0;
+  render();
+}
+chart.addEventListener("pointerdown",e=>{if(e.button===0){chart.setPointerCapture(e.pointerId);scrub(e);}});
+chart.addEventListener("pointermove",e=>{if(chart.hasPointerCapture(e.pointerId))scrub(e);});
+window.addEventListener("resize",()=>{drawRoots();drawBranches();});
+render();
+</script>
+</body>
+</html>

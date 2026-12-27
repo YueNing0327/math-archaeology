@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沿同一个圆，把幂次传下去 · 第二小特征值</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#455e68; --line:#c9d3cb;
+  --green:#006859; --rust:#a93e1b; --blue:#244f8d; --mint:#e2f1e9;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1080px,94%); margin:auto; padding:16px 0 28px }
+header,footer,.row,.option,.controls,.legend,.parameter { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(25px,3.8vw,42px)/1.4 var(--serif); margin:15px 0 4px }
+h1 span { display:inline-block }
+h2 { font:bold 20px/1.45 var(--serif) }
+header span,.soft,footer,.hint { color:var(--soft) }
+.hint { font-size:14px }
+.math { font:1.16em var(--math) }
+sup,sub { font-size:.72em; line-height:0 }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:15px; padding:4px 10px; min-height:36px; cursor:pointer }
+button:hover { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink) }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.blue { color:var(--blue) }
+.formula { color:var(--ink); font:1.1em var(--math); white-space:nowrap }
+.controls { margin:16px 0 11px; gap:10px 22px }
+.option { justify-content:flex-start; gap:8px; font-size:14px; font-weight:600 }
+.switch { display:flex; border:1px solid #a7b9b4; border-radius:6px; background:var(--sheet) }
+.switch button { border:0; padding:4px 9px; min-width:34px }
+.initial { display:grid; flex:1; min-width:250px; grid-template-columns:auto minmax(72px,1fr) 54px; gap:8px; align-items:center }
+.initial output { font:700 19px var(--math); color:var(--green) }
+input[type=range] { margin:0; width:100%; height:29px; cursor:pointer; accent-color:var(--green) }
+.board { border:1px solid #b9c8c1; border-radius:9px; background:var(--sheet); overflow:hidden }
+.panels { display:grid; grid-template-columns:minmax(0,42fr) minmax(0,58fr) }
+figure,.table { padding:13px 17px; min-width:0 }
+figure { border-right:1px solid var(--line) }
+#circle { display:block; width:100%; height:259px; margin:3px 0 }
+.legend { justify-content:center; font-size:14px; gap:4px 18px }
+.legend i { display:inline-block; margin-right:5px; border-radius:50%; height:10px; width:10px; background:currentColor }
+.hint .math { font-size:1.08em }
+.encoding { display:flex; align-items:center; flex-wrap:wrap; gap:0 11px; font:17px/1.6 var(--math) }
+.encoding span { white-space:nowrap }
+#selectedLabel { color:var(--green); font-weight:650; font-size:14px }
+.table { display:flex; flex-direction:column; justify-content:center; gap:7px }
+.dataRow { display:grid; grid-template-columns:1fr 1.55fr 1.18fr 1.22fr; align-items:center; gap:4px;
+           font-size:15px; width:100%; text-align:right; white-space:nowrap; padding:7px 10px }
+.dataRow span:first-child { text-align:left }
+.dataRow span:last-child { color:var(--blue); font-weight:600 }
+.dataRow.caption { font-size:13px; color:var(--soft); align-items:end }
+.dataRow.start { border:1px solid transparent; background:#f0f2ec; border-radius:4px; color:var(--soft) }
+.dataRow.caption,.dataRow.start { padding-top:5px; padding-bottom:5px }
+button.dataRow { margin-top:4px; border:1px solid transparent; border-bottom-color:#dce4db; min-height:41px }
+button.dataRow:hover { border-color:#96b8aa }
+button.dataRow[aria-pressed=true] { background:var(--mint); border-color:#217864; color:var(--green); font-weight:600 }
+#lesson { font-size:14px; margin-top:6px; color:var(--soft) }
+.pair { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center;
+        padding:12px 17px; border-top:1px solid var(--line); gap:8px 18px; background:#f1f4ee }
+.state b { font-size:14px }
+.state p { font:18px/1.7 var(--math); overflow-wrap:anywhere }
+.state span { display:inline-block; white-space:nowrap }
+.pair .arrow { text-align:center; font:600 22px var(--math) }
+.reading { padding:9px 17px; font-size:14px }
+.concept { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:22px; margin:17px 0 14px }
+.concept p { margin-top:6px; font-size:15px }
+.parameter { justify-content:flex-start; font-size:14px; gap:8px; margin-top:10px }
+.parameter input { width:125px }
+.parameter output { font-size:16px; font-weight:700 }
+.bounds { padding:11px 16px; border-left:3px solid var(--green); background:var(--sheet) }
+.bounds h2 { font-size:17px }
+.bounds .number { font:bold clamp(19px,2.1vw,25px)/1.5 var(--math); color:var(--green) }
+.bounds p { font-size:14px; margin-top:4px }
+.mainClaim { padding:11px 0; border-top:1px solid #b6c5bd; font-size:15px }
+details { border-top:1px solid var(--line); padding:11px 0 }
+summary { font-weight:700; cursor:pointer }
+details p { margin:8px 0 }
+#poles { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px }
+.pole { font-size:14px; padding:6px; text-align:center; background:var(--sheet); border-radius:4px; border:1px solid var(--line) }
+.pole small { display:block; color:var(--soft) }
+footer { font-size:14px; padding-top:12px; border-top:1px solid #bac6c0 }
+@media(max-width:920px) {
+  .controls { gap:8px 12px }
+  .initial { flex-basis:100%; max-width:none }
+  .panels { grid-template-columns:minmax(0,39fr) minmax(0,61fr) }
+  figure,.table { padding:12px }
+  .dataRow { padding:6px; font-size:14px }
+  .legend { gap:3px 11px; font-size:13px }
+  .state p { font-size:17px }
+  .concept { gap:15px }
+  h2 { font-size:18px }
+}
+@media(max-width:735px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:12px }
+  .panels,.concept { grid-template-columns:minmax(0,1fr) }
+  figure { border-right:0; border-bottom:1px solid var(--line) }
+  #circle { height:220px }
+  .pair { padding:10px; gap:5px 9px }
+  .state p { font-size:16px }
+  .reading { padding:8px 10px; font-size:13px }
+  .hint,#lesson,.dataRow.caption { font-size:13px }
+  .concept p,.mainClaim { font-size:14px }
+  .bounds p { font-size:13px }
+  #poles { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:610px) {
+  .option { width:100%; display:grid; grid-template-columns:83px minmax(0,1fr) }
+  .switch button { flex:1; padding:4px 0; min-width:0 }
+  .initial { grid-template-columns:83px minmax(0,1fr) 51px; min-width:0 }
+  .controls { margin:11px 0 }
+  .dataRow { grid-template-columns:.8fr 1.48fr 1.3fr 1.16fr; font-size:13px; padding:6px 3px; gap:2px }
+  .dataRow.caption { font-size:12px }
+  .table { padding:10px 8px; gap:4px }
+  .pair { grid-template-columns:1fr }
+  .pair .arrow { display:none }
+  .state p { font-size:17px }
+  .state b { font-size:13px }
+  .bounds { padding:9px 11px }
+  #poles .pole { font-size:13px }
+}
+@media(max-width:375px) {
+  .dataRow { font-size:12px; padding:6px 2px; grid-template-columns:.7fr 1.55fr 1.2fr 1fr }
+  .dataRow.caption { font-size:11px }
+  .hint,.legend,#lesson { font-size:12px }
+  .state p { font-size:16px }
+  .parameter input { width:90px }
+}
+@media(max-width:470px) {
+  .dataRow.caption { display:none }
+  .dataRow { grid-template-columns:3.6em minmax(0,1fr) auto; grid-template-rows:auto auto; row-gap:0; padding:5px 3px }
+  .dataRow span:first-child,.dataRow span:nth-child(2) { grid-row:1/3; text-align:left }
+  .dataRow span:nth-child(n+3) { grid-column:3; line-height:1.6 }
+  .dataRow span:nth-child(3)::before { content:"−log "; font-size:11px; font-weight:400 }
+  .dataRow span:nth-child(4)::before { content:"次数 "; font-size:11px; font-weight:400 }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　圆上的幂次传递</strong><span>固定第二小特征值</span></header>
+<h1><span>沿同一个圆，</span><span>把幂次一层层传下去</span></h1>
+<p>想让小矩阵表达很高的幂，不必为每次乘法都加一个参数。把数编码成圆上的点，每层只加一个参数，就能把 <span class="formula">u</span> 变成 <span class="formula">u<sup>d</sup></span>，再用同一套规则传给下一层。</p>
+<section class="controls" aria-label="调整输入和层数">
+  <div class="option initial">
+    <label for="u">示例输入 u₀</label><input id="u" type="range" min="5" max="95" step="1" value="80"><output for="u" id="inputLabel"></output>
+  </div>
+  <div class="option"><span id="powerLabel">每层幂次 d</span>
+    <div class="switch" role="group" aria-labelledby="powerLabel">
+      <button data-d="2">2</button><button data-d="4" aria-pressed="true">4</button><button data-d="6">6</button>
+      <button data-d="8">8</button><button data-d="10">10</button><button data-d="12">12</button>
+    </div>
+  </div>
+  <div class="option"><span id="layersLabel">传递层数</span>
+    <div class="switch" role="group" aria-labelledby="layersLabel">
+      <button data-depth="1">1</button><button data-depth="2">2</button><button data-depth="3" aria-pressed="true">3</button>
+      <button data-depth="4">4</button><button data-depth="5">5</button><button data-depth="6">6</button>
+    </div>
+  </div>
+</section>
+<div class="board">
+  <div class="panels">
+    <figure>
+      <figcaption>
+        <div class="row"><h2>圆上的一步</h2><span id="selectedLabel"></span></div>
+        <div class="encoding"><span>a = u/(1 + u²)</span><span>β = (1 − u²)/(1 + u²)</span></div>
+        <p class="hint">取点 (2a, β)，每步都满足 4a² + β² = 1。</p>
+      </figcaption>
+      <svg id="circle" viewBox="0 0 347 267" role="img" aria-label="输入与输出在同一个单位圆的第一象限，输出更接近北极"></svg>
+      <div class="legend"><span class="rust"><i></i>输入</span><span class="green"><i></i>输出</span><span class="soft">取幂，不是把角度乘 d</span></div>
+    </figure>
+    <section class="table">
+      <h2>数越来越小，次数越来越高</h2>
+      <p class="hint">点一行看这一步。对数列是 −log₁₀ u，数值每增加 1，u 就缩小到十分之一。</p>
+      <div id="levels" role="group" aria-label="选择传递步骤"></div>
+      <p id="lesson"></p>
+    </section>
+  </div>
+  <div class="pair" aria-live="polite">
+    <div class="state"><b class="rust">输入 · 新增参数 z 取 a</b><p id="before"></p></div>
+    <div class="arrow" id="map"></div>
+    <div class="state"><b class="green">输出 · 下一层的圆坐标</b><p id="after"></p></div>
+  </div>
+  <p class="reading" id="reading"></p>
+</div>
+<div class="concept">
+  <section>
+    <h2>把这一招放回矩阵</h2>
+    <p>起始模块用了两个自由参数。沿参考弧，<span class="formula">u₀ ∼ C<sub>*</sub>x<sup>p</sup></span>。每取一次 d 次幂，首项次数就乘 d；最后的量 <span class="formula">Δ = (1 − β<sub>末</sub>)/2</span> 又把次数翻倍。</p>
+    <div class="parameter">
+      <label for="g">起始规模 g</label><input type="range" id="g" min="2" max="8" value="2"><output id="gLabel" for="g"></output>
+    </div>
+    <p id="initialFormula"></p>
+  </section>
+  <section class="bounds">
+    <h2 id="boundTitle"></h2>
+    <p id="width"></p>
+    <p>最低多项式改善次数 D 的已证范围</p>
+    <div class="number" id="interval"></div>
+    <p>T 是改善区域宽度的幂次，不能据此断言 D 恰好等于 T；它也不是第二小特征值的实际增益。</p>
+  </section>
+</div>
+<p class="mainClaim"><strong>为什么值得这样传？</strong> 每层只需常数份上一层模块和 O(d) 个新矩阵行。固定参数数 k ≥ 3，让起始规模 g 和幂次 d 同步增大，结合一般上界，n 阶实对称仿射矩阵的第二小特征值，最坏最低改善次数为 <span class="formula">Θ<sub>k</sub>(n<sup>k</sup>)</span>。这里说的是量级，不是所有矩阵都要这么高的次数。</p>
+<details>
+  <summary>只把 a 交给新参数，怎么得到下一对坐标？</summary>
+  <p>已知 <span class="formula">a = u/(1 + u²)</span>、<span class="formula">β = (1 − u²)/(1 + u²)</span>。令
+    <span class="formula">A = (1 + β)/2</span>、<span class="formula">B = (1 − β)/2</span>，则 <span class="formula">A + B = 1</span>、<span class="formula">AB = a²</span>。</p>
+  <p>用 <span class="formula">P<sub>d</sub> = A<sup>d</sup> + B<sup>d</sup></span> 作公共分母，得到
+     <span class="formula">a′ = a<sup>d</sup>/P<sub>d</sub></span>、
+     <span class="formula">β′ = (A<sup>d</sup> − B<sup>d</sup>)/P<sub>d</sub></span>。
+     直接代入，正好等于用 u<sup>d</sup> 重新编码。P<sub>d</sub> 只依赖 a，第二个分子可写成 β 乘一个只依赖 a 的多项式。因此仍须使用上一层提供的 β，不是把它扔掉。</p>
+  <p id="identity"></p>
+  <p>偶数 d 时，P<sub>d</sub>(z) 的全部根是
+    <span class="formula">p<sub>j</sub> = 1/[2 cos((2j + 1)π/(2d))]</span>，
+    j = 0 到 d − 1。下表列出部分分式所用的极点，全部在 |z| ≤ 1/2 之外。</p>
+  <div id="poles"></div>
+  <p class="hint">每个极点给出一个简单分母。旧信号 β 只需接入一列及其转置，系数矩阵的秩至多是 2。若每个旧模块最多消去 C 行，每个新坐标的单个正向或负向表示就至多消去 d + 2C 行，不是把旧模块复制 d 份。</p>
+  <p class="hint">z = a 是参考弧上的取值，不是额外强加给自由参数的非线性约束。如何在原点附近控制偏离参考弧的误差、保持目标仍是第二小根，见证明。</p>
+</details>
+<details>
+  <summary>读数与次数为什么分开？</summary>
+  <p>示例输入可以自由调节，它只控制圆上的数和点。表中首项次数则问：若输入在 x 趋于零时从 x<sup>p</sup> 级开始，传到这一层会从几次开始？所以改变 u₀ 不会改变次数，改变 g 不会移动圆上的点。</p>
+  <p id="delta"></p>
+  <p>圆上转换是精确公式，图与各层数值是数值演示。很小的 u 不会直接连续相乘，而是用对数逐层乘 d；β 太接近 1 时改写成 1 减去一个小量。数值栏的十进制数都经过舍入。页面不构造完整矩阵，也不据某个示例输入断定它是可用的改善步长。</p>
+</details>
+<footer>
+  <span>参数曲线的次数指各坐标多项式次数的最大值。</span>
+  <span><a href="power.md">幂次转换与证明</a>　·　<a href="combined-second.md">第二小根总览</a></span>
+</footer>
+</main>
+<noscript>请启用浏览器内置 JavaScript。所有计算均在本地完成。</noscript>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US");
+const number=(n,places=5)=>n.toLocaleString("en-US",{maximumFractionDigits:places});
+const controls=[...document.querySelectorAll("[data-d],[data-depth]")];
+const colors={ink:"#142f3e",soft:"#455e68",green:"#006859",rust:"#a93e1b",line:"#cbd7cf"};
+let degree=4,depth=3,focusLevel=1,u0=.8,g=2,levels=[];
+function scientific(logValue){
+  if(logValue>=-3.6)return (10**logValue).toFixed(5);
+  let exponent=Math.floor(logValue);
+  let mantissa=10**(logValue-exponent);
+  if(mantissa>=9.995){mantissa=1;exponent++;}
+  return mantissa.toFixed(2)+" × 10<sup>−"+fmt(-exponent)+"</sup>";
+}
+function encoded(level){
+  const exponent=degree**level;
+  const logU=exponent*Math.log10(u0);
+  const logScale=Math.log1p(10**(2*logU))/Math.LN10;
+  const logA=logU-logScale;
+  const logLoss=Math.log10(2)+2*logU-logScale;
+  // The displayed values use the logs even after pixel coordinates coalesce.
+  const a=10**logA,beta=1-10**logLoss;
+  return {level,exponent,logU,logA,logLoss,a,beta};
+}
+function drawCircle(input,output) {
+  const svg=el("circle");
+  const radius=203,left=55,base=236;
+  const coordinate=v=>[left+2*radius*v.a,base-radius*v.beta];
+  const [x,y]=coordinate(input),[xx,yy]=coordinate(output);
+  const separation=Math.hypot(x-xx,y-yy);
+  const line=(x1,y1,x2,y2,stroke,width=1,extra="")=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+  const label=(cx,cy,text,style="")=>'<text x="'+cx+'" y="'+cy+'" text-anchor="middle" font-size="14" '+style+'>'+text+'</text>';
+  const circle=(cx,cy,r,fill,stroke="#fffef8",width=1.8)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+  const marks=[];
+  for(let j=1;j<=4;j++){
+    const v=j*radius/4;
+    marks.push(line(left,base-v,left+radius,base-v,colors.line,1,'stroke-dasharray="3 4"'));
+    marks.push(line(left+v,base,left+v,base-radius,colors.line,1,'stroke-dasharray="3 4"'));
+  }
+  marks.push(line(left,base,left+radius+29,base,colors.ink,1.25),
+    line(left,base,left,base-radius-19,colors.ink,1.25),
+    label(left-16,base+5,"0"),label(left-18,base-radius+5,"1"),
+    label(left+radius,base+20,"1"),label(left+radius/2,base+20,"½"),
+    label(left-18,base-radius/2+5,"½"),
+    label(left-16,20,"β",'font-style="italic"'),label(305,base+5,"2a",'font-style="italic"'));
+  marks.push('<path d="M'+left+' '+(base-radius)+' A'+radius+' '+radius+' 0 0 1 '+(left+radius)+' '+base+'" fill="none" stroke="#92a9a0" stroke-width="3"/>');
+  if(separation>1){
+    marks.push('<path d="M'+x+' '+y+' A'+radius+' '+radius+' 0 0 0 '+xx+' '+yy+'" fill="none" stroke="'+colors.green+'" stroke-width="4"/>');
+  }
+  for(const [a,b,color] of [[x,y,colors.rust],[xx,yy,colors.green]]){
+    marks.push(line(left,base,a,b,color,1.45),
+      line(a,b,a,base,color,1.1,'stroke-dasharray="5 4" opacity=".7"'),
+      line(a,b,left,b,color,1.1,'stroke-dasharray="5 4" opacity=".7"'));
+  }
+  if(separation>42) {
+    const angle=(Math.atan2(input.beta,2*input.a)+Math.atan2(output.beta,2*output.a))/2;
+    const mx=left+radius*Math.cos(angle),my=base-radius*Math.sin(angle);
+    marks.push('<path d="M7 0L-7 -6L-4 0L-7 6Z" fill="'+colors.green+'" transform="translate('+mx+' '+my+') rotate('+(-90-angle*180/Math.PI)+')"/>');
+  }
+  marks.push(circle(left,base,3,colors.ink));
+  if(separation<15){
+    marks.push(circle(x,y,9,"none",colors.rust,2.5),circle(xx,yy,4.4,colors.green));
+  }else{
+    marks.push(circle(x,y,6.8,colors.rust),circle(xx,yy,6.8,colors.green));
+  }
+  const tip=separation<15?"两点靠得很近":"向北极靠近";
+  marks.push(label(267,23,tip,'fill="'+colors.soft+'"'));
+  svg.innerHTML=marks.join("");
+  svg.setAttribute("aria-label","第 "+output.level+" 层，圆坐标从 (2a, β) 到 (2a′, β′)。"+tip+"。");
+  return separation;
+}
+function pair(v){
+  const beta=v.logLoss< -4?"1 − "+scientific(v.logLoss):v.beta.toFixed(5);
+  return '<span>('+scientific(Math.log10(2)+v.logA)+',</span> <span>'+beta+')</span>';
+}
+function showLevel(index){
+  focusLevel=index;
+  const before=levels[index-1],after=levels[index];
+  const distance=drawCircle(before,after);
+  for(const button of el("levels").querySelectorAll("button")){
+    button.setAttribute("aria-pressed",String(Number(button.dataset.layer)===index));
+  }
+  el("selectedLabel").textContent="第 "+index+" 层 / 共 "+depth+" 层";
+  el("before").innerHTML=pair(before);
+  el("after").innerHTML=pair(after);
+  el("map").innerHTML="u → u<sup>"+degree+"</sup>";
+  el("reading").innerHTML="第 "+index+" 层取 z = a ≈ <span class='math'>"+scientific(before.logA)+
+    "</span>，即输入点横坐标的一半。"+(distance<1?"两点在图上已难分辨，数值仍不同。":"输入、输出都按 (2a, β) 显示。");
+  const z=before.a,product=Array.from({length:degree},(_,j)=>1-2*z*Math.cos((2*j+1)*Math.PI/(2*degree))).reduce((x,y)=>x*y,1);
+  el("identity").innerHTML="本层 d = "+degree+"，公共分母 P<sub>"+degree+"</sub>(z) = ∏<sub>j</sub>(1 − z/p<sub>j</sub>) ≈ <strong>"+product.toFixed(8)+"</strong>。";
+}
+function render(){
+  const cells=g*(g+1)/2-1,p=4*cells;
+  const k=2+depth,finalOrder=p*degree**depth,width=2*finalOrder;
+  levels=Array.from({length:depth+1},(_,i)=>encoded(i));
+  el("inputLabel").textContent=u0.toFixed(2);
+  el("gLabel").textContent=g;
+  controls.forEach(button=>{
+    const value=button.dataset.d?degree:depth;
+    button.setAttribute("aria-pressed",String(Number(button.dataset.d||button.dataset.depth)===value));
+  });
+  const rows=['<div class="dataRow caption"><span>层数</span><span>u 近似值</span><span>−log₁₀ u</span><span>首项次数</span></div>'];
+  for(const point of levels){
+    const j=point.level;
+    const line='<span>'+(j?"第 "+j+" 层":"起点")+'</span><span>'+scientific(point.logU)+'</span><span>'+number(-point.logU,3)+
+      '</span><span>'+fmt(p*point.exponent)+'</span>';
+    rows.push(j?'<button data-layer="'+j+'" class="dataRow">'+line+'</button>':'<div class="dataRow start">'+line+'</div>');
+  }
+  el("levels").innerHTML=rows.join("");
+  el("lesson").textContent="每过一层，负对数和首项次数都乘 "+degree+"。数值由 u₀ 决定，次数从下方起始模块的第 "+p+" 次算起。";
+  el("initialFormula").innerHTML="p = 4 × [g(g + 1)/2 − 1] = <b>"+p+"</b>。";
+  el("boundTitle").textContent=k+" 个参数：起始 2 个，另加 "+depth+" 个";
+  el("width").innerHTML="宽度的幂次 T = 2 × "+p+" × "+degree+"<sup>"+depth+"</sup> = <b>"+fmt(width)+"</b>。";
+  el("delta").innerHTML="最后一层的 u 为 v 时，<span class='formula'>Δ = v²/(1 + v²)</span>。当前示例的 Δ ≈ <span class='formula'>"+scientific(levels[depth].logLoss-Math.log10(2))+"</span>。沿参考弧，Δ 的首项次数是 "+fmt(width)+"。";
+  el("interval").textContent=fmt(finalOrder)+" ≤ D ≤ "+fmt(width);
+  el("poles").innerHTML=Array.from({length:degree},(_,j)=>{
+    const pole=1/(2*Math.cos((2*j+1)*Math.PI/(2*degree)));
+    return '<div class="pole"><small>j = '+j+'</small>'+pole.toFixed(6).replace("-","−")+'</div>';
+  }).join("");
+  showLevel(Math.min(focusLevel,depth));
+}
+el("u").addEventListener("input",()=>{u0=Number(el("u").value)/100;render();});
+el("g").addEventListener("input",()=>{g=Number(el("g").value);render();});
+controls.forEach(button=>button.addEventListener("click",()=>{
+  if(button.dataset.d)degree=Number(button.dataset.d);
+  else depth=Number(button.dataset.depth);
+  render();
+}));
+el("levels").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-layer]");
+  if(button)showLevel(Number(button.dataset.layer));
+});
+render();
+</script>
+</body>
+</html>

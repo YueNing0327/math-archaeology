@@ -8,6 +8,8 @@
 
 **[Lean 形式化：显式谱体的极边界](lean/fawzi-polar/README.md)**　从[圆接触](observability/contact.md)出发，研究 Fawzi–Safey El Din 的显式构造问题。[A 路：平方网格](lean/fawzi-polar/Fawzi/RouteA.lean) · [B 路：秩簇投影](lean/fawzi-polar/Fawzi/RouteB.lean) · [核验记录](lean/fawzi-polar/verification.txt)
 
+**[沿曲线降秩：读数归位，矩阵为什么没有回来？](curve-rank/README.md)**　六个根没有相撞，走完一圈，矩阵的一格却从 49 变成 9。第二圈才复位。[无碰撞的两圈实验](curve-rank/loop.html) · [根相撞时的跳变](curve-rank/switch.html) · [最少回态数](curve-rank/returns.md) · [热环方差的通道压缩](curve-rank/signals.md)
+
 十九世纪的难题是让笔尖走对。这里把笔尖遮住，改看另外两件事：**输入已经归位，背后的机构还记得走过哪条路吗？某个关系试遍了整段运动，换个装法还能相信吗？**
 
 这两件事方向相反。第一件事里，我们要消除多余的翻转；第二件事里，我们得故意翻几根杆，才能查出一个貌似永远成立的关系是假的。共同的办法是先标出哪些量在翻转下变号，再问哪些变号能一起发生。第一条线的翻转是沿路连续发生的；第二条线中有些翻转恰恰非得重新装配才行。

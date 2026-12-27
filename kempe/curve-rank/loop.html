@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读数一圈归位，矩阵为什么要两圈？ · 六次式实验</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#455e68; --line:#c9d3cb;
+  --green:#006859; --rust:#a93d1a; --blue:#234e8d; --wash:#e1f0e9;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1040px,94%); margin:auto; padding:16px 0 27px }
+header,footer,.row,.controls,.presets,.choice,.legend,.sample { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(25px,3.7vw,41px)/1.4 var(--serif); margin:15px 0 5px }
+h1 span { display:inline-block }
+h2 { font:bold 19px/1.45 var(--serif) }
+header span,.soft,footer,.hint { color:var(--soft) }
+.hint { font-size:14px }
+.math { font:1.13em var(--math) }
+sup,sub { font-size:.72em; line-height:0 }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:14px; min-height:36px; cursor:pointer; padding:4px 11px }
+button:hover { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:white }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+input[type=range] { width:100%; margin:0; height:30px; accent-color:var(--green); cursor:pointer }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.blue { color:var(--blue) }
+.controls { margin:14px 0 11px }
+.choice,.presets { justify-content:flex-start; gap:5px }
+.choice b,.presets b { margin-right:4px; font-size:14px }
+.progress { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:12px; margin-bottom:10px }
+.progress label { font-size:14px }
+.progress output { font-size:16px; min-width:134px; text-align:right; font-weight:650 }
+.board { border:1px solid #b9c8c1; border-radius:9px; overflow:hidden; background:var(--sheet) }
+.panels { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) }
+figure,.state { display:flex; flex-direction:column; padding:13px 17px; justify-content:space-between }
+figure { border-right:1px solid var(--line) }
+svg { display:block; width:100%; height:auto; font-family:system-ui,"Microsoft YaHei",sans-serif }
+#roots { height:298px; margin:4px 0 }
+.legend { justify-content:center; gap:3px 13px; font-size:14px }
+.legend i { display:inline-block; vertical-align:middle; width:10px; height:10px; background:currentColor; border-radius:50%; margin-right:5px }
+.state { gap:5px }
+.status { font-size:14px; font-weight:bold }
+.matrices { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-top:6px }
+.matrices article { min-width:0 }
+.matrices p { font-size:14px; text-align:center; color:var(--soft) }
+.matrix { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px 0; border:2px solid var(--ink); border-width:0 2px; border-radius:9px;
+          padding:3px; text-align:center; font-size:14px; line-height:1.8; margin:7px 0 }
+.matrix span { white-space:nowrap }
+.matrix strong { background:#f9e4d8; color:var(--rust); border-radius:4px }
+.matrix.start strong { background:#dce8f5; color:var(--blue) }
+.tag { font-size:15px; display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap }
+.tag output { font:700 23px var(--math); color:var(--rust) }
+#graph { height:108px; user-select:none; cursor:crosshair; touch-action:pan-y }
+.readings { border-top:1px solid var(--line); padding:11px 17px 14px }
+#formula { margin-top:5px; font:19px/1.6 var(--math); overflow-wrap:anywhere }
+.sample { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:9px; font-size:14px; margin:8px 0 }
+.sample input { accent-color:var(--blue) }
+.sample output { min-width:54px; text-align:right; font-weight:600 }
+.values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-radius:5px; background:#eef3ed; padding:8px 0 }
+.values div { padding:0 14px }
+.values div+div { border-left:1px solid #c9d7d0 }
+.values span { font-size:14px; color:var(--soft) }
+.values output { display:block; font:700 clamp(19px,2vw,23px)/1.5 var(--math) }
+.readings .hint { margin-top:7px }
+.finding { padding-left:12px; border-left:3px solid var(--rust); margin:14px 0 }
+.finding strong { font-size:17px }
+.finding p { color:var(--soft); font-size:15px }
+details { border-top:1px solid var(--line); padding:11px 0 }
+summary { font-weight:700; cursor:pointer }
+details p { margin:8px 0 }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+nav { display:flex; gap:5px 16px; flex-wrap:wrap }
+@media(max-width:920px) {
+  figure,.state { padding:12px }
+  .panels { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr) }
+  .matrix { font-size:13px; padding:2px }
+  .matrices { gap:10px }
+  .legend { gap:4px 8px; font-size:13px }
+}
+@media(max-width:760px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:12px }
+  h2 { font-size:18px }
+  .panels { grid-template-columns:minmax(0,1fr) }
+  figure { border-right:0; border-bottom:1px solid var(--line) }
+  #roots { height:253px }
+  .state,.readings,figure { padding:11px }
+  .matrix { font-size:14px }
+  .legend,.hint,.status { font-size:13px }
+  .controls { gap:8px; margin:10px 0 7px }
+  .choice,.presets { width:100% }
+  .choice button,.presets button { flex:1 }
+  .choice b,.presets b { width:63px; font-size:13px }
+  .progress { margin:4px 0 8px }
+  .progress output { min-width:118px; font-size:14px }
+  .progress label { font-size:13px }
+  #formula { font-size:17px }
+  .finding strong { font-size:16px }
+  .finding p { font-size:14px }
+}
+@media(max-width:545px) {
+  .values div { padding:0 6px }
+  .values span { font-size:12px }
+  .values output { font-size:17px }
+  .matrices { gap:7px }
+  .matrix { font-size:12px }
+  .state { padding:10px 8px }
+  .presets button,.choice button { white-space:nowrap; padding:3px 5px }
+  .progress { grid-template-columns:1fr auto; gap:2px }
+  .progress input { grid-column:1/-1; grid-row:2 }
+  .matrices p { font-size:13px }
+}
+@media(max-width:430px) {
+  .matrix { font-size:11px; letter-spacing:-.02em; padding:2px 1px }
+  .values output { font-size:15px }
+}
+@media(max-width:360px) {
+  .matrix { font-size:10px }
+  .values span { font-size:11px }
+  .values output { font-size:14px }
+  .values div { padding:0 4px }
+  .presets button,.choice button { font-size:13px }
+  .choice b,.presets b { width:54px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　不碰撞的根</strong><span>从连杆到矩阵</span></header>
+<h1><span>读数一圈归位，</span><span>矩阵为什么要两圈？</span></h1>
+<p>在 Kempe 的角运算里，笔尖回来了，辅助杆可能还没回来。把杆换成矩阵也有这样的现象：六个根始终互不相碰，整条读数曲线已经复原，负责读数的秩 2 矩阵却换成了另一张。</p>
+<section class="controls">
+  <div class="choice" role="group" aria-label="选择起始的秩二矩阵">
+    <b>起始配对</b>
+    <button data-start="0" aria-pressed="true">+1 配 a</button>
+    <button data-start="1" aria-pressed="false">+1 配 b</button>
+  </div>
+  <div class="presets" role="group" aria-label="切换完整圈数">
+    <b>跳到</b>
+    <button data-angle="0">起点</button>
+    <button data-angle="180" aria-pressed="true">一圈</button>
+    <button data-angle="360">两圈</button>
+  </div>
+</section>
+<div class="progress">
+  <label for="angle">拖动读数曲线的圈数</label>
+  <input type="range" min="0" max="360" value="180" step="1" id="angle">
+  <output for="angle" id="phase"></output>
+</div>
+<div class="board">
+  <div class="panels">
+    <figure>
+      <figcaption>
+        <div class="row"><h2>根在复平面上交换</h2><b id="rootStatus" class="status"></b></div>
+        <p class="hint">实根 ±1 不动。上方的 a、b 绕同一个圆心转，下方两根与它们共轭。</p>
+      </figcaption>
+      <svg id="roots" viewBox="0 0 334 311" role="img" aria-label="四个非实根分两组转动，两个实根保持不动"></svg>
+      <div class="legend"><span class="green"><i></i>因子 A 含 +1</span><span class="blue"><i></i>因子 B 含 −1</span></div>
+    </figure>
+    <section class="state">
+      <div class="row"><h2>两张矩阵逐格比较</h2><b id="matrixStatus" class="status"></b></div>
+      <div class="matrices">
+        <article><p>起始 H(0)</p><div class="matrix start" id="start"></div></article>
+        <article><p>当前 H(θ)</p><div class="matrix" id="now"></div></article>
+      </div>
+      <div class="tag"><span>整数圈时的 t × t 对角元</span><output id="sequence"></output></div>
+      <svg id="graph" role="img" aria-label="所选配对的第二个对角元在两圈中的变化。可拖动。"></svg>
+      <p class="hint" id="indicator"></p>
+    </section>
+  </div>
+  <section class="readings">
+    <div class="row"><h2>同一时刻，两个配对给出相同读数</h2><b id="polynomialStatus" class="status"></b></div>
+    <p id="formula"></p>
+    <div class="sample">
+      <label for="input">试一个读数位置 t</label>
+      <input id="input" type="range" min="-200" max="200" step="1" value="50">
+      <output for="input" id="t"></output>
+    </div>
+    <div class="values">
+      <div><span>起点的读数</span><output id="initialRead"></output></div>
+      <div><span>当前矩阵</span><output id="thisRead" class="green"></output></div>
+      <div><span>另一张秩 2 矩阵</span><output id="otherRead" class="green"></output></div>
+    </div>
+    <p class="hint">以 v = (1, t, t², t³)ᵀ 读取 vᵀHv。矩阵元素保留至多两位小数，计算使用未舍入的数值。某个 t 的读数相同不代表整条曲线相同，判断曲线回位要核对全部系数。</p>
+  </section>
+</div>
+<section class="finding" aria-live="polite">
+  <strong id="what"></strong>
+  <p id="why"></p>
+</section>
+<details>
+  <summary>为什么不能中途换配对，让矩阵提前回来？</summary>
+  <p>上半平面的根是 <span class="math">a = 2i + e<sup>iθ</sup></span> 和 <span class="math">b = 2i − e<sup>iθ</sup></span>。它们始终相距 2，虚部至少为 1。θ 增加 π 时两根恰好交换，下方的共轭根也交换。因此
+    <span class="math">fθ(t) = (t² − 1)|t − a|² |t − b|²</span> 对所有 t 一起复原。这就是读数的一圈，不是单个根转了整圈。</p>
+  <p>沿 <span class="math">v = (1, t, t², t³)ᵀ</span> 读取 vᵀHv。因为 fθ 在两个简单实根处变号，实对称秩 2 表示必定一正一负，写成平方差后分解成两个实三次因子。每个因子只能分到一个实根和一对共轭根。按 +1 所在的组区分，恰有两种分法。</p>
+  <p>若 +1 配 a，则 <span class="math">A = (t − 1)|t − a|²</span>，<span class="math">B = (t + 1)|t − b|²</span>。另一种配法交换 a、b。令它们的升幂系数列为 α、β，取
+    <span class="math">H = (αβᵀ + βαᵀ)/2</span>，就有 vᵀHv = AB。</p>
+  <p>把 H 看作四个独立变量上的二次式，其两个线性因子唯一到交换和互逆缩放。根不重合时，不同配对就不可能给出同一张矩阵。所以连续地走，只能跟住原配对。一圈后换成另一张，两圈后才能复位。</p>
+  <p class="hint">图中只跟踪一个对角元，两个配对的这个数偶尔会相等，例如 θ = π/2。那时矩阵仍然不同。这里数的是秩 2 表示的回态，不是说放宽秩后仍需两圈。</p>
+</details>
+<footer>
+  <span>与相邻实根相撞的例子不同，这里全程可连续追踪。</span>
+  <nav><a href="returns.md">回态计数证明</a><a href="switch.html">根碰撞实验</a><a href="README.md">曲线上的秩</a></nav>
+</footer>
+<noscript>请启用浏览器内置 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const color={ink:"#142f3e",soft:"#455e68",green:"#006859",blue:"#234e8d",rust:"#a93d1a",line:"#d8e1da"};
+const starts=[...document.querySelectorAll("[data-start]")],stops=[...document.querySelectorAll("[data-angle]")];
+let angle=180,branch=0,sample=.5,original,current,other;
+function show(v,d=2){
+  return Number(v.toFixed(d)).toString().replace("-","−");
+}
+function state(degrees,choice){
+  // Half-turn swaps the roots exactly, including at the three marked states.
+  const remainder=degrees%180;
+  const flip=degrees>=180&&degrees<360?-1:1;
+  const x=flip*(remainder===90?0:Math.cos(Math.PI*remainder/180));
+  const y=flip*(remainder===0?0:Math.sin(Math.PI*remainder/180));
+  const a=[x,2+y],b=[-x,2-y];
+  const u=choice?b:a, v=choice?a:b;
+  function cubic(real,[h,k]){
+    const q=h*h+k*k;
+    return [-real*q,q+2*real*h,-2*h-real,1];
+  }
+  const A=cubic(1,u),B=cubic(-1,v);
+  const H=A.map((p,i)=>B.map((q,j)=>(p*q+A[j]*B[i])/2));
+  const coefficients=Array(7).fill(0);
+  H.forEach((row,i)=>row.forEach((value,j)=>coefficients[i+j]+=value));
+  return {a,b,A,B,H,coefficients,x,y};
+}
+const delta=(xs,ys)=>Math.max(...xs.map((v,i)=>Math.abs(v-ys[i])));
+const text=(x,y,t,size=14,fill=color.ink,extra="")=>
+  '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+fill+'" '+extra+'>'+t+'</text>';
+const line=(x,y,u,v,stroke=color.line,width=1,extra="")=>
+  '<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+const dot=(x,y,r,fill,stroke="#fffef8",width=1.8,extra="")=>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+function drawRoots(){
+  const center=167,axis=155,unit=45;
+  const X=x=>center+unit*x,Y=y=>axis-unit*y;
+  const parts=[line(22,axis,312,axis,"#829593",1.4),line(center,9,center,301,"#a8b8b4"),
+    text(314,axis-8,"实",14,color.soft),text(center-28,23,"虚",14,color.soft)];
+  for(const dir of [1,-1]){
+    const cy=Y(dir*2);
+    parts.push(dot(center,cy,unit,"none","#9fb3af",1.4,'stroke-dasharray="4 4"'),
+      dot(center,cy,2.6,color.soft,"none"),text(center,cy+19,dir===1?"2i":"−2i",14,color.soft));
+    parts.push(line(X(current.a[0]),Y(dir*current.a[1]),X(current.b[0]),Y(dir*current.b[1]),"#adbbb9",1.35));
+  }
+  for(const real of [-1,1]){
+    const fill=real===1?color.green:color.blue;
+    parts.push(dot(X(real),axis,15.5,fill),text(X(real),axis+5,real===1?"+1":"−1",14,"white",'font-weight="700"'));
+  }
+  for(const [label,root,isA] of [["a",current.a,!branch],["b",current.b,branch]]){
+    const fill=isA?color.green:color.blue;
+    for(const sign of [-1,1]){
+      const px=X(root[0]),py=Y(sign*root[1]);
+      const side=root[0]>=0?1:-1;
+      const lx=side===1?267:67;
+      parts.push(line(px,py,lx-15*side,py,fill,1.1,'stroke-dasharray="3 3"'),
+        dot(px,py,8.3,fill),text(lx,py+5,label,19,fill,'font-family="Georgia,serif" font-style="italic" font-weight="bold"'));
+      if(sign===-1)parts.push(line(lx-6,py-12,lx+6,py-12,fill,1.6));
+    }
+  }
+  el("roots").innerHTML=parts.join("");
+}
+function drawChart(){
+  const svg=el("graph"),width=Math.max(250,svg.clientWidth),height=108,left=28,right=width-19,top=12,bottom=80;
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  svg.dataset.left=left;svg.dataset.right=right;
+  const X=i=>left+(right-left)*i/360,Y=y=>bottom-(bottom-top)*y/50;
+  const parts=[];
+  for(const n of [0,1,2]){
+    parts.push(line(X(n*180),top,X(n*180),bottom),text(X(n*180),100,n===0?"起点":n+" 圈",12,color.soft));
+  }
+  for(const y of [9,49]){
+    parts.push(line(left,Y(y),right,Y(y),color.line,1,'stroke-dasharray="4 4"'),text(12,Y(y)+4,y,12,color.soft));
+  }
+  const curve=[];
+  for(let j=0;j<=360;j+=2)curve.push([X(j),Y(state(j,branch).H[1][1])]);
+  parts.push('<path d="M'+curve.join("L")+'" fill="none" stroke="'+color.rust+'" stroke-width="2.4" stroke-linecap="round"/>');
+  for(const degrees of [0,180,360])parts.push(dot(X(degrees),Y(state(degrees,branch).H[1][1]),3.6,"white",color.rust));
+  parts.push(line(X(angle),top-3,X(angle),bottom,color.ink,1,'stroke-dasharray="3 4"'),
+    dot(X(angle),Y(current.H[1][1]),5.7,color.ink));
+  svg.innerHTML=parts.join("");
+}
+function matrix(H) {
+  return H.map((row,i)=>row.map((v,j)=>i===1&&j===1?'<strong>'+show(v)+'</strong>':'<span>'+show(v)+'</span>').join("")).join("");
+}
+function formula(c) {
+  const powers=["","t","t²","t³","t⁴","t⁵","t⁶"];
+  let out="";
+  for(let i=6;i>=0;i--){
+    const value=Number(c[i].toFixed(4));
+    if(value===0)continue;
+    const sign=value<0?" − ":out?" + ":"";
+    out+=sign+(Math.abs(value)===1&&i>0?"":show(Math.abs(value),4))+powers[i];
+  }
+  return out;
+}
+function evaluate(H,t){
+  const v=[1,t,t*t,t*t*t];
+  return H.reduce((total,row,i)=>total+v[i]*row.reduce((sum,h,j)=>sum+h*v[j],0),0);
+}
+function readings(){
+  const f0=evaluate(original.H,sample);
+  const f=evaluate(current.H,sample),g=evaluate(other.H,sample);
+  if(Math.abs(f-g)>1e-9)throw Error("Inconsistent polynomial readings");
+  const decimal=x=>(Math.round(x*1e9)/1e9).toFixed(4).replace("-","−");
+  el("t").textContent=sample.toFixed(2).replace("-","−");
+  el("initialRead").textContent=decimal(f0);
+  el("thisRead").textContent=decimal(f);
+  el("otherRead").textContent=decimal(g);
+}
+function render(){
+  original=state(0,branch);
+  current=state(angle,branch);
+  other=state(angle,1-branch);
+  const polynomialBack=delta(current.coefficients,original.coefficients)<1e-10;
+  const matrixBack=delta(current.H.flat(),original.H.flat())<1e-10;
+  const swapped=delta(current.H.flat(),state(0,1-branch).H.flat())<1e-10;
+  el("angle").value=angle;
+  const phase=show(angle/180,3)+" 圈 · θ = "+angle+"°";
+  el("phase").textContent=phase;
+  el("angle").setAttribute("aria-valuetext",phase);
+  starts.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.start)===branch)));
+  stops.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.angle)===angle)));
+  el("rootStatus").textContent=swapped?"复根交换位置":matrixBack?(angle===0?"起点":"全部复位"):"全程无碰撞";
+  el("rootStatus").className="status "+(swapped?"rust":"green");
+  el("matrixStatus").textContent=swapped?"已换到另一张":matrixBack?(angle===0?"从这里出发":"矩阵已复位"):"矩阵尚未复位";
+  el("matrixStatus").className="status "+(matrixBack?"green":"rust");
+  el("polynomialStatus").textContent=polynomialBack?(angle?"全部系数已复位":"起点的六次式"):"系数还在变化";
+  el("polynomialStatus").className="status "+(polynomialBack?"green":"blue");
+  el("start").innerHTML=matrix(original.H);
+  el("now").innerHTML=matrix(current.H);
+  el("sequence").textContent=branch?"9 → 49 → 9":"49 → 9 → 49";
+  el("indicator").textContent="当前这一格 = "+show(current.H[1][1],4)+"。判断是否复位要看整张矩阵，不能只看这一格。";
+  el("formula").innerHTML="f<sub>θ</sub>(t) "+(polynomialBack?"= ":"≈ ")+formula(current.coefficients);
+  el("what").textContent=swapped?"一圈后，整条曲线回来了，矩阵却还没回来。":
+    matrixBack&&angle?"第二圈结束，矩阵和读数一起复原。":"每当 θ 增加 180°，读数就回到同一个六次式，矩阵却交换一次。";
+  el("why").textContent="把 +1 和 "+(branch?"b":"a")+" 配在一起，就要一直跟着这对共轭根走。它们一圈后占据另一对的原位置。换另一张矩阵起步，也要走两圈才能回来。";
+  drawRoots();drawChart();readings();
+}
+starts.forEach(button=>button.addEventListener("click",()=>{branch=Number(button.dataset.start);render();}));
+stops.forEach(button=>button.addEventListener("click",()=>{angle=Number(button.dataset.angle);render();}));
+el("angle").addEventListener("input",()=>{angle=Number(el("angle").value);render();});
+el("input").addEventListener("input",()=>{sample=Number(el("input").value)/100;readings();});
+const chart=el("graph");
+function seek(event){
+  const box=chart.getBoundingClientRect(),x=(event.clientX-box.left)*chart.clientWidth/box.width;
+  const left=Number(chart.dataset.left),right=Number(chart.dataset.right);
+  const step=Math.max(0,Math.min(360,Math.round(360*(x-left)/(right-left))));
+  angle=Math.abs(step-180)<=2?180:step;
+  render();
+}
+chart.addEventListener("pointerdown",event=>{
+  if(event.button===0){chart.setPointerCapture(event.pointerId);seek(event);}
+});
+chart.addEventListener("pointermove",event=>{if(chart.hasPointerCapture(event.pointerId))seek(event);});
+window.addEventListener("resize",drawChart);
+render();
+</script>
+</body>
+</html>

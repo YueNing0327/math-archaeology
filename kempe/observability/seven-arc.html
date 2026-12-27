@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>少了七次项，为什么越走越远？ · 两个零根</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --soft:#455e68; --line:#c9d3cb;
+  --green:#006859; --rust:#a93c19; --blue:#234e8d; --wash:#e2f1e9;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1080px,94%); margin:auto; padding:16px 0 28px }
+header,footer,.row,.legend,.choice,.options,.equations,.pager { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 12px }
+header { font-size:13px; letter-spacing:.09em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.7vw,41px)/1.36 var(--serif); margin:16px 0 5px }
+h1 span { display:inline-block }
+h2 { font:bold 19px/1.45 var(--serif) }
+header span,.soft,footer,.hint { color:var(--soft) }
+.hint { font-size:14px }
+.math { font:1.16em var(--math) }
+sup,sub { font-size:.72em; line-height:0 }
+button,input { font:inherit; color:var(--ink) }
+a { color:var(--green); text-underline-offset:3px }
+button { background:var(--sheet); border:1px solid #a7b9b4; border-radius:5px; font-size:14px; min-height:35px; cursor:pointer; padding:4px 10px }
+button:hover:not(:disabled) { background:#e6ede7; border-color:var(--green) }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--ink); border-color:var(--ink); color:#fff }
+button:disabled { opacity:.56; cursor:default }
+:focus-visible { outline:3px solid #d56713; outline-offset:2px }
+.green { color:var(--green) }
+.rust { color:var(--rust) }
+.blue { color:var(--blue) }
+.equations { margin:12px 0 13px; justify-content:flex-start; gap:4px 28px; font:20px/1.55 var(--math) }
+.equations span { white-space:nowrap }
+.options { margin:9px 0 13px; gap:8px 15px }
+.choice { gap:6px; justify-content:flex-start }
+.choice b,.step b { font-size:14px; font-weight:650 }
+.choice button strong { margin-left:4px }
+.step { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:4px 11px; margin-bottom:10px }
+.pager { gap:6px }
+.pager output { text-align:center; font:700 18px var(--math); min-width:5em }
+.pager button { min-width:34px; padding:3px 7px }
+input[type=range] { width:100%; height:30px; margin:0; accent-color:var(--green); cursor:pointer }
+.board { border:1px solid #b9c8c1; border-radius:9px; overflow:hidden; background:var(--sheet); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+figure,.reading { min-width:0; padding:14px 18px }
+figure { border-right:1px solid var(--line) }
+svg { display:block; width:100%; height:342px; user-select:none; font-family:system-ui,"Microsoft YaHei",sans-serif }
+.legend { justify-content:center; gap:3px 16px; font-size:14px }
+.legend i { display:inline-block; width:16px; height:10px; margin-right:5px; vertical-align:middle }
+.legend .zone { background:#c0e8d7; border:1px solid var(--green) }
+.legend .limit { height:0; width:21px; border-top:2px dashed var(--ink) }
+.legend .trail { height:0; width:21px; border-top:3px solid var(--blue) }
+figcaption .hint { font-size:13px }
+.reading { display:flex; flex-direction:column; justify-content:center; gap:10px }
+#coefficient { font:600 18px var(--math) }
+.result { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 13px; padding:6px 0 7px; border-bottom:1px solid var(--line) }
+#verdict { font:bold 29px/1.4 var(--serif) }
+#membership { font-size:15px; color:var(--soft) }
+.coordinates { display:grid; grid-template-columns:1fr 1fr; border-radius:5px; background:#eef3ed; padding:9px 13px; gap:8px }
+.coordinates span { color:var(--soft); font-size:14px }
+.coordinates output { display:block; font:700 clamp(18px,2.1vw,24px)/1.4 var(--math); white-space:nowrap }
+.decision { font-size:15px; font-weight:600 }
+.history { min-width:0 }
+.history .row { margin-bottom:4px }
+.history .row b { font-size:15px }
+.history button,.columns { width:100%; display:grid; grid-template-columns:1fr 1.3fr 1.23fr .9fr; text-align:right; align-items:center; gap:4px;
+                          font-size:14px; min-height:30px; padding:3px 6px }
+.columns { font-size:13px; color:var(--soft) }
+.history button { border:1px solid transparent; border-bottom:1px solid #e0e9df; border-radius:4px }
+.history button span:first-child,.columns span:first-child { text-align:left }
+.history button[aria-pressed=true] { color:var(--ink); background:var(--wash); border-color:#509889; font-weight:bold }
+.history button[aria-pressed=true]:hover { color:var(--ink); background:var(--wash) }
+.history button span:last-child { font-weight:650 }
+.observation { padding-left:12px; margin:14px 0; border-left:3px solid var(--green) }
+.observation.miss { border-color:var(--rust) }
+#headline { font-size:17px; font-weight:bold }
+#account { color:var(--soft); font-size:15px }
+.fine { display:grid; grid-template-columns:auto minmax(160px,1fr) auto; gap:5px 16px; align-items:center; padding:11px 0; border-top:1px solid #a9bcb4 }
+.fine label { font-weight:650; font-size:15px }
+.fine input { accent-color:var(--blue) }
+#fineValue { font-size:14px; font-weight:600; text-align:right; min-width:105px }
+.fine .hint { grid-column:1/-1 }
+details { border-top:1px solid var(--line); padding:10px 0 }
+summary { cursor:pointer; font-weight:700 }
+details p { margin:8px 0 }
+.matrix { display:inline-grid; grid-template-columns:auto auto; font:18px var(--math); gap:7px 16px; padding:8px; text-align:right;
+          border:2px solid var(--ink); border-width:0 2px; border-radius:9px; vertical-align:middle }
+footer { font-size:14px; padding-top:11px; border-top:1px solid #bac6c0 }
+footer nav { display:flex; flex-wrap:wrap; gap:4px 15px }
+@media(max-width:860px) {
+  figure,.reading { padding:11px }
+  .legend { gap:3px 10px; font-size:13px }
+  .coordinates { padding:7px 9px }
+  svg { height:318px }
+  #verdict { font-size:25px }
+  .choice button { padding:4px 8px }
+}
+@media(max-width:735px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  h1 { margin-top:12px }
+  .board { grid-template-columns:minmax(0,1fr) }
+  .equations { font-size:18px; gap:3px 17px; margin:10px 0 }
+  figure { border-right:0; border-bottom:1px solid var(--line); padding:10px 8px }
+  .reading { gap:7px; padding:10px 12px }
+  .coordinates output { font-size:21px }
+  .step { grid-template-columns:auto 1fr auto }
+  .hint,.decision,.history .row b,#membership { font-size:14px }
+  .choice { width:100%; display:grid; grid-template-columns:1fr 1fr }
+  .choice b { grid-column:1/-1 }
+  .choice button { min-height:36px }
+  .options { margin:8px 0 }
+  .fine { grid-template-columns:auto 1fr; gap:2px }
+  .fine input { grid-row:2; grid-column:1/-1 }
+  #account { font-size:14px }
+  .observation { margin:11px 0; padding-left:9px }
+  #headline { font-size:16px }
+}
+@media(max-width:510px) {
+  .step { grid-template-columns:1fr auto; margin-bottom:7px }
+  .step input { grid-row:2; grid-column:1/-1 }
+  .step b { font-size:13px }
+  .pager { gap:2px }
+  .pager output { font-size:16px }
+  .pager button { min-width:30px; min-height:30px; padding:2px 6px }
+  h2 { font-size:17px }
+  .legend { font-size:12px; gap:4px 8px }
+  .legend i { margin-right:3px }
+  .history button,.columns { font-size:13px }
+  .hint,.decision,.coordinates span,#membership { font-size:13px }
+  .equations { flex-wrap:wrap; font-size:17px }
+  .equations span:first-child { width:100% }
+  svg { height:auto }
+}
+@media(max-width:365px) {
+  .choice button { font-size:13px; padding:4px }
+  .history button,.columns { padding:3px; font-size:12px }
+  .coordinates output { font-size:18px }
+  .legend { gap:4px 6px; font-size:11.5px }
+  #coefficient { font-size:16px }
+  .matrix { font-size:15px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　两个零根</strong><span>五阶矩阵 · 第二小特征值</span></header>
+<h1><span>少了七次项，</span><span>为什么越走越远？</span></h1>
+<p>三个参数都趋向零，想让第二小特征值 λ₂ 从零变正。删掉一项看似极小的修正，原坐标只差 t⁷，放大后的误差却会跑出允许区。</p>
+<div class="equations" aria-label="参数曲线">
+  <span>X = t − t⁵/4 <b class="rust">− c t⁷</b></span><span>P = t² − t⁶/2</span><span>Z = t⁴</span><span>s = X²</span>
+</div>
+<section class="options" aria-label="选择七次项系数">
+  <div class="choice" role="group" aria-label="系数预设">
+    <b>调系数 c</b>
+    <button data-c="1/1" aria-pressed="true">保留 <strong>1</strong></button>
+    <button data-c="0/1">去掉 <strong>0</strong></button>
+    <button data-c="1023/1024">少一点 <strong>1023/1024</strong></button>
+    <button data-c="32769/32768">多一点 <strong>32769/32768</strong></button>
+  </div>
+</section>
+<div class="step">
+  <b>固定 c，缩小步长 |t|</b>
+  <input type="range" min="2" max="16" step="1" value="5" id="step" aria-label="步长，每向右一格缩小一半">
+  <div class="pager">
+    <button id="larger" aria-label="步长加倍" title="步长加倍">←</button>
+    <output id="stepValue" for="step"></output>
+    <button id="smaller" aria-label="步长减半" title="步长减半">→</button>
+  </div>
+</div>
+<div class="board">
+  <figure>
+    <figcaption>
+      <div class="row"><h2>把两项误差一起放大</h2><span class="hint" id="scale"></span></div>
+      <p class="hint">绿区只对应当前步长。蓝线连接同一个 c 在不同步长下的位置。</p>
+    </figcaption>
+    <svg id="plot" viewBox="0 0 410 354" role="img" aria-label="放大误差平面上，极限圆盘与当前步长的改善区"></svg>
+    <div class="legend">
+      <span class="green"><i class="zone"></i>当前改善区</span>
+      <span><i class="limit"></i>极限圆盘</span>
+      <span class="blue"><i class="trail"></i>参数弧</span>
+    </div>
+  </figure>
+  <section class="reading">
+    <div class="row"><h2>真实判定</h2><span id="coefficient" class="rust"></span></div>
+    <div class="result" aria-live="polite">
+      <strong id="verdict"></strong><span id="membership"></span>
+    </div>
+    <div class="coordinates">
+      <div><span>横向误差 U</span><output id="U"></output></div>
+      <div><span>纵向误差 V</span><output id="V"></output></div>
+    </div>
+    <p class="decision" id="decision"></p>
+    <div class="history">
+      <div class="row"><b>同一条弧继续往原点走</b><span class="hint">点行切换步长</span></div>
+      <div class="columns"><span>|t|</span><span>U</span><span>V</span><span>λ₂</span></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+</div>
+<div class="observation" id="finding">
+  <p id="headline"></p>
+  <p id="account"></p>
+</div>
+<div class="fine">
+  <label for="fine">在 1 附近微调 c</label>
+  <input type="range" min="-640" max="128" value="0" step="1" id="fine">
+  <output class="blue" id="fineValue" for="fine"></output>
+  <p class="hint">按当前步长选 c = 1 + δt²，δ 从 −2.5 到 0.5。选完后，改变步长不会改变 c。若系数超出微调范围，滑块停在最近一端。</p>
+</div>
+<details>
+  <summary>真实判定和虚线圆盘，哪一个算数？</summary>
+  <p>记 s = X²、y = P + Z、a = 1 + P − Z、R = a² − s。消去原矩阵左上角的三行三列，得到二阶矩阵 S。只要 1 − y、a、R 都为正，λ₂ &gt; 0 就等价于 S 正定。</p>
+  <p class="math">S₁₁ = s/(1 − y) − P − y²a/R，　S₁₂ = ys/R − Z，　S₂₂ = P − sa/R。</p>
+  <div class="row">
+    <span class="math">S / s⁵ ≈</span>
+    <div class="matrix"><span id="A"></span><span id="B"></span><span id="C"></span><span id="D"></span></div>
+    <span class="math" id="determinant"></span>
+  </div>
+  <p>页面对每个选中点用大整数清分母，按主元和行列式的符号精确判定。显示的小数经过舍入，绿色轮廓用射线取样描出。这里只由 S 判断 λ₂ 的<strong>符号</strong>，不把 S 的特征值当作原矩阵的特征值。</p>
+  <p class="math">U = (P − s − 2s⁴)/s⁵，　V = (Z − s² − s⁴)/s⁵。</p>
+  <p>当 s 趋于零且 U、V 有界，S/s⁵ 的最小特征值趋近于 <span class="math">2 − √[(U + 2)² + (V − 4)²]</span>。所以虚线的圆心是 (−2, 4)，半径是 2。它是极限，不负责有限步长的判定。试试保留 c = 1 并把步长调到 1/4。</p>
+</details>
+<details>
+  <summary>怎么从这条弧，走到所有六次弧？</summary>
+  <p>原点的五个特征值依次是 −1、0、0、1、1。这里的次数取三个原参数多项式次数的最大值。c = 1 时，参数弧的次数为 7，而 λ₂ 的首项是 t¹⁰/16。5、7、10 分别是矩阵阶数、路径次数和收益消失阶。</p>
+  <p>去掉七次项只是检验一条具体的六次弧。要排除所有非恒定六次或更低次的弧，还须证明：若能在任意近处打平或改善，两项误差都必须缩到 s⁵ 量级，且 U 不能明显低于 −4。再回到原来的三个多项式，比较系数，才能排掉所有分支。完整证明也处理了初速度为零的弧。</p>
+  <p>由于 X 为奇函数，P、Z 为偶函数，s = X² 不随 t 变号。正负步长的判定相同。文中还严格核验了 c = 1 时整个 0 &lt; |t| ≤ 1/32 区间的改善。</p>
+</details>
+<footer>
+  <span>放大坐标只用来观察，不拿它重新定义路径次数。</span>
+  <nav><a href="double-root.md">矩阵与证明</a><a href="window.md">步长翻转的证明</a><a href="double_root.py">有理数复核</a><a href="kernel.md">研究总览</a></nav>
+</footer>
+<noscript>本页只需支持 BigInt 的现代浏览器。请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const presets=[...document.querySelectorAll("[data-c]")];
+const sign=x=>x>0n?1:x<0n?-1:0;
+const abs=x=>x<0n?-x:x;
+function gcd(x,y){
+  x=abs(x);y=abs(y);
+  while(y!==0n){const r=x%y;x=y;y=r;}
+  return x;
+}
+function fraction(n,d){
+  const g=gcd(n,d);
+  return [n/g,d/g];
+}
+// Convert only after exact cancellation. Separate binary scales avoid overflow.
+function ratio(a,b){
+  if(a===0n)return 0;
+  const c=abs(a);
+  const shiftA=Math.max(0,c.toString(2).length-54);
+  const shiftB=Math.max(0,b.toString(2).length-54);
+  return sign(a)*Number(c>>BigInt(shiftA))/Number(b>>BigInt(shiftB))*2**(shiftA-shiftB);
+}
+function decimal(value,digits=5){
+  if(value===0)return "0";
+  const x=Math.abs(value);
+  if(x>=1e5||x<1e-4){
+    const [head,exp]=x.toExponential(3).split("e");
+    return (value<0?"−":"")+head+" × 10<sup>"+Number(exp).toString().replace("-","−")+"</sup>";
+  }
+  return value.toFixed(Math.min(digits,Math.max(1,7-Math.floor(Math.log10(x))))).replace("-","−");
+}
+let coefficient=[1n,1n],step=5;
+
+// Input s=S/B, p=P/B, z=Z/B. Entries of the Schur numerator have
+// the common positive denominator B*(B-P-Z)*((B+P-Z)^2-S*B).
+function schur(S,P,Z,B) {
+  const y=P+Z,a=B+P-Z,h=B-y,r=a*a-S*B;
+  if(!(B>0n&&a>0n&&h>0n&&r>0n))throw Error("Invalid Schur pivot");
+  const m=S*B*r-h*(P*r+y*y*a);
+  const v=h*(y*S*B-Z*r);
+  const n=h*(P*r-S*a*B);
+  const det=m*n-v*v;
+  const verdict=det>0n&&m>0n?1:det===0n&&m+n>=0n?0:-1;
+  return {m,v,n,det,h,r,verdict};
+}
+function arc(t,T,c=coefficient){
+  // t/T is a positive rational; c has numerator c[0], denominator c[1].
+  const [cn,cd]=c;
+  const common=4n*cd*T**7n;
+  const X=4n*cd*t*T**6n-cd*t**5n*T*T-4n*cn*t**7n;
+  const B=common**2n, S=X**2n;
+  const P=(2n*t*t*T**4n-t**6n)*(B/(2n*T**6n));
+  const Z=t**4n*(B/T**4n);
+  const b4=B**4n,s4=S**4n,s5=s4*S;
+  const un=(P-S)*b4-2n*s4*B;
+  const vn=Z*b4-S*S*B**3n-s4*B;
+  const disk=sign(4n*s5*s5-(un+2n*s5)**2n-(vn-4n*s5)**2n);
+  const test=schur(S,P,Z,B);
+  const denominator=test.h*test.r*s5;
+  const normalized=[test.m,test.v,test.n].map(a=>ratio(a*b4,denominator));
+  return {s:fraction(S,B),U:ratio(un,s5),V:ratio(vn,s5),disk,verdict:test.verdict,
+          normalized,det:ratio(test.det*b4*b4,denominator*denominator),scale:ratio(B**5n,s5)};
+}
+const at=m=>arc(1n,1n<<BigInt(m));
+// Trace a sampled contour at fixed s. Direction cosines are snapped to a
+// dyadic grid first. Signs in every subsequent radial bisection are exact.
+function contour([s,b]){
+  const unit=1n<<30n;
+  const B=unit*b**5n,S=unit*s*b**4n,mult=s**5n;
+  const P=S+2n*unit*s**4n*b-2n*unit*mult;
+  const Z=unit*(s*s*b**3n+s**4n*b)+4n*unit*mult;
+  const points=[];
+  for(let j=0;j<88;j++){
+    const angle=2*Math.PI*j/88;
+    const dx=BigInt(Math.round(Math.cos(angle)*2**18));
+    const dy=BigInt(Math.round(Math.sin(angle)*2**18));
+    let lo=0n,hi=3n<<12n;
+    while(hi-lo>1n){
+      const mid=(lo+hi)>>1n;
+      const test=schur(S,P+mid*dx*mult,Z+mid*dy*mult,B);
+      if(test.verdict>0)lo=mid;
+      else hi=mid;
+    }
+    points.push([-2+Number(lo*dx)/2**30,4+Number(lo*dy)/2**30]);
+  }
+  return points;
+}
+const ink="#142f3e",green="#006859",rust="#a93c19",blue="#234e8d";
+function plot(current) {
+  const map=([u,v])=>[205+49*(u+2),166-49*(v-4)];
+  const marks=['<defs><clipPath id="bounds"><rect x="40" y="11" width="330" height="310"/></clipPath></defs>'];
+  const label=(a,b,text,fill=ink,style="")=>'<text x="'+a+'" y="'+b+'" fill="'+fill+'" text-anchor="middle" font-size="15" '+style+'>'+text+'</text>';
+  const line=(a,b,c,d,color,extra="")=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" fill="none" stroke="'+color+'" '+extra+'/>';
+  const circle=(a,b,r,fill,stroke,w=1.6)=>'<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+  for(let u=-5;u<=1;u++){
+    const [x]=map([u,4]);
+    marks.push(line(x,16,x,313,u===0?"#96abae":"#dce3db"),label(x,333,u));
+  }
+  for(let v=1;v<=7;v++){
+    const [,y]=map([-2,v]);
+    marks.push(line(58,y,352,y,"#dce3db"),label(40,y+5,v));
+  }
+  marks.push(label(379,333,"U",ink,'font-style="italic"'),label(16,24,"V",ink,'font-style="italic"'));
+  const region=contour(current.s).map(map);
+  marks.push('<path d="M'+region.join("L")+'Z" fill="#c0e8d7" fill-opacity=".85" stroke="'+green+'" stroke-width="2.4"/>');
+  marks.push('<circle cx="205" cy="166" r="98" fill="none" stroke="'+ink+'" stroke-width="1.9" stroke-dasharray="6 5"/>');
+  marks.push(line(198,166,212,166,ink),line(205,159,205,173,ink),label(205,191,"(−2, 4)",ink,'font-size-adjust=".46"'));
+  // Different steps have different s. The trail is never used for a sign test.
+  const curve=[];
+  for(let m=2;m<16;m++){
+    for(let i=16;i>8;i--){
+      const sample=arc(BigInt(i),1n<<BigInt(m+4));
+      curve.push(map([sample.U,sample.V]));
+    }
+  }
+  const last=at(16); curve.push(map([last.U,last.V]));
+  const bounded=curve.map(([x,y])=>[Math.max(-500,Math.min(900,x)),y]);
+  marks.push('<g clip-path="url(#bounds)"><path d="M'+bounded.join("L")+'" fill="none" stroke="'+blue+'" stroke-width="2.6" stroke-linejoin="round"/>');
+  for(let i=0;i<bounded.length;i+=8)marks.push(circle(...bounded[i],3.2,"#fffef8",blue));
+  marks.push('</g>');
+  const [x,y]=map([current.U,current.V]);
+  const visible=x>=48&&x<=362&&y>=12&&y<=317;
+  if(visible){
+    marks.push(circle(x,y,8,"#fffef8",blue,2.3),circle(x,y,4,blue,blue,1));
+  }else{
+    const left=x<48,pos=left?64:346,sgn=left?-1:1;
+    const cy=Math.max(32,Math.min(287,y));
+    marks.push('<path d="M'+pos+' '+cy+'h'+(-sgn*63)+'m'+(sgn*54)+' -7l'+(sgn*9)+' 7l'+(-sgn*9)+' 7" fill="none" stroke="'+blue+'" stroke-width="2.7"/>');
+    marks.push(label(pos-sgn*42,cy-13,left?"当前点在左侧":"当前点在右侧",blue,'font-weight="bold" stroke="#fffef8" stroke-width="4" paint-order="stroke"'));
+  }
+  const svg=el("plot");
+  svg.innerHTML=marks.join("");
+  svg.setAttribute("aria-label","放大后极限圆盘的圆心是负二、四，半径二。"+(visible?"当前点标为蓝色。":"当前点在图外，箭头只提示方向。"));
+}
+function showHistory(){
+  const numbers=new Set([2,5,6,step]);
+  for(const m of [step+1,step-1,7,4,3,16])if(m>=2&&m<=16&&numbers.size<5)numbers.add(m);
+  el("rows").innerHTML=[...numbers].sort((a,b)=>a-b).map(m=>{
+    const p=at(m);
+    return '<button data-m="'+m+'" aria-pressed="'+(m===step)+'"><span>1/'+2**m+
+      '</span><span>'+decimal(p.U,4)+'</span><span>'+decimal(p.V,4)+'</span><span class="'+
+      (p.verdict===1?"green":"rust")+'">'+(p.verdict===1?"上升":p.verdict===0?"持平":"下降")+'</span></button>';
+  }).join("");
+}
+function render(){
+  const [n,d]=coefficient,now=at(step);
+  const mult=2**step;
+  const good=now.verdict===1;
+  const zero=n===0n,exact=n===d;
+  for(const preset of presets)preset.setAttribute("aria-pressed",String(preset.dataset.c===n+"/"+d));
+  el("step").value=step;
+  el("stepValue").textContent="1 / "+mult;
+  el("step").setAttribute("aria-valuetext","1 除以 "+mult);
+  el("larger").disabled=step===2;el("smaller").disabled=step===16;
+  el("coefficient").textContent="c = "+(d===1n?String(n):n+"/"+d);
+  el("verdict").textContent=good?"λ₂ > 0，改善":now.verdict===0?"λ₂ = 0，持平":"λ₂ < 0，下降";
+  el("verdict").className=good?"green":"rust";
+  const where=now.disk>0?"内":now.disk===0?"边界上":"外";
+  el("membership").textContent="点在极限圆盘"+where;
+  el("U").innerHTML=decimal(now.U);el("V").innerHTML=decimal(now.V);
+  el("scale").innerHTML="放大 1/s⁵ ≈ "+decimal(now.scale,1)+" 倍";
+  const mismatch=now.disk!==now.verdict;
+  el("decision").textContent=(good?"当前 S 正定。":now.verdict===0?"当前 S 半正定且奇异。":"当前 S 有负特征值。")+
+    (mismatch?"此时虚线圆盘和真实判定不一致，以 S 为准。":"判定用原分式清分母后的整数，不依赖图上读数。");
+  el("finding").classList.toggle("miss",!good);
+  if(zero){
+    el("headline").textContent="去掉七次项，这条弧只剩六次。步长减半，横向误差的绝对值约变成四倍。";
+    el("account").textContent="P − s − 2s⁴ 留下 −2t⁸ 这一首项，允许的偏差却只有 s⁵ 量级，约为 t¹⁰。相除后 U ∼ −2/t²，向左跑出图外。";
+  }else if(exact){
+    el("headline").textContent="补回 −t⁷，刚好消掉八次误差。放大后的点趋向 (−1/16, 4)，在圆盘内。";
+    el("account").textContent="试试“少一点”，再把步长从 1/32 减到 1/64。即使七次项只少了 1/1024，同一条弧也会从改善变成下降。";
+  }else{
+    el("headline").textContent="这条弧仍是七次，但系数没有对准。固定它继续缩小步长，最终还是会下降。";
+    el("account").textContent="当 c 固定且不等于 1 时，U 的首项是 2(c − 1)/t²。这一项会越来越大，方向"+(n<d?"向左。":"向右。")+"偶尔在某个步长改善，不等于任意靠近原点都能改善。";
+  }
+  const delta=ratio((n-d)*(1n<<BigInt(2*step)),d);
+  el("fine").value=Math.max(-640,Math.min(128,Math.round(delta*256)));
+  const message=delta< -2.5?"δ < −2.5":delta>.5?"δ > 0.5":"δ ≈ "+decimal(delta,5);
+  el("fineValue").innerHTML=message;
+  el("fine").setAttribute("aria-valuetext",el("fineValue").textContent);
+  const [a,b,c]=now.normalized;
+  for(const [id,v] of [["A",a],["B",b],["C",b],["D",c]])el(id).innerHTML=decimal(v);
+  el("determinant").innerHTML="det(S / s⁵) ≈ "+decimal(now.det);
+  showHistory();
+  plot(now);
+}
+function changeStep(m){
+  step=Math.max(2,Math.min(16,m));render();
+}
+el("step").addEventListener("input",()=>changeStep(Number(el("step").value)));
+el("larger").addEventListener("click",()=>changeStep(step-1));
+el("smaller").addEventListener("click",()=>changeStep(step+1));
+presets.forEach(p=>p.addEventListener("click",()=>{
+  coefficient=p.dataset.c.split("/").map(BigInt);
+  render();
+}));
+el("fine").addEventListener("input",()=>{
+  const denominator=1n<<BigInt(8+2*step);
+  coefficient=fraction(denominator+BigInt(el("fine").value),denominator);
+  render();
+});
+el("rows").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-m]");
+  if(button){
+    changeStep(Number(button.dataset.m));
+    el("rows").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  }
+});
+render();
+</script>
+</body>
+</html>
