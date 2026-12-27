@@ -24,6 +24,23 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 在一个具体例子中，相邻多阶能否同时抵消？ | [任意相位下的短窗证明与有限证书](short-window.md) |
 | 每个点、每对相邻阶都能保证有一个大导数吗？ | [原公式的反例](adjacent-counterexample.md) · [替代构造](adjacent.md) · [交互对比](adjacent.html) |
 
+## 区间门槛与位置关联
+
+**能把两段拼起来吗？** 同一条目标曲线，在左段和右段都能精确实现，甚至重叠区已经包含整个非零部分，但找不到一个核同时实现整段。[第三轮：区间门槛](threshold.md)
+
+| 关键问题 | 推导与复算 |
+|---|---|
+| 只知道导数增长率，能为哪些目标打包票？ | [严格不等式](tilted.md) · [临界值也包括在内](endpoint.md) |
+| 为什么门槛不能提高？ | [乘子零点计数](zeros.md) · [单个零点的初步障碍](obstruction.md) · [达到锐界的窗口输运](transport.md) |
+
+**一条具体曲线怎么判？** 必须比较不同位置能否由同一个核产生。有限网格上可检验给定的能量上限；不预设预算的完整判据要用极限，不能只凭有限个点下结论。[第四轮：位置关联](correlation.md)
+
+| 从哪里开始 | 推导与实验 |
+|---|---|
+| 为什么任取八点都能拟合，九点一起却超过预算？ | [九点换位](nine.md) · [交互实验](nine.html)（下载后离线打开） |
+| 不先猜生成函数，怎样只检验曲线的取值？ | [关联矩阵](gram.md) · [不预设大小的极限检验](limits.md) |
+| 已知一组上界时，能否用有限组观测反证？ | [联合插值与半正定规划](pick.md) · [频带关联与误差控制](bands.md) |
+
 ## 原始材料
 
 1919 年《法国数学会通报》第 47 卷。研究依据是整理后的刊本，没有把刊本当成未经编辑的手稿。
@@ -44,9 +61,15 @@ python -I gateaux/verify_moments.py
 python -I gateaux/verify_filter.py
 python -I gateaux/verify_interval.py
 python -I gateaux/verify_adjacent.py
+python -I gateaux/verify_zeros.py
+python -I gateaux/verify_threshold.py
+python -I gateaux/verify_correlation.py
 ~~~
 
 - [矩与积分](verify_moments.py)：对照 64 个正阶矩、连续混合的积分余项及插值积。
 - [短窗检验](verify_filter.py) · [有理数证书输出](verify_filter.txt)：同时保留绝对值估计失效和通过的参数。
 - [区间拟合](verify_interval.py) · [精度与截断对照](verify_interval.txt)：用 3、5、9、17 个网格点分别拟合，另用 32 个点检验。有限点残差不是整个区间的误差上界。
 - [相邻两阶](verify_adjacent.py)：核对旧公式的第一阶反例、替代构造的首层网格和后续多层误差界。下载[交互对比](adjacent.html)后可离线打开。
+- [乘子零点](verify_zeros.py) · [五个圆盘的证书](verify_zeros.txt)：用整数定点运算和 Rouché 判据逐盘认证。
+- [门槛与拼接反例](verify_threshold.py)：核对端点比、重叠范围和逼近指数的严格间隔。
+- [九点实验](verify_correlation.py) · [分组结果与整数证人](verify_correlation.txt)：两组网格各检验 511 个非空子集，计入无穷级数截断尾。
