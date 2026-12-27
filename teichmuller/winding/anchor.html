@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜像基准对 · 无限绕数严格指定</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin-bottom:22px}section{border:1px solid var(--line);border-radius:18px;background:var(--pane);overflow:hidden}
+.nav,.row{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nav{background:var(--soft);padding:15px 20px;border-bottom:1px solid var(--line)}
+button{color:inherit;background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--s);color:var(--s)}button:disabled{opacity:.45;cursor:default}
+#depth{width:100%;margin:0;accent-color:var(--s)}input{height:26px;width:100%;accent-color:var(--s);margin:7px 0}
+.grid{display:grid;grid-template-columns:1.25fr 1fr}figure{margin:0;padding:19px}canvas{display:block;width:100%;height:auto;border-radius:12px}
+aside{display:flex;flex-direction:column;justify-content:center;padding:20px 23px 20px 6px;gap:12px}
+.legend{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.legend i{height:8px;border-radius:8px;background:linear-gradient(90deg,#b74d2e,#f4eee4,#116a72)}
+.panel{background:var(--soft);padding:13px 15px;border-radius:10px}
+strong,output{font-weight:650;color:var(--s)}.big{font:600 22px/1.5 Consolas,monospace}
+#kind{font-size:20px}#choices{display:flex;gap:6px;flex-wrap:wrap}#choices button{flex:auto}
+.shelf{border-top:1px solid var(--line);padding:16px 21px}#saved{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#saved button{font-size:13px;line-height:1.5;flex:1;white-space:nowrap}
+.notes{margin:20px 0}footer{padding-top:14px;border-top:1px solid var(--line)}a{color:var(--s);text-underline-offset:3px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}aside{padding:0 15px 16px}figure,.shelf,.nav{padding:14px}button{min-height:40px}figure{max-width:470px;margin:auto}.big{font-size:19px}}
+
+#table{font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+#turns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.big{font-size:clamp(16px,2.1vw,23px)}
+#turns strong{display:block;margin-top:3px;overflow-wrap:anywhere}
+#choice{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+#choice button{flex:1}
+@media(max-width:740px){.big{font-size:18px}}
+</style></head><body><main>
+<header><small>多洞半圈问题 · 镜像基准对</small><h1>一个区域，锁定整列绕数</h1>
+<p>第 0 对作基准。之后每前进一层，指定整数翻一倍，洞半径缩至 ¼。把任何一对单独反过来，都不再是最优解。</p></header>
+<section>
+<div class="nav"><button id="prev">← 上一对</button><label for="depth">第 <strong id="n"></strong> 对 · 预览 0 至 40</label><button id="next">下一对 →</button>
+<input id="depth" type="range" min="0" max="40" value="2" step="1"></div>
+<div class="grid"><figure>
+<div id="choice"><button id="full">整对圆洞</button><button id="zoom">放大窄缝</button></div>
+<canvas id="field" width="640" height="640" role="img" aria-label="上洞和下洞的绕数，以及局部双极场示意"></canvas>
+<div class="legend"><span>−1</span><i></i><span>+1</span></div>
+<figcaption class="dim" id="caption"></figcaption>
+</figure>
+<aside>
+<h2 id="kind"></h2>
+<div id="turns" aria-live="polite">
+<div class="panel">上洞绕数<strong class="big" id="top"></strong></div>
+<div class="panel">下洞绕数<strong class="big" id="bottom"></strong></div></div>
+<button id="flip" aria-pressed="false">整体取补</button>
+<div class="panel">
+<div class="row"><span>洞半径 r</span><strong id="radius"></strong></div>
+<div class="row"><span>净缝宽 g</span><strong id="gap"></strong></div>
+<div class="row"><span>g / r</span><strong id="relative"></strong></div>
+<div class="row"><span>全域最小对数误差</span><strong class="big">1</strong></div>
+</div>
+<p class="dim" id="story"></p>
+</aside></div>
+<div class="shelf"><h2>跳到某一对 · 所有选择同步取补</h2>
+<div id="saved"></div><p class="dim">每张卡片依次列出（上洞，下洞）。图里只看得到有限多对，定理处理的是同一个区域里的全部层。</p></div>
+</section>
+<div class="notes">
+<h2>为什么不像上一例那样随便选？</h2>
+<p>基准对被一圈足够宽的空环包围。它先迫使两洞的偏差相消，再由上基准洞的通量逼迫整个上半域的误差取指定形式。上半域和下半域互为镜像，给所有其他洞留下的选择只有整体翻转。</p></div>
+<footer>这里固定 T = 1、B = 2²⁶、Nⱼ = 2ʲ（j ≥ 1）。缝宽用焦点公式近似，严格包围需运行脚本。颜色只画本对的双极参考场，不是整个无限域的数值解。<br>
+<a href="anchor.md">严格指定定理</a> · <a href="anchor-focus.md">焦点公式</a> · <a href="verify_anchor.py">区间复算</a> · <a href="infinite.html">对照：并列最优的区域</a>
+</footer></main>
+<script>
+"use strict";
+(()=>{
+  const $=id=>document.getElementById(id);
+  const canvas=$("field"), ctx=canvas.getContext("2d"), W=canvas.width;
+  const marks=[0,1,2,4,8,12,20,40], B=2**26;
+  const pretty=x=>x<.001?x.toExponential(4).replace("e-"," × 10<sup>−")+"</sup>":x.toPrecision(6);
+  const num=x=>x.toString().replace("-","−");
+  let flipped=false, zoom=false, n=2;
+  function pair(j){
+    const t=j===0?0:2**j;
+    return flipped?[1-t,t]:[t,1-t];
+  }
+  function picture(sigma,upper,lower,tight){
+    const A=Math.cosh(sigma), b=Math.sinh(sigma), scale=W/(2*(A+1.38)), h=2*Math.sinh(sigma/2), g=h*h;
+    const J=(upper<=0?1:-1)/(2*sigma);
+    const data=ctx.createImageData(W,W),pix=data.data;
+    for(let v=0,i=0;v<W;v++){
+      const y=tight?(W/2-v-.5)*3.2/W:(W/2-v-.5)/scale;
+      for(let u=0;u<W;u++,i+=4){
+        const x=tight?(u+.5-W/2)*2.5/W:(u+.5-W/2)/scale;
+        const Y=.5-Math.abs(y);
+        const hole=tight?x*x+Y*(2+g*Y)<=0:x*x+(Math.abs(y)-A)**2<=1;
+        if(hole){pix[i]=255;pix[i+1]=254;pix[i+2]=249}else{
+          const a=tight?Math.cosh(sigma/2):b, t=tight?h*y:y;
+          const f=J*Math.log1p(4*t*a/(x*x+(t-a)**2));
+          const blend=Math.min(1,Math.abs(f));
+          pix[i]=244+blend*((f<0?183:17)-244);
+          pix[i+1]=238+blend*((f<0?77:106)-238);
+          pix[i+2]=228+blend*((f<0?46:114)-228);
+        }
+        pix[i+3]=255;
+      }
+    }
+    ctx.putImageData(data,0,0);
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    for(const side of [-1,1]){
+      const v=W/2-side*(tight?W*.38:A*scale);
+      ctx.beginPath();
+      if(!tight)ctx.arc(W/2,v,scale,0,2*Math.PI);
+      else for(let i=0;i<=W;i++){
+        const X=(i-W/2)*2.5/W;
+        const edge=.5+X*X/(1+Math.sqrt(1-g*X*X));
+        ctx.lineTo(i,W/2-side*edge*W/3.2)
+      }
+      ctx.strokeStyle=J*side<0?"#b74d2e":"#116a72";ctx.lineWidth=3;ctx.stroke();
+      ctx.fillStyle="#172e34";ctx.font="600 "+(tight?39:Math.min(52,scale*.62))+"px system-ui";
+      ctx.fillText(num(side>0?upper:lower),W/2,v,tight?W*.56:1.85*scale);
+    }
+  }
+  function render(j){
+    n=j; $("depth").value=j; $("n").textContent=j;
+    const tight=zoom&&n>0;
+    const [upper,lower]=pair(n);
+    const delta=4**(-j),r=delta/(4*B),M=n?2**n-.5:.5,s=n?-1:1;
+    const y=r*Math.sinh(1/M);
+    const phi=-2/Math.PI*(Math.atan(y/(2-delta))+Math.atan(y/delta));
+    const sigma=1/(M+s*M*phi),ratio=(2*Math.sinh(sigma/2))**2;
+    $("kind").textContent=n?"指定对 · N = 2 的 "+n+" 次方":"基准对 · 固定所有层的方向";
+    $("top").textContent=num(upper);$("bottom").textContent=num(lower);
+    $("prev").disabled=n===0;$("next").disabled=n===40;
+    $("zoom").disabled=n===0;
+    $("full").setAttribute('aria-pressed',String(!tight));$("zoom").setAttribute('aria-pressed',String(tight));
+    $("flip").setAttribute("aria-pressed",String(flipped));$("flip").textContent=flipped?"返回原方向":"整体取补";
+    $("radius").innerHTML=pretty(r);$("gap").innerHTML="≈ "+pretty(r*ratio);$("relative").innerHTML="≈ "+pretty(ratio);
+    $("story").textContent=n?"两洞总绕数仍是 1。目标数越大，两洞间的缝隙相对半径就越窄。":"基准对的上、下洞各有半圈偏差，方向和后面的各对相反。";
+    $("caption").textContent=tight?"缝隙局部图：横向宽度为 2.5√(rg)，纵向高度为 3.2g。两轴比例不同，数字仍是整个洞的绕数。":"上、下两洞按同一比例绘制。极小的正缝宽可能小于一个像素，画面上看似相切。";
+    [...$("saved").children].forEach((el,i)=>{
+      const k=marks[i], a=pair(k);
+      el.innerText="第 "+k+" 对\n("+a.map(num).join(", ")+")";
+      el.setAttribute("aria-pressed",String(j===k));
+    });
+    picture(sigma,upper,lower,tight);
+  }
+  for(const j of marks){
+    const btn=document.createElement("button");btn.onclick=()=>render(j);$("saved").append(btn);
+  }
+  $("depth").oninput=()=>render(+$("depth").value);
+  $("prev").onclick=()=>render(n-1);$("next").onclick=()=>render(n+1);
+  $("flip").onclick=()=>{flipped=!flipped;render(n)};
+  $("zoom").onclick=()=>{zoom=true;render(n)};$("full").onclick=()=>{zoom=false;render(n)};
+  render(n);
+})();
+</script></body></html>

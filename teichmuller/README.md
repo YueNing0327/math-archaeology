@@ -31,8 +31,10 @@
 | 每个洞各欠半圈，先两两抵消总是最好吗？ | [单尺度奇偶规律](winding/cluster.md) · [十洞反例](winding/ten-holes.md) | [双洞](winding/index.html) · [三洞](winding/triangle.html) · [分团与绕数](winding/tree.html) | [第 15 篇](catalog.md#paper-15)的延伸问题 |
 | 三个洞就能迫使最优绕数任意大吗？ | [固定半径与缝宽](winding/gap.md) · [线性最佳系数](winding/interior.md) · [贴壁反例](winding/wall.md) | [固定半径实验](winding/gap.html) | 自设的逼近问题 |
 | 可以分别指定多少条缝？同一布局里能有无穷多种选择吗？ | [有限多对](winding/comb-bound.md) · [无限域并列最优](winding/infinite-choice.md) | [逐层放大](winding/infinite.html) | 有限指定与无限并列是两个结论 |
+| 能强迫一整列绕数严格最优吗？测量时能读出多少？ | [无穷列校准](winding/anchor.md) · [有限精度容量](winding/precision.md) | [指定绕数](winding/anchor.html) · [精度与比特](winding/precision.html) | 须区分读数误差和加工偏差 |
+| 为什么离 11 极近，整数最优却是 10？ | [四洞绕数阶梯](winding/staircase.md) · [窄缝指数](winding/staircase-strip.md) | [换挡点放大](winding/staircase.html) | 固定两对镜像洞，只调一条缝 |
 
-HTML 是不依赖服务器的单页工具。下载后用浏览器打开，保留目录结构以便同时查阅推导。网页上可调参数的读数是浮点估算，双点默认例另标出了由脚本预先核验的区间。
+HTML 是不依赖服务器的单页工具。下载后用浏览器打开，保留目录结构以便同时查阅推导。多数页面的可调读数是浮点估算；双点默认例、有限精度码表和四洞换挡页另有脚本核验的区间或整数证书。
 
 ## 怎样复验
 

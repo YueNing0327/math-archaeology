@@ -55,6 +55,12 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **加到无穷：** [独立指定有限多条缝](comb.md) · [显式数量界](comb-bound.md) · [太阳形布局](sun.md) · [真正的无限域](infinite.md) · [同一域上的无穷多组最优选择](infinite-choice.md) · [无限洞逐层放大实验](infinite.html)
 
+**严格指定无穷列：** [镜像基准对定理](anchor.md) · [通量收缩迭代](anchor-iteration.md) · [焦点公式与缝宽校准](anchor-focus.md) · [无穷绕数列交互实验](anchor.html)
+
+**有限精度读数：** [容量公式与跳档增益](precision.md) · [单层精确计数](levels.md) · [层间影响](coupling.md) · [相对与混合精度](relative.md) · [实际加工容差](fabrication.md) · [精度与比特交互实验](precision.html)
+
+**连续几何如何选出整数：** [只改一条缝的绕数阶梯](staircase.md) · [放大 10 → 11 的切换点](staircase.html) · [每级恰切一次](staircase-sparse.md) · [显式阈值](staircase-explicit.md) · [缝底指数与不对称代价](staircase-strip.md) · [无限域保周期转移](transport.md) · [任意翻转远端尾部的代价](tail-stability.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。

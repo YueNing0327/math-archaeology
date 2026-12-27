@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10.99999999995 为什么选 10？</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin:0 0 20px}small,a{color:var(--s)}a{text-underline-offset:4px}
+section{background:var(--pane);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,3vw,24px);margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+button,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--s)}button{border-radius:7px;padding:5px 10px;background:transparent;border:1px solid var(--line);font-size:14px}
+button[aria-pressed=true]{background:var(--s);color:var(--pane);border-color:var(--s)}button:hover{border-color:var(--s)}button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+input{width:100%;margin:10px 0}#read{font-weight:700;color:var(--s);letter-spacing:.025em}
+.cards{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;margin:16px 0}
+.cards div{padding:12px 14px;background:var(--soft);border-radius:10px;display:flex;flex-direction:column;justify-content:space-between}
+.cards b{font:600 36px/1.5 Georgia,serif;color:var(--ink)}
+.cards #opt{color:var(--s)}.cards #round{color:var(--a)}
+#real{font:600 clamp(16px,2.3vw,23px)/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
+#why{border-left:3px solid var(--a);padding-left:12px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-family:monospace}
+#chart{position:relative;margin:36px 8px 2px;height:168px;color:var(--s);border-block:1px dashed var(--line)}
+#chart .number{position:absolute;left:-6px;transform:translateY(-50%);line-height:1.4;background:var(--pane);padding:0 4px;z-index:3}
+#bottom,#top{position:absolute;height:4px;background:var(--s)}#bottom{left:0;bottom:-2px}#top{right:0;top:-2px}
+#zone{position:absolute;height:100%;border:1px dashed var(--m);background:color-mix(in srgb,var(--m) 16%,transparent);min-width:1px}
+#mark{position:absolute;height:calc(100% + 14px);top:-7px;border-left:2px solid var(--a);z-index:2}
+#mark:before{content:"";position:absolute;top:-9px;left:-6px;display:block;border-top:9px solid var(--a);border-inline:5px solid transparent}
+#point{position:absolute;transform:translate(-55%,-50%);width:15px;height:15px;border-radius:50%;background:var(--a);border:2px solid var(--pane)}
+#chart label{position:absolute;right:10px;bottom:11px;color:var(--m);font-size:13px}
+#bound{font-size:14px;color:var(--m);overflow-wrap:anywhere;padding:10px 0 0}
+footer{margin:18px 0}.modes,.options{display:flex;gap:5px;flex-wrap:wrap}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}.cards div:first-child{grid-column:1/-1}.cards div{padding:8px 12px}.cards b{font-size:30px}.axis{font-size:11px}#chart{height:114px}.modes button,.options button{font-size:13px;padding:4px 6px}}
+</style>
+</head>
+<body><main>
+<header><small>半圈的代价　/　四洞阶梯</small>
+<h1>离 11 这么近，为什么选 10？</h1>
+<p>固定一对基准洞，把另一对洞慢慢推近。先让绕数取实数，再看真正的整数最优解什么时候跳。</p></header>
+<section>
+<div class="row"><h2>第 10 级 → 第 11 级</h2><div class="modes">
+<button id="wide">整级</button><button id="narrow">放大切换点</button><button id="fine">再放大一万倍</button></div></div>
+<div class="row" style="margin:15px 0 0"><label for="slider" id="read"></label><span class="muted">向右拖，缝变窄 →</span></div>
+<div id="chart" role="img" aria-label="绿色为已确定的最优整数，紫色为换挡位置的不确定范围">
+<div id="bottom"></div><div id="top"></div><div id="zone"></div>
+<span class="number" style="top:0">11</span><span class="number" style="top:100%">10</span>
+<div id="mark"><div id="point"></div></div>
+</div>
+<input id="slider" type="range" min="0" max="1000" step="1">
+<div class="axis"><span id="left"></span><span id="right"></span></div>
+<div class="cards" aria-live="polite">
+<div><span>放宽为实数 · 严格包围</span><b id="real"></b></div>
+<div><span>普通四舍五入</span><b id="round"></b></div>
+<div><span>真正的最优整数</span><b id="opt"></b></div></div>
+<p id="why"></p>
+<div class="options" style="margin-top:16px">
+<button id="eg1">约 10.75</button><button id="eg2">极接近 11</button><button id="eg3">定位不确定区</button><button id="eg4">换挡后</button>
+</div>
+<p id="bound">唯一切换点所在区间：<br>10.500000183336876184 至 10.500000183352514735</p>
+<p class="muted">紫色标记表示证明还没分清的位置，并非整段并列。前两档视图中区间窄于一个像素，画成一条线。</p>
+</section>
+<section><h2>改一整圈，反而更省</h2>
+<p>这里的代价是全域最大的对数误差。把绕数往下调，可以只改缝底一小段边界。基准洞离那里很远，受到的影响随缝收窄而指数衰减。往上调却要动外圆，没有同样的省力办法。</p>
+<p style="margin-top:9px">因此，在这套布局里，实数最优绕数离下一个整数还差不到 6.61 × 10<sup>−15</sup> 时，向上取整才有可能胜出。这条界来自解析证明，不能靠上面显示的有限小数直接看出来。</p></section>
+<footer>外圆半径 1，B = 2²⁶。滑块控制 λ，净缝宽与数据洞半径之比为 2(cosh(1/λ) − 1)。整体互补只展示一种。<br><a href="staircase.md">主证明</a> · <a href="staircase-strip.md">窄缝为何不对称</a> · <a href="verify_staircase.py">严格复算</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const U=10n**18n, P=10n**12n;
+const W=[10500000183336876184n,10500000183352514735n];
+const ranges=[
+  [10000000000000000000n,11000000000000000000n,3],
+  [10499999600000000000n,10500000600000000000n,9],
+  [10500000183280000000n,10500000183380000000n,13]
+];
+function fmt(x,d=12){return String(x/10n**BigInt(d))+"."+String(x%10n**BigInt(d)).padStart(d,"0")}
+function label(x,d){return fmt(x/10n**BigInt(18-d),d)}
+function axis(x){return 100*Number(x-lo)/Number(hi-lo)+"%"}
+function ceil(n,d){return (n+d-1n)/d}
+let lo,hi,digits;
+function draw(){
+  const x=lo+BigInt(el("slider").value)*(hi-lo)/1000n;
+  el("read").textContent="λ = "+label(x,digits);
+  el("mark").style.left=axis(x);
+  // 2a and lambda-b intervals. Exact integer rounding outwards (see verify_staircase.py).
+  const l=P/2n+(x-2716000000n)*P/1000000017204000000n;
+  const h=P/2n+ceil((x-2713000000n)*P,1000000017202000000n);
+  el("real").innerHTML=fmt(l)+"<br>至 "+fmt(h);
+  const rounded=l>=10n*P+P/2n?"11":h<10n*P+P/2n?"10":"待定";
+  const opt=x<W[0]?"10":x>W[1]?"11":"待定";
+  el("round").textContent=rounded; el("opt").textContent=opt;
+  el("point").hidden=opt==="待定";
+  el("point").style.top=opt==="10"?"calc(100% - 7px)":"7px";
+  el("why").textContent=opt==="待定"?"这里的精确切换位置还没锁定。只有在切换点本身，10 和 11 才同时最优。":rounded==="待定"?"实数解的包围跨过了半整数，不能判定四舍五入；整数最优已确定。":opt!==rounded?"虽然 11 离实数解更近，但选 10 的全域误差严格更小。":"此处两种选法一致。数据对的最优绕数是 ("+opt+", "+(1-Number(opt))+")。";
+}
+function choose(i,index){
+  [lo,hi,digits]=ranges[i];
+  ["wide","narrow","fine"].forEach((id,j)=>el(id).setAttribute("aria-pressed",String(i===j)));
+  el("left").textContent=label(lo,digits); el("right").textContent=label(hi,digits);
+  el("bottom").style.width=axis(W[0]);el("zone").style.left=axis(W[0]);
+  el("zone").style.width=axis(lo+W[1]-W[0]);el("top").style.left=axis(W[1]);
+  el("slider").value=index;
+  draw();
+}
+el("slider").oninput=draw;
+el("wide").onclick=()=>choose(0,250);
+el("narrow").onclick=()=>choose(1,578);
+el("fine").onclick=()=>choose(2,200);
+el("eg1").onclick=()=>choose(0,250);
+el("eg2").onclick=()=>choose(2,200);
+el("eg3").onclick=()=>choose(2,650);
+el("eg4").onclick=()=>choose(2,900);
+choose(2,200);
+</script>
+</body></html>
