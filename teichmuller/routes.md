@@ -52,7 +52,7 @@ python -B teichmuller/lab/mixed_check.py 1 1 2.30 0
 - **三维有精确分界。** 临界指数约为 32.03301528。取 32 仍有保证；取 33，已经能构造出某一组价格，使一座薄台阶比任何长方体都省。不是说每一组价格都会失败。
 - **高维极限。** 从[最初的上下界](high-limit/README.md)和[错位费估计](wall-prices/README.md)出发，研究手稿得到 $`p_n`$ 的极限为 $`5.074942517669\ldots`$，与矩形台阶阈值的极限一致；差距是 $`1/n`$ 量级。首项系数见[后续长环证明](all-dimensions/local/README.md)。[极限证明](limit-closure/README.md) · [收敛阶与有限维分界](finite-threshold/README.md)
 - **四维。** 在严格正系数的坐标幂根计价模型中，跨尺度分配手稿得到 $`p_4=R_4=13.07625568974118776108\ldots`$，含有理区间证书。此前未解的切向三角环是最后一步。[原先的归约](binary-transfer/four.md) · [四维证明](cross-scale/README.md) · [临界条带互动](cross-scale/contact.html)
-- **五维。** 对一族可检验的全耦合权表得到精确门槛 $`R_5=9.41089127954693724306\ldots`$。一般五维仍未解决，$`R_5`$ 对它只是上界。[递归与例外方向](recursive-transfer/README.md) · [五面互动](recursive-transfer/faces.html)
+- **五维。** [五维证明](all-dimensions/packing/five.md)从跳步对应的三角环中取回余量，补上[原归约](recursive-transfer/README.md)未覆盖的内部四环。研究手稿得到 $`9.410891279546\lt p_5=R_5\lt9.410891279548`$。[早期判据互动](recursive-transfer/faces.html)只演示旧的充分条件。
 - **两两投影会漏掉什么？** 每张平面的投影测度都相同，真实费用仍可不同。改用带截线位置的统计量，可以在任意维得到参考盒上取等的下界。[本轮总览](binary-transfer/README.md) · [随机次序引理](binary-transfer/box-kernel.md) · [四维互动实验](binary-transfer/explorer.html)
 - **只用盒子，最多多花多少？** 在上述计价模型中，最佳轴平行盒比所有形状的费用下确界最多高 25%，有限指数还有更紧的界。这个保证不要求先求出临界指数。[成本比上界的证明与网格核验](high-limit/box-bound/README.md)
 
@@ -95,17 +95,19 @@ python -B teichmuller/omit-two/diagnose.py teichmuller/omit-two/face-six-proof.j
 
 ## 05　高维临界指数：一条长环究竟需要保留多少信息？
 
-在第 03 节的加权周长模型中，$`p_n`$ 允许任意形状竞争，$`R_n`$ 只试单面矩形台阶。研究手稿得到 **从 6 维起，$`p_n=R_n`$**。结合三、四维结果，一般严格正系数表的精确门槛只剩 **五维** 未定，现有界为 $`R_6\le p_5\le R_5`$。
+在第 03 节的加权周长模型中，$`p_n`$ 允许任意形状竞争，$`R_n`$ 只试单面矩形台阶。结合[三维](norm-frontier/critical-exponent.md)、[四维](cross-scale/theorem.md)、[五维](all-dimensions/packing/five.md)和[六维及以上](all-dimensions/local/six-next.md)，研究手稿得到 **所有整数 $`n\ge3`$ 都有 $`p_n=R_n`$**。这是对全部严格正权表的共同保证，不是说每一张表超过门槛都会失效。
 
 - **从高维往下。** [七维证明](all-dimensions/local/seven-next.md)保留好行独占的宽度，得到 $`p_7\approx7.140519780256`$。[六维证明](all-dimensions/local/six-next.md)保留返回边的曲率，用熵与方差共同估计第二层费用，得到 $`7.916330326732\lt p_6\lt7.916330326734`$。
-- **从四维往上。** [相邻两笔](all-dimensions/packing/adjacent.md)将不同尺度看见的同一处空隙合计，第一笔全付后还能付下一笔的 36%。结合[左端点转账](all-dimensions/packing/left-turn.md)与[四点配比](all-dimensions/packing/thin-ring.md)，[五维跳步判据](all-dimensions/packing/jump.md)覆盖了单位四环加任意正的均匀双向底流，五个自身单价均不受限。
+- **从四维往上。** [左端点转账](all-dimensions/packing/left-turn.md)和[相邻两笔](all-dimensions/packing/adjacent.md)提供了四环的支付方式。[盒容量公式](all-dimensions/packing/transport-box.md)将任意底集上的同时定价化为盒子检验；再用三角环留下的 3.2% 角度额度，配合[单行积分包络](all-dimensions/packing/five-envelope.md)及[连续参数证书](all-dimensions/packing/five-credit.md)，去掉了[早期判据](all-dimensions/packing/jump.md)的跳步限制。
 
 - **长环归约。** 保留可用步数，局部只处理截长、错位和两层投影。由此确定 $`n(p_n-p_*)`$ 趋于 $`7.52312042502\ldots`$。[主定理与依赖](all-dimensions/local/README.md) · [截线压缩](all-dimensions/local/shorter.md) · [为什么不能丢掉环长](all-dimensions/local/blocks.md)
 - **首次失效。** 指数为 7.91633 时，首次存在一张严格正权表使所有盒都输的维数是 7；指数为 6.70 时是 8，为 5.1 时是 304，为 5.075 时是 130,881。这里比较的是全部有限周长竞争者。
+- **独立核对。** [反方构造](all-dimensions/independent/counter-obstruction.md)说明旧规则为何会失败；[整数流试验](all-dimensions/independent/counter-cut.md)只验证指定网格，不替代普遍结论。另一路[八次幂下界](all-dimensions/local/five-backup.md)不参与五维端点证明。
 - **五维的其他路线。** [齐次行抽取](all-dimensions/independent/homogeneous.md) · [空线装箱与跨界拼接](all-dimensions/packing/README.md) · [单侧估计的独立核验](all-dimensions/independent/recheck_cone.py) · [固定箱子交互图解](all-dimensions/packing/fixed-box.html)（下载后离线打开）
 
 这是含计算机辅助证明的研究手稿，未经同行评审或形式化验证。区间证书覆盖连续参数；额外的有限抽查只用来排错。在仓库根目录使用 Python 3.11 或更新版本复算：
 
 ~~~sh
+python -B teichmuller/all-dimensions/packing/verify_five.py --refine 2
 python -B teichmuller/all-dimensions/local/verify.py --refine 2 --side
 ~~~

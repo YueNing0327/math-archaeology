@@ -1,6 +1,6 @@
 # 四维：穿过法向的环全部通过，余下的三角环能精确隔离
 
-> **后续进展：** 本篇保留当时的证明范围。四维剩下的三角环在[跨尺度分配手稿](../cross-scale/README.md)中处理；[一般五维](../recursive-transfer/README.md)仍未解决。
+> **后续进展：** 本篇保留当时的证明范围。四维剩下的三角环在[跨尺度分配手稿](../cross-scale/README.md)中处理；一般五维见[原归约](../recursive-transfer/README.md)与[后续证明](../all-dimensions/packing/five.md)。
 
 **这是局部判据的推进，不是四维终值。** 设 $`1\lt p\le R_4`$，$`R_4`$ 是[矩形台阶阈值](../high-limit/rect-limit.md)，约为 $`13.076255689741`$。在归一后的任一单位面上，对任意多输入正系数行、任意网格并：
 

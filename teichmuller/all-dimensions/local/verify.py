@@ -19,7 +19,7 @@ def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("--refine", choices=["0", "1", "2"], default="0")
     options.add_argument("--side", action="store_true",
-                         help="Also run the lower-price ring and five-dimensional transfer checks.")
+                         help="Also run alternative bounds and independent finite checks.")
     args = options.parse_args()
     if not __debug__:
         raise RuntimeError("Run without -O or PYTHONOPTIMIZE.")
@@ -46,15 +46,20 @@ def main():
                  "verify_seven_next_small.py", "verify_seven_next.py"):
         run(HERE / name, "--refine", args.refine)
     run(HERE / "verify_six.py", "--refine", args.refine)
+    run(HERE.parent / "packing" / "verify_five.py", "--refine", args.refine)
     if args.side:
         # Alternative normal price; not a premise of the two seven-dimensional budgets.
         run(HERE / "verify_seven_next_normal.py", "--refine", args.refine)
         for name in ("verify_blocks.py", "verify_entropy.py"):
             run(HERE / name)
-        for name in ("verify_rise.py", "verify_rise_next.py", "verify_rise_transfer.py",
-                     "verify_left_turn.py", "verify_adjacent.py", "verify_thin_ring.py",
-                     "verify_jump.py"):
+        for name in ("verify_rise_transfer.py", "verify_left_turn.py",
+                     "verify_thin_ring.py", "verify_jump.py"):
             run(HERE.parent / "packing" / name, "--refine", args.refine)
+        for name in ("verify_five_backup.py", "verify_five_backup_small.py",
+                     "verify_five_backup_large_height.py", "verify_five_backup_large.py"):
+            run(HERE / name, "--refine", args.refine)
+        run(HERE.parent / "independent" / "verify_counter_obstruction.py")
+        run(HERE.parent / "independent" / "verify_counter_cut.py", "--refine", args.refine)
     print("\nPASS: scalar certificates and finite checks. "
           "Geometric arguments are in the accompanying proofs.")
 

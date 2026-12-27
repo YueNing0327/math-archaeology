@@ -1,6 +1,6 @@
 # 四维只差哪一种环？从两两投影到截线缺口
 
-> **后续进展：** 本篇保留当时的证明范围。四维剩下的三角环在[跨尺度分配手稿](../cross-scale/README.md)中处理；[一般五维](../recursive-transfer/README.md)仍未解决。
+> **后续进展：** 本篇保留当时的证明范围。四维剩下的三角环在[跨尺度分配手稿](../cross-scale/README.md)中处理；一般五维的[原归约](../recursive-transfer/README.md)和[后续证明](../all-dimensions/packing/five.md)也沿用本篇的位置报价。
 
 [六张投影的离线实验](explorer.html) · [四维主线](four.md) · [三角环](triangle.md)
 

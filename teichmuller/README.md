@@ -11,9 +11,11 @@
 | [03 方向定价](routes.md#t03) | [三维门槛](norm-frontier/README.md) · [高维极限](high-limit/README.md) · [投影错位](wall-prices/README.md) · [收敛证明](limit-closure/README.md) · [有限维分界](finite-threshold/README.md) |
 | 03 的跨尺度方法 | [两两投影](binary-transfer/README.md) · [四维](cross-scale/README.md) · [五维](recursive-transfer/README.md) |
 | [04 共同拆环](routes.md#t04) | [漏一点](simultaneous/README.md) · [漏两点](omit-two/README.md) |
-| [05 高维临界指数](routes.md#t05) | [长环与临界指数](all-dimensions/local/README.md) · [五维装箱](all-dimensions/packing/README.md) |
+| [05 高维临界指数](routes.md#t05) | [全维结论与依赖](all-dimensions/local/README.md) · [五维证明](all-dimensions/packing/five.md) · [盒容量公式](all-dimensions/packing/transport-box.md) |
 
 后续的高维几何、拆环与临界指数按问题的来源归入此组，并非泰希米勒原作中的结论。
+
+**研究手稿更新。** 五维的矩形台阶门槛约为 9.410891279547。结合其他维数，[手稿](all-dimensions/packing/five.md)得到所有 $`n\ge3`$ 的普遍临界指数都等于相应的矩形台阶门槛。该结论尚未经同行评审或形式化验证。[复算命令与证据范围](routes.md#t05)
 
 [34 项作品与后续证据](catalog.md)按全集编号列出德文原题、卷页、版本差异、实际核读材料及后续研究。这里将文献事实、由此提出的数学问题和数值验证分开；以下结果不代表发现遗稿，也不作优先权认定。
 
