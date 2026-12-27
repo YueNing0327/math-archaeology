@@ -11,7 +11,7 @@
 | [03 方向定价](routes.md#t03) | [三维门槛](norm-frontier/README.md) · [高维极限](high-limit/README.md) · [投影错位](wall-prices/README.md) · [收敛证明](limit-closure/README.md) · [有限维分界](finite-threshold/README.md) |
 | 03 的跨尺度方法 | [两两投影](binary-transfer/README.md) · [四维](cross-scale/README.md) · [五维](recursive-transfer/README.md) |
 | [04 共同拆环](routes.md#t04) | [漏一点](simultaneous/README.md) · [漏两点](omit-two/README.md) |
-| [05 高维临界指数](routes.md#t05) | [全维结论与依赖](all-dimensions/local/README.md) · [五维证明](all-dimensions/packing/five.md) · [盒容量公式](all-dimensions/packing/transport-box.md) · [最优盒与投影查新](../prior-art/geometry.md) |
+| [05 全维临界指数](routes.md#t05) | [分维证明](all-dimensions/local/README.md) · [Lean 主定理](lean/JointEntropy/AllDimensions.lean#L7-L9) · [五维证明](all-dimensions/packing/five.md) · [盒容量公式](all-dimensions/packing/transport-box.md) · [最优盒与投影查新](../prior-art/geometry.md) |
 | [06 半圈与多尺度树](routes.md#t06) | [双洞判据](winding/README.md) · [三洞相变](winding/triangle.md) · [最大空隙定理](winding/tree.md) · [十洞实验](winding/tree.html) · [无限多洞](winding/infinite.md) · [绕数查新](../prior-art/winding.md) |
 
 后续的高维几何、拆环与临界指数按问题的来源归入此组，并非泰希米勒原作中的结论。

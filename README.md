@@ -8,7 +8,7 @@
 |---|---|---|
 | **[阿尔弗雷德·布雷·肯普](kempe/README.md)** · Alfred Bray Kempe | [走完一圈，笔尖背后的杆都回来了吗？](kempe/return-law.md) | [原始论文](kempe/sources.md) · [行程图](kempe/cognates/README.md) · [单侧校正](kempe/straight/README.md) · [干涉测量](kempe/cognates/transfer.md) · [Lean：显式谱体的极边界](kempe/lean/fawzi-polar/README.md) |
 | **[勒内·加托](gateaux/README.md)** · René Gâteaux | [两点的所有阶导数相同，附近的曲线也一定相同吗？](gateaux/cancellation.md) | [伸缩和](gateaux/dilations.md) · [整段抵消](gateaux/interval.md) · [校正矩阵](gateaux/construction.md) · [周期障碍](gateaux/periodic.md) |
-| **[奥斯瓦尔德·泰希米勒](teichmuller/README.md)** · Oswald Teichmüller | [两个斜率能否来自同一个函数？](teichmuller/lab/mixed-partials.md) | [34 项作品](teichmuller/catalog.md) · [六条路线](teichmuller/routes.md) · [高维临界指数](teichmuller/all-dimensions/local/README.md) |
+| **[奥斯瓦尔德·泰希米勒](teichmuller/README.md)** · Oswald Teichmüller | [两个斜率能否来自同一个函数？](teichmuller/lab/mixed-partials.md) | [34 项作品](teichmuller/catalog.md) · [六条路线](teichmuller/routes.md) · [全维证明路线](teichmuller/all-dimensions/local/README.md) · [Lean：全维临界指数](teichmuller/lean/README.md) |
 | **[克里斯蒂安·哥德巴赫](goldbach/README.md)** · Christian Goldbach | [预筛后只算两两重叠，什么时候会第一次多算？](goldbach/README.md) | [配对比较](goldbach/balance.md) · [互质占比](goldbach/coprime-mass.md) · [计数程序](goldbach/pair_sieve.py) |
 
 ## 从研究工具进入
@@ -17,7 +17,8 @@
   - 从[九臂的最佳三种装法](kempe/cognates/triples/README.md)到[批量寻找观测盲点](kempe/observability/README.md)：37 个站，只把累计和的截止点挪一站，为什么七条不用测的边全都必须测？[半圈判据](kempe/observability/half-turn.md) · [换序实验](kempe/observability/chain.html) · [树上多中心公式](kempe/observability/tree.md)
   - [每个方向都试过，为何仍会漏解？](kempe/observability/escape.md) [22 站实验](kempe/observability/resonance.html) · [最低改善次数](kempe/observability/fixed-second.md) · [分层路径](kempe/observability/layers.html) · [凸集与圆的高阶接触](kempe/observability/contact.md) · [圆外窄带实验](kempe/observability/contact.html)
 - **加托**：先看[为什么第十个小山包会主导第 24 阶导数](gateaux/dilations.md)，再看[相邻几阶能否同时抵消](gateaux/short-window.md)。如果允许重选函数，[每对相邻阶都能保证有一个大导数吗？](gateaux/adjacent.md) [整段拼接的门槛](gateaux/threshold.md) · [位置关联](gateaux/correlation.md) · [九点换位实验](gateaux/nine.html) · [七个位置够不够？](gateaux/seven-signs.md) · [复算及原始文献](gateaux/README.md)
-- **泰希米勒**：[01 平面问题](teichmuller/routes.md#t01) → [02 高维立方体](teichmuller/routes.md#t02) → [03 方向定价](teichmuller/routes.md#t03) → [04 共同拆环](teichmuller/routes.md#t04) → [05 高维临界指数](teichmuller/routes.md#t05)。[五维进展](teichmuller/all-dimensions/packing/README.md) · [06 半圈与多尺度树](teichmuller/routes.md#t06) · [十洞实验](teichmuller/winding/tree.html)
+- **泰希米勒**：[01 平面问题](teichmuller/routes.md#t01) → [02 高维立方体](teichmuller/routes.md#t02) → [03 方向定价](teichmuller/routes.md#t03) → [04 共同拆环](teichmuller/routes.md#t04) → [05 全维临界指数](teichmuller/routes.md#t05) → [06 半圈与多尺度树](teichmuller/routes.md#t06) · [十洞实验](teichmuller/winding/tree.html)
+  - **全维临界指数**：对每个整数 $`n\ge3`$，都有 $`p_n=R_n`$。[分维证明](teichmuller/all-dimensions/local/README.md) · [五维端点](teichmuller/all-dimensions/packing/five.md) · [Lean 主定理](teichmuller/lean/JointEntropy/AllDimensions.lean#L7-L9) · [核验记录](teichmuller/lean/verification.txt#L7974)
 - **哥德巴赫问题**：[计数规则与首次多算](goldbach/README.md) · [素数对和双半素数对](goldbach/balance.md) · [两类权重的累计比较](goldbach/coprime-mass.md)。这里的计数结论不是二元哥德巴赫猜想的证明。
 
 ## 跨人物资料

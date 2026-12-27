@@ -4,7 +4,7 @@
 
 01 从原作出发。02–05 是由平面围线问题引出的研究笔记。06 另从环域的整数绕数出发。延伸结论不代表泰希米勒原作中的命题。各节的复算命令均从仓库根目录运行。
 
-[01 平面问题](#t01) · [02 高维立方体](#t02) · [03 方向定价](#t03) · [04 共同拆环](#t04) · [05 高维临界指数](#t05) · [06 半圈与多尺度树](#t06)
+[01 平面问题](#t01) · [02 高维立方体](#t02) · [03 方向定价](#t03) · [04 共同拆环](#t04) · [05 全维临界指数](#t05) · [06 半圈与多尺度树](#t06)
 
 <a name="t01"></a>
 
@@ -93,7 +93,9 @@ python -B teichmuller/omit-two/diagnose.py teichmuller/omit-two/face-six-proof.j
 
 <a name="t05"></a>
 
-## 05　高维临界指数：一条长环究竟需要保留多少信息？
+## 05　全维临界指数：一条长环究竟需要保留多少信息？
+
+[分维证明路线](all-dimensions/local/README.md) · [Lean 主定理](lean/JointEntropy/AllDimensions.lean#L7-L9) · [公理检查](lean/verification.txt#L2111) · [复验说明](lean/README.md)
 
 在第 03 节的加权周长模型中，$`p_n`$ 允许任意形状竞争，$`R_n`$ 只试单面矩形台阶。结合[三维](norm-frontier/critical-exponent.md)、[四维](cross-scale/theorem.md)、[五维](all-dimensions/packing/five.md)和[六维及以上](all-dimensions/local/six-next.md)，研究手稿得到 **所有整数 $`n\ge3`$ 都有 $`p_n=R_n`$**。这是对全部严格正权表的共同保证，不是说每一张表超过门槛都会失效。
 

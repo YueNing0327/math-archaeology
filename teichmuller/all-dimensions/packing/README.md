@@ -1,6 +1,6 @@
 # 把行缺口看成装箱
 
-**[五维主稿：$`p_5=R_5`$](five.md)。** 对原问题的全部严格正权表，跳步三角环的额外角度额度与真实左端点可以同时使用。关键是[把任意底集换成一个等投影盒](transport-box.md)，再用[真实边际包络](five-envelope.md)把四项要求化成[连续参数证书](five-credit.md)。[复算入口](verify_five.py)也可单独运行。研究手稿尚未经过同行评审或形式化验证。
+**[五维主稿：$`p_5=R_5`$](five.md)。** 对原问题的全部严格正权表，跳步三角环的额外角度额度与真实左端点可以同时使用。关键是[把任意底集换成一个等投影盒](transport-box.md)，再用[真实边际包络](five-envelope.md)把四项要求化成[连续参数证书](five-credit.md)。[复算入口](verify_five.py)也可单独运行。五维端点已通过 [Lean 4 验证](../../lean/JointEntropy/AllDimensions.lean#L11)，见[公理记录](../../lean/verification.txt#L2112)。手稿尚未经同行评审。
 
 不借助原始权表时，五维的一条充分路线是[齐次行抽取](../independent/homogeneous.md)式 (4)：
 
