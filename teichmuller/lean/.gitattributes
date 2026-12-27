@@ -1,0 +1,3 @@
+# Preserve the source bytes hashed in verification.txt.
+*.lean -text
+verification.txt -text

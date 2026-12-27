@@ -105,7 +105,7 @@ python -B teichmuller/omit-two/diagnose.py teichmuller/omit-two/face-six-proof.j
 - **独立核对。** [反方构造](all-dimensions/independent/counter-obstruction.md)说明旧规则为何会失败；[整数流试验](all-dimensions/independent/counter-cut.md)只验证指定网格，不替代普遍结论。另一路[八次幂下界](all-dimensions/local/five-backup.md)不参与五维端点证明。
 - **五维的其他路线。** [齐次行抽取](all-dimensions/independent/homogeneous.md) · [空线装箱与跨界拼接](all-dimensions/packing/README.md) · [单侧估计的独立核验](all-dimensions/independent/recheck_cone.py) · [固定箱子交互图解](all-dimensions/packing/fixed-box.html)（下载后离线打开）
 
-这是含计算机辅助证明的研究手稿，未经同行评审或形式化验证。区间证书覆盖连续参数；额外的有限抽查只用来排错。在仓库根目录使用 Python 3.11 或更新版本复算：
+这是含计算机辅助证明的研究手稿，尚未经同行评审。全维临界指数定理已有独立的 [Lean 4 证明与复验说明](lean/README.md)。区间证书覆盖连续参数；额外的有限抽查只用来排错。在仓库根目录使用 Python 3.11 或更新版本复算：
 
 ~~~sh
 python -B teichmuller/all-dimensions/packing/verify_five.py --refine 2
