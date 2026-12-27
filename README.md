@@ -23,6 +23,8 @@
 
 **[工具查新对照](prior-art/README.md)**　哪些已有直接先例，哪些还需要另证？按具体结论查原文与差别。例如：[已有重排反例，是否已有判别式？](prior-art/teichmuller.md#t07) · [净流相同，为什么费用不同？](prior-art/cycles.md#c02)
 
+本次补充：[肯普连杆](prior-art/kempe.md) · [观测盲点](prior-art/observability.md) · [加托线](prior-art/gateaux.md) · [半圈与绕数](prior-art/winding.md) · [最优盒与投影](prior-art/geometry.md)
+
 使用旧路径的读者可在[分组前的仓库快照](https://github.com/YueNing0327/math-archaeology/tree/7d89eee5a7735545f46d36b4e058afa40bc09e90)找到原文和对应版本的脚本。
 
 ## 怎么读

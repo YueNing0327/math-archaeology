@@ -1,10 +1,10 @@
 # 画完一圈以后：Kempe 连杆里的两种翻转
 
-[史料与原页](sources.md)　·　[两根输入杆：拖动看复位](return.html)　·　[九臂试验台：切换装法](cognates/nine.html)　·　[仓库总览](../README.md)
+[史料与原页](sources.md)　·　[两根输入杆：拖动看复位](return.html)　·　[九臂试验台：切换装法](cognates/nine.html)　·　[连杆查新](../prior-art/kempe.md)　·　[仓库总览](../README.md)
 
 **[继续深挖行程图](cognates/next.md)**　为什么可以任丢五行，测起来仍不稳？[原三种装法的连续极限](cognates/continuous.md) · [任意矩形的换装预算](cognates/budget.html) · [向单探测器干涉测量迁移](cognates/transfer.md)
 
-**[把连杆拿掉：批量寻找观测盲点](observability/README.md)**　同样十二个站、两条额外信息，为什么排成链必须跳过两条边，接成环却每条边都要测？[动手分预算](observability/chain.html) · [树上多中心定理](observability/tree.md) · [共同证书的最坏误差](observability/gap.md)
+**[把连杆拿掉：批量寻找观测盲点](observability/README.md)**　同样十二个站、两条额外信息，为什么排成链必须跳过两条边，接成环却每条边都要测？[动手分预算](observability/chain.html) · [树上多中心定理](observability/tree.md) · [共同证书的最坏误差](observability/gap.md) · [观测查新](../prior-art/observability.md)
 
 十九世纪的难题是让笔尖走对。这里把笔尖遮住，改看另外两件事：**输入已经归位，背后的机构还记得走过哪条路吗？某个关系试遍了整段运动，换个装法还能相信吗？**
 
