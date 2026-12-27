@@ -126,6 +126,8 @@ python -B teichmuller/all-dimensions/local/verify.py --refine 2 --side
 - **可数无穷个洞。** [无限目标与有界条件](winding/infinite.md) · [一个区域内无穷多组绕数并列最优](winding/infinite-choice.md) · [逐层放大](winding/infinite.html)
 - **严格指定与有限精度。** [给定无穷整数列](winding/anchor.md) · [焦点校准](winding/anchor-focus.md) · [测量精度与比特数](winding/precision.md) · [混合误差](winding/relative.md) · [精度实验](winding/precision.html)
 - **连续变化与跳变。** [四洞绕数阶梯](winding/staircase.md) · [换挡点放大](winding/staircase.html) · [缝底指数](winding/staircase-strip.md) · [保周期转移](winding/transport.md) · [远端稳定性](winding/tail-stability.md)
+- **两处独立输入。** [共用边界加法](winding/adder.md) · [五洞刻度与容差](winding/five-adder.md) · [贴壁卫星](winding/satellite-adder.md) · [加法实验](winding/adder.html)
+- **乘除与逻辑。** [五洞乘法](winding/multiplier.md) · [同一板的四种刻度](winding/arithmetic.md) · [离线计算器](winding/multiplier.html) · [旋转卫星与整数除法](winding/satellite-product.md) · [双转角与三洞逻辑门](winding/rotor.md)
 
 树上的排序公式是精确的；回到等半径洞共同收拢的解析问题，通常只给出首阶渐近。有限多缝的构造让指定绕数严格胜出（整体互补除外）；无限多洞的例子允许不同的绕数同时并列。网格枚举和标量区间不替代一般证明。以下使用 Python 3.11 或更高版本及标准库。HTML 下载后可离线运行。
 
@@ -141,4 +143,8 @@ python -B teichmuller/winding/verify_anchor.py
 python -B teichmuller/winding/verify_levels.py
 python -B teichmuller/winding/verify_precision.py
 python -B teichmuller/winding/verify_staircase.py
+python -B teichmuller/winding/verify_five_adder.py
+python -B teichmuller/winding/verify_multiplier.py
+python -B teichmuller/winding/verify_arithmetic.py
+python -B teichmuller/winding/verify_rotor.py
 ~~~

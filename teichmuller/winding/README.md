@@ -61,6 +61,10 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **连续几何如何选出整数：** [只改一条缝的绕数阶梯](staircase.md) · [放大 10 → 11 的切换点](staircase.html) · [每级恰切一次](staircase-sparse.md) · [显式阈值](staircase-explicit.md) · [缝底指数与不对称代价](staircase-strip.md) · [无限域保周期转移](transport.md) · [任意翻转远端尾部的代价](tail-stability.md)
 
+**几何加法：** [三种实现与共用边界](adder.md) · [五洞独立输入与容差](five-adder.md) · [二值无偏置方案](satellite-adder.md) · [交互实验](adder.html) · [有理复算](verify_five_adder.py)
+
+**几何乘除：** [五洞无偏置乘法](multiplier.md) · [同板四种运算](arithmetic.md) · [五洞计算器](multiplier.html) · [旋转卫星与整数除法](satellite-product.md) · [双转角与三洞逻辑门](rotor.md) · [角度复算](verify_rotor.py)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。

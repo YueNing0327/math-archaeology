@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五洞计算器 · 几何可以乘除吗？</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin:0 0 20px}small,a{color:var(--s)}a{text-underline-offset:4px}
+section{background:var(--pane);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,3vw,24px);margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+button,input{font:inherit;accent-color:var(--s);cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:14px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:var(--s);color:var(--s)}input{width:100%;margin:6px 0}
+
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.modes button{padding:9px 16px;font-weight:650}
+button[aria-pressed=true]{background:var(--s);color:var(--pane);border-color:var(--s)}
+.panel{display:grid;grid-template-columns:1fr 1fr .8fr;gap:22px;align-items:center;margin:15px 0}
+output{font:600 30px Georgia,serif;color:var(--s)}#nval{color:var(--m)}#n{accent-color:var(--m)}
+.mono{font:15px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.readout{border-left:1px solid var(--line);padding-left:22px;color:var(--ink)}
+#value{font:600 50px/1.15 Georgia,serif;color:var(--a);display:block}
+.scene{border-radius:9px;background:var(--soft);padding:12px}
+svg{width:100%;display:block;max-height:192px}svg text{font:600 16px system-ui,"Microsoft YaHei",sans-serif;fill:currentColor;text-anchor:middle}
+svg .dir{font:14px system-ui,"Microsoft YaHei",sans-serif;fill:var(--muted)}
+.cap{padding:6px 2px 0}.focus{padding:10px 14px;border-left:3px solid var(--a);margin:16px 0 0}
+#bar{height:66px;margin:24px 8px 0;position:relative}
+.cell{position:absolute;width:25%;left:37.5%;height:34px;background:var(--soft);border-radius:4px;border-inline:1px dashed var(--s)}
+.scale{position:absolute;top:17px;border-top:2px solid var(--line);width:100%}
+.tick{position:absolute;border-left:1px solid var(--ink);height:16px;top:9px}
+.tick span{position:absolute;top:26px;transform:translateX(-50%);font-size:15px}
+#cursor{position:absolute;top:10px;border-radius:50%;height:15px;width:15px;transform:translateX(-50%);background:var(--a);border:2px solid var(--pane)}
+#ratio{color:var(--a);font-weight:650}
+summary{font-weight:600;color:var(--s);margin-top:14px;cursor:pointer}
+#tests{color:var(--s);font-size:14px}.tail{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+#switch{white-space:nowrap}
+@media(max-width:670px){.panel{grid-template-columns:1fr 1fr;gap:12px}.readout{border:0;background:var(--soft);display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:9px}
+#value{font-size:36px}.modes{width:100%}.modes button{padding:7px 2px;font-size:14px}.mono{font-size:13px}.scene{padding:8px}
+svg text{font-size:21px}svg .dir{font-size:18px}button{padding:5px 8px}}
+</style></head>
+<body>
+<main>
+<header><small>半圈的代价　/　几何运算</small>
+<h1>一块五洞板，四套输入刻度</h1>
+<p>两个输入洞分居输出洞左右。只改圆心到输出中心的距离，五个半径和输出洞的位置始终不变。</p>
+</header>
+<section>
+<div class="row">
+<div class="modes" role="group" aria-label="选择刻度">
+<button data-op="mul">× 乘</button><button data-op="div">÷ 整除</button>
+<button data-op="add">＋ 加</button><button data-op="sub">− 减</button></div>
+<div><button id="swap">交换</button> <button id="reset">示例</button></div>
+</div>
+<div class="panel">
+<div>
+<div class="row"><label for="m">第一输入 m</label><output id="mval" for="m">3</output></div>
+<input type="range" id="m" min="0" max="9" step="1" value="3">
+<div class="mono" id="first"></div>
+</div>
+<div>
+<div class="row"><label for="n">第二输入 n</label><output id="nval" for="n">5</output></div>
+<input type="range" id="n" min="0" max="9" step="1" value="5">
+<div class="mono" id="second"></div>
+</div>
+<div class="readout" aria-live="polite"><span id="question"></span><b id="value"></b><span class="muted" id="raw"></span></div>
+</div>
+<div class="scene">
+<svg viewBox="0 0 660 174" role="img" aria-label="按独立对数比例画出的三只工作圆。第一输入在右，第二输入在左，输出在中间。">
+<line x1="30" x2="630" y1="78" y2="78" stroke="var(--muted)" stroke-dasharray="3 4"/>
+<g transform="translate(330 78)">
+<circle r="23" stroke="var(--a)" stroke-width="2" fill="var(--pane)"/>
+<text y="7" id="jo" style="fill:var(--a)">15</text><text y="57">固定输出</text>
+</g>
+<g id="r1" style="color:var(--s)">
+<circle r="23" stroke="currentColor" stroke-width="2" fill="var(--pane)"/>
+<text y="6">1</text><text y="57">第一输入</text>
+</g>
+<g id="r2" style="color:var(--m)">
+<circle r="23" stroke="currentColor" stroke-width="2" fill="var(--pane)"/>
+<text y="6">2</text><text y="57">第二输入</text>
+</g>
+<text x="165" y="23" class="dir">← 调步长 v →</text>
+<text x="495" y="23" class="dir">← 调余量 a →</text>
+</svg>
+<p class="muted">左右两段对数距离分别放大，圆不按真实尺寸绘制。基准洞与固定辅助洞在图外。</p>
+</div>
+<p class="focus" id="explain"></p>
+</section>
+<section>
+<div class="row"><h2>这个整数为什么赢？</h2><b class="mono" id="ratio"></b></div>
+<div id="bar" aria-hidden="true">
+<div class="cell"></div><div class="scale"></div>
+<div class="tick" style="left:25%"><span></span></div><div class="tick" style="left:50%"><span></span></div><div class="tick" style="left:75%"><span></span></div>
+<div id="cursor"></div>
+</div>
+<p id="step"></p><p class="mono" id="vector"></p>
+<details><summary>从两处位置反推，还是直接算答案？</summary>
+<p>本页量程为 0 到 9。先把每个输入独立转换为几何位置，用对数刻度保存极小长度。解码器只拿这两个位置，不知道当前运算或输入数字。第一洞必须落在同一个整数档位，剩余的连续量 a 传到第二洞，它每往前一圈恰好多花 v。基准洞受到的微小影响，迫使最优解用尽可行的步数。</p>
+<p class="cap">页面用整数分数复算证明里的门槛，不是模拟偏微分方程。图上的三只圆对应尺度极端的数学区域，并非可加工的实物。整体取补的两种绕法中，取基准洞绕数为 1 的一种。</p>
+</details>
+<div class="row tail"><button id="check">复算四种刻度</button><span id="tests" role="status">共 390 组，排除除数为 0</span></div>
+</section>
+<footer><a href="multiplier.md">五洞证明</a> · <a href="arithmetic.md">四则刻度表</a> · <a href="verify_multiplier.py">几何证书</a> · <a href="rotor.md">转角乘法与逻辑门</a></footer>
+</main><script>
+"use strict";
+const el=id=>document.getElementById(id);
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a<0n?-a:a}
+class Rational{
+  constructor(n,d=1n){
+    if(n instanceof Rational)return n;
+    n=BigInt(n);d=BigInt(d);if(d<=0n)throw Error("invalid denominator");
+    const g=gcd(n,d);this.n=n/g;this.d=d/g;
+  }
+  add(b){b=Q(b);return Q(this.n*b.d+this.d*b.n,this.d*b.d)}
+  sub(b){return this.add(Q(b).mul(-1))}
+  mul(b){b=Q(b);return Q(this.n*b.n,this.d*b.d)}
+  div(b){b=Q(b);return Q(this.n*b.d,this.d*b.n)}
+  approx(){return Number(this.n)/Number(this.d)}
+  floor(){if(this.n<0n)throw Error("negative threshold");return this.n/this.d}
+}
+const Q=(a,b)=>new Rational(a,b), half=Q(1,2), H=Q(10);
+const P=180n, c=Q(1,10240), eta=Q(21,2048000), B=Q(5,256), x0=Q(1,4).sub(B.mul(half)), k=16n;
+const operations=['mul','div','add','sub'];
+const symbol={mul:"×",div:"÷",add:"+",sub:"−"};
+const fraction=r=>r.d===1n?String(r.n):r.n+"/"+r.d;
+let op="mul";
+function rightPosition(mode,m){
+  let a=mode==="mul"?c.mul(m):mode==="div"?c.mul(Q(m).add(Q(1,40))):eta.mul(P+BigInt(m));
+  return x0.sub(a).div(Q(k).sub(half));
+}
+function leftPosition(mode,n){
+  if(mode==="mul")return c.div(Q(n).add(Q(1,40)));
+  if(mode==="div")return c.mul(n).div(H);
+  return eta.mul(P).div(mode==="add"?P+BigInt(n):P-BigInt(n));
+}
+function fromGeometry(u,v){
+  const t=Q(1,4).add(B.mul(half)).div(u).floor();
+  const a=x0.sub(Q(t).sub(half).mul(u));
+  const node=a.mul(-1).sub(v.mul(t));
+  const cut=node.mul(-1).div(v).add(half).floor();
+  const J=cut-t;
+  const x=a.div(v);
+  const rho=x.sub(J);
+  if(t!==k || 80n*(rho.n<0n?-rho.n:rho.n)>39n*rho.d)throw Error("outside certified scales");
+  return {J,x,rho,t,cut,a};
+}
+const read=(mode,J)=>mode==="div"?J/10n:mode==="mul"?J:J-P;
+function display(){
+  const m=Number(el('m').value),n=Number(el('n').value);
+  el("swap").disabled=op==="div" && !m;
+  const u=rightPosition(op,m), v=leftPosition(op,n);
+  const {J,x,rho,t,cut,a}=fromGeometry(u,v);
+  const pretty=read(op,J);
+  el("mval").textContent=m;
+  el("nval").textContent=n;
+  el("first").textContent="a = "+fraction(a);
+  el("second").textContent="v = "+fraction(v);
+  el("raw").textContent="输出绕数 "+J;
+  el("question").textContent=m+" "+symbol[op]+" "+n+(op==="div"?" 的商":" =");
+  el("value").textContent=pretty;
+  el("jo").textContent=J;
+  el("jo").style.fontSize=J>=100n?"17px":"21px";
+  // Each side is an independent zoom of the corresponding log distance.
+  const t1=u.sub(rightPosition(op,9)).div(rightPosition(op,0).sub(rightPosition(op,9))).approx();
+  const va=leftPosition(op,op==="div"?1:0), vb=leftPosition(op,9);
+  const large=va.approx()>vb.approx()?va:vb,small=large===va?vb:va;
+  const t2=v.sub(small).div(large.sub(small)).approx();
+  el("r1").setAttribute("transform","translate("+(453+143*t1)+" 78)");
+  el("r2").setAttribute("transform","translate("+(207-143*t2)+" 78)");
+  el("ratio").textContent="a / v = "+fraction(x)+(x.d===1n?"":" ≈ "+x.approx().toFixed(5));
+  const cells=Array.from(document.querySelectorAll(".tick span"));
+  cells.forEach((label,i)=>label.textContent=J+BigInt(i-1));
+  el("cursor").style.left=(50+25*rho.approx())+"%";
+  el("step").textContent="橙点落在 "+(Number(J)-.5)+" 与 "+(Number(J)+.5)+" 之间，距近侧半格边界还剩 "+(.5-Math.abs(rho.approx())).toFixed(5)+" 格。";
+  el("vector").textContent="绕数（基准、辅助、1、2、输出）= (1, 1, "+t+", "+(1n-cut)+", "+J+")";
+  el("explain").textContent=op==="mul"?"直接读输出，不扣偏置。第二条刻度多留了 1/40，避免零输入需要无限大的步长；带来的偏差不到四分之一格。":op==="div"?"把输出绕数 "+J+" 丢掉个位，剩下的就是整数商 "+pretty+"。个位不表示余数。除数不能为零。":"第 0 档对应绕数 180。读数为 "+J+" − 180 = "+pretty+"。两侧独立编码，交叉项不足半格。";
+}
+function change(mode){
+  op=mode;
+  document.querySelectorAll("[data-op]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.op===op)));
+  el("n").min=op==="div"?"1":"0";
+  display();
+}
+el("m").oninput=el("n").oninput=display;
+document.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>change(b.dataset.op));
+el("swap").onclick=()=>{const m=el("m").value;el("m").value=el("n").value;el("n").value=m;display()};
+el("reset").onclick=()=>{el("m").value=op==='div'?8:3;el("n").value=op==='div'?3:5;display()};
+el("check").onclick=()=>{
+  let ok=0;
+  for(const mode of operations)for(let i=0;i<=9;i++)for(let j=mode==="div"?1:0;j<=9;j++){
+    const {J}=fromGeometry(rightPosition(mode,i),leftPosition(mode,j));
+    const actual=read(mode,J);
+    const expected=mode==="mul"?i*j:mode==="div"?Math.floor(i/j):mode==="add"?i+j:i-j;
+    if(actual===BigInt(expected))ok++;
+  }
+  el("tests").textContent="四种刻度："+ok+" / 390 组与预期相符";
+};
+change("mul");
+</script></body></html>

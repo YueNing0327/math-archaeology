@@ -33,6 +33,7 @@
 | 可以分别指定多少条缝？同一布局里能有无穷多种选择吗？ | [有限多对](winding/comb-bound.md) · [无限域并列最优](winding/infinite-choice.md) | [逐层放大](winding/infinite.html) | 有限指定与无限并列是两个结论 |
 | 能强迫一整列绕数严格最优吗？测量时能读出多少？ | [无穷列校准](winding/anchor.md) · [有限精度容量](winding/precision.md) | [指定绕数](winding/anchor.html) · [精度与比特](winding/precision.html) | 须区分读数误差和加工偏差 |
 | 为什么离 11 极近，整数最优却是 10？ | [四洞绕数阶梯](winding/staircase.md) · [窄缝指数](winding/staircase-strip.md) | [换挡点放大](winding/staircase.html) | 固定两对镜像洞，只调一条缝 |
+| 只动两个输入洞，固定输出洞能读出乘积吗？ | [加法构造](winding/adder.md) · [五洞乘法](winding/multiplier.md) · [四种刻度](winding/arithmetic.md) · [三洞逻辑门](winding/rotor.md) | [加法实验](winding/adder.html) · [五洞计算器](winding/multiplier.html) | 预定有限量程，输入是位置；未证明直接级联 |
 
 HTML 是不依赖服务器的单页工具。下载后用浏览器打开，保留目录结构以便同时查阅推导。多数页面的可调读数是浮点估算；双点默认例、有限精度码表和四洞换挡页另有脚本核验的区间或整数证书。
 

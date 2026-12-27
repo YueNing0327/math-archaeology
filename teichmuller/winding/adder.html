@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五洞加法器 · 只动两个输入圆</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin:0 0 20px}small,a{color:var(--s)}a{text-underline-offset:4px}
+section{background:var(--pane);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,3vw,24px);margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+button,input{font:inherit;accent-color:var(--s);cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:14px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:var(--s);color:var(--s)}input{width:100%;margin:6px 0}
+.stage{display:grid;grid-template-columns:1.38fr 1fr;gap:24px;align-items:center}
+.view{position:relative;border-radius:9px;background:var(--soft);color:var(--ink)}
+svg{display:block;width:100%}svg text{fill:currentColor;text-anchor:middle;font-size:15px;font-weight:600}
+svg circle{stroke-width:2}svg line{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4}
+#one{color:var(--s)}#two{color:var(--m)}.view .muted{padding:0 12px 10px;font-size:13px}
+.output{background:var(--pane);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:18px}
+#sum{font:700 46px/1.2 Georgia,serif;color:var(--a)}.digits{font-family:ui-monospace,monospace;overflow-wrap:anywhere;font-size:15px}
+output{font-weight:700;font-size:23px}.control{margin:10px 0}#aout,#x{accent-color:var(--s);color:var(--s)}#bout,#y{color:var(--m);accent-color:var(--m)}
+.joint{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+#result{font-size:16px;font-weight:650}summary{font-weight:600;cursor:pointer;color:var(--s);margin:12px 0}
+#test{font-size:14px;color:var(--s);font-weight:600}.note{padding:8px 0}
+@media(max-width:720px){.stage{grid-template-columns:1fr;gap:6px}.view{max-width:470px}.view svg{max-height:248px}#result{font-size:14px}button{padding:4px 8px}}
+</style>
+</head>
+<body><main>
+<header><small>半圈的代价　 /　 几何运算</small>
+<h1>五个洞，两个输入，一个和</h1>
+<p>只移动两个输入圆。输出圆的圆心和半径都不变，变化的是最优解绕它多少圈。</p></header>
+<section>
+<div class="row joint">
+<h2>量程 0 — 9　·　固定五洞板</h2>
+<div><button id="swap">交换输入</button> <button id="reset">回到 3 和 5</button></div>
+</div>
+<div class="stage">
+<div class="view">
+<svg viewBox="0 0 440 292" role="img" aria-label="输入圆沿两条夹角六十度的射线向固定输出圆靠近。">
+<line x1="88" y1="229" x2="394" y2="229"/>
+<line x1="88" y1="229" x2="198" y2="38.4744"/>
+<path d="M129 229 A41 41 0 0 0 108.5 193.49" fill="none" stroke="var(--muted)"/>
+<text x="146" y="201">60°</text>
+<circle cx="88" cy="229" r="28" stroke="var(--a)" fill="var(--pane)"/>
+<text x="88" y="235" style="fill:var(--a)">O</text>
+<text x="88" y="277">固定输出</text>
+<g id="one"><circle r="18" fill="var(--pane)" stroke="currentColor"/><text y="5">1</text><text y="44">输入一</text></g>
+<g id="two"><circle r="18" fill="var(--pane)" stroke="currentColor"/><text y="5">2</text><text x="55" y="5">输入二</text></g>
+</svg>
+<p class="muted">两条射线分别按对数距离放大，圆大小仅示意。远处的基准洞和辅助洞未画出。</p>
+</div>
+<div>
+<div class="control">
+<div class="row"><label for="x">输入一</label><output id="aout" for="x"></output></div>
+<input type="range" id="x" min="0" max="9" value="3" step="1">
+<div class="digits" id="v1"></div></div>
+<div class="control">
+<div class="row"><label for="y">输入二</label><output id="bout" for="y"></output></div>
+<input type="range" id="y" min="0" max="9" value="5" step="1">
+<div class="digits" id="v2"></div></div>
+<div class="output"><div class="row"><b>输出读数</b><b id="sum" aria-live="polite"></b></div>
+<p class="muted" id="raw"></p></div>
+</div></div></section>
+<section>
+<h2>只看两条缝的刻度，怎样读出结果？</h2>
+<p class="note">单位圆里实际距离小得无法按比例画出。这里用 v = log(d / r₁) / L 表示洞心到输出中心的距离 d。L 和半径 r₁ 造板后固定不变。</p>
+<div class="joint"><div class="row"><label for="devX">输入一的刻度偏差</label><span id="valX"></span></div>
+<input id="devX" type="range" min="-25" max="25" value="0">
+<div class="row"><label for="devY">输入二的刻度偏差</label><span id="valY"></span></div>
+<input id="devY" type="range" min="-25" max="25" value="0">
+<p class="muted">按标称档距 1/(4M²) 的百分比计。两个位置都能各自调偏四分之一档，读出的整数仍然不变。试试把它们推到相反两端。</p></div>
+<p id="pick1"></p><p id="pick2"></p><p id="result" class="note"></p>
+<details><summary>为什么可以这样取整？</summary>
+<p>把每个洞的绕数减去半圈，得到偏差。辅助洞、两个输入洞和输出洞的四笔偏差之和必须为零。定向后，基准洞和辅助洞的绕数都是 0。每个输入洞最负能取到哪一个整数，分别由两条局部不等式限制。</p>
+<p class="note">证明中，基准洞受到的细微影响依次选定辅助洞、输入一、输入二的最优绕数。最后才由守恒式锁定输出。两个输入的刻度只进入各自位置公式，解码只接收几何参数。</p>
+<p>本页精确复算证明中的有理门槛。小数只供显示，不是用屏幕上的近似坐标解偏微分方程，也不是能实际加工的尺寸。</p></details>
+<div class="row"><button id="check">复核全部 100 组</button><span id="test" role="status"></span></div>
+</section>
+<footer><a href="five-adder.md">五洞证明</a> · <a href="verify_five_adder.py">复算脚本</a> · <a href="satellite-adder.md">二元无偏置版</a> · <a href="adder.md">共用输出圆</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a<0n?-a:a}
+class Rational{
+  constructor(n,d=1n){
+    if(n instanceof Rational)return n;
+    n=BigInt(n);d=BigInt(d);if(d<=0n)throw Error("invalid denominator");
+    const g=gcd(n,d);this.n=n/g;this.d=d/g;
+  }
+  add(b){b=Q(b);return Q(this.n*b.d+this.d*b.n,this.d*b.d)}
+  sub(b){return this.add(Q(b).mul(-1))}
+  mul(b){b=Q(b);return Q(this.n*b.n,this.d*b.d)}
+  div(b){b=Q(b);return Q(this.n*b.d,this.d*b.n)}
+  approx(){return Number(this.n)/Number(this.d)}
+  floor(){if(this.n<0n)throw Error("negative threshold");return this.n/this.d}
+}
+const Q=(a,b)=>new Rational(a,b), half=Q(1,2), H=Q(10);
+const M=H.mul(H).mul(10000).add(half), b=half.div(M);
+const vStar=H.mul(2).div(M.mul(M)), w=half.sub(M.mul(2).add(half).mul(vStar)).div(M);
+const bias=M.mul(2).add(1).floor(), quarter=Q(1,4);
+const pos1=m=>M.add(half).div(M.mul(4).mul(M.add(m).add(half)));
+const pos2=n=>half.sub(M.add(n).mul(w)).div(M.mul(2).add(n).add(half));
+function readGeometry(v1,v2){
+  const budget=quarter.add(b.mul(half));
+  const j1=budget.div(v1).sub(1);
+  const J1=j1.floor();
+  const j2=budget.add(Q(J1).add(half).mul(v1)).sub(Q(J1+1n).mul(v2)).div(w.add(v2)).sub(half);
+  const J2=j2.floor();
+  const nO=2n+J1+J2;
+  return {nO,value:nO-bias,j1,j2,J1,J2};
+}
+function render(){
+  const m=Number(el('x').value), n=Number(el('y').value);
+  const dx=Number(el("devX").value),dy=Number(el("devY").value);
+  const unit=quarter.div(M.mul(M)).div(100);
+  const v1=pos1(m).add(unit.mul(dx)), v2=pos2(n).add(unit.mul(dy));
+  el("test").textContent="";el("valX").textContent=dx+"%";el("valY").textContent=dy+"%";
+  el('aout').textContent=m;el('bout').textContent=n;
+  el('v1').textContent="v₁ ≈ "+v1.approx().toExponential(9);
+  el('v2').textContent="v₂ ≈ "+v2.approx().toExponential(9);
+  const disp=(v,f)=>f(0).sub(v).div(f(0).sub(f(9))).approx();
+  const r=220-110*disp(v2,pos2);
+  el('one').setAttribute("transform","translate("+(394-180*disp(v1,pos1))+" 229)");
+  el('two').setAttribute("transform","translate("+(88+r/2)+" "+(229-r*Math.sqrt(3)/2)+")");
+  const {nO,value,j1,j2,J1,J2}=readGeometry(v1,v2);
+  el('sum').textContent=value;
+  el('raw').textContent="绕数 "+nO+" − 固定偏置 "+bias;
+  el('pick1').textContent="① 输入一：反向绕数上限约 "+j1.approx().toFixed(6)+"，取 "+J1+" 圈。";
+  el('pick2').textContent="② 输入二：反向绕数上限约 "+j2.approx().toFixed(6)+"，取 "+J2+" 圈。";
+  el('result').textContent="③ 守恒给出输出绕数：2 + "+J1+" + "+J2+" = "+nO;
+}
+el("x").oninput=el("y").oninput=el("devX").oninput=el("devY").oninput=render;
+el("swap").onclick=()=>{const s=el("x").value;el("x").value=el("y").value;el("y").value=s;render()};
+el("reset").onclick=()=>{el("x").value=3;el("y").value=5;el("devX").value=el("devY").value=0;render()};
+el("check").onclick=()=>{
+  let ok=0;
+  const unit=quarter.div(M.mul(M)).div(100);
+  const dx=unit.mul(el("devX").value),dy=unit.mul(el("devY").value);
+  for(let i=0;i<10;i++)for(let j=0;j<10;j++){
+    const r=readGeometry(pos1(i).add(dx),pos2(j).add(dy));
+    if(r.value===BigInt(i+j)&&r.J1===1000000n+BigInt(i)&&r.J2===1000000n+BigInt(j))ok++;
+  }
+  el("test").textContent="输入绕数与输出读数："+ok+" / 100 组相符";
+};
+render();
+</script>
+</body></html>
