@@ -1,29 +1,51 @@
-# 环长只进一个参数：高维真实门槛等于矩形台阶门槛
+# 全维临界指数：真实门槛等于矩形台阶门槛
 
-**研究手稿，含有理区间证书，未经过同行评审或形式化验证。** 这里研究的是原始加权周长，而非把每条边都换成与权表无关的最低报价之后的强化问题。
+**对每个整数 $`n\ge3`$，都有 $`p_n=R_n`$，且临界值能取到。** 也就是说，给定 $`p\ge1`$，要判断是否每张严格正权表都存在全局最优轴平行盒，只需检查单面矩形台阶。超过门槛，就存在一张正权表和一个比所有盒都更优的竞争者。这不表示每张表的最强竞争者都是台阶。
 
-**最新结论：对全部整数 $`n\ge3`$，$`p_n=R_n`$。** [五维手稿](../packing/five.md)给出 $`9.410891279546\lt p_5\lt9.410891279548`$，补上[三维](../../norm-frontier/critical-exponent.md)、[四维](../../cross-scale/theorem.md)与[六维及以上](six-next.md)之间的一维。换句话说，要判断到哪个指数为止每张正权表都保证有全局最优盒，只算单面矩形台阶就能得到同一门槛。并不声称每张表自己的最强竞争者都必须是台阶。
+全维定理已通过 **Lean 4 形式化验证**；研究手稿尚未经同行评审。这里研究的是原始加权周长，不是把每条边换成与权表无关的最低报价后的强化问题。
 
-从高维往下的统一估计从 304 维推到 6 维，最后都用本页 §§2.2–2.3 合回原问题；下文保留原版推导。五维端点走另一条路线，见表后。
+## 全维证明路线：三条低维分支和一条高维分支
 
-| 证明入口 | 新增工具 |
+[共同上界](../../lean/JointEntropy/Upper.lean)排除所有超过矩形门槛的指数。反方向只需证明在门槛处盒仍能胜出，再用[指数向下传递](../../lean/JointEntropy/StableFinish.lean)覆盖从 1 到门槛的整个区间。端点证明按下表分成四支，**最后一行覆盖从 6 起的所有整数，没有维数上限**。
+
+| 维数 | 手稿与关键方法 | Lean 定理 | 机器核验 |
+|---|---|---|---|
+| 3 | [带符号的面片桥](../../norm-frontier/critical-exponent.md) | [`sharp_three`](../../lean/JointEntropy/ThreeFinish.lean#L52) | [公理记录](../../lean/verification.txt#L7843) |
+| 4 | [跨尺度三角环](../../cross-scale/theorem.md) | [`sharp_four`](../../lean/JointEntropy/QuartFinish.lean#L7) | [公理记录](../../lean/verification.txt#L7010) |
+| 5 | [三角环余量转移、盒容量与四项支付](../packing/five.md) | [`sharp_five`](../../lean/JointEntropy/AllDimensions.lean#L11) | [公理记录](../../lean/verification.txt#L2112) |
+| 6 及以上 | [高维统一估计与六维端点](six-next.md) | [`sharp_from_six`](../../lean/JointEntropy/HexFinish.lean#L12) | [公理记录](../../lean/verification.txt#L3621) |
+
+**四支如何合并？** 先合并 3 维、4 维和所有 6 维及以上的结论，[将全维命题归约到五维端点](../../lean/JointEntropy/QuartFinish.lean#L12-L22)。五维的[早列](../../lean/JointEntropy/PentZeroEarly.lean)与[晚列](../../lean/JointEntropy/PentZeroLate.lean)估计补上最后一支，得到 [`all_dimensions`](../../lean/JointEntropy/AllDimensions.lean#L7-L9)。[原命题](../../lean/JointEntropy/Problem.lean) · [全维公理记录](../../lean/verification.txt#L2111) · [复验说明](../../lean/README.md)
+
+**五维的主证与备线。** [主证](../packing/five.md)把每条跳步对应的三角环余量转给前驱，再用[盒容量](../packing/transport-box.md)与[四项支付](../packing/five-credit.md)达到临界值。手稿给出的数值范围是 $`9.410891279546\lt p_5\lt9.410891279548`$。[八次幂保证](five-backup.md)是独立的较弱结论，不是五维端点证明。[旧跳步判据](../packing/jump.md)的边际比例条件不再需要；[反方构造](../independent/counter-obstruction.md)说明为什么不能忽略三角环余量。
+
+## 高维方法的演变：从 304 维降到 6 维
+
+箭头表示**统一估计适用的最低维数**，不是只证明箭头两端。例如，304 → 17 表示证明已覆盖所有 $`n\ge17`$，自然包括 18 到 303 维。最后一步 7 → 6 把最低维数降到 6；3、4、5 维另见上表。各档都用本页 §§2.2–2.3 合回原问题。
+
+| 最低维数的变化 | 新增工具 |
 |---|---|
 | [304 → 17](lower.md) | 删层两个端点的准确对数、按同一对行控制第二层损失 |
 | [17 → 15](fifteen.md) | 按矩形接触点取切线，第二层辅助图独立换尺度 |
 | [15 → 13](thirteen.md) | [变曲率报价](thirteen-normal.md)、[好坏行联合熵](joint.md) |
-| [12 维的方法限制](twelve-barrier.md) | 任意冻结标签超模会强迫斜率上限；这不是原问题的反例 |
 | [13 → 12](twelve.md) | [补偿压底](compensated.md)：允许原价并交有误差，按实际移动体积结算 |
 | [12 → 11](eleven.md) | 同一条线的远、近端点先合计，第二层支付倍数提高 2 |
 | [11 → 10](ten.md) | [平移辅助斜率](ten-compression.md)，利用幂变量的凹性转移端点增量 |
-| [9 维的方法限制](nine-barrier.md) | 前后各加一格，消去任意只看长度和错位比例的同次补偿；不判定九维的真实门槛 |
 | [10 → 9](nine.md) | [跨层配对](nine-marginal.md)将添加与删除的边际直接相减，每移动一次只扣一笔 |
 | [9 → 8](eight.md) | 随坏行比例分配交叠和高度损失，改用三个局部端点和可控弦误差 |
-| [7 维的方法限制](seven-barrier.md) | 即使混合任意多组第二层尺度，分离估计仍可能过松；不是几何反例 |
 | [7 维法向](seven-normal.md)与[第一层投影](seven-rebate.md) | 保留新线未用的余量来支付旧线导数 |
 | [8 → 7](seven-next.md) | [逐片选择积分分界](seven-next-scale.md)，小段[直接和第一层配对](seven-next-small.md)，大段保留好行独占的宽度 |
 | [7 → 6](six-next.md) | 保留[返回边曲率](six-normal.md)，用[原图与第一层的边际配对](six-small.md)和[第二层的熵与方差](six-large.md)分两段支付。可[单独复算](verify_six.py)。 |
 
-**五维的两条路线。** 上路另有独立的[八次幂保证](five-backup.md)。下路的[五维证明](../packing/five.md)把每条跳步对应的三角环余量转给前驱，再用[盒容量](../packing/transport-box.md)与[四项支付](../packing/five-credit.md)同时满足四点要求。它不再需要[旧跳步判据](../packing/jump.md)的边际比例条件。[反方构造](../independent/counter-obstruction.md)说明为什么忽略三角环余量的规则不够。
+**哪些尝试没有走通？** 以下限制针对特定估计方法，不是原问题的反例，也不是尚未证明的维数。
+
+- [12 维的方法限制](twelve-barrier.md)：任意冻结标签超模会强迫斜率上限；这不是原问题的反例
+- [9 维的方法限制](nine-barrier.md)：前后各加一格，消去任意只看长度和错位比例的同次补偿；不判定九维的真实门槛
+- [7 维的方法限制](seven-barrier.md)：即使混合任意多组第二层尺度，分离估计仍可能过松；不是几何反例
+
+## 原始问题与记号
+
+以下保留原版推导。第 1 节中的 8001 和 304 是早期方法的适用起点，不是全维定理的限制。
 
 对严格正系数 $`a_{ij}\gt0`$，共同指数 $`p\ge1`$，在 $`\mathbb R^n`$ 中令
 ```math
