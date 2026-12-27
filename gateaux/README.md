@@ -41,6 +41,19 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 不先猜生成函数，怎样只检验曲线的取值？ | [关联矩阵](gram.md) · [不预设大小的极限检验](limits.md) |
 | 已知一组上界时，能否用有限组观测反证？ | [联合插值与半正定规划](pick.md) · [频带关联与误差控制](bands.md) |
 
+## 有限反证：七个位置够不够？
+
+把 129 个读数分在八个小区间。漏掉其中一区，哪怕检查其余 113 处也能过关；每区只取一个，却一定超差。这是一个[有测量误差仍成立的例子](eight-plateaus.md)。它说明**这个例子**需要八处，不等于所有曲线都要八处才能估准到 0.001。
+
+在区间 [1,2]、半带宽与范数预算均为 1 的模型里，要把最坏的低估量限制在 0.001 以内，六点不够，八点足够，七点仍未决。测点可以根据目标挑选，模型可以在这些测点上重新拟合。[目前的整段上界和反例限制](seven-signs.md)
+
+| 问题 | 研究笔记与工具 |
+|---|---|
+| 精确证据为什么可能一个点都省不了？ | [第五轮：反证点数](witness-size.md) · [唯一见证](unique-witness.md) · [分组公式](worst-gap.md) |
+| 怎样把任意长的证据压到八处？ | [第六轮：七还是八](seven-or-eight.md) · [八点上界](eight-bound.md) · [压缩算法](eight-algorithm.md) · [示例表](eight_example.csv) |
+| 在 17 处等距读数里，七点够吗？ | [第七轮：网格与连续位置](seven-grid.md) · [移位投影](shifted-projection.md) · [网格搬移](grid-transport.md) |
+| 如果七点不够，反例会是什么样子？ | [第八轮：同号段](seven-signs.md) · [最坏曲线存在定理](active-set.md) · [两层投影与三割线](three-secants.md) |
+
 ## 原始材料
 
 1919 年《法国数学会通报》第 47 卷。研究依据是整理后的刊本，没有把刊本当成未经编辑的手稿。
@@ -54,7 +67,7 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 
 ## 复算
 
-在仓库根目录运行，Python 3.11 或更新版本，只用标准库：
+在仓库根目录运行，Python 3.11 或更新版本，以下命令只用标准库：
 
 ~~~sh
 python -I gateaux/verify_moments.py
@@ -64,7 +77,14 @@ python -I gateaux/verify_adjacent.py
 python -I gateaux/verify_zeros.py
 python -I gateaux/verify_threshold.py
 python -I gateaux/verify_correlation.py
+python -I gateaux/verify_eight_example.py
+python -I gateaux/compress_eight.py gateaux/eight_example.csv --compare
+python -I gateaux/verify_seven_grid.py
+python -I gateaux/verify_widths.py
+python -I gateaux/verify_secants.py
 ~~~
+
+第五至八轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。只有可选的[九点候选搜索](search_nine.py)另用 NumPy；夹逼结论不依赖浮点搜索。
 
 - [矩与积分](verify_moments.py)：对照 64 个正阶矩、连续混合的积分余项及插值积。
 - [短窗检验](verify_filter.py) · [有理数证书输出](verify_filter.txt)：同时保留绝对值估计失效和通过的参数。

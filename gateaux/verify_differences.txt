@@ -1,0 +1,30 @@
+degree=7 interpolation upper estimate: [0.1233616887, 0.1233616888]
+  cost upper estimate for 8 to 7: [0.0006740597473, 0.0006740597474]
+degree=8 interpolation upper estimate: [0.0697326067, 0.0697326068]
+  cost upper estimate for 9 to 8: [0.0001430115384, 0.0001430115385]
+sum, at most two sign changes: [0.0008170712858, 0.0008170712859]
+angle condition, at least two same-sign edges: [0.0009951732003, 0.0009951732004]
+Example 1, nodes = 1 + index/400: [0, 43, 110, 169, 232, 288, 314, 368, 400]
+  signs: [1, -1, 1, -1, 1, -1, -1, 1, -1] masses: [6838869124, 14885770712, 15718429105, 14937352393, 14388622929, 8920184605, 4033947196, 13057403821, 7219420115]
+  D-D_7 (150/501 positive roots): [0.0007212302106, 0.0007212302107]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 8)
+  two-deletion test (one-based): clean [6, 7] blocked [1, 3, 4, 5, 8, 9] empty [2]
+  D-D_8 (152/510 positive roots): [0.0000006989172, 0.0000006989173]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 8, 9)
+  largest adjacent correlation upper estimate: [-0.7231372176, -0.7231372175]
+Example 2, nodes = 1 + index/400: [0, 35, 92, 152, 212, 288, 355, 369, 400]
+  signs: [1, -1, 1, -1, 1, -1, 1, 1, -1] masses: [9413687144, 20118994317, 18580214877, 14759106057, 11771934910, 9612692844, 5774391992, 4459047523, 5509930336]
+  D-D_7 (166/501 positive roots): [0.0007381573244, 0.0007381573245]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 7)
+  two-deletion test (one-based): clean [7, 8] blocked [4, 5, 6, 9] empty [1, 2, 3]
+  D-D_8 (169/510 positive roots): [0.0000004647190, 0.0000004647191]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 7, 9)
+  largest adjacent correlation upper estimate: [-0.7104875037, -0.7104875036]
+Example 3, nodes = 1 + index/400: [0, 34, 88, 143, 199, 264, 328, 375, 400]
+  signs: [1, -1, 1, -1, 1, -1, 1, -1, 1] masses: [7376289253, 17074006366, 18323271926, 15790269211, 12798149659, 10923138498, 10001577587, 6213297499, 1500000000]
+  D-D_7 (163/501 positive roots): [0.0005562297833, 0.0005562297834]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 7)
+  two-deletion test (one-based): clean [1, 9] blocked [2, 6, 7, 8] empty [3, 4, 5]
+  D-D_8 (166/510 positive roots): [0.0000054552668, 0.0000054552669]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 7, 8)
+  largest adjacent correlation upper estimate: [-0.7434828417, -0.7434828416]

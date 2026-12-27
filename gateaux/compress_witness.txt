@@ -1,0 +1,23 @@
+x_i=1+i/128. R=d=1. Target = normalized kernel average + 0.001.
+Full witness: all 129 points, equal weights. Exact D = 0.001.
+At most 3 positions. (index, numerator), common denominator 10000:
+[(4, 2499), (81, 7136), (128, 365)]
+  D_subset >=  799231523 / 10^12
+At most 4 positions. (index, numerator), common denominator 10000:
+[(4, 1557), (33, 2621), (77, 173), (94, 5649)]
+  D_subset >=  915658000 / 10^12
+At most 5 positions. (index, numerator), common denominator 10000:
+[(13, 2628), (44, 381), (63, 3843), (100, 696), (113, 2452)]
+  D_subset >=  996696652 / 10^12
+At most 6 positions. (index, numerator), common denominator 10000:
+[(9, 1494), (34, 2783), (78, 3504), (111, 1002), (120, 952), (126, 265)]
+  D_subset >=  998722866 / 10^12
+At most 7 positions. (index, numerator), common denominator 10000:
+[(2, 692), (22, 2209), (47, 1293), (66, 2112), (93, 1565), (110, 1564), (128, 565)]
+  D_subset >=  999957906 / 10^12
+At most 8 positions. (index, numerator), common denominator 10000:
+[(5, 1168), (27, 1678), (43, 1378), (67, 1839), (87, 1627), (109, 1123), (118, 961), (128, 226)]
+  D_subset >=  999972693 / 10^12
+At most 9 positions. (index, numerator), common denominator 10000:
+[(6, 1218), (27, 1821), (47, 1158), (64, 1757), (80, 32), (90, 2035), (110, 423), (116, 1229), (128, 327)]
+  D_subset >=  999998800 / 10^12

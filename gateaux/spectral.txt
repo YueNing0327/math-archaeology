@@ -1,0 +1,41 @@
+rank 8 window 0 128 depth 0 bound >= 1464
+rank 8 window 0 126 depth 0 bound >= 1546
+rank 8 window 2 128 depth 0 bound >= 1544
+rank 8 window 0 122 depth 0 bound >= 1734
+rank 8 window 2 124 depth 0 bound >= 1731
+rank 8 window 4 126 depth 0 bound >= 1730
+rank 8 window 6 128 depth 0 bound >= 1730
+rank 8 window 0 116 depth 0 bound >= 2083
+rank 8 window 4 120 depth 0 bound >= 2082
+rank 8 window 8 124 depth 0 bound >= 2085
+rank 8 window 12 128 depth 0 bound >= 2092
+rank 8 window 0 108 depth 0 bound >= 2731
+rank 8 window 4 112 depth 0 bound >= 2735
+rank 8 window 8 116 depth 0 bound >= 2745
+rank 8 window 12 120 depth 0 bound >= 2761
+rank 8 window 16 124 depth 0 bound >= 2780
+rank 8 window 20 128 depth 0 bound >= 2803
+rank 8 window 0 104 depth 0 bound >= 3167
+rank 8 window 4 108 depth 0 bound >= 3176
+rank 8 window 8 112 depth 0 bound >= 3191
+rank 8 window 12 116 depth 0 bound >= 3213
+rank 8 window 16 120 depth 0 bound >= 3239
+rank 8 window 20 124 depth 0 bound >= 3269
+rank 8 window 24 128 depth 0 bound >= 3300
+rank 7 window 0 98 depth 0 bound >= 1057
+rank 7 window 4 102 depth 0 bound >= 1054
+rank 7 window 8 106 depth 0 bound >= 1055
+rank 7 window 12 110 depth 0 bound >= 1057
+rank 7 window 16 114 depth 0 bound >= 1063
+rank 7 window 20 118 depth 0 bound >= 1069
+rank 7 window 24 122 depth 0 bound >= 1078
+rank 7 window 28 126 depth 0 bound >= 1087
+rank 7 window 30 128 depth 0 bound >= 1092
+span <= 128 /128, denominator >= 1464 before b, rho sufficient <= 363725 /10^6
+span <= 124 /128, denominator >= 1544 before b, rho sufficient <= 408972 /10^6
+span <= 120 /128, denominator >= 1730 before b, rho sufficient <= 499110 /10^6
+span <= 112 /128, denominator >= 2082 before b, rho sufficient <= 625097 /10^6
+span <= 104 /128, denominator >= 2731 before b, rho sufficient <= 763547 /10^6
+span <= 100 /128, denominator >= 3167 before b, rho sufficient <= 818674 /10^6
+span <= 94 /128, unconditional bound <= 1/ 1054
+Checked 33 continuous spectral windows.

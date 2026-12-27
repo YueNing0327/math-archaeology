@@ -1,0 +1,10 @@
+One-deletion example, x numerators (denominator 10^6): [1000000, 1091000, 1255134, 1408469, 1573821, 1746967, 1913422, 2000000]
+Sign cases: 128 ; largest upper quadratic at (1, -1, 1, -1, 1, -1, 1, -1)
+Minimum Hilbert norm on l1 sphere >= 0.001248455570
+Grid example, x = 1 + i/128: (0, 11, 31, 53, 75, 98, 118, 128)
+Sign cases: 128 ; largest upper quadratic at (1, -1, 1, -1, 1, -1, 1, -1)
+Minimum Hilbert norm on l1 sphere >= 0.001268241240
+Eight measurements, x = 1 + i/128: (2, 15, 34, 53, 73, 94, 113, 126)
+Squared synthesis constant from l-infinity <= 886942.051219563923
+Uniform projection error <= 0.000820441705
+At tolerance 0.001, deterministic linear measurements needed: exactly 8.

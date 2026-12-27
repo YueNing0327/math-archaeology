@@ -1,0 +1,13 @@
+One-deletion problem. [1,2], d=R=1. Denominators 10^6 for x, 10^8 for lambda.
+m = 7  x numerator: [1000000, 1091000, 1255134, 1408469, 1573821, 1746967, 1913422, 2000000]
+lambda numerator: [7867645050, 16143287138, 15971774413, 14534527282, 12936470917, 11800042260, 11775590950, 6069918480]
+witness lower expression with outward safeguards: [0.00079461811095, 0.00079461811096]
+all-signs upper expression with outward safeguards: [0.00082977055526, 0.00082977055527]
+certified interval for this finite tuple: [0.000794618110, 0.000829770556]
+m = 8  x numerator: [1000000, 1083252, 1216981, 1351035, 1492459, 1638382, 1789147, 1930231, 2000000]
+lambda numerator: [11764314185, 26726289230, 30234836918, 29688806036, 28242815935, 26457020013, 24468956330, 23303653580, 11495654906]
+witness lower expression with outward safeguards: [0.00033918039797, 0.00033918039798]
+all-signs upper expression with outward safeguards: [0.00034994422003, 0.00034994422004]
+certified interval for this finite tuple: [0.000339180397, 0.000349944221]
+Lower endpoints apply to the continuum worst-case gap by the hat extension.
+Upper endpoints apply only to the listed finite node sets, not the continuum.

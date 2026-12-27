@@ -1,0 +1,4 @@
+Degree 9. Gram controls: 55 ; definite matrix tests: 110
+Any uniform 17-node grid in [1,2] of span >= 0.995:
+0.905 G0 <= G <= 1.009 G0 (positive-semidefinite order).
+With the 0.000934985607 base certificate, the gap is < 0.000992.

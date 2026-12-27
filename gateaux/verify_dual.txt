@@ -1,0 +1,12 @@
+Unit model. Upper endpoints are for specified configurations ONLY.
+n = 8 nodes, denominator 10^6: [1000000, 1091000, 1255134, 1408469, 1573821, 1746967, 1913422, 2000000]
+support of multiplier (one-based): [1, 4, 8]
+multipliers, denominator 10^26: [1331648985537087529677922, 0, 0, 525210681794471808061047, 0, 0, 0, 1791622707906577985647973]
+nonalternating upper, outward: [0.0002313371625682, 0.0002313371625683]
+all-data worst deletion gap: [0.00079461811461233370, 0.00079461811461233371]
+n = 9 nodes, denominator 10^6: [1000000, 1083252, 1216981, 1351035, 1492459, 1638382, 1789147, 1930231, 2000000]
+support of multiplier (one-based): [1, 4, 5, 9]
+multipliers, denominator 10^26: [940125467589099415231499, 0, 0, 133196674851342167589483, 171435698502813051126877, 0, 0, 0, 1029289794433599560081552]
+nonalternating upper, outward: [0.0000918401571581, 0.0000918401571582]
+all-data worst deletion gap: [0.00033918039957130438, 0.00033918039957130439]
+The lower endpoints also apply to the continuous worst gaps by the hat extension.

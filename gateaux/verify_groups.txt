@@ -1,0 +1,26 @@
+Case A nodes x 10^6: [1000000, 1087500, 1235000, 1380000, 1535000, 1692500, 1847500, 1960000, 2000000]
+  signs: [1, -1, 1, -1, 1, -1, 1, -1, 1]  masses: [6849311574, 15883011432, 17448750065, 15087195924, 12883441594, 11796078320, 10558696069, 7238065635, 2255449386]
+  D-D_7 (165/501 positive roots): [0.0005373958185, 0.0005373958186]
+    smallest upper endpoint at indices (one-based): (3, 4, 5, 6, 7, 8, 9)
+  two-deletion test (one-based): clean [1, 9] blocked [2, 6, 7, 8] empty [3, 4, 5]
+  D-D_8 (169/510 positive roots): [0.0000026403410, 0.0000026403411]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 5, 6, 7, 8)
+  uniform-cost estimate before weighting (alternating/nonalternating): 1011033349058 812155495509 x 10^-15
+  all-sign upper bound after weighting: 830 x 10^-6
+Case B nodes x 10^6: [1000000, 1091000, 1255134, 1408469, 1572821, 1574821, 1746967, 1913422, 2000000]
+  signs: [1, -1, 1, -1, 1, 1, -1, 1, -1]  masses: [8937085391, 17630809845, 15820709873, 13458537148, 6091960051, 6091960051, 11878906492, 13060885842, 7029145307]
+  D-D_7 (156/501 positive roots): [0.0007922822988, 0.0007922822989]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 6, 7, 8, 9)
+  two-deletion test (one-based): clean [5, 6] blocked [1, 2, 3, 4, 7, 8, 9] empty []
+  D-D_8 (158/510 positive roots): [0.0000000016088, 0.0000000016089]
+    smallest upper endpoint at indices (one-based): (1, 2, 3, 4, 6, 7, 8, 9)
+  uniform-cost estimate before weighting (alternating/nonalternating): 168047367520 833388106380 x 10^-15
+  all-sign upper bound after weighting: 834 x 10^-6
+Grid nodes x 10^6: [1000000, 1090909, 1181818, 1272727, 1363636, 1454545, 1545455, 1636364, 1727273, 1818182, 1909091, 2000000]
+  size=8 subsets=495 max upper (alt/non-alt): 753175579796 207846474251 x 10^-15
+  size=9 subsets=220 max upper (alt/non-alt): 827482180829 811505416788 x 10^-15
+  size=10 subsets=66 max upper (alt/non-alt): 958311294195 850462751349 x 10^-15
+  size=11 subsets=12 max upper (alt/non-alt): 897813815988 970388987751 x 10^-15
+  size=12 subsets=1 max upper (alt/non-alt): 999866335364 973925045915 x 10^-15
+Grid all-sign bound: 999866335364 x 10^-15 < 0.001
+Only the tangent examples give continuum lower bounds; upper bounds are finite.

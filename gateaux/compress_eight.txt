@@ -1,0 +1,29 @@
+Scores are lower bounds rounded down; pointwise uncertainty included.
+
+long circuit: rational null direction, observations +/-0.002, error 0.00001
+input 9 -> 9 -> 8; branch window; norm cap 1
+input score >= 0.001384215639737
+output score >= 0.001143200278390
+signed weights: (x, numerator), denominator 3000000000000
+(1, 444906850654) (17/16, -849286863004) (19/16, 657903963319) (171/128, -426496264691) (191/128, 295521991922) (211/128, -192889206818) (231/128, 101843336102) (31/16, -31151523490)
+
+short circuit: rational null direction, observations +/-0.002, error 0.00001
+input 9 -> 9 -> 8; branch local; norm cap 1
+input score >= 0.001988762489085
+output score >= 0.001988087144920
+signed weights: (x, numerator), denominator 3000000000000
+(1, 39210448225) (133/128, -236056308936) (69/64, 608334195398) (143/128, -870617614148) (37/32, 746177752053) (153/128, -381069488076) (79/64, 106277478326) (163/128, -12256714838)
+
+off grid: rational null direction, observations +/-0.002, error 0.00001
+input 9 -> 9 -> 8; branch window; norm cap 1
+input score >= 0.001518479996375
+output score >= 0.001337995542059
+signed weights: (x, numerator), denominator 3000000000000
+(109/100, -43508619132) (123/100, 197524811328) (137/100, -494810622661) (37/25, 671458070794) (81/50, -654855164579) (7/4, 517819999939) (19/10, -306782748814) (2, 113239962753)
+
+129 regular samples, response affine plus a signed step.
+input 129 -> 9 -> 8; branch mixed; norm cap 1
+input score >= 0.002856834659639
+output score >= 0.010052220713808
+signed weights: (x, numerator), denominator 3000000000000
+(1, -137949392022) (147/128, -502834327678) (85/64, -327059574777) (187/128, -522282050254) (197/128, 649586195020) (225/128, 362383701235) (119/64, 348425056869) (2, 149479702145)

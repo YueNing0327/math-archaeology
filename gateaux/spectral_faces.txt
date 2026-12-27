@@ -1,0 +1,16 @@
+rank 7 window 0 82 depth 0 bound >= 2078
+rank 7 window 4 86 depth 0 bound >= 2083
+rank 7 window 8 90 depth 0 bound >= 2094
+rank 7 window 12 94 depth 0 bound >= 2111
+rank 7 window 16 98 depth 0 bound >= 2132
+rank 7 window 20 102 depth 0 bound >= 2157
+rank 7 window 24 106 depth 0 bound >= 2184
+rank 7 window 28 110 depth 0 bound >= 2213
+rank 7 window 32 114 depth 0 bound >= 2241
+rank 7 window 36 118 depth 0 bound >= 2269
+rank 7 window 40 122 depth 0 bound >= 2295
+rank 7 window 44 126 depth 0 bound >= 2319
+rank 7 window 46 128 depth 0 bound >= 2330
+Any seven-node subset with span <= 78/128:
+sum sqrt(diag inverse of face Gram) >= 2078;
+the original eight-node gap <= 2/2078 = 1/1039.

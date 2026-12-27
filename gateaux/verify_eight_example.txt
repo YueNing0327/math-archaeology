@@ -1,0 +1,11 @@
+All 8 deletions fit; a plateau and linear taper extend the bound to every 7 positions.
+Error 0.00001 limit 2.000000 missing one cluster <= 1.999992000001 one per plateau >= 2.000702618110954
+Error 0.00036 limit 2.000347 missing one cluster <= 2.000342000001 one per plateau >= 2.000352618110954
+Detecting subsets of size 8: 4563402752 of 1524228447600
+CSV checked: exact nominal readings and normalized coefficients.
+input 129 -> 9 -> 8; branch mixed; norm cap 1
+input score >= 2.000734899431969
+output score >= 2.000735430220717
+signed weights: (x, numerator), denominator 5000000000000
+(1091/1000, -881633876026) (627567/500000, 791014392019) (1408469/1000000, -672866583865) (1573821/1000000, 609091607425) (873491/500000, -593857480401) (1913437/1000000, 653077811656) (399997/200000, -351511994791) (62501/62500, 446946253817)
+Confirmed: exactly one retained point per plateau.

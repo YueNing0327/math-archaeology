@@ -1,0 +1,111 @@
+I=[1,2], d=R=1. 8 anchors x 10^6: [1000000, 1091000, 1255134, 1408469, 1573821, 1746967, 1913422, 2000000]
+Anchor derivative upper bounds x 10^8: [106327913, 100765595, 92653991, 87272389, 83668276, 81960255, 81829218, 82185773]
+Projection residual derivative bounds x 10^8: [3291381, 1881733, 1846517, 1721703, 1809437, 1918708, 1883579, 3542110]
+Radii x 10^6: [800, 480, 530, 560, 590, 600, 600, 950]  unrestricted signs: True
+  max column sum M: [0.0555183220742, 0.0555183220743]
+  max response diameter: [0.0009921590530, 0.0009921590531]
+  max discarded norm: [0.0000368087903, 0.0000368087904]
+  one per projected cloud: [0.0009468004357, 0.0009468004358]
+  overall upper bound: [0.0009921590530, 0.0009921590531]
+Radii x 10^6: [750, 750, 750, 750, 750, 750, 750, 750]  unrestricted signs: False
+  max column sum M: [0.0433278065977, 0.0433278065978]
+  max response diameter: [0.0015193589125, 0.0015193589126]
+  max discarded norm: [0.0000285345713, 0.0000285345714]
+  one per projected cloud: [0.0009649202547, 0.0009649202548]
+  overall upper bound: [0.0009934548261, 0.0009934548262]
+Target n = 10  x 10^6: [1000000, 1091000, 1255134, 1408468, 1408470, 1573819, 1573823, 1746967, 1913422, 2000000]
+  signed masses (normalize by absolute sum): [17874170782, -35261619690, 31641419746, -13458537148, -13458537148, 12183920102, 12183920102, -23757812984, 26121771684, -14058290614]
+  support size 1: 10/10 positive roots
+  support size 2: 27/45 positive roots
+  support size 3: 40/120 positive roots
+  support size 4: 54/210 positive roots
+  support size 5: 48/252 positive roots
+  support size 6: 33/210 positive roots
+  support size 7: 24/120 positive roots
+  continuous D-D7: [0.00079461176068, 0.00079461176069]
+  best upper indices (1-based): (1, 2, 3, 4, 6, 8, 9)
+Target n = 11  x 10^6: [1000000, 1090963, 1091037, 1255134, 1408359, 1408579, 1573821, 1746908, 1747026, 1913422, 2000000]
+  signed masses (normalize by absolute sum): [17874170782, -17630809845, -17630809845, 31641419746, -13458537148, -13458537148, 24367840204, -11878906492, -11878906492, 26121771684, -14058290614]
+  support size 1: 11/11 positive roots
+  support size 2: 31/55 positive roots
+  support size 3: 48/165 positive roots
+  support size 4: 78/330 positive roots
+  support size 5: 68/462 positive roots
+  support size 6: 52/462 positive roots
+  support size 7: 48/330 positive roots
+  continuous D-D7: [0.00079415249012, 0.00079415249013]
+  best upper indices (1-based): (1, 2, 4, 5, 9, 10, 11)
+Target n = 12  x 10^6: [1000000, 1090640, 1091360, 1254914, 1255354, 1408469, 1573411, 1574231, 1746967, 1912917, 1913927, 2000000]
+  signed masses (normalize by absolute sum): [17874170782, -17630809845, -17630809845, 15820709873, 15820709873, -26917074296, 12183920102, 12183920102, -23757812984, 13060885842, 13060885842, -14058290614]
+  support size 1: 12/12 positive roots
+  support size 2: 39/66 positive roots
+  support size 3: 66/220 positive roots
+  support size 4: 114/495 positive roots
+  support size 5: 135/792 positive roots
+  support size 6: 92/924 positive roots
+  support size 7: 88/792 positive roots
+  continuous D-D7: [0.00078983891130, 0.00078983891131]
+  best upper indices (1-based): (1, 2, 4, 8, 9, 11, 12)
+Target n = 10  x 10^6: [1000000, 1091000, 1255134, 1400469, 1416469, 1573821, 1738967, 1754967, 1913422, 2000000]
+  signed masses (normalize by absolute sum): [17874170782, -35261619690, 31641419746, -13458537148, -13458537148, 24367840204, -11878906492, -11878906492, 26121771684, -14058290614]
+  support size 1: 10/10 positive roots
+  support size 2: 26/45 positive roots
+  support size 3: 36/120 positive roots
+  support size 4: 56/210 positive roots
+  support size 5: 41/252 positive roots
+  support size 6: 30/210 positive roots
+  support size 7: 24/120 positive roots
+  continuous D-D7: [0.00075220943988, 0.00075220943989]
+  best upper indices (1-based): (1, 2, 3, 4, 8, 9, 10)
+  size=8 subsets=45 max upper (alt/non-alt): 828715292233 153284741465 x 10^-15
+  size=9 subsets=10 max upper (alt/non-alt): 335741471873 850490926943 x 10^-15
+  size=10 subsets=1 max upper (alt/non-alt): 888891675727 857371239504 x 10^-15
+  finite all-data upper bound x 10^15: 888891675727
+Target n = 11  x 10^6: [1000000, 1091000, 1255134, 1400469, 1416469, 1565821, 1581821, 1746967, 1905422, 1921422, 2000000]
+  signed masses (normalize by absolute sum): [17874170782, -35261619690, 31641419746, -13458537148, -13458537148, 12183920102, 12183920102, -23757812984, 13060885842, 13060885842, -14058290614]
+  support size 1: 11/11 positive roots
+  support size 2: 34/55 positive roots
+  support size 3: 53/165 positive roots
+  support size 4: 77/330 positive roots
+  support size 5: 81/462 positive roots
+  support size 6: 59/462 positive roots
+  support size 7: 44/330 positive roots
+  continuous D-D7: [0.00074409983926, 0.00074409983927]
+  best upper indices (1-based): (1, 2, 3, 4, 6, 10, 11)
+  size=8 subsets=165 max upper (alt/non-alt): 827645244834 153280602276 x 10^-15
+  size=9 subsets=55 max upper (alt/non-alt): 507123651193 849032977265 x 10^-15
+  size=10 subsets=11 max upper (alt/non-alt): 894565719938 856616500013 x 10^-15
+  size=11 subsets=1 max upper (alt/non-alt): 869115016071 897899410865 x 10^-15
+  finite all-data upper bound x 10^15: 897899410865
+Target n = 12  x 10^6: [1000000, 1083000, 1099000, 1247134, 1263134, 1408469, 1565821, 1581821, 1746967, 1905422, 1921422, 2000000]
+  signed masses (normalize by absolute sum): [17874170782, -17630809845, -17630809845, 15820709873, 15820709873, -26917074296, 12183920102, 12183920102, -23757812984, 13060885842, 13060885842, -14058290614]
+  support size 1: 12/12 positive roots
+  support size 2: 40/66 positive roots
+  support size 3: 66/220 positive roots
+  support size 4: 112/495 positive roots
+  support size 5: 126/792 positive roots
+  support size 6: 92/924 positive roots
+  support size 7: 88/792 positive roots
+  continuous D-D7: [0.00068872429062, 0.00068872429063]
+  best upper indices (1-based): (1, 2, 4, 8, 9, 11, 12)
+  size=8 subsets=495 max upper (alt/non-alt): 826061467223 161441066019 x 10^-15
+  size=9 subsets=220 max upper (alt/non-alt): 505893628948 849336045814 x 10^-15
+  size=10 subsets=66 max upper (alt/non-alt): 907112117036 857994864094 x 10^-15
+  size=11 subsets=12 max upper (alt/non-alt): 877108245026 911499706357 x 10^-15
+  size=12 subsets=1 max upper (alt/non-alt): 921968791737 913657293169 x 10^-15
+  finite all-data upper bound x 10^15: 921968791737
+Target n = 10  x 10^6: [1000000, 1057223, 1177697, 1296689, 1425562, 1558477, 1693787, 1821442, 1944335, 2000000]
+  signed masses (normalize by absolute sum): [335871499, -824864474, 1216218489, -1461048252, 1462240955, -1429870378, 1318494558, -1010031626, 667113298, -274246470]
+  support size 1: 10/10 positive roots
+  support size 2: 29/45 positive roots
+  support size 3: 40/120 positive roots
+  support size 4: 59/210 positive roots
+  support size 5: 60/252 positive roots
+  support size 6: 42/210 positive roots
+  support size 7: 20/120 positive roots
+  continuous D-D7: [0.00038437083433, 0.00038437083434]
+  best upper indices (1-based): (3, 4, 5, 6, 7, 8, 9)
+  size=8 subsets=45 max upper (alt/non-alt): 689837070063 192137333540 x 10^-15
+  size=9 subsets=10 max upper (alt/non-alt): 851168948322 768745772728 x 10^-15
+  size=10 subsets=1 max upper (alt/non-alt): 962614430971 873032317612 x 10^-15
+  finite all-data upper bound x 10^15: 962614430971

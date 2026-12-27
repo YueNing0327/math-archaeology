@@ -1,0 +1,4 @@
+grid cells: 128 Bernstein max depth: 1
+joint residual norm <= 0.000817000347 operator HS <= 44.201
+C_7^2 <= 2345.474081200000 B^2 + 0.000000667490
+C_7 - B <= 0.001 for B <= 0.000012300000

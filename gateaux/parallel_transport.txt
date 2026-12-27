@@ -1,0 +1,12 @@
+Derivative 2 <= 3.1176361121
+Derivative 1 <= 1.0664009524
+Knots 1 sets 17 slope <= 0.1070000000 at (16,)
+Knots 2 sets 136 slope <= 0.1070000000 at (15, 16)
+Knots 3 sets 680 slope <= 0.1070000000 at (14, 15, 16)
+Knots 4 sets 2380 slope <= 0.1070000000 at (13, 14, 15, 16)
+Knots 5 sets 6188 slope <= 0.1123095855 at (10, 11, 12, 13, 14)
+Knots 6 sets 12376 slope <= 0.1269043656 at (8, 9, 10, 11, 12, 16)
+Knots 7 sets 19448 slope <= 0.1363455201 at (3, 8, 9, 10, 11, 12, 16)
+Sets checked: 41225
+Maximum displacement: 0.0004650000
+Grid gap plus transport <= 0.0009983863

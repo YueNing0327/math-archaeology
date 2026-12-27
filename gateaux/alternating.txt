@@ -1,0 +1,16 @@
+Alternating points, windows, controls, upper bound (incl. cubic remainder)
+5 [(0, 40)] 280 0.000463538903
+6 [(0, 60)] 480 0.000468099672
+7 [(0, 78)] 702 0.000457007964
+7 [(47, 128)] 729 0.000454552335
+6 [(68, 128)] 480 0.000448085414
+7 [(40, 41), (60, 68), (78, 128)] 531 0.000467676516
+7 [(41, 43), (60, 68), (78, 128)] 540 0.000463392170
+7 [(43, 45), (60, 68), (78, 128)] 540 0.000433453465
+7 [(45, 47), (60, 68), (78, 128)] 540 0.000409840414
+Maximum: 0.000468099672
+Certified: every alternating eleven-tuple contains a block
+of <=7 with a signed probability sum of norm <=0.000468099672.
+Alternating ten-tuple: [0, 7, 23, 38, 54, 71, 89, 105, 121, 128]
+All 120 seven-subsets: fixed alternating signs, any probability norm >0.000547.
+This same tuple, two groups jointly peeled, cost <= 0.000843591331
