@@ -1,0 +1,27 @@
+Training x=1+i/2^h. Holdout x=1+(2i+1)/64, i=0..31.
+G and T: 1 <= n,m <= N. Base spectrum: 1 <= j <= J.
+digits N J h count   max_train   max_holdout      norm          max_train_in_reference
+ 76   44 5 1   3   1.141E-74   7.513143E-3   5.898804347E-1   2.525E-58
+ 76   44 5 2   5   5.514E-73   2.292704E-4   1.478650902E+0   1.402E-57
+ 76   44 5 3   9   2.561E-71   7.805794E-6   1.748068300E+0   3.139E-58
+ 76   44 5 4  17   2.267E-67   1.757354E-7   2.173897761E+0   2.198E-57
+124   44 5 1   3   2.013E-122   7.513143E-3   5.898804347E-1   2.525E-58
+124   44 5 2   5   2.913E-121   2.292704E-4   1.478650902E+0   1.402E-57
+124   44 5 3   9   1.730E-119   7.805794E-6   1.748068300E+0   3.139E-58
+124   44 5 4  17   3.269E-115   1.757354E-7   2.173897761E+0   2.198E-57
+124   72 6 1   3   1.291E-122   7.513143E-3   5.898804347E-1   1.291E-122
+124   72 6 2   5   4.687E-121   2.292704E-4   1.478650902E+0   4.687E-121
+124   72 6 3   9   3.479E-119   7.805794E-6   1.748068300E+0   3.479E-119
+124   72 6 4  17   2.094E-115   1.757354E-7   2.173897761E+0   2.094E-115
+Reference max |T phi0| on holdout: 4.658673186E-2
+Reference h   norm              max_holdout       sum_abs_alpha   truncation_only
+          1   5.898804347249E-1   7.513143113085E-3   2.112192E+1      1.939E-104
+          2   1.478650901537E+0   2.292704019447E-4   6.643239E+2      6.028E-103
+          3   1.748068299927E+0   7.805793638389E-6   6.310226E+4      5.724E-101
+          4   2.173897761083E+0   1.757353767293E-7   4.053391E+8      3.677E-97
+Pairwise maximum changes across levels (absolute, except alpha):
+digits: norm 1.237E-59, holdout 6.291E-66, alpha relative infinity norm 8.312E-59
+cutoff: norm 8.913E-58, holdout 1.101E-60, alpha relative infinity norm 2.012E-57
+Scaling checks: 4 rational Gram entries and 12 direct Taylor cosines passed.
+truncation_only: fixed-alpha series tail bound, shown rounded; excludes arithmetic errors.
+Finite check only. Holdout samples do not bound a continuum supremum.
