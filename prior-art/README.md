@@ -56,6 +56,7 @@
 | [N01](prime-pairs.md#n01) | [立方根预筛后二阶计数](../prime-pairs/README.md) | 可推得 | Meissel–Lehmer 的截点与二阶容斥；需分侧计命中。 |
 | [N02](prime-pairs.md#n02) | [固定筛深的首次多算](../prime-pairs/README.md) | 未见同题 | 截断误差已知；首个发生错误的偶数依赖标签规则。 |
 | [N03](prime-pairs.md#n03) | [预筛后素数对是否总更多](../prime-pairs/balance.md) | 未见同题 | 向量筛给出下界，不保证严格为正。**猜想，未证。** |
+| [N04](prime-pairs.md#n04) | [双半素数表示的互质权重占比](../prime-pairs/coprime-mass.md) | 可推得 | 相同权重的一维总量已有；累计占比及其余量阶还需按共同素因子估计。 |
 
 ## 怎样补充或推翻一条判断？
 
