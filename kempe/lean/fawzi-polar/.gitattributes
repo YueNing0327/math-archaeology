@@ -1,0 +1,3 @@
+# Preserve the audited file hashes, including line endings.
+*.lean -text
+verification*.txt -text

@@ -6,7 +6,7 @@
 
 | 研究人物 | 从一个问题开始 | 证明与实验 |
 |---|---|---|
-| **[阿尔弗雷德·布雷·肯普](kempe/README.md)** · Alfred Bray Kempe | [走完一圈，笔尖背后的杆都回来了吗？](kempe/return-law.md) | [原始论文](kempe/sources.md) · [行程图](kempe/cognates/README.md) · [单侧校正](kempe/straight/README.md) · [干涉测量](kempe/cognates/transfer.md) |
+| **[阿尔弗雷德·布雷·肯普](kempe/README.md)** · Alfred Bray Kempe | [走完一圈，笔尖背后的杆都回来了吗？](kempe/return-law.md) | [原始论文](kempe/sources.md) · [行程图](kempe/cognates/README.md) · [单侧校正](kempe/straight/README.md) · [干涉测量](kempe/cognates/transfer.md) · [Lean：显式谱体的极边界](kempe/lean/fawzi-polar/README.md) |
 | **[勒内·加托](gateaux/README.md)** · René Gâteaux | [两点的所有阶导数相同，附近的曲线也一定相同吗？](gateaux/cancellation.md) | [伸缩和](gateaux/dilations.md) · [整段抵消](gateaux/interval.md) · [校正矩阵](gateaux/construction.md) · [周期障碍](gateaux/periodic.md) |
 | **[奥斯瓦尔德·泰希米勒](teichmuller/README.md)** · Oswald Teichmüller | [两个斜率能否来自同一个函数？](teichmuller/lab/mixed-partials.md) | [34 项作品](teichmuller/catalog.md) · [六条路线](teichmuller/routes.md) · [高维临界指数](teichmuller/all-dimensions/local/README.md) |
 | **[克里斯蒂安·哥德巴赫](goldbach/README.md)** · Christian Goldbach | [预筛后只算两两重叠，什么时候会第一次多算？](goldbach/README.md) | [配对比较](goldbach/balance.md) · [互质占比](goldbach/coprime-mass.md) · [计数程序](goldbach/pair_sieve.py) |

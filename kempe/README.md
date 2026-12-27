@@ -6,6 +6,8 @@
 
 **[把连杆拿掉：批量寻找观测盲点](observability/README.md)**　同样十二个站、两条额外信息，为什么排成链必须跳过两条边，接成环却每条边都要测？[动手分预算](observability/chain.html) · [树上多中心定理](observability/tree.md) · [共同证书的最坏误差](observability/gap.md) · [观测查新](../prior-art/observability.md)
 
+**[Lean 形式化：显式谱体的极边界](lean/fawzi-polar/README.md)**　从[圆接触](observability/contact.md)出发，研究 Fawzi–Safey El Din 的显式构造问题。[A 路：平方网格](lean/fawzi-polar/Fawzi/RouteA.lean) · [B 路：秩簇投影](lean/fawzi-polar/Fawzi/RouteB.lean) · [核验记录](lean/fawzi-polar/verification.txt)
+
 十九世纪的难题是让笔尖走对。这里把笔尖遮住，改看另外两件事：**输入已经归位，背后的机构还记得走过哪条路吗？某个关系试遍了整段运动，换个装法还能相信吗？**
 
 这两件事方向相反。第一件事里，我们要消除多余的翻转；第二件事里，我们得故意翻几根杆，才能查出一个貌似永远成立的关系是假的。共同的办法是先标出哪些量在翻转下变号，再问哪些变号能一起发生。第一条线的翻转是沿路连续发生的；第二条线中有些翻转恰恰非得重新装配才行。

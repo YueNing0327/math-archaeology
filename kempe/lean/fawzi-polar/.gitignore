@@ -1,0 +1,5 @@
+.dev/
+.build/
+.lake/
+__pycache__/
+lake-manifest.json
