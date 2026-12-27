@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If this work helped you, please cite Math Archaeology or link to the repository. Thank you!"
+title: "数学考古 · Math Archaeology"
+authors:
+  - name: "YueNing0327"
+repository-code: "https://github.com/YueNing0327/math-archaeology"
+url: "https://github.com/YueNing0327/math-archaeology"
+type: software

@@ -33,3 +33,11 @@
 - 数学推导与代码分开。数值区间验证的是具体计算，样例与浮点图形不能替代证明。单页 HTML 需下载后在本地浏览器打开。
 - 历史证据只按已核材料标注。正文未取得时会明确写明评注、书评或同题文献。第三方文献只列出处，不在此仓库转载。
 - 研究笔记不作首创声明。“没有查到直接先例”不等于“尚无人研究”。若找到更早的等价结果，应据此修订判断。
+
+## 许可与引用 · License and citation
+
+本项目的原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 许可。第三方材料的权利归原权利人所有。
+
+如果这里的推导、方法或代码帮到了你，希望你在论文、文章或项目里提一句「数学考古」，或附上[仓库链接](https://github.com/YueNing0327/math-archaeology)。谢谢！[引用信息](CITATION.cff)供取用。学术引用是自愿的，不替代许可证要求保留的声明。
+
+If this work helped you, please cite *Math Archaeology* or [link to the repository](https://github.com/YueNing0327/math-archaeology). Thank you! Citation is voluntary and does not replace the notice requirements in the [license](LICENSE).
