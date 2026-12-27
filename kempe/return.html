@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔尖归位，半角杆呢？ · Kempe 的角运算</title>
+<style>
+:root {
+  --paper: #f7f5ed; --sheet: #fffef8; --ink: #142f3e; --soft: #475e68;
+  --line: #d2d7cc; --blue: #214f87; --rust: #b03d1e; --jade: #006b5b;
+  --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --math: Georgia, "Times New Roman", var(--serif);
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+       color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums }
+main { width: min(1080px, 94%); margin: auto; padding: 20px 0 24px }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px;
+         border-bottom: 1px solid var(--ink); padding-bottom: 9px; font-size: 13px; letter-spacing: .1em }
+header span:first-child { font-weight: 700 }
+header span:last-child { color: var(--soft); font-family: var(--math) }
+h1, h2, p, figure { margin: 0 }
+h1 { font: bold clamp(29px, 4.5vw, 48px)/1.35 var(--serif); margin: 20px 0 6px; letter-spacing: .02em }
+.intro, .hint, footer { color: var(--soft) }
+.controls { padding: 16px 0 13px; display: flex; flex-wrap: wrap; row-gap: 10px; column-gap: 28px }
+.choice { display: flex; align-items: center; gap: 10px }
+.choice > span { font-size: 14px; font-weight: 600; white-space: nowrap }
+.toggle { display: flex; border: 1px solid #a9b7b5; border-radius: 6px; background: var(--sheet) }
+button { font: inherit; font-size: 15px; color: var(--ink); border: none;
+         background: transparent; border-radius: 5px; padding: 6px 14px; cursor: pointer; min-height: 38px }
+button:hover { background: #e3e9e6 }
+button[aria-pressed=true], #play { background: var(--ink); color: white }
+button:focus-visible, input:focus-visible { outline: 3px solid #ce6308; outline-offset: 3px }
+#goal button { font: 600 18px/1.2 var(--math) }
+#play { min-width: 7.4em }
+#play:hover { background: var(--blue) }
+#play span { display: inline-block; font-size: 12px; padding-right: 6px }
+.bench { background: var(--sheet); border: 1px solid #bac6c0; border-radius: 8px; overflow: hidden }
+.time { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center;
+        gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line) }
+.slider { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; position: relative }
+input { grid-column: 1/-1; width: 100%; margin: 0; height: 24px; accent-color: var(--ink); cursor: pointer }
+.slider button { min-height: 26px; padding: 0 6px; font-size: 14px; color: var(--soft); justify-self: start }
+.slider button:nth-of-type(2) { justify-self: center }
+.slider button:last-child { justify-self: end }
+.slider button.current { font-weight: 700; color: var(--ink); background: #e6ebe8 }
+#turns { font: 600 24px/1.2 var(--math); width: 6em; text-align: right }
+#turns small { font: 15px system-ui, sans-serif }
+.panels { display: grid; grid-template-columns: 1fr 1fr 1fr }
+figure { padding: 16px 10px; text-align: center; min-width: 0 }
+figure + figure { border-left: 1px solid var(--line) }
+h2 { font: bold 20px/1.4 var(--serif) }
+.formula { font: 19px/1.5 var(--math); margin-top: 3px }
+.plot { display: block; width: 100%; max-width: 273px; margin: 0 auto; overflow: visible }
+.tick, .guides, .ghost { fill: none; stroke: #ccd2c8 }
+.tick { stroke-width: 1.1 }
+.major { stroke: #91a19d; stroke-width: 1.7 }
+.ghost { stroke-dasharray: 4 5; stroke-width: 2; stroke: currentColor; opacity: .7 }
+.caption { font-size: 15px; padding-top: 1px }
+.caption strong { font-size: 17px; display: block; line-height: 1.6 }
+.caption span { color: var(--soft) }
+#inputs b { font-weight: 600; color: var(--ink); white-space: nowrap }
+#inputs b:last-child { color: var(--jade) }
+.home { color: var(--jade) }
+.flip { color: var(--rust) }
+.moving { color: var(--blue) }
+.legend { font-size: 14px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 7px 22px;
+          padding: 11px; justify-content: center; border-top: 1px solid var(--line) }
+.legend span { display: inline-flex; align-items: center; gap: 7px }
+.sample { display: inline-block; width: 20px; border-top: 3px solid var(--blue) }
+.sample.aux { border-color: var(--rust) }
+.sample.start { border-top: 2px dashed var(--soft) }
+.note { margin: 17px 0 20px; padding-left: 15px; border-left: 3px solid var(--rust) }
+.note p:first-child { font-weight: 700; font-size: 18px }
+.note p:last-child { color: var(--soft); margin-top: 3px }
+details { border-top: 1px solid #bac6c0; padding: 12px 0 }
+summary { cursor: pointer; font-weight: 700 }
+details p { margin: 8px 0 }
+.math { font: 1.12em var(--math) }
+table { width: 100%; text-align: left; border-collapse: collapse; font-size: 15px }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line) }
+tbody tr[aria-current=true] { background: #e4eae5 }
+footer { font-size: 14px; border-top: 1px solid #bac6c0; padding-top: 13px }
+@media (max-width: 760px) {
+  main { padding-top: 12px }
+  h1 { margin-top: 14px }
+  .intro { font-size: 15px }
+  .time { gap: 6px 10px; padding: 10px 12px }
+  .panels { grid-template-columns: 1fr 1fr }
+  figure { padding: 12px 5px }
+  #input { display: grid; grid-column: 1/-1; grid-template-columns: 43% 57%; align-items: center;
+           padding: 4px 6px; border-bottom: 1px solid var(--line) }
+  #input .plot { grid-row: 1 / 3; max-width: 174px }
+  #input figcaption { align-self: end }
+  #input .caption { align-self: start }
+  #first { border-left: none }
+  h2 { font-size: 17px }
+  .formula { font-size: 17px }
+  .caption { font-size: 14px }
+  .caption strong { font-size: 16px }
+  .legend { gap: 2px 13px; padding: 9px 5px; font-size: 13px }
+  .sample { width: 14px }
+  .controls { column-gap: 14px; padding: 11px 0 }
+  .toggle button { padding: 5px 9px }
+  .note { font-size: 15px; padding-left: 10px }
+  .note p:first-child { font-size: 17px }
+  th, td { padding: 6px 4px }
+}
+@media (max-width: 520px) {
+  .time { grid-template-columns: auto 1fr }
+  .slider { grid-column: 1/-1; grid-row: 2 }
+  #turns { font-size: 21px; justify-self: end }
+  #play { min-height: 34px; padding: 4px 10px }
+  .choice { width: 100%; gap: 8px }
+  .toggle { flex: 1 }
+  .toggle button { flex: 1; padding: 5px 2px; font-size: 14px; min-height: 35px }
+  header { font-size: 12px; letter-spacing: .05em }
+}
+@media (max-width: 360px) {
+  h2 { font-size: 15px }
+  .formula { font-size: 15px }
+  .caption { font-size: 13px }
+  .caption strong { font-size: 14px }
+  .legend { gap: 2px 9px; font-size: 12px }
+  .sample { width: 9px }
+  .legend span { gap: 4px }
+}
+@media print { body { background: white } button, .slider, .controls { display: none } .time { display: block } }
+</style>
+</head>
+<body>
+<main>
+<header><span>数学考古　／　有向角实验</span><span>A. B. KEMPE　·　1876</span></header>
+<h1>笔尖归位，半角杆呢？</h1>
+<p class="intro">两种做法，输出始终相同。拖动滑块，让输入走一圈，看哪根辅助杆还得等到第二圈才归位。</p>
+<div class="controls">
+  <div class="choice"><span id="goalLabel">目标角</span>
+    <div id="goal" class="toggle" role="group" aria-labelledby="goalLabel">
+      <button aria-pressed="true" data-power="2">θ + 2φ</button><button aria-pressed="false" data-power="1">θ + φ</button>
+    </div>
+  </div>
+  <div class="choice"><span id="pathLabel">走法</span>
+    <div id="path" class="toggle" role="group" aria-labelledby="pathLabel">
+      <button aria-pressed="true" data-path="11">一起转</button><button aria-pressed="false" data-path="10">只转 θ</button><button aria-pressed="false" data-path="01">只转 φ</button>
+    </div>
+  </div>
+</div>
+<section class="bench" aria-label="有向角比较">
+  <div class="time">
+    <button id="play"><span aria-hidden="true">▶</span>再走一圈</button>
+    <div class="slider">
+      <input type="range" min="0" max="720" step="1" value="360" id="progress" aria-label="输入的转动量，单位为度">
+      <button data-stop="0">起点</button><button data-stop="360">1 圈</button><button data-stop="720">2 圈</button>
+    </div>
+    <output id="turns" for="progress"></output>
+  </div>
+  <div class="panels">
+    <figure id="input">
+      <figcaption><h2>输入 · 笔尖 P</h2><p class="formula">P = a e<sup>iθ</sup> + b e<sup>iφ</sup></p></figcaption>
+      <svg class="plot" id="pen" viewBox="-134 -134 268 268" role="img" aria-label="两个方向的向量首尾相接，终点 P 沿虚线圆行走"></svg>
+      <div class="caption"><strong id="penState"></strong><span id="inputs"></span></div>
+    </figure>
+    <figure id="first">
+      <figcaption><h2>甲 · 两项取半和</h2><p class="formula" id="firstFormula"></p></figcaption>
+      <svg class="plot" id="firstDial" viewBox="-134 -134 268 268" role="img" aria-label="甲的输出方向和有向半角杆 m"></svg>
+      <div class="caption"><strong id="firstState"></strong><span id="firstReadout"></span></div>
+    </figure>
+    <figure>
+      <figcaption><h2 id="secondTitle"></h2><p class="formula" id="secondFormula"></p></figcaption>
+      <svg class="plot" id="secondDial" viewBox="-134 -134 268 268" role="img" aria-label="乙的输出方向和辅助杆 n"></svg>
+      <div class="caption"><strong id="secondState"></strong><span id="secondReadout"></span></div>
+    </figure>
+  </div>
+  <div class="legend">
+    <span><i class="sample"></i>输出方向 <b id="out"></b></span>
+    <span><i class="sample aux"></i>辅助杆</span>
+    <span><i class="sample start"></i>初始位置</span>
+  </div>
+</section>
+<section class="note">
+  <p id="verdict"></p>
+  <p id="reason"></p>
+</section>
+<details>
+  <summary>怎么算？比较三种走法</summary>
+  <p>每根箭头都是有头尾的杆，转 360° 才复原。角关系按 360° 取模，转过多少则连续累加。初始 θ = −30°，φ = 75°；笔尖图取 a : b = 8 : 5。</p>
+  <p>把方向 <span class="math">x</span> 关于轴 <span class="math">u</span> 反射，得到 <span class="math">2u − x</span>。甲先用有向半角杆 <span class="math">m</span> 平分两个输入项的夹角，再把 0° 关于它反射，得到目标。起初选两个角的算术平均，对面的另一支也会得到同样的输出和归位结论。<span id="route"></span></p>
+  <p>下表列出<strong>每走一圈</strong>两根辅助杆转过的角度。负号表示顺时针。无论哪条路线，蓝色输出杆都归位。</p>
+  <table>
+    <thead><tr><th scope="col">走法</th><th scope="col">甲 · m</th><th scope="col">乙 · n</th></tr></thead>
+    <tbody id="comparison"></tbody>
+  </table>
+  <p id="limit"></p>
+</details>
+<footer>这是角关系示意，取连续的一支半角解。笔尖 P 与蓝色输出杆是不同的量。图中没有模拟实际连杆的装配、碰撞或退化换支。</footer>
+<noscript>请启用浏览器内置的 JavaScript 以操作角度示意图。此页不需联网。</noscript>
+</main>
+<script>
+"use strict";
+const element = id => document.getElementById(id);
+const slider = element("progress");
+const stops = Array.from(document.querySelectorAll("[data-stop]"));
+const routes = Array.from(document.querySelectorAll("[data-path]"));
+const goals = Array.from(document.querySelectorAll("[data-power]"));
+let coefficient = 2;
+let path = "11";
+const initialTheta = -30, initialPhi = 75;
+const colors = { ink: "#142f3e", blue: "#214f87", rust: "#b03d1e", jade: "#006b5b" };
+const point = (angle, length) => {
+  const rad = angle * Math.PI / 180;
+  return [length * Math.cos(rad), -length * Math.sin(rad)];
+};
+const plus = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const circle = (center, radius, attributes) =>
+  '<circle cx="' + center[0] + '" cy="' + center[1] + '" r="' + radius + '" ' + attributes + '/>';
+const line = (start, end, attributes) =>
+  '<path d="M' + start + ' L' + end + '" ' + attributes + '/>';
+function arrow(angle, radius, color, thickness) {
+  const stem = radius - 15;
+  return '<g transform="rotate(' + (-angle) + ')" fill="' + color + '">' +
+    '<path d="M0 0 H' + (stem+2) + '" stroke="' + color + '" stroke-width="' + thickness + '"/>' +
+    '<path d="M' + radius + ' 0 l-16 -7 2 7 -2 7Z"/></g>';
+}
+const origin = [0, 0];
+const hub = circle(origin, 5.4, 'fill="#fffef8" stroke="' + colors.ink + '" stroke-width="3"');
+const axes = line([-124,0], [124,0], 'class="guides"') + line([0,-124], [0,124], 'class="guides"');
+let face = axes + circle(origin, 113, 'class="guides"') + circle(origin, 78, 'class="guides"');
+for (let degree=0; degree<360; degree+=5) {
+  const major = degree % 30 === 0;
+  face += line(point(degree, 114), point(degree, major ? 126 : 119),
+               'class="tick' + (major ? ' major' : '') + '"');
+}
+function oldPosition(angle, radius, color) {
+  const end = point(angle, radius);
+  return line(origin,end,'class="ghost" color="' + color + '"') +
+    circle(end, 4.5, 'stroke="' + color + '" fill="#fffef8" stroke-width="1.8"');
+}
+function dial(id, outAngle, startAngle, auxAngle, auxStart) {
+  element(id).innerHTML = face + oldPosition(startAngle, 111, colors.blue) +
+    oldPosition(auxStart, 76, colors.rust) + arrow(outAngle, 111, colors.blue, 5) +
+    arrow(auxAngle, 76, colors.rust, 4.5) + hub;
+}
+function drawPen(theta, phi, firstMoves, secondMoves) {
+  const first = point(theta, 72), second = point(phi, 45);
+  const pen = plus(first, second);
+  const start = plus(point(initialTheta, 72), point(initialPhi, 45));
+  const center = !firstMoves ? first : !secondMoves ? second : origin;
+  const radius = !firstMoves ? 45 : !secondMoves ? 72 : Math.hypot(...start);
+  const track = circle(center, radius, 'fill="none" stroke="#73938d" stroke-dasharray="4 4" stroke-width="1.6"');
+  const pin = (p, color) => circle(p, 4.5, 'stroke="' + color + '" stroke-width="2.3" fill="#fffef8"');
+  const rods = line(origin, first, 'stroke="' + colors.ink + '" stroke-width="5"') +
+    line(first, pen, 'stroke="' + colors.jade + '" stroke-width="5"') + pin(first, colors.ink) + hub;
+  const labelPosition = pen[1] < -100 ? 21 : -10;
+  const offset = pen[0] > 101 ? -22 : 9;
+  const tip = circle(pen, 6.2, 'fill="' + colors.jade + '" stroke="#fffef8" stroke-width="1.8"') +
+    '<text x="' + (pen[0]+offset) + '" y="' + (pen[1]+labelPosition) +
+    '" fill="' + colors.jade + '" stroke="#fffef8" stroke-width="4" paint-order="stroke" ' +
+    'font-size="20" font-family="Georgia,serif" font-style="italic">P</text>';
+  element("pen").innerHTML = axes + track + pin(start, colors.jade) + rods + tip;
+}
+function degrees(number) { return String(number).replace("-", "−") + "°"; }
+function turnsOf(route) {
+  const theta = Number(route[0]), phi = Number(route[1]);
+  const m = (theta + coefficient * phi) * 180;
+  const n = coefficient === 2 ? -360 * theta : 180 * phi;
+  return { theta, phi, m, n };
+}
+function label(node, text, kind) {
+  node.textContent = text;
+  node.className = kind;
+}
+function showAux(id, name, angle, delta) {
+  const state = element(id + "State");
+  if (delta % 360 === 0) label(state, name + " 在起始方向", "home");
+  else if (delta % 180 === 0) label(state, name + " 与起初反向", "flip");
+  else label(state, name + " 偏离 " + degrees(Math.abs((delta % 360 + 540) % 360 - 180)), "moving");
+  element(id + "Readout").textContent = "累计转动 " + degrees(delta);
+  element(id + "Dial").setAttribute("aria-label", "输出方向 " + degrees((angle%360+360)%360) + "，" +
+    state.textContent + "，累计转动 " + degrees(delta));
+}
+function render() {
+  const t = Number(slider.value);
+  const {theta, phi, m, n} = turnsOf(path);
+  const a = initialTheta + theta*t, b = initialPhi + phi*t;
+  const m0 = (initialTheta + coefficient*initialPhi)/2;
+  const n0 = coefficient === 2 ? -initialTheta : initialPhi/2;
+  const dm = t*m/360, dn = t*n/360;
+  const firstAngle = 2*(m0+dm);
+  const secondAngle = coefficient === 2 ? 2*b-(n0+dn) : 2*(n0+dn)+a;
+  drawPen(a, b, theta, phi);
+  dial("firstDial", firstAngle, 2*m0, m0+dm, m0);
+  dial("secondDial", secondAngle, 2*m0, n0+dn, n0);
+  if (t%360 === 0) label(element("penState"), "P 在起点", "home");
+  else label(element("penState"), "P 离开起点", "moving");
+  element("inputs").innerHTML = "<b>θ = " + degrees(a) + "</b>　<b>φ = " + degrees(b) + "</b>";
+  element("out").textContent = degrees((firstAngle%360+360)%360);
+  showAux("first", "m", firstAngle, dm);
+  showAux("second", "n", secondAngle, dn);
+  element("turns").innerHTML = degrees(t) + " <small>/ " + (t%360===0 ? t/360 : (t/360).toFixed(3)) + " 圈</small>";
+  slider.setAttribute("aria-valuetext", degrees(t));
+  for (const stop of stops) stop.classList.toggle("current", Number(stop.dataset.stop) === t);
+}
+function explain() {
+  const doubled = coefficient === 2;
+  const {m, n} = turnsOf(path);
+  const target = doubled ? "θ + 2φ" : "θ + φ";
+  element("firstFormula").textContent = "2m = " + target;
+  element("secondTitle").textContent = doubled ? "乙 · 连做两次反射" : "乙 · 只平分 φ";
+  element("secondFormula").textContent = doubled ? "n = −θ，2φ − n" : "2n = φ，2n − (−θ)";
+  element("route").textContent = doubled ?
+    "乙先把 θ 关于 0° 反射得到 n = −θ，再把 n 关于 φ 反射，得到 2φ + θ，全程不用取半角。" :
+    "乙先把 0° 与 φ 之间的角平分，得到有向杆 n；再把 −θ 关于 n 反射，得到 φ + θ。";
+  const outcome = m%360 === 0 ? (n%360 === 0 ? "两根辅助杆都归位。" : "甲归位，乙反向。") :
+                  (n%360 === 0 ? "甲反向，乙归位。" : "两根辅助杆都反向。");
+  element("verdict").textContent = "第一圈结束时：" + outcome;
+  element("reason").textContent = "输出转了 " + degrees(2*m) + "，所以甲的 m 转了 " + degrees(m) +
+    "。乙的 n " + (n === 0 ? "不动" : "转了 " + degrees(n)) + "。" +
+    (m%360 || n%360 ? "反向的杆再走一圈才复原。" : "这条走法下，两种做法都不必再走第二圈。");
+  const cell = value => '<td class="' + (value%360 ? 'flip' : 'home') + '">' + degrees(value) +
+    (value%360 ? ' · 反向' : ' · 归位') + '</td>';
+  element("comparison").innerHTML = routes.map(button => {
+    const row = turnsOf(button.dataset.path);
+    return '<tr aria-current="' + (path === button.dataset.path) + '"><th scope="row">' +
+      button.textContent + '</th>' + cell(row.m) + cell(row.n) + '</tr>';
+  }).join("");
+  element("limit").textContent = doubled ?
+    "θ + 2φ 可以完全避开取半角。甲的翻转来自做法，不是目标角本身的要求。" :
+    "若只转 φ，两种做法都会翻转。但也能改用 2n = θ，再反射 −φ，此时 n 不动。选对某条走法，不等于同时适用所有走法。";
+  for (const button of goals) button.setAttribute("aria-pressed", Number(button.dataset.power) === coefficient);
+  for (const button of routes) button.setAttribute("aria-pressed", button.dataset.path === path);
+}
+let playback = null;
+const play = element("play");
+function pause() {
+  if (playback !== null) cancelAnimationFrame(playback);
+  playback = null;
+  const action = ({0:"走一圈",360:"再走一圈",720:"从头播放"})[slider.value] || "继续播放";
+  play.innerHTML = '<span aria-hidden="true">▶</span>' + action;
+}
+function seek(degree) {
+  slider.value = degree;
+  pause();
+  render();
+}
+play.addEventListener("click", () => {
+  if (playback !== null) { pause(); return; }
+  const from = Number(slider.value)%720;
+  const stopAt = from < 360 ? 360 : 720;
+  const start = performance.now();
+  play.innerHTML = '<span aria-hidden="true">Ⅱ</span>暂停';
+  function tick(now) {
+    const degree = Math.min(stopAt, Math.max(from, from + Math.floor((now-start)*.055)));
+    slider.value = degree;
+    render();
+    if (degree >= stopAt) pause();
+    else playback = requestAnimationFrame(tick);
+  }
+  playback = requestAnimationFrame(tick);
+});
+slider.addEventListener("input", () => seek(slider.value));
+for (const button of stops) button.addEventListener("click", () => seek(button.dataset.stop));
+for (const button of routes) button.addEventListener("click", () => {
+  path = button.dataset.path; pause(); explain(); render();
+});
+for (const button of goals) button.addEventListener("click", () => {
+  coefficient = Number(button.dataset.power); pause(); explain(); render();
+});
+explain();
+render();
+</script>
+</body>
+</html>

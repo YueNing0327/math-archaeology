@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一条假关系，换个装法就露馅 · 九臂实验</title>
+<style>
+:root{--paper:#f6f5ed;--ink:#102e42;--teal:#08786a;--red:#a6371d;--line:#c1cec6;--soft:#425e69}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:1090px;padding:20px 24px 36px;margin:auto}header,footer,.top,.legend,.read{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid;font-size:14px;padding-bottom:8px}
+h1{font:700 clamp(24px,4vw,38px)/1.3 "Songti SC",SimSun,serif;margin:22px 0 8px}h2{font-size:17px;margin:0}p{margin:6px 0}a{color:var(--teal)}.small,footer{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:11px;background:#fffef8;margin-top:18px}
+section{min-width:0;padding:20px}section+section{border-left:1px solid var(--line)}
+svg{display:block;width:100%;font-family:"Microsoft YaHei",sans-serif}.options,.arms{display:grid;gap:7px;margin:10px 0}.options{grid-template-columns:repeat(4,1fr)}.arms{grid-template-columns:repeat(9,1fr);margin-top:4px}
+button{background:#fffef9;border:1px solid #8ea49d;border-radius:6px;cursor:pointer;font:inherit;color:inherit;padding:6px 1px;line-height:1.55;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #ecac51;outline-offset:1px}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.arms button[aria-pressed=true],#compare[aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}
+#compare{color:var(--red);border-color:#b3644d}input{width:100%;accent-color:var(--teal);cursor:pointer;margin:10px 0}
+#number{font:700 clamp(26px,4.3vw,43px)/1.2 Georgia,serif;margin:10px 0;color:var(--red);font-variant-numeric:tabular-nums;min-height:57px}
+#number sup{font-size:.59em}.mono,output{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+#message{border-left:3px solid var(--teal);padding-left:11px;min-height:58px;margin-bottom:16px}
+.strong{color:var(--red)}.prog{height:1px;background:var(--line);margin:14px 0}
+#chart{overflow:visible}.legend{gap:14px;justify-content:flex-start;font-size:14px}.dot{width:12px;height:3px;display:inline-block;vertical-align:middle;margin-right:4px}
+#readouts{font-size:14px}.read{border-top:1px solid #d1dcd5;padding:3px 0;gap:2px}.read b{font-family:Consolas,monospace}
+details{margin:16px 0;max-width:900px}summary{cursor:pointer;font-weight:700}footer{border-top:1px solid var(--line);padding-top:12px}#frame{margin-top:2px}#state{font-size:14px;color:var(--soft)}
+@media(max-width:770px){main{padding:12px 14px 24px}.grid{grid-template-columns:1fr}section{padding:14px 12px}section+section{border-left:none;border-top:1px solid var(--line)}.options{font-size:14px}.arms{gap:4px;font-size:14px}#message{min-height:auto}#number{min-height:42px}header{font-size:13px}#frame{max-height:260px}.small{font-size:13px}}
+@media(max-width:375px){.options{grid-template-columns:1fr 1fr}.arms{grid-template-columns:repeat(5,1fr)}}
+</style></head><body><main>
+<header><strong>数学考古　／　九臂实验</strong><span>最坏响应与精确判定</span></header>
+<h1>测遍全程，怎么还像真的？</h1>
+<p>同一条式子，用原来的三种装法，残差的绝对值始终小于 0.000000000327。先看全正，再<b class="strong">只翻 1 号肘</b>，看看它偏了多少。</p>
+<div class="grid"><section>
+<div class="top"><h2>换装，不改系数</h2><span id="state"></span></div>
+<div class="options"><button data-mask="0">全正</button><button data-mask="160">翻 6、8</button><button data-mask="304">翻 5、6、9</button><button data-mask="1" id="compare">只翻 1</button></div>
+<svg id="frame" viewBox="0 0 460 308" role="img" aria-label="九条折臂共用两个支点，着色为当前装配"></svg>
+<div class="top"><label for="stroke">端距平方 x = <output id="position"></output></label><button id="reset" class="small" style="padding:2px 9px;min-height:32px">回到 53</button></div>
+<input id="stroke" type="range" min="25001" max="80999" step="1" value="53000">
+<div class="small">自由反装（编号按行排列，↑ 在上，↓ 在下）</div>
+<div class="arms" id="buttons"></div>
+</section><section>
+<div class="top"><h2>此刻的残差</h2><span class="small">越接近 0，越难识破</span></div>
+<div id="number" aria-live="polite"></div>
+<div id="message"></div>
+<div class="prog"></div>
+<h2>原三种装法的全程残差</h2><p class="small">纵轴单位 10⁻¹⁰，只放大显示原三条曲线。竖线随滑块移动。</p>
+<svg id="chart" viewBox="0 0 460 174" role="img" aria-label="原三种装法的残差随端距平方改变"></svg>
+<div id="readouts"></div>
+</section></div>
+<details><summary>这条假关系是什么？为什么一次翻肘就可能拆穿它？</summary>
+<p>九个肘之间有 36 路平方距离。把它们各乘一个固定系数，再加一个常数。系数按中心变号幅度归一化，残差按端距平方加权。每次操作都用同一组系数和同一截距，不重新拟合。若这条关系对全部装法都是真的，换装不可能使结果偏离零。</p>
+<p>反装 1 号肘时，只有与 1 号相关的 8 项会变。原先各项几乎完全抵消的平衡被打破了。只翻一肘能查出<b>这一条</b>，没有证明第四种装法就能把所有近似误判排除。</p>
+<p>页面用整数开方保留高精度后再显示；曲线是采样示意。连续区间上的严格保证来自多项式误差证书，不取决于图上点的密度。图中杆件允许交叉，切换装法不表示可以在开行程中连续翻转。</p>
+</details>
+<footer><span>理想数学模型 · 非仪器读数</span><span><a href="continuous.md">连续证明</a>　<a href="continuous.py">系数和证书</a>　<a href="next.md">研究入口</a></span></footer>
+</main>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const U=[12129028362428730934811659917n,
+-114694428395182243915261568204475n,
+51417479366444065599277199145671n,
+-92111986170804229963082005798219n,
+5326635516794561677517799871925n,
+-5185417353884738063959789420104n,
+25513838230195095570256790010607n,
+725976817299018041462357314244n,
+-838195135707949314204815917892n,
+6147441449865736419604036879197n,
+153083179959494253841977269750588n,
+2446550841793827942443410876806n,
+6096712109800319752831204171946n,
+-37183066394314653413099482414788n,
+2589646003602397688567933715697n,
+-1404607573390644880573641525651n,
+-66174557323288599467715492271382n,
+-5662340503456349274084813030981n,
+-1610576967764433998634973878173n,
+13966926040018149622139146424035n,
+-2661231155987757030578679046227n,
+1745581714500466375553954853882n,
+-7024487489043630259564703067567n,
+6022927034602610154784837249215n,
+-7149886627738064832958627545127n,
+954452684812594905046837109632n,
+2280520177719581876796639998913n,
+-4800624157642193529297322868142n,
+1633797622574144849842518465885n,
+-2624252449371171715239104077612n,
+1169487903117714008429595209483n,
+-712696360548302781766380860952n,
+-187632383635824261323190292419n,
+1802030733491738312503099252353n,
+-1813562022061204266813340918282n,
+-1519080034613257404461695210014n,
+1216564436371655096005809710921n];
+const rods=[1,3,5].flatMap(d=>[9,11,13].map(s=>[(s+d)/2,(s-d)/2]));
+const pairs=[];for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)pairs.push([i,j]);
+const runs=[[0,"全正","#007363"],[160,"翻 6、8","#905207"],[304,"翻 5、6、9","#5146a1"]];
+const scale=10n**34n, den=1000n;
+const square=x=>x*x;
+function root(n){
+ if(n<=1n)return n;
+ let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));
+ for(;;){let y=(x+n/x)/2n;if(y>=x)return x;x=y}
+}
+const q0=rods.map(([a,b])=>BigInt((53-(a-b)**2)*((a+b)**2-53)));
+const norm=Math.sqrt(Number(pairs.reduce((s,[i,j],k)=>s+4n*q0[i]*q0[j]*square(U[k+1]),0n)));
+function values(x,masks){
+ const z=BigInt(x);
+ const q=rods.map(([a,b])=>(z-den*BigInt((a-b)**2))*(den*BigInt((a+b)**2)-z));
+ const sums=masks.map(()=>4n*z*den*scale*U[0]);
+ pairs.forEach(([i,j],k)=>{
+   const [a,b]=rods[i], [c,d]=rods[j];
+   const fixed=(square(den*BigInt(a*a-b*b-c*c+d*d))+q[i]+q[j])*scale;
+   const half=2n*root(q[i]*q[j]*scale*scale);
+   masks.forEach((mask,h)=>{sums[h]+=U[k+1]*(fixed+(((mask>>i)^(mask>>j))&1?half:-half))})
+ });
+ return sums.map(v=>Number(v)/Number(den*den*scale)/norm);
+}
+
+const slide=byId("stroke"), masks=runs.map(a=>a[0]);let mask=0;
+const px=x=>40+(x-25)*400/56, py=y=>79-19*y*1e10;
+const line=(x1,y1,x2,y2,color,width=1,style="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+width+'" '+style+'/>';
+const txt=(x,y,v,col="#435b68",size=13,anchor="middle")=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+col+'">'+v+'</text>';
+function curves(){
+ let g="";
+ for(let i=-3;i<=3;i+=1){
+  g+=line(40,79-19*i,440,79-19*i,i===0?"#7d949c":"#d7dfda")+txt(26,84-19*i,i)
+ }
+ for(const x of [25,39,53,67,81])g+=txt(px(x),162,x)+line(px(x),20,px(x),143,"#d8e0db");
+ const traces=[[],[],[]];
+ for(let i=0;i<=540;i++){
+  const x=25000+Math.round(28000*(1-Math.cos(Math.PI*i/540)));
+  values(x,masks).forEach((v,j)=>traces[j].push(px(x/1000).toFixed(3)+","+py(v).toFixed(3)));
+ }
+ for(const [i,pts] of traces.entries())g+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+runs[i][2]+'" stroke-width="1.7"/>';
+ byId("chart").innerHTML=g+'<g id="cursor"></g>';
+}
+const dot=(x,y,r,c,bg="#fffef8",width=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+bg+'" stroke="'+c+'" stroke-width="'+width+'"/>';
+function draw(x){
+ const k=(mask===0||mask===511)?40:23, left=230-4.5*k, right=left+k*Math.sqrt(x), mid=mask===0?271:mask===511?37:154;
+ let g=line(32,mid,431,mid,"#abc0bb",1,'stroke-dasharray="5 4"');
+ const ps=rods.map(([a,b],i)=>{
+   let X=(x+a*a-b*b)/(2*Math.sqrt(x)),Y=Math.sqrt(Math.max(0,a*a-X*X));
+   return [left+k*X,mid+((mask>>i)&1?1:-1)*k*Y];
+ });
+ const order=[8,7,6,5,4,3,2,1,0];
+ for(const i of order){
+   const [a,b]=ps[i], col=mask>>i&1?"#ae5038":i===0?"#007565":"#8fbeb5";
+   g+=line(left,mid,a,b,col,i===0?3:1.4)+line(right,mid,a,b,col,i===0?3:1.4)
+ }
+ for(const i of order){
+   const [a,b]=ps[i],col=mask>>i&1?"#a6371d":"#056d61";
+   g+=dot(a,b,9,col,i===0?col:"#fffef8",1.5)+txt(a,b+4.5,i+1,i===0?"white":col,12)
+ }
+ g+=dot(left,mid,5,"#102e42")+dot(right,mid,5,"#102e42")+txt(left-18,mid+5,"L")+txt(right+18,mid+5,"N");
+ byId("frame").innerHTML=g;
+}
+function render(){
+ const z=+slide.value, x=z/1000, [v,...list]=values(z,[mask,...masks]);
+ byId("position").textContent=x.toFixed(3);
+ byId("state").textContent=mask?"朝下："+rods.map((_,i)=>mask>>i&1?i+1:null).filter(Boolean).join("、"):"全部朝上";
+ const number=byId("number");
+ const [sig,exponent]=v.toExponential(5).split("e");
+ number.innerHTML=Math.abs(v)>.001?v.toFixed(7):sig+' × 10<sup>'+exponent+'</sup>';
+ number.style.color=masks.includes(mask)?"#047363":"#a6371d";
+ byId("message").textContent=masks.includes(mask)?"残差落在极窄的范围里。即使继续加密采样，这三种装法也不会突破下图的界限。":
+   Math.abs(v)>3.27e-10?"这一处的绝对残差，就超过原三种装法全程上界的 "+Math.floor(Math.abs(v)/3.27e-10).toLocaleString("zh-CN")+" 倍。":"此处的残差仍很小。换装不一定有效，试试只翻 1 号。";
+ byId("cursor").innerHTML=line(px(x),11,px(x),144,"#142d46",1.4)+list.map((a,i)=>dot(px(x),py(a),3.6,runs[i][2],"#fff",2)).join("");
+ byId("readouts").innerHTML=runs.map(([_,name,col],i)=>'<div class="read"><span><span class="dot" style="background:'+col+'"></span>'+name+'</span><b style="color:'+col+'">'+(list[i]*1e10).toFixed(6)+' × 10⁻¹⁰</b></div>').join("");
+ document.querySelectorAll("[data-mask]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.mask)===mask));
+ Array.from(byId("buttons").children).forEach((b,i)=>{
+  b.setAttribute("aria-pressed",!!(mask>>i&1));b.textContent=(i+1)+(mask>>i&1?"↓":"↑")
+ });
+ draw(x);
+}
+for(let i=0;i<9;i++){
+ const b=document.createElement("button");b.setAttribute("aria-label","翻转第 "+(i+1)+" 肘");
+ b.onclick=()=>{mask^=1<<i;render()};byId("buttons").appendChild(b)
+}
+document.querySelectorAll("[data-mask]").forEach(b=>b.onclick=()=>{mask=Number(b.dataset.mask);render()});
+slide.oninput=render;byId("reset").onclick=()=>{slide.value=53000;render()};
+curves();render();
+</script></body></html>
