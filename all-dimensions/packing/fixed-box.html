@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定面积，怎样让行缺口最大？ · 单位切片</title>
+<style>
+:root {
+  --paper:#f6f6f1; --ink:#122f3b; --muted:#536a72; --line:#dbe3df;
+  --blue:#205c87; --green:#067465; --mint:#acf0db; --pale:#edf7f2;
+  --amber:#ba7024; --gold:#faead1; --white:#fff;
+  font:15px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+body,h1,h2,p,figure { margin:0 }
+main { width:min(1110px, 94%); margin:24px auto 36px }
+button,input { color:inherit; font:inherit; cursor:pointer }
+button { padding:0; border:0; background:none; border-radius:7px }
+button:hover { background:#e8efec }
+:focus-visible { outline:3px solid #338899; outline-offset:4px }
+.row,.field label,.headline,.metric,.results,.key,.formula { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.category { font-weight:700; color:var(--green); letter-spacing:.12em; font-size:13px; display:flex; align-items:center; gap:9px }
+.category svg { width:19px; height:19px }
+#reset { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; color:var(--muted); font-size:13px }
+h1 { font-size:clamp(25px,3vw,35px); line-height:1.35; margin:7px 0 5px; letter-spacing:.01em }
+h2 { font-size:18px; font-weight:650 }
+.intro,.sub,footer { color:var(--muted) }
+em,.math,.plot { font-family:Cambria,Georgia,"Times New Roman",serif }
+em { font-size:1.13em }
+.controls,.panel,details { background:var(--white); border:1px solid var(--line); border-radius:16px }
+.controls { display:grid; grid-template-columns:1fr 1fr auto; gap:34px; align-items:center; padding:16px 24px; margin:18px 0 14px }
+.field { min-width:0 }
+.field label { font-size:14px; font-weight:600 }
+output,.number { font-family:Consolas,"SFMono-Regular",monospace; font-weight:500; font-variant-numeric:tabular-nums }
+output { color:var(--green); font-size:16px }
+input[type=range] { display:block; width:100%; margin:4px 0 0; accent-color:var(--green); height:19px }
+.choices { display:flex; align-items:center; border-radius:10px; padding:4px; background:#f1f4f1 }
+.choices button { padding:7px 15px; font-size:14px; font-weight:600; color:var(--muted); flex:1; white-space:nowrap }
+.choices button[aria-pressed=true] { background:var(--ink); color:white }
+.panels { display:grid; grid-template-columns: .86fr 1.14fr; gap:14px }
+.panel { padding:19px 24px; display:flex; flex-direction:column; min-width:0 }
+.sub { font-size:13px }
+.plot { display:block; width:100%; color:var(--ink); overflow:visible }
+.plot text { fill:currentColor; font-size:15px }
+.plot .sym { font-size:19px; font-style:italic }
+.plot .ticks { font:13.5px "Segoe UI",sans-serif; fill:var(--muted) }
+.plot .guide { fill:none; stroke:var(--muted); stroke-width:1 }
+.plot .grid { fill:none; stroke:var(--line); stroke-width:1 }
+#box { width:min(100%,352px); margin:2px auto 10px }
+.key { border-top:1px solid var(--line); padding-top:14px; font-size:13px; color:var(--muted); margin-top:auto }
+.key strong { display:block; font-size:17px; color:var(--ink); margin-top:2px }
+.swatch { display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:3px; vertical-align:-1px }
+.active { background:var(--blue) }
+.gap { background:repeating-linear-gradient(-45deg,var(--gold) 0 3px,#d39755 3px 4px); border:1px dashed var(--amber) }
+.passive { background:var(--mint); border:1px solid #52aa98 }
+.metric { margin-top:5px; align-items:baseline; flex-wrap:wrap; gap:0 20px }
+.metric strong { color:var(--green); font-size:clamp(28px,3.1vw,39px); font-weight:600; line-height:1.4; letter-spacing:-.035em }
+.metric .math { color:var(--muted); font-size:18px }
+#curve { touch-action:pan-y; cursor:crosshair; margin:3px auto 0 }
+#curve .line { fill:none; stroke-width:3.3; stroke-linecap:round; stroke-linejoin:round }
+.results { border-top:1px solid var(--line); padding:7px 0; font-size:14px; gap:6px; flex-wrap:wrap }
+.results button { padding:3px 7px; color:var(--green); border:1px solid var(--line) }
+.results button:hover { border-color:var(--green) }
+.explanation { margin-top:auto; padding:13px 16px; background:var(--pale); border-radius:11px; font-size:14px }
+.explanation b { color:var(--green); font-size:15px }
+.explanation p { margin-top:3px }
+details { margin-top:14px; padding:13px 23px; font-size:14px }
+summary { cursor:pointer; font-weight:600 }
+details[open] summary { padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid var(--line) }
+details p+p { margin-top:9px }
+.formula { flex-wrap:wrap; padding:12px 0; gap:10px; color:var(--green); font-size:16px }
+.formula span { display:inline-block }
+footer { padding:13px 1px; font-size:13px }
+@media(max-width:900px) {
+  .controls { gap:16px; padding:14px 16px }
+  .choices button { padding:7px 10px }
+  .panel { padding:16px }
+  .key { gap:7px; font-size:12px }
+  .key strong { font-size:15px }
+  .results { font-size:13px }
+}
+@media(max-width:750px) {
+  main { width:min(94%,580px); margin:12px auto 22px }
+  .panels,.controls { grid-template-columns:1fr }
+  .controls { gap:8px; margin:13px 0 }
+  .intro { font-size:14px }
+  .field { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:12px }
+  .field label { gap:4px }
+  .field input[type=range] { margin:0; height:32px }
+  .key { font-size:13px }
+  details { padding:12px 16px }
+}
+@media(max-width:440px) {
+  .headline { align-items:baseline; flex-wrap:wrap; gap:2px 8px }
+  h1 { font-size:clamp(22px,6vw,25px); text-wrap:balance }
+  h2 { font-size:17px }
+  .field { grid-template-columns:minmax(151px,1.3fr) 1fr }
+  .field label { font-size:13px; white-space:nowrap }
+  output { font-size:14px }
+  .results { font-size:12px }
+  .results button { padding:3px 5px }
+  .results .sub { width:100% }
+  .metric .math { font-size:16px }
+  .plot .ticks { font-size:18px }
+  #curve .sym { font-size:22px }
+  .key { font-size:12px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="row">
+      <div class="category">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1H19V19H1Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 2H12V12H2Z" fill="#7dddc3"/><path d="M13 12H18V18H13Z" fill="#205c87"/><path d="M2 12H13V18H2Z" fill="#f2c57f"/></svg>
+        单位切片 · x = 1
+      </div>
+      <button id="reset"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7a6.3 6.3 0 1 1 .7 5M3 2v5h5"/></svg>恢复默认</button>
+    </div>
+    <h1>固定面积，怎样让行缺口最大？</h1>
+    <p class="intro">在单位正方形里填入面积 <em>A</em>。沿 <em>y</em> 方向逐行计算费用，扣掉各行的第二墙收入，再把未付的部分加起来。</p>
+  </header>
+  <section class="controls" aria-label="切片参数">
+    <div class="field">
+      <label for="area"><span>填入面积 <em>A</em></span><output id="areaValue" for="area"></output></label>
+      <input type="range" min="0" max="1" value="0.5" step="any" id="area">
+    </div>
+    <div class="field">
+      <label for="power"><span>指数 <em>p</em></span><output id="powerValue" for="power"></output></label>
+      <input type="range" min="1.1" max="25" value="9.4108912795" step="any" id="power">
+    </div>
+    <div class="choices" role="group" aria-label="切换示例">
+      <button data-example="small">小面积</button>
+      <button data-example="middle">平台区</button>
+      <button data-example="large">大面积</button>
+    </div>
+  </section>
+
+  <div class="panels">
+    <figure class="panel">
+      <figcaption class="headline"><h2>一种最坏摆法</h2><span class="sub" id="coverage"></span></figcaption>
+      <svg class="plot" id="box" viewBox="0 0 352 332" role="img" aria-labelledby="boxTitle boxDescription">
+        <title id="boxTitle">按比例绘制的单位正方形</title>
+        <desc id="boxDescription"></desc>
+        <defs>
+          <pattern id="stripes" width="8" height="8" patternUnits="userSpaceOnUse">
+            <rect width="8" height="8" fill="#faead1"/>
+            <path d="M-1 1L1 -1 M0 8L8 0 M7 9L9 7" stroke="#dca463" stroke-width="1.1"/>
+          </pattern>
+        </defs>
+        <g transform="translate(31 23)">
+          <path class="grid" d="M0 0H268V268H0Z M67 0V268M134 0V268M201 0V268M0 67H268M0 134H268M0 201H268"/>
+          <rect id="fillRect" fill="#acf0db"/>
+          <rect id="gapRect" fill="url(#stripes)"/>
+          <rect id="activeRect" fill="#205c87"/>
+          <path id="gapBorder" stroke="#ba7024" stroke-dasharray="4 3" fill="none"/>
+          <path class="guide" d="M0 0H268V268H0Z M0 0V-13M-4 -7L0 -13L4 -7M268 268H282M276 264L282 268L276 272"/>
+          <text x="-15" y="-8" class="sym">z</text><text x="289" y="272" class="sym">y</text>
+          <text x="-10" y="5" text-anchor="end">1</text><text x="-10" y="282" text-anchor="end">0</text>
+          <text x="268" y="282" text-anchor="middle">1</text>
+          <g id="dimensions">
+            <path id="heightGuide" class="guide"/>
+            <text x="291" id="heightLabel" class="sym">b</text>
+            <path id="widthGuide" class="guide"/>
+            <text id="widthLabel" y="306" text-anchor="middle" class="sym">s</text>
+          </g>
+        </g>
+      </svg>
+      <div class="key" aria-label="各部分面积">
+        <div><span class="swatch active"></span>底部占据<strong class="number" id="activeArea"></strong></div>
+        <div><span class="swatch passive"></span>上方填充<strong class="number" id="passiveArea"></strong></div>
+        <div><span class="swatch gap"></span>必要空隙<strong class="number" id="emptyArea"></strong></div>
+      </div>
+    </figure>
+
+    <figure class="panel">
+      <figcaption class="headline"><h2>最大总缺口 <em>D</em></h2><span class="sub">点按或拖动曲线图可改变面积</span></figcaption>
+      <div class="metric"><strong id="value" class="number"></strong><span class="math"><em>D</em> = <em>b</em> [ <em>f</em>(<em>s</em>) − <em>b</em> ]</span></div>
+      <svg class="plot" id="curve" viewBox="0 0 560 228" role="img" aria-labelledby="curveTitle curveDescription">
+        <title id="curveTitle">最大总缺口随填入面积先上升、再持平、最后下降</title>
+        <desc id="curveDescription"></desc>
+        <path id="underCurve" fill="#edf7f2"/>
+        <path class="grid" d="M87 37H532 M87 113H532 M198.25 37V189M309.5 37V189M420.75 37V189"/>
+        <path id="transitions" stroke="#74898b" fill="none" stroke-dasharray="4 4"/>
+        <path class="guide" d="M87 19V189H539"/>
+        <g class="ticks" text-anchor="end">
+          <text class="ticks" id="topTick" x="78" y="42"></text>
+          <text class="ticks" id="midTick" x="78" y="118"></text>
+          <text class="ticks" x="78" y="194">0</text>
+        </g>
+        <g text-anchor="middle">
+          <text class="ticks" x="87" y="212">0</text><text class="ticks" x="198.25" y="212">0.25</text>
+          <text class="ticks" x="309.5" y="212">0.5</text><text class="ticks" x="420.75" y="212">0.75</text>
+          <text class="ticks" x="532" y="212">1</text>
+          <text class="sym" x="547" y="193">A</text><text class="sym" x="70" y="19">D</text>
+          <text class="sym" id="lowerLabel" y="22">A₀</text><text class="sym" id="upperLabel" y="22">A₁</text>
+        </g>
+        <path class="line" id="tails" stroke="#205c87"/>
+        <path class="line" id="plateau" stroke="#067465"/>
+        <path id="locator" fill="none" stroke="#b55f19" stroke-dasharray="4 3" stroke-width="1.6"/>
+        <circle id="point" fill="#c65b0d" r="7" stroke="white" stroke-width="2.4"/>
+      </svg>
+      <div class="results">
+        <span class="sub">跳到分界点</span>
+        <button id="lowerButton"><em>A</em>₀ = <span class="number" id="lower"></span></button>
+        <button id="upperButton"><em>A</em>₁ = <span class="number" id="upper"></span></button>
+      </div>
+      <div class="explanation" aria-live="polite">
+        <b id="phase"></b>
+        <p id="reason"></p>
+        <p id="sizes"></p>
+      </div>
+    </figure>
+  </div>
+  <details>
+    <summary>怎样从摆法算出缺口？</summary>
+    <p>把最下面高为 <em>b</em> 的带子留给产生缺口的行。每行只占右端宽 <em>s</em> 的一段，左侧空隙宽 1 − <em>s</em>。每行费用为 <span class="math">f(s) = (1 − 1/p) [(1 − s) − (1 − s)<sup>p+1</sup>]</span>。第二墙抵扣是当前高度加上方这类行的总高度，即 <em>z</em> + (<em>b</em> − <em>z</em>) = <em>b</em>。</p>
+    <p>上方每行从左端填起，宽度为 <span class="math">(A − bs)/(1 − b)</span>，不增加缺口。于是下方各行的费用与抵扣分别累计为 <span class="math">b f(s)</span> 和 <span class="math">b²</span>。图中摆法让二者之差达到最大。</p>
+    <div class="formula">
+      <span>总费用 <strong class="number" id="cost"></strong></span>
+      <span>− 第二墙抵扣 <strong class="number" id="credit"></strong></span>
+      <span>= 总缺口 <strong class="number" id="net"></strong></span>
+    </div>
+    <p class="sub">以上数值分别四舍五入。黄色斜纹是底带的空隙，面积为 <span class="math">b(1 − s)</span>，不是总缺口。</p>
+    <p>令 <span class="math">α = (p + 1)<sup>−1/p</sup>，s* = 1 − α，β = (p − 1)α / [2(p + 1)]</span>。分界点为 <span class="math">A₀ = βs*</span> 和 <span class="math">A₁ = 1 − βα</span>。在两点之间，取 <span class="math">s = s*，b = β</span>，达到平台高度 <span class="math">β²</span>。</p>
+    <p>小面积段用二分法解 <span class="math">s [f(s) − s f′(s)] = 2A</span>，取 <span class="math">b = A/s</span>。大面积段取 <span class="math">s = 1 − [2(1 − A)/(p − 1)]<sup>1/(p+2)</sup>，b = (1 − A)/(1 − s)</span>。空箱、满箱的缺口都为零。</p>
+  </details>
+  <footer>这里固定 <em>x</em> = 1、<em>p</em> &gt; 1，只研究一个方向的单位切片。缺口是抵扣后未付的费用，不是未填面积，也不代表高维几何原定理的结论。</footer>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const put = (id, text) => { byId(id).textContent = text; };
+function attributes(id, values) {
+  const target = byId(id);
+  for (const [key, value] of Object.entries(values)) target.setAttribute(key, value);
+}
+const fmt = (n, digits = 5) => n !== 0 && n < 10 ** (1 - digits) ? n.toExponential(2) : n.toFixed(digits);
+const areaInput = byId("area"), powerInput = byId("power");
+const examples = document.querySelectorAll("[data-example]");
+let parameters, area;
+
+function constants(p) {
+  const alpha = (1 + p) ** (-1 / p);
+  const beta = (p - 1) * alpha / (2 * (p + 1));
+  const star = 1 - alpha;
+  return {p, beta, star, lower:beta * star, upper:1 - beta * alpha, peak:beta * beta};
+}
+function optimum(area, {p, beta, star, lower, upper}) {
+  if (area === 0 || area === 1)
+    return {phase:area ? "full" : "empty", b:0, s:0, fill:area, fee:0, demand:0};
+  let phase, b, s, fill;
+  if (area < lower) {
+    phase = "small";
+    let left = 0, right = star;
+    for (let i = 0; i < 55; i++) {
+      const mid = (left + right) / 2;
+      // f(s) − s f′(s) = (1 − 1/p) [1 − (1 + ps)(1 − s)^p].
+      const delta = (1 / p - 1) * Math.expm1(Math.log1p(p * mid) + p * Math.log1p(-mid));
+      if (mid * delta < 2 * area) left = mid;
+      else right = mid;
+    }
+    s = (left + right) / 2;
+    b = area / s;
+    fill = 0;
+  } else if (area > upper) {
+    phase = "large";
+    const gap = (2 * (1 - area) / (p - 1)) ** (1 / (p + 2));
+    s = 1 - gap;
+    b = (1 - area) / gap;
+    fill = 1;
+  } else {
+    phase = "middle";
+    s = star;
+    b = beta;
+    fill = area === upper ? 1 : (area - lower) / (1 - b);
+  }
+  const fee = (1 / p - 1) * (1 - s) * Math.expm1(p * Math.log1p(-s));
+  return {phase, b, s, fill, fee, demand:b * (fee - b)};
+}
+const phaseText = {
+  empty:["空箱 · 没有行费用", "填入面积为零，缺口也为零。"],
+  small:["小面积 · 全放在右下角", "面积还不足以搭出平台的底带。把所有填料都贴右放在底部，增加面积会使最大缺口上升。"],
+  middle:["平台区 · 只改变上方填充", "底带已达到最优尺寸。多填的部分从上方左端铺开，既不增加行费用，也不改变底带的抵扣。"],
+  large:["大面积 · 空隙限制了底带", "上方已经填满，所有空隙都在左下角。继续填入会挤小这块空隙，最大缺口随之下降。"],
+  full:["满箱 · 没有空隙", "每一行都从左端填到右端，行费用和缺口都为零。"]
+};
+function drawBox({phase, b, s, fill}) {
+  const L = 268, top = L * (1 - b), split = L * (1 - s);
+  attributes("fillRect", {width:L * fill, height:top});
+  attributes("gapRect", {y:top, width:split, height:b * L});
+  attributes("activeRect", {x:split, y:top, width:s * L, height:b * L});
+  attributes("gapBorder", {d:b ? `M0 ${top}H${split}V268` : ""});
+  attributes("dimensions", {visibility:b ? "visible" : "hidden"});
+  attributes("heightGuide", {d:`M278 ${top}h7 M281.5 ${top}V268 M278 268h7`});
+  attributes("widthGuide", {d:`M${split} 287v7 M${split} 290.5H268 M268 287v7`});
+  attributes("heightLabel", {y:Math.min(253, (top + L) / 2 + 5)});
+  attributes("widthLabel", {x:(split + L) / 2});
+  put("activeArea", fmt(b * s));
+  put("passiveArea", fmt((1 - b) * fill));
+  put("emptyArea", fmt(b * (1 - s)));
+  put("phase", phaseText[phase][0]);
+  put("reason", phaseText[phase][1]);
+  const dimensions = b ? `底带高 b = ${fmt(b)}，右段宽 s = ${fmt(s)}。` : "";
+  put("sizes", dimensions);
+  put("boxDescription", `${phaseText[phase][1]} ${dimensions} 上方贴左填充宽 ${fmt(fill)}。`);
+}
+const chartX = a => 87 + 445 * a;
+const chartY = demand => 189 - 152 * demand / parameters.peak;
+function drawCurve() {
+  const {lower, upper, peak} = parameters;
+  function segment(a, b) {
+    const points = [];
+    for (let i = 0; i <= 96; i++) {
+      const position = a + (b - a) * i / 96;
+      points.push(`${chartX(position)} ${chartY(optimum(position, parameters).demand)}`);
+    }
+    return points.join("L");
+  }
+  const left = chartX(lower), right = chartX(upper);
+  const rise = segment(0, lower), fall = segment(upper, 1);
+  attributes("tails", {d:`M${rise}M${fall}`});
+  attributes("plateau", {d:`M${left} 37H${right}`});
+  attributes("underCurve", {d:`M${rise}L${fall}Z`});
+  attributes("transitions", {d:`M${left} 37V189M${right} 37V189`});
+  attributes("lowerLabel", {x:Math.max(103, left)});
+  attributes("upperLabel", {x:right});
+  put("topTick", fmt(peak));
+  put("midTick", fmt(peak / 2));
+  put("lower", fmt(lower));
+  put("upper", fmt(upper));
+  put("curveDescription", `平台从 ${fmt(lower)} 到 ${fmt(upper)}，高度为 ${fmt(peak, 7)}。`);
+}
+function setArea(a) {
+  area = Math.max(0, Math.min(1, a));
+  areaInput.value = area;
+  const solution = optimum(area, parameters);
+  const {phase, b, fee, demand} = solution;
+  put("areaValue", fmt(area));
+  put("coverage", `填充率 ${(area * 100).toFixed(2)}%`);
+  put("value", fmt(demand, 7));
+  put("cost", fmt(b * fee, 7));
+  put("credit", fmt(b * b, 7));
+  put("net", fmt(demand, 7));
+  for (const button of examples)
+    button.setAttribute("aria-pressed", button.dataset.example === phase);
+  drawBox(solution);
+  const x = chartX(area), y = chartY(demand);
+  attributes("point", {cx:x, cy:y});
+  attributes("locator", {d:`M${x} ${y}V189`});
+}
+function setPower(p) {
+  parameters = constants(p);
+  powerInput.value = p;
+  put("powerValue", String(+p.toFixed(10)));
+  drawCurve();
+  setArea(area);
+}
+function reset() {
+  area = +areaInput.defaultValue;
+  setPower(+powerInput.defaultValue);
+}
+areaInput.oninput = () => setArea(+areaInput.value);
+powerInput.oninput = () => setPower(Math.round(+powerInput.value * 100) / 100);
+byId("reset").onclick = reset;
+byId("lowerButton").onclick = () => setArea(parameters.lower);
+byId("upperButton").onclick = () => setArea(parameters.upper);
+for (const button of examples) button.onclick = () => {
+  const {lower, upper} = parameters;
+  setArea({small:lower / 2, middle:(lower + upper) / 2, large:(1 + upper) / 2}[button.dataset.example]);
+};
+const curve = byId("curve");
+function selectPoint(event) {
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(curve.getScreenCTM().inverse());
+  setArea((point.x - 87) / 445);
+}
+curve.onpointerdown = event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  curve.setPointerCapture(event.pointerId);
+  selectPoint(event);
+};
+curve.onpointermove = event => {
+  if (curve.hasPointerCapture(event.pointerId)) selectPoint(event);
+};
+reset();
+</script>
+</body>
+</html>

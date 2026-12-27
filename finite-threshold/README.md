@@ -1,6 +1,6 @@
 # 有限维临界指数：收敛速度确定了，四维还差哪一步？
 
-> **后续进展：** 本篇保留当时的证明范围。四维剩下的三角环在[跨尺度分配手稿](../cross-scale/README.md)中处理；[一般五维](../recursive-transfer/README.md)仍未解决。
+> **后续进展：** 本篇保留当时的证明范围。[长环手稿](../all-dimensions/local/README.md)给出从 304 维起的精确门槛及收敛首项；四维三角环见[跨尺度分配手稿](../cross-scale/README.md)。[一般五维](../recursive-transfer/README.md)仍未解决。
 
 [维数与收敛速度交互图](rates.html) · [后续的四维归约](../binary-transfer/README.md)
 

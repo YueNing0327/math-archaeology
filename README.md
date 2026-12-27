@@ -4,6 +4,20 @@
 
 **[工具查新对照](prior-art/README.md)**　哪些已有直接先例，哪些还需要另证？按具体结论查原文与差别。例如：[已有重排反例，是否已有判别式？](prior-art/teichmuller.md#t07) · [净流相同，为什么费用不同？](prior-art/cycles.md#c02)
 
+## 05　高维临界指数：一条长环究竟需要保留多少信息？
+
+在第 03 节的加权周长模型中，$`p_n`$ 允许任意形状竞争，$`R_n`$ 只试单面矩形台阶。新手稿得到 **从 304 维起，$`p_n=R_n`$**。304 是目前这份证明的适用起点，不是几何相变。一般正系数表在 5 至 303 维的精确分界仍未确定。
+
+- **长环归约。** 保留可用步数，局部只处理截长、错位和两层投影。由此确定 $`n(p_n-p_*)`$ 趋于 $`7.52312042502\ldots`$。[主定理与依赖](all-dimensions/local/README.md) · [截线压缩](all-dimensions/local/shorter.md) · [为什么不能丢掉环长](all-dimensions/local/blocks.md)
+- **首次失效。** 指数为 5.1 时，首次存在一张严格正权表使所有盒都输的维数是 304；指数为 5.075 时是 130,881。这里比较的是全部有限周长竞争者。
+- **五维的其他路线。** [齐次行抽取](all-dimensions/independent/homogeneous.md) · [空线装箱与跨界拼接](all-dimensions/packing/README.md) · [单侧估计的独立核验](all-dimensions/independent/recheck_cone.py) · [固定箱子交互图解](all-dimensions/packing/fixed-box.html)（下载后离线打开）
+
+这是含计算机辅助证明的研究手稿，未经同行评审或形式化验证。区间证书覆盖连续参数；额外的有限抽查只用来排错。在仓库根目录使用 Python 3.11 或更新版本复算：
+
+~~~sh
+python -B all-dimensions/local/verify.py --refine 2 --side
+~~~
+
 ## 04　共同拆环：能否让所有方向同时达标？
 
 从长方体问题得到一张平衡的有向流量表，把它拆成简单环。若只给恰好漏掉一个点的环记账，允许非负实数份额时，任意两组预算都能兼顾，就能兼顾全部。若改为漏掉两个点，结论就不同了。
@@ -32,7 +46,7 @@ python -B omit-two/diagnose.py omit-two/face-six-proof.json
 把边界刷上不同的漆：每个坐标方向按投影面积收费，各自的位置单价由一组严格正的系数和同一个幂指数决定。这个指数多大时，还能保证每组价格都有一个全局最优的轴平行长方体？
 
 - **三维有精确分界。** 临界指数约为 32.03301528。取 32 仍有保证；取 33，已经能构造出某一组价格，使一座薄台阶比任何长方体都省。不是说每一组价格都会失败。
-- **高维极限。** 从[最初的上下界](high-limit/README.md)和[错位费估计](wall-prices/README.md)出发，研究手稿得到 $`p_n`$ 的极限为 $`5.074942517669\ldots`$，与矩形台阶阈值的极限一致；差距是 $`1/n`$ 量级。有限维的精确首项系数仍未知。[极限证明](limit-closure/README.md) · [收敛阶与有限维分界](finite-threshold/README.md)
+- **高维极限。** 从[最初的上下界](high-limit/README.md)和[错位费估计](wall-prices/README.md)出发，研究手稿得到 $`p_n`$ 的极限为 $`5.074942517669\ldots`$，与矩形台阶阈值的极限一致；差距是 $`1/n`$ 量级。首项系数见[后续长环证明](all-dimensions/local/README.md)。[极限证明](limit-closure/README.md) · [收敛阶与有限维分界](finite-threshold/README.md)
 - **四维。** 在严格正系数的坐标幂根计价模型中，跨尺度分配手稿得到 $`p_4=R_4=13.07625568974118776108\ldots`$，含有理区间证书。此前未解的切向三角环是最后一步。[原先的归约](binary-transfer/four.md) · [四维证明](cross-scale/README.md) · [临界条带互动](cross-scale/contact.html)
 - **五维。** 对一族可检验的全耦合权表得到精确门槛 $`R_5=9.41089127954693724306\ldots`$。一般五维仍未解决，$`R_5`$ 对它只是上界。[递归与例外方向](recursive-transfer/README.md) · [五面互动](recursive-transfer/faces.html)
 - **两两投影会漏掉什么？** 每张平面的投影测度都相同，真实费用仍可不同。改用带截线位置的统计量，可以在任意维得到参考盒上取等的下界。[本轮总览](binary-transfer/README.md) · [随机次序引理](binary-transfer/box-kernel.md) · [四维互动实验](binary-transfer/explorer.html)
