@@ -1,6 +1,6 @@
 # 把那盏灯搬回连杆：扫一次，只留一个数
 
-[六格换装](two-level.md) · [灯的解码器](random-lamp.md) · [一盏灯的实验](lamp.html) · [复算](lamp_link.py)
+[六格换装](two-level.md) · [灯的解码器](random-lamp.md) · [一盏灯的实验](lamp.html) · [复算](lamp_link.py) · [积分核、灵敏度与排序门槛的文献对照](../prior-art/kempe.md#k20)
 
 路走成了一个圈。利金的连杆给出一串有向弦，有向弦把我们带到等待时间，等待时间里只读一盏灯的办法又能拿回来用在连杆上。
 
