@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>里面换了两格，末点还走原路 · 不等比 Hart 串</title>
+<style>
+:root{--paper:#f7f5ed;--sheet:#fffef8;--ink:#142f3e;--soft:#49606a;--line:#c7d2ca;--jade:#006858;--mint:#e2f0e9;--rust:#a13b16;--warm:#fbe9d7;--blue:#284e8c;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif;--math:Georgia,"Times New Roman",var(--serif)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:15px 22px 25px}
+header,footer,nav,.row,.keys,.legend,.timing{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
+header,footer,.hint,.legend,figcaption{font-size:13px;color:var(--soft)}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.06em}
+header a{text-decoration:none}
+a{color:var(--jade);text-underline-offset:3px}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:5px}
+nav,.keys,.legend{justify-content:flex-start}
+nav{gap:6px 16px}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(26px,4vw,43px);margin:14px 0 5px}
+h1 span{color:var(--jade)}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #aabcb6;border-radius:5px;background:var(--sheet);padding:5px 10px;font-size:14px;line-height:1.4;min-height:35px;cursor:pointer}
+button:hover:enabled{border-color:var(--jade);background:#e6f2ea}
+button[aria-pressed=true],button[aria-pressed=true]:hover,#play{background:var(--ink);border-color:var(--ink);color:white}
+#play:hover{background:#24485d}
+button:disabled{cursor:default;opacity:.48}
+:focus-visible{outline:3px solid #df8b37;outline-offset:3px}
+input[type=range]{display:block;width:100%;min-width:0;accent-color:var(--jade);cursor:pointer;margin:0;height:29px}
+.keys{gap:5px}
+.timing{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:13px;margin:14px 0 11px}
+#play{min-width:77px}
+.timing label{font:700 19px var(--math);white-space:nowrap;min-width:118px}
+.timing .keys button{min-width:48px}
+.track{min-width:0;position:relative}
+#marks{position:absolute;left:8px;right:8px;bottom:0;height:5px;pointer-events:none}
+#marks i{position:absolute;top:0;border-left:2px solid #bd7043;height:100%}
+.readings{background:#14383e;color:white;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:12px 0;border-radius:9px}
+.readings>div{display:flex;gap:1px 12px;align-items:baseline;justify-content:center;flex-wrap:wrap;padding-inline:8px}
+.readings>div+div{border-left:1px solid #597676}
+.readings dt{font-size:14px;color:#dcebe8}
+.readings dd{font:700 21px/1.4 var(--mono);color:#a7f2ce}
+#vertical{font:700 18px/1.4 system-ui,"Microsoft YaHei",sans-serif;color:#ffcb99}
+.grid{display:grid;grid-template-columns:1.09fr 1fr;gap:13px;margin:13px 0}
+.sheet{background:var(--sheet);border:1px solid #bbc9c2;border-radius:9px;padding:14px 16px;min-width:0}
+h2+span{font-size:13px;color:var(--soft)}
+figure.sheet{display:flex;flex-direction:column}
+figure .keys button{font-size:13px;min-height:32px;padding:4px 9px}
+.legend{gap:4px 13px;margin:7px 0}
+.legend i{display:inline-block;width:20px;vertical-align:middle;border-top:3px solid var(--jade);margin-right:5px}
+.legend i.dashed{border-top:3px dashed var(--rust)}
+.legend i.dot{height:10px;width:10px;background:#243f81;border:none;border-radius:50%}
+#plot{width:100%;margin:auto;display:block;border-radius:6px;background-color:#f7f8f1;background-image:radial-gradient(#cfded6 .85px,transparent 1px);background-size:16px 16px}
+.view{margin:9px 0 5px;font-size:14px}
+.view label{display:flex;align-items:center;gap:5px;cursor:pointer}
+#trace{accent-color:var(--jade);width:16px;height:16px;margin:0}
+#tip{font:600 15px var(--mono);color:var(--blue)}
+.panel{display:flex;flex-direction:column;gap:10px}
+.operate{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.operate button:not(#reset){color:var(--rust);border-color:#d6a485;background:#fff6e9;font-weight:600}
+.operate button:not(#reset):hover{background:var(--warm)}
+#notice{font-size:14px;line-height:1.55;color:var(--soft)}
+#notice.block{color:var(--rust)}
+table{width:100%;text-align:center;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--soft)}
+th,td{padding:5px 3px;border-bottom:1px solid #d4ddd5}
+th:first-child{white-space:nowrap}
+thead th:first-child{width:25%}
+td{font:600 16px/1.4 var(--mono)}
+tr.a td{color:var(--jade)}
+tr.b td{color:var(--rust)}
+td.changed{background:#fcebd7}
+h3{font-size:16px;margin:4px 0 0}
+.diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.diffs div{border-radius:6px;background:#edf2ec;padding:6px 2px;text-align:center}
+.diffs dt{font-size:14px;color:var(--soft)}
+.diffs dd{font:700 17px/1.5 var(--mono)}
+.diffs .moved{background:var(--warm);color:var(--rust)}
+#entry{font-size:14px}
+#gapSummary{margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+#sampleCard{margin-bottom:13px}
+#samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+#samples button{padding:8px 4px;display:grid;gap:2px;place-items:center}
+#samples span{color:var(--soft);font-size:13px}
+#samples b{font:700 20px/1.25 var(--mono)}
+#samples em{font:600 14px/1.4 var(--mono);color:var(--jade)}
+#samples [aria-pressed=true] span{color:#ffe1c3}
+#samples [aria-pressed=true] em{color:#aaf1ce}
+.sampleIntro{font-size:14px;margin-top:6px}
+details{border-top:1px solid var(--line);padding:11px 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:7px 0 0;font-size:15px}
+.math{font:1.1em var(--math)}
+.note{margin:14px 0;border-left:3px solid var(--rust);padding-left:12px;font-size:15px;color:var(--soft)}
+#checkpoints{margin:8px auto;max-width:620px}
+@media(max-width:965px){
+ main{padding:12px 14px 23px}
+ .grid{gap:10px;margin:10px 0}
+ .sheet{padding:12px}
+ .panel{gap:8px}
+ button{padding:5px 7px}
+ h2{font-size:18px}
+ .readings div{display:block;text-align:center}
+ td{font-size:15px}
+}
+@media(max-width:800px){
+ main{max-width:590px;padding-top:10px}
+ body{font-size:15px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .timing{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 9px;margin:11px 0 9px}
+ .timing label{min-width:0;text-align:right}
+ .track{grid-row:2;grid-column:1/-1}
+ .timing .keys{justify-self:end}
+ .timing .keys button{min-width:42px;padding-inline:6px}
+ .readings{padding:8px 0}
+ .readings dt{font-size:13px}
+ .readings dd,#vertical{font-size:17px}
+ #samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #samples b{font-size:18px}
+}
+@media(max-width:480px){
+ main{padding-inline:10px}
+ header{font-size:12px;letter-spacing:0}
+ h1{font-size:clamp(23px,6vw,29px);margin:10px 0 5px}
+ .timing .keys button{min-width:34px;padding-inline:4px;font-size:13px}
+ #play{min-width:58px;font-size:13px}
+ .timing label{font-size:17px}
+ .readings{grid-template-columns:1fr 1fr 1.12fr}
+ .readings>div{padding-inline:3px}
+ .readings dt{font-size:12px}
+ .readings dd,#vertical{font-size:clamp(13px,3.7vw,16px)}
+ .sheet{padding:10px}
+ .operate button{font-size:13px;padding-inline:3px}
+ .legend{gap:5px 10px}
+ .view,#notice,#entry,.sampleIntro{font-size:13px}
+ #tip{font-size:14px}
+ figure .keys button{padding-inline:7px}
+ .diffs dd{font-size:15px}
+ .diffs dt{font-size:13px}
+ .note,details p{font-size:14px}
+}
+@media(max-width:355px){
+ main{padding-inline:7px}
+ h1{font-size:21px}
+ h2{font-size:17px}
+ .sheet{padding:9px}
+ .timing{grid-template-columns:1fr auto}
+ .timing .keys{grid-column:1/-1;justify-self:stretch}
+ .timing .keys button{flex:1;min-height:28px}
+ .track{grid-row:3}
+ .timing label{font-size:16px}
+ .readings dt,.readings dd,#vertical{font-size:12px}
+ .operate{gap:4px}
+ .diffs dd{font-size:14px}
+ td,th{font-size:13px}
+ .diffs{gap:3px}
+ #samples em{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 数学考古 · 连杆机构</a><span>不等比 Hart 串　/　三格换装</span></header>
+<h1>里面换了两格，<span>末点还走原路</span></h1>
+<p>两台机构的第一根后长杆同步转动。甲保持原装，乙可以换装。只看末点 N₃ 的位置和末短杆的方向，能分辨出内部的顺序吗？</p>
+<div class="timing">
+  <button id="play">扫角</button>
+  <label for="angle">ψ = <output id="input"></output></label>
+  <div class="track"><input id="angle" type="range" min="0" max="180" step="any" aria-label="后长杆输入角，单位度"><div id="marks"></div></div>
+  <div class="keys"><button data-angle="0">0°</button><button data-angle="90">90°</button><button data-angle="180">180°</button></div>
+</div>
+<dl class="readings" aria-live="off">
+  <div><dt>末杆累计角 S</dt><dd id="phase"></dd></div>
+  <div><dt>末短杆</dt><dd id="vertical"></dd></div>
+  <div><dt>末点间距 |ΔN₃|</dt><dd id="difference"></dd></div>
+</dl>
+<div class="grid">
+  <figure class="sheet">
+    <div class="row">
+      <h2>同一坐标系</h2>
+      <div class="keys" role="group" aria-label="选择显示的机构">
+        <button data-view="both">叠看</button><button data-view="a">只看甲</button><button data-view="b">只看乙</button>
+      </div>
+    </div>
+    <div class="legend"><span><i></i>甲 · 原装</span><span><i class="dashed"></i>乙 · 可换</span><span><i class="dot"></i>末点 N₃</span></div>
+    <svg id="plot" viewBox="0 0 500 386" role="img" aria-label="两台三格机构的铰点和杆件"></svg>
+    <div class="row view"><label><input type="checkbox" id="trace">看整段轨迹</label><output id="tip"></output></div>
+    <figcaption>从方框 L₁ 开始，两个实心小圆依次是 N₁、N₂。箭头从 N₃ 指向 M₃，方向相同，长度未必相同。灰色竖线供对照。</figcaption>
+  </figure>
+  <section class="sheet panel">
+    <div class="row"><h2>只换乙的相邻两格</h2><span>r = 短杆长 / 长杆长</span></div>
+    <div class="operate"><button id="first">交换 1 ↔ 2</button><button id="second">交换 2 ↔ 3</button><button id="reset">还原乙</button></div>
+    <div id="notice" role="status"></div>
+    <table aria-label="甲乙三格的短长比 r 和长杆长度 a">
+      <thead><tr><th>格号</th><th>1</th><th>2</th><th>3</th></tr></thead>
+      <tbody id="sizes"></tbody>
+    </table>
+    <h3>同名铰点相距多远？</h3>
+    <dl class="diffs">
+      <div><dt>内部 N₁</dt><dd id="N1"></dd></div>
+      <div><dt>内部 N₂</dt><dd id="N2"></dd></div>
+      <div><dt>末杆头 M₃</dt><dd id="M3"></dd></div>
+    </dl>
+    <div id="entry"></div>
+    <div id="sweep" class="hint"></div>
+    <p id="gapSummary" class="hint"></p>
+  </section>
+</div>
+<section class="sheet" id="sampleCard">
+  <div class="row"><h2>末短杆竖直，就采样</h2><span id="sum"></span></div>
+  <p class="sampleIntro">输入只转半圈，末短杆却转了两整圈。点下面的四个时刻，观察它怎样交替向上、向下。角度条上标出四个位置，自动扫角到这里会短暂停留。</p>
+  <div id="samples" role="group" aria-label="四个竖直采样时刻"></div>
+  <p class="hint">大号数字是输入角 ψ。权重是该时刻末杆相对输入的角速度的倒数。换装不改变这些角度与权重。</p>
+</section>
+<div class="note">只演示指定的交叉装配支，0° 和 180° 显示压平的极限位置。不模拟杆件碰撞，也不保证其他装配有相同读数。甲乙分别计算末点，间距显示浮点运算的实际残差。</div>
+<details>
+  <summary>换比值时，长杆怎样重调？</summary>
+  <p>相邻两格原来是 (r, A)、(s, B)，换成 (s, C)、(r, D)。只调这两格的长杆尺度：</p>
+  <p class="math">C = [(1 − r²)A + (r − s)B] / (1 − rs)，<br>D = [(s − r)A + (1 − s²)B] / (1 − rs)。</p>
+  <p>这样保住两格合起来的位移和进出方向，单格之间的铰却能挪动。换装前检查所有新长度和前后两个接口的有向间距，不通过就保留旧配置。</p>
+  <table id="checkpoints"><thead><tr><th>乙的接口</th><th>前向间距</th><th>后向间距</th></tr></thead><tbody id="checks"></tbody></table>
+  <p class="hint">接口 j 的两项分别是 aⱼ − rⱼ₊₁aⱼ₊₁ 和 aⱼ₊₁ − rⱼaⱼ。这里六种顺序全部可行，换一组参数不一定如此。</p>
+</details>
+<details>
+  <summary>四个采样角为什么不等距？</summary>
+  <p>令 w = e<sup>iψ</sup>，第 j 格的方向增量为 zⱼ = (w + rⱼ) / (1 + rⱼw)。末短杆方向是 w z₁z₂z₃。乘法次序不影响方向，换装也不改变各因子的比值集合。</p>
+  <p>S = ψ + Σ arg zⱼ 从 0 连续增至 4π。竖直时 S = (k + ½)π，k = 0、1、2、3。各个时刻由二分法定位，权重为</p>
+  <p class="math">1 / [1 + Σ (1 − rⱼ²) / |1 + rⱼw|²]。</p>
+</details>
+<footer><nav><a href="unequal.md">不等比换装证明</a><a href="slots.html">调槽求根实验</a></nav><span>离线实验 · 相位与采样</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const reference=[{r:1/4,a:6,id:0},{r:1/2,a:6,id:1},{r:2/3,a:6,id:2}];
+function exchange(spec,i){
+  const {r,a:A}=spec[i],{r:s,a:B}=spec[i+1],den=1-r*s;
+  const C=((1-r*r)*A+(r-s)*B)/den;
+  const D=((s-r)*A+(1-s*s)*B)/den;
+  const out=spec.slice();
+  out[i]={...spec[i+1],a:C};
+  out[i+1]={...spec[i],a:D};
+  return out;
+}
+function gaps(spec){
+  return spec.slice(1).map((item,i)=>[spec[i].a-item.r*item.a,item.a-spec[i].r*spec[i].a]);
+}
+function turn(spec,psi){
+  const c=Math.cos(psi),s=Math.sin(psi);
+  let phase=psi,speed=1;
+  for(const {r} of spec){
+    phase+=Math.atan2((1-r*r)*s,(1+r*r)*c+2*r);
+    speed+=(1-r*r)/(1+r*r+2*r*c);
+  }
+  return {phase,speed};
+}
+function samples(spec){
+  return [0,1,2,3].map(k=>{
+    let lo=0,hi=Math.PI;
+    const target=(k+.5)*Math.PI;
+    for(let j=0;j<58;j++){
+      const mid=(lo+hi)/2;
+      if(turn(spec,mid).phase<target)lo=mid;else hi=mid;
+    }
+    const psi=(lo+hi)/2;
+    return {psi,target,weight:1/turn(spec,psi).speed};
+  });
+}
+const add=(p,q)=>[p[0]+q[0],p[1]+q[1]];
+const scale=(v,p)=>[v*p[0],v*p[1]];
+const mul=([x,y],[u,v])=>[x*u-y*v,x*v+y*u];
+function chain(spec,psi){
+  const w=[Math.cos(psi),Math.sin(psi)],cells=[];
+  let L=[0,0],prev=[1,0];
+  for(const {r,a} of spec){
+    const z=scale(1/(1+r*r+2*r*w[0]),mul([w[0]+r,w[1]],[1+r*w[0],-r*w[1]]));
+    const next=mul(prev,z);
+    const S=add(L,scale(-r*a,prev)),M=add(L,scale(a,mul(w,prev))),N=add(S,scale(a,next));
+    cells.push({S,L,M,N});
+    L=N;prev=next;
+  }
+  return cells;
+}
+function invalid(spec){
+  const bad=spec.findIndex(item=>!(item.a>0));
+  if(bad>=0)return "第 "+(bad+1)+" 格的长杆长度不为正。";
+  const interfaces=gaps(spec);
+  for(let j=0;j<interfaces.length;j++)for(let k=0;k<2;k++)
+    if(!(interfaces[j][k]>0))return "第 "+(j+1)+"、"+(j+2)+" 格之间的"+(k?"后向":"前向")+"间距不为正。";
+  return "";
+}
+const key=spec=>spec.map(q=>q.id).join("");
+// The same permutation is always re-used, so repeated swaps do not accumulate drift.
+function reachable(start){
+  const stored=new Map([[key(start),start]]);
+  for(const spec of stored.values()){
+    for(const i of [0,1]){
+      const next=exchange(spec,i);
+      if(!invalid(next)&&!stored.has(key(next)))stored.set(key(next),next);
+    }
+  }
+  return stored;
+}
+const $=id=>document.getElementById(id);
+const put=(id,v)=>{$(id).textContent=v;};
+const deg=Math.PI/180,jade="#006858",rust="#b14119",blue="#234c83",ink="#14383e",paper="#fffef8";
+const fmt=(x,d=4)=>(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d).replace("-","−");
+const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const data=samples(reference),orders=reachable(reference);
+const trajectory=Array.from({length:481},(_,k)=>chain(reference,Math.PI*k/480)[2].N);
+let current=orders.get("021"),psi=data[1].psi,mode="both",frame=0;
+const poly=(pts,color,width=1,extra="")=>'<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" fill="none" '+extra+'/>';
+const circle=([x,y],r,fill,color,width=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+function camera(t,full){
+  // Frame all six orders, even those not on screen: the camera cannot jump on a swap.
+  const pts=[...orders.values()].flatMap(spec=>chain(spec,t).flatMap(Object.values));
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const lo=full?-9.5:Math.min(...xs),hi=full?13.6:Math.max(...xs);
+  const bottom=full?-4.8:Math.min(...ys),top=full?12.5:Math.max(...ys);
+  const scale=Math.min(430/(hi-lo),314/(top-bottom));
+  return ([x,y])=>[250+scale*(x-(hi+lo)/2),193-scale*(y-(top+bottom)/2)];
+}
+function draw(A,B,k){
+  const full=$("trace").checked;
+  const xy=camera(psi,full);
+  const point=mode==="b"?B[2].N:A[2].N;
+  const end=xy(point),o=xy([0,0]);
+  let svg=poly([[end[0],8],[end[0],378]],k<0?"#9baea9":"#709489",1.6,'stroke-dasharray="4 6"');
+  if(full)svg+=poly(trajectory.map(xy),blue,2.4,'opacity=".55"');
+  const show=mode==="a"?[0]:mode==="b"?[1]:[0,1];
+  for(const j of show){
+    const cells=j?B:A,col=j?rust:jade;
+    const dashed=j?'stroke-dasharray="9 5"':"";
+    for(const q of cells){
+      svg+=poly([q.S,q.L,q.M,q.N,q.S].map(xy),col,j?3.5:3.8,dashed);
+    }
+    for(const q of cells){
+      for(const p of [q.S,q.M])svg+=circle(xy(p),3.6,paper,col,2);
+    }
+    for(let i=0;i<2;i++)svg+=circle(xy(cells[i].N),5.2,col,paper,1.8);
+  }
+  for(const j of show){
+    const q=(j?B:A)[2],color=j?rust:jade;
+    const from=xy(q.N),to=xy(q.M),length=dist(to,from);
+    const [u,v]=[(to[0]-from[0])/length,(to[1]-from[1])/length];
+    const arrow=(a,b)=>[to[0]-a*u-b*v,to[1]-a*v+b*u];
+    svg+=poly([from,to],color,j?4:6,j?'stroke-dasharray="9 5"':"");
+    svg+='<polygon points="'+[to,arrow(15,7),arrow(15,-7)].map(p=>p.join(",")).join(" ")+'" fill="'+color+'" stroke="'+paper+'" stroke-width="1"/>';
+  }
+  svg+='<rect x="'+(o[0]-6)+'" y="'+(o[1]-6)+'" width="12" height="12" fill="'+paper+'" stroke="'+ink+'" stroke-width="2.5"/>';
+  svg+=circle(end,8,blue,paper,2);
+  const offset=end[0]>250?-12:12;
+  svg+='<text x="'+(end[0]+offset)+'" y="'+(end[1]-11)+'" fill="'+blue+'" font-size="18" font-weight="700" stroke="'+paper+'" stroke-width="4" paint-order="stroke" text-anchor="'+(offset<0?"end":"start")+'">N₃</text>';
+  $("plot").innerHTML=svg;
+  put("tip","N₃ = ("+fmt(point[0],3)+", "+fmt(point[1],3)+")");
+}
+const residualText=value=>value===0?"0":value.toExponential(2);
+function tables(){
+  const peak=Math.max(...trajectory.map((p,j)=>dist(p,chain(current,Math.PI*j/480)[2].N)));
+  put("sweep","另取 481 个等距输入角，末点间距的最大实测值为 "+residualText(peak)+"。");
+  const ratios=["1/4","1/2","2/3"];
+  const row=(title,spec,isLength,isB)=>'<tr class="'+(isB?"b":"a")+'"><th>'+title+'</th>'+
+    spec.map(({a,id},i)=>{
+      const changed=isB&&(isLength?Math.abs(a-6)>1e-12:id!==i);
+      return '<td class="'+(changed?"changed":"")+'">'+(isLength?fmt(a,4):ratios[id])+'</td>';
+    }).join("")+'</tr>';
+  $("sizes").innerHTML=row("甲 · r",reference,false,false)+row("甲 · a",reference,true,false)+row("乙 · r",current,false,true)+row("乙 · a",current,true,true);
+  const v=gaps(current);
+  $("checks").innerHTML=v.map(([p,q],j)=>"<tr><th>"+(j+1)+" ↔ "+(j+2)+"</th><td>"+fmt(p,5)+"</td><td>"+fmt(q,5)+"</td></tr>").join("");
+  put("gapSummary","乙的四个接口间距均为正，最小为 "+fmt(Math.min(...v.flat()),5)+"。展开下方换装公式可看明细。");
+  $("reset").disabled=key(current)===key(reference);
+}
+function update(){
+  const A=chain(reference,psi),B=chain(current,psi);
+  const {phase}=turn(reference,psi);
+  const k=data.findIndex(d=>Math.abs(d.target-phase)<1e-9);
+  const residual=dist(A[2].N,B[2].N);
+  $("angle").value=psi/deg;
+  put("input",fmt(psi/deg,3)+"°");
+  put("phase",fmt(phase/deg,2)+"°");
+  put("difference",residualText(residual));
+  put("vertical",k<0?"未竖直":k%2===0?"↑ 竖直向上":"↓ 竖直向下");
+  Array.from($("samples").children).forEach((button,i)=>button.setAttribute("aria-pressed",String(i===k)));
+  for(const name of ["N1","N2","M3"]){
+    const j=Number(name[1])-1;
+    const value=dist(A[j][name[0]],B[j][name[0]]);
+    put(name,fmt(value,5));
+    $(name).parentNode.classList.toggle("moved",value>1e-10);
+  }
+  draw(A,B,k);
+}
+function stop(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;put("play","扫角");
+}
+function change(i){
+  stop();
+  const next=i===null?reference:exchange(current,i);
+  const why=invalid(next);
+  $("notice").classList.toggle("block",!!why);
+  if(why){put("notice","没有换装："+why);return;}
+  current=orders.get(key(next));
+  put("notice",i===null?"乙已回到原装。任选相邻两格，比较交换前后的差量。":
+    "乙刚交换了第 "+(i+1)+"、"+(i+2)+" 格。底色标出与甲不同的数值。");
+  put("entry",key(reference)===key(current)?"此时两台的内部构形也相同。":"内部铰可以移动，末点却仍重合。扫角可比较整段运动。");
+  tables();update();
+}
+function seek(t){
+  stop();psi=Math.max(0,Math.min(Math.PI,t));update();
+}
+for(const b of document.querySelectorAll("[data-view]")){
+  b.onclick=()=>{
+    mode=b.dataset.view;
+    for(const item of document.querySelectorAll("[data-view]"))item.setAttribute("aria-pressed",String(item===b));
+    update();
+  };
+}
+for(const b of document.querySelectorAll("[data-angle]"))b.onclick=()=>seek(+b.dataset.angle*deg);
+data.forEach(({psi:t,target,weight},i)=>{
+  const button=document.createElement("button");
+  button.innerHTML="<span>"+(i%2?"↓":"↑")+"　S = "+Math.round(target/deg)+"°</span><b>"+fmt(t/deg,3)+"°</b><em>权重 "+fmt(weight,6)+"</em>";
+  button.onclick=()=>{
+    seek(t);
+    if($("plot").getBoundingClientRect().top<0)$("angle").scrollIntoView({block:"start"});
+  };
+  $("samples").append(button);
+  const tick=document.createElement("i");
+  tick.style.left=(100*t/Math.PI)+"%";$("marks").append(tick);
+});
+put("sum","四个权重之和 ≈ "+fmt(data.reduce((v,q)=>v+q.weight,0),6));
+$("angle").oninput=e=>seek(+e.target.value*deg);
+$("first").onclick=()=>change(0);
+$("second").onclick=()=>change(1);
+$("reset").onclick=()=>change(null);
+$("trace").onchange=update;
+$("play").onclick=()=>{
+  if(frame){stop();return;}
+  if(psi>=Math.PI-1e-9)psi=0;
+  let last=performance.now(),hold=0;
+  const pending=data.filter(p=>p.psi>psi+1e-10);
+  put("play","暂停");
+  function tick(now){
+    if(now<hold){last=now;frame=requestAnimationFrame(tick);return;}
+    psi=Math.min(Math.PI,psi+Math.min(80,Math.max(0,now-last))*Math.PI/16000);
+    last=now;
+    if(pending.length&&psi>=pending[0].psi){
+      psi=pending.shift().psi;hold=now+780;
+    }
+    update();
+    if(psi<Math.PI)frame=requestAnimationFrame(tick);else stop();
+  }
+  frame=requestAnimationFrame(tick);
+};
+put("notice","乙已预先交换第 2、3 格。底色标出与甲不同的数值。");
+put("entry","内部铰可以移动，末点却仍重合。扫角可比较整段运动。");
+tables();document.querySelector('[data-view="both"]').click();
+</script>
+</body>
+</html>

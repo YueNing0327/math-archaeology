@@ -6,6 +6,18 @@
 
 **[求根机上另一根杆，恰好是校准用的钟](slot-clock.md)**　同一个比例既决定调槽公式，又决定另一根杆的瞬时转速。按那根杆的转角加权，多个误差就能分别读出。
 
+**[各格比例不同，首杆计时，末杆报时](unequal.md)**　[试试换装](unequal.html) · [为什么换序可能完全看不见](exchange.md) · [漏记一次，怎样读回比例和顺序](read-order.md) · [只装一半就要用，怎样设计](early-stop.md)
+
+**[只摆一个姿态，改一处认两格](chord-probe.md)**　[动手：把弦放回圆上](chord.html) · [只看横坐标](projection.md) · [两档同时装，六格为何能完全装反](two-level.md) · [每一种格数的锐界](span.md)
+
+**[换成一串随机等待：把总时间折回来](reflected-wait.md)**　同一条弦怎样从平均读数里找出慢站？[混合了几种速度，要测几个频率？](phase-fit.md) · [把读数加起来，反而应该换一只钟](shared-clock.md)
+
+**[只改一只钟，能不能找回顺序？](skew-clock.md)**　[八站全频碰撞](skew-collision.md) · [两只钟的首选检验](double-skew.md) · [从 Esscher 1932 到总时间换权](tilt.md) · [留一个折点，从两头读整串](edge-clock.md)
+
+**[只剩一盏灯，什么时候看？](lamp.html)**　[固定时刻的临界点](one-lamp.md) · [随机闹钟的逐位读法](random-lamp.md) · [为什么一个有阶乘，另一个没有](lamp-gap.md)
+
+**[从随机闹钟回到连杆：一次扫角只留一个数](lamp-link.md)**　两种零件、任意长度，怎样挑一把横坐标刻度？旧的第一谐波读不出的两种装配，换刻度就能分开。
+
 **[走错支后，速度和加速度全能接上](toggle/README.md)**　[七杆的四、五、六、八阶](toggle/contact.md) · [怎样摆点才对转动最敏感](toggle/plate.md) · [单位球里的五点定理](toggle/five.md)
 
 **[继续深挖行程图](cognates/next.md)**　为什么可以任丢五行，测起来仍不稳？[原三种装法的连续极限](cognates/continuous.md) · [任意矩形的换装预算](cognates/budget.html) · [向单探测器干涉测量迁移](cognates/transfer.md)
@@ -69,6 +81,29 @@ python -B kempe/bar_check.py
 python -B kempe/slots.py
 python -B kempe/slot_fault.py --self-test
 python -B kempe/slot_clock.py
+python -B kempe/unequal.py
+python -B kempe/unequal_clock.py
+python -B kempe/clock_trigger.py
+python -B kempe/fixed_angle.py
+python -B kempe/one_missing.py
+python -B kempe/read_order.py
+python -B kempe/blind_chain.py
+python -B kempe/early_stop.py
+python -B kempe/chord_probe.py
+python -B kempe/projection.py
+python -B kempe/two_level.py
+python -B kempe/span.py
+python -B kempe/reflected_wait.py
+python -B kempe/phase_fit.py
+python -B kempe/wait_gain.py
+python -B kempe/skew_clock.py
+python -B kempe/skew_collision.py
+python -B kempe/tilt.py
+python -B kempe/edge_clock.py
+python -B kempe/one_lamp.py
+python -B kempe/random_lamp.py
+python -B kempe/lamp_gap.py
+python -B kempe/lamp_link.py
 python -B kempe/toggle/contact.py
 python -B kempe/toggle/plate.py
 python -B kempe/cognates/verify.py

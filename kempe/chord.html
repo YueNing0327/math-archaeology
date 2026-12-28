@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只改两格，读回五个比例 · 单姿态定弦实验</title>
+<style>
+:root{--paper:#f7f5ed;--sheet:#fffef8;--ink:#142f3e;--muted:#496269;--edge:#bfd0c8;--jade:#006959;--mint:#def1e6;--rust:#a64019;--warm:#ffead8;--blue:#28548a;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif;--math:Georgia,"Times New Roman",var(--serif)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:15px 22px 28px}
+header,footer,nav,.line,.controls,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:6px 11px;flex-wrap:wrap}
+header,footer,.hint,.legend,figcaption{color:var(--muted);font-size:13px}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.055em}
+footer{border-top:1px solid var(--edge);padding-top:13px}
+a{color:var(--jade);text-underline-offset:3px}
+header a{text-decoration:none}
+nav,.buttons,.legend{justify-content:flex-start}
+nav{gap:7px 15px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(27px,4vw,43px);margin:14px 0 4px}
+h1 span{color:var(--jade)}
+button,input{font:inherit;color:inherit}
+button{font-size:14px;line-height:1.4;min-height:36px;padding:5px 10px;border:1px solid #aabeb8;border-radius:5px;cursor:pointer;background:var(--sheet)}
+button:hover:enabled{border-color:var(--jade);background:#e5f2e9}
+button:disabled{cursor:default;opacity:.46}
+button.primary,button[aria-pressed=true]{border-color:var(--jade);background:var(--jade);color:white}
+button.primary:hover:enabled,button[aria-pressed=true]:hover:enabled{border-color:#154b46;background:#154b46}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d88639;outline-offset:3px}
+.controls{margin:14px 0 10px}
+.buttons{gap:6px}
+#next{font-weight:600;min-width:163px}
+#quick{font-size:14px;color:var(--muted)}
+#quick strong{color:var(--ink)}
+.console{background:#14383d;color:white;border-radius:9px;padding:11px 16px}
+.console .line{font-size:14px;gap:3px 13px}
+#counter{font-weight:650;color:#aeefd4}
+#state{color:#cee0db}
+#ratios{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:8px}
+#ratios div{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 10px;background:#20474b;border:1px solid #517575;border-radius:5px;padding:7px 2px}
+#ratios span{font-size:13px;color:#c6dcd8}
+#ratios b{font:700 20px/1.3 var(--mono);color:#9cb8b4}
+#ratios .known{background:#d5ede1;border-color:#d5ede1}
+#ratios .known b,#ratios .known span{color:#143d37}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:13px 0}
+.card{border:1px solid #bbc9c1;background:var(--sheet);border-radius:9px;padding:14px 16px;min-width:0}
+figure.card{display:flex;flex-direction:column}
+.card .line{min-height:32px}
+.card .line button{font-size:13px;min-height:31px;padding:4px 8px}
+.badge{color:var(--jade);background:var(--mint);font-size:14px;border-radius:5px;padding:3px 8px;font-weight:600}
+.badge.mark{color:var(--rust);background:var(--warm)}
+svg{display:block;width:100%;max-width:475px;margin:auto}
+.view{background:#f7f8f1;background-image:radial-gradient(#d3dfd7 .85px,transparent 1px);background-size:16px 16px;border-radius:6px;margin:10px 0}
+.legend{gap:3px 14px}
+.legend i{display:inline-block;width:10px;height:10px;vertical-align:baseline;border:2px solid var(--ink);margin-right:4px}
+.legend i.tip{border-radius:50%;background:var(--blue);border-color:var(--blue)}
+.legend i.edit{width:18px;height:0;vertical-align:middle;border-color:var(--rust)}
+.legend i.good{background:var(--jade);border-radius:50%;border-color:var(--jade)}
+.legend i.other{width:17px;height:0;vertical-align:middle;border:0;border-top:2px dashed #aa623f}
+figcaption{margin-top:9px;border-top:1px solid var(--edge);padding-top:8px}
+figcaption strong{color:var(--ink);font-size:15px;display:block;margin-bottom:3px}
+#arcText.no{color:var(--rust)}
+#log{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:11px 0}
+#log button{min-width:0;display:grid;gap:4px;text-align:left;line-height:1.4;padding:8px 12px}
+#log button:disabled{opacity:1;color:#637774;background:#f4f5ef;border-style:dashed;border-color:#beccc6}
+#log button[aria-pressed=true]{background:var(--mint);color:var(--jade);border-color:var(--jade)}
+#log button span{font-size:14px}
+#log button b{font:600 17px/1.35 var(--mono);letter-spacing:-.035em}
+#difference{font-size:15px;overflow-wrap:anywhere}
+#difference b{font:600 15px var(--mono);color:var(--jade)}
+.tipline{border-left:3px solid var(--rust);padding-left:12px;margin:15px 0;color:var(--muted);font-size:14px}
+details{border-top:1px solid var(--edge);padding:11px 0}
+summary{font-weight:650;cursor:pointer}
+details p{font-size:15px;margin:8px 0}
+.math{font:1.1em var(--math)}
+#knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:12px 0}
+#knobs label{font-size:14px;display:grid;gap:8px;align-items:center;grid-template-columns:auto minmax(0,1fr) 51px}
+#knobs output{font:600 17px var(--mono);text-align:right}
+input[type=range]{width:100%;min-width:0;accent-color:var(--jade);height:29px;cursor:pointer;margin:0}
+@media(max-width:955px){
+ main{padding:12px 15px 21px}
+ h2{font-size:18px}
+ .grid{gap:10px;margin:10px 0}
+ .card{padding:12px}
+ button{padding:5px 8px}
+ #ratios div{gap:0 6px}
+ #log button b{font-size:15px}
+}
+@media(max-width:785px){
+ main{max-width:600px;padding-inline:13px}
+ body{font-size:15px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .controls{margin:11px 0}
+ .controls .buttons{flex:1 1 100%}
+ .controls button{flex:1}
+ .controls #quick{flex:1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+ .console{padding:10px 12px}
+ #ratios div{display:grid;text-align:center;padding:4px 1px}
+ #ratios b{font-size:17px}
+ #log{grid-template-columns:minmax(0,1fr);gap:6px}
+ #log button{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+ #knobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+ main{padding:10px}
+ header{font-size:12px;letter-spacing:0}
+ h1{font-size:clamp(22px,6.4vw,29px);margin:9px 0 4px}
+ .controls .buttons{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr .7fr;gap:5px}
+ .controls #next{min-width:0}
+ .controls button{font-size:13px;padding-inline:3px}
+ #quick,.console .line{font-size:13px}
+ .console,.card{padding:10px}
+ #ratios{gap:4px}
+ #ratios span{font-size:12px}
+ #ratios b{font-size:15px;letter-spacing:-.04em}
+ #knobs{grid-template-columns:minmax(0,1fr)}
+ #log button{padding:7px}
+ #log button b,#log button span,#difference,#difference b,details p,.tipline{font-size:14px}
+ .legend{gap:3px 9px;font-size:12px}
+ .line{gap:4px 7px}
+ .view{margin:8px 0}
+ .badge{font-size:13px}
+}
+@media(max-width:355px){
+ main{padding-inline:7px}
+ h1{font-size:21px}
+ h2{font-size:17px}
+ .card,.console{padding:9px}
+ #ratios b{font-size:13px}
+ .controls button{font-size:12px}
+ .controls .buttons{gap:4px}
+ #log button b{font-size:13px}
+ .buttons{gap:4px}
+ .buttons button{font-size:13px;padding-inline:5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 数学考古 · 连杆机构</a><span>单姿态实验　/　有向弦</span></header>
+<h1>只改两格，<span>读回五个比例</span></h1>
+<p>锁住手柄，先量末点。再分别把第 2、4 格加长，每次只改一格。凭这三对坐标，能认出五格各自的短长比吗？</p>
+<div class="controls">
+  <div class="buttons">
+    <button class="primary" id="next">读基准末点</button>
+    <button id="auto">自动演示</button><button id="reset">重来</button>
+  </div>
+  <div id="quick"><strong id="pose"></strong>　<span>半周长 8，标记时加 2</span></div>
+</div>
+<div class="console">
+  <div class="line" role="status"><span id="counter"></span><span id="state"></span></div>
+  <div id="ratios"></div>
+</div>
+<div class="grid">
+  <figure class="card">
+    <div class="line"><h2>末点移动了多少？</h2><span id="mark" class="badge">未标记</span></div>
+    <div class="view"><svg id="rods" viewBox="0 0 460 328" role="img" aria-label="五格交叉杆与测量末点"></svg></div>
+    <div class="legend"><span><i></i>固定铰</span><span><i class="tip"></i>末点</span><span><i class="edit"></i>本次标记</span></div>
+    <figcaption><strong id="reading"></strong><span id="rodNote"></span></figcaption>
+  </figure>
+  <figure class="card">
+    <div class="line"><h2>把弦放回单位圆</h2><button id="flip" disabled>试另一侧</button></div>
+    <div class="view"><svg id="wheel" viewBox="0 0 460 328" role="img" aria-label="单位圆上的接头方向与定弦"></svg></div>
+    <div class="legend"><span><i class="good"></i>正转不到半圈</span><span><i class="other"></i>被排除的放法</span></div>
+    <figcaption><strong id="arcText"></strong><span id="arcNote"></span></figcaption>
+  </figure>
+</div>
+<section class="card">
+  <div class="line"><h2>三次读数</h2><span class="hint">点已记录的一项回看</span></div>
+  <div id="log" role="group" aria-label="末点坐标与动画回放">
+    <button data-mark="0"><span>基准 f₀</span><b>未读取</b></button>
+    <button data-mark="2"><span>只改第 2 格 f₂</span><b>未读取</b></button>
+    <button data-mark="4"><span>只改第 4 格 f₄</span><b>未读取</b></button>
+  </div>
+  <div id="difference"></div>
+</section>
+<div class="tipline">只演示指定的交叉装配支。加长是保持短长比不变、重设相邻接点的重装示意，并非锁紧的杆能自由伸缩。每次换标记前先复原，手柄不转。数值只在显示时舍入。</div>
+<details id="config">
+  <summary>换一台样机，或核对真实比例</summary>
+  <p>改变输入角、短长比或次序，会清空这轮读数。试试只打乱次序：基准末点不变，标记读数却可能变。</p>
+  <div class="buttons"><button id="mix">打乱次序</button><button id="random">随机比例</button><button id="default">恢复示例</button></div>
+  <div id="knobs"></div>
+  <p class="hint">演示范围：手柄角 ψ 为 55°–150°，每格短长比为 0.10–0.75。即使标记后，0.75 × 10 仍小于 8，各接口的前后间距都为正。</p>
+</details>
+<details>
+  <summary>为什么先定两个接头，最后却能读回三格？</summary>
+  <p>记初始方向为 Z₀ = 1。基准末点给出末方向 Z₅。第 2 格的弦给出 Z₁ 和 Z₂，所以前两格能读。第 4 格的弦再给出 Z₃ 和 Z₄，既接到前面的 Z₂，也接到末尾的 Z₅，于是剩下三格一起解开。</p>
+  <p>把坐标对看成复数，令 w = e<sup>iψ</sup>。在本例中，Z₅ = 1 − (1 − w)f₀ / (8w)。标记第 j 格，做差并按同一个因子旋转、缩放：</p>
+  <p class="math">Cⱼ = (1 − w)(fⱼ − f₀) / (2w) = Zⱼ₋₁ − Zⱼ。</p>
+  <p>设 A = Zⱼ₋₁，B = Zⱼ。图上的直箭头从 B 指向 A，而转角从 A 逆时针量到 B。弦可平移到圆的两侧，只有一侧符合转角条件。得到各个接头后，用相邻方向的商 zⱼ = Zⱼ / Zⱼ₋₁，反算 rⱼ = (w − zⱼ) / (wzⱼ − 1)。</p>
+</details>
+<footer><nav><a href="chord-probe.md">定弦证明与误差界</a><a href="unequal.html">三格换装实验</a></nav><span>离线实验 · 单姿态读码</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const H=8,step=2;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const mul=([x,y],[u,v])=>[x*u-y*v,x*v+y*u];
+const scl=(t,[x,y])=>[t*x,t*y];
+const norm=([x,y])=>Math.hypot(x,y);
+const conj=([x,y])=>[x,-y];
+const div=(a,b)=>scl(1/(b[0]**2+b[1]**2),mul(a,conj(b)));
+const one=[1,0],unit=p=>scl(1/norm(p),p);
+const direction=psi=>[Math.cos(psi),Math.sin(psi)];
+const rot=([x,y])=>[-y,x];
+const angle=([x,y])=>Math.atan2(y,x);
+function linkage(ratios,w,mark=0,bump=0){
+  const cells=[];
+  let L=[0,0],previous=one;
+  ratios.forEach((r,i)=>{
+    const a=(H+(i+1===mark?bump:0))/(1+r);
+    const z=div(add(w,[r,0]),add(one,scl(r,w)));
+    const next=mul(previous,z);
+    const S=sub(L,scl(r*a,previous)),M=add(L,scl(a,mul(w,previous))),N=add(S,scl(a,next));
+    cells.push({S,L,M,N,a});
+    previous=next;L=N;
+  });
+  return {cells,tip:L};
+}
+function decode(readings,w){
+  const factor=div(sub(one,w),w);
+  const Z=[one,null,null,null,null,null],chords={};
+  if(readings[0])Z[5]=unit(sub(one,scl(1/H,mul(factor,readings[0]))));
+  for(const j of [2,4]){
+    if(!readings[0]||!readings[j])continue;
+    const diff=sub(readings[j],readings[0]),C=scl(1/step,mul(factor,diff));
+    const length=norm(C);
+    if(!(length>0&&length<2))throw Error("这组读数没有非退化的单位圆弦。");
+    const M=scl(Math.sqrt((2-length)*(2+length))/(2*length),rot(C));
+    const half=scl(.5,C),A=add(M,half),B=sub(M,half);
+    const theta=angle(div(B,A));
+    if(!(theta>0&&theta<Math.PI))throw Error("弦的正转角越过半圈。");
+    Z[j-1]=A;Z[j]=B;
+    chords[j]={diff,C,M,A,B,theta};
+  }
+  const found=Z.slice(1).map((b,i)=>{
+    if(!b||!Z[i])return null;
+    const z=div(b,Z[i]),t=angle(z);
+    if(!(t>0&&t<angle(w)))throw Error("接头方向与输入不相容。");
+    return div(sub(w,z),sub(mul(w,z),one))[0];
+  });
+  return {Z,chords,found};
+}
+
+const $=id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t;};
+const subscript="₀₁₂₃₄₅",rad=Math.PI/180,indices=[0,2,4];
+const base=[.25,.50,.35,.65,.45];
+const jade="#006959",rust="#b3431a",blue="#29538c",ink="#15363d",soft="#567171",paper="#fffef8";
+const fmt=(v,n=4)=>(Math.abs(v)<.5*10**(-n)?0:v).toFixed(n).replace("-","−");
+const pair=p=>"("+p.map(x=>fmt(x)).join(", ")+")";
+const fraction=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+const smooth=t=>t*t*(3-2*t);
+const line=(pts,color,width=1,extra="")=>'<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" '+extra+'/>';
+const dot=([x,y],r,color,stroke=paper,width=1.5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const text=([x,y],s,color=ink,size=18)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" fill="'+color+'" font-size="'+size+'" font-family="system-ui,sans-serif" font-weight="600" stroke="#f7f8f1" stroke-width="5" paint-order="stroke">'+s+'</text>';
+function arrow(a,b,color,size=11){
+  const d=sub(b,a),distance=norm(d);
+  if(distance<1e-6)return "";
+  const u=unit(d),l=Math.min(size,distance*.48),foot=sub(b,scl(l,u)),side=scl(.48*l,rot(u));
+  return '<polygon points="'+[b,add(foot,side),sub(foot,side)].map(p=>p.join(",")).join(" ")+'" fill="'+color+'"/>';
+}
+let ratios=base.slice(),psi=115,w=direction(psi*rad);
+let readings={},answer=decode({},w),shown=-1,opposite=false,frame=0,timer=0,auto=false;
+let project;
+function camera(){
+  // Keep the same ruler before and after each of the two adjustments.
+  const points=indices.flatMap(j=>linkage(ratios,w,j,step).cells.flatMap(({S,L,M,N})=>[S,L,M,N]));
+  const extent=k=>{
+    const vals=points.map(p=>p[k]),lo=Math.min(...vals),hi=Math.max(...vals);
+    return {mid:(hi+lo)/2,span:hi-lo};
+  };
+  const x=extent(0),y=extent(1),s=Math.min(394/x.span,270/y.span);
+  return p=>[230+(p[0]-x.mid)*s,164-(p[1]-y.mid)*s];
+}
+function drawRods(mark,bump){
+  const {cells,tip}=linkage(ratios,w,mark,bump);
+  const now=project(tip),origin=project([0,0]),edited=mark>0&&bump>0;
+  let svg="";
+  for(const hot of [false,true]){
+    cells.forEach((cell,i)=>{
+      if((edited&&mark===i+1)!==hot)return;
+      const ring=[cell.S,cell.L,cell.M,cell.N,cell.S].map(project);
+      svg+=line(ring,hot?rust:"#387669",hot?4.5:2.9);
+    });
+  }
+  cells.forEach(({S,L,M},i)=>{
+    const color=edited&&i+1===mark?rust:jade;
+    svg+=dot(project(S),3.8,paper,color)+dot(project(L),4.7,color)+dot(project(M),3.8,paper,color);
+  });
+  svg+='<rect x="'+(origin[0]-5)+'" y="'+(origin[1]-5)+'" width="10" height="10" fill="'+paper+'" stroke="'+ink+'" stroke-width="2.5"/>';
+  if(edited&&readings[0]){
+    const start=project(readings[0]);
+    svg+=line([start,now],paper,6)+line([start,now],blue,3)+dot(start,5,paper,blue,2);
+  }
+  svg+=dot(now,7.5,blue,paper,2.4);
+  // Keep the label off the tiny displacement we want to show.
+  const avoid=cells.flatMap(q=>[q.S,q.L,q.M,q.N].map(project));
+  if(edited&&readings[0])avoid.push(project(readings[0]));
+  const candidates=[[29,-19],[-29,-19],[29,19],[-29,19],[0,-28],[0,28],[33,0],[-33,0]]
+    .map(p=>add(now,p)).filter(([x,y])=>x>17&&x<443&&y>15&&y<313);
+  const room=([x,y])=>Math.min(...avoid.map(([a,b])=>Math.hypot((x-a)/21,(y-b)/17)));
+  candidates.sort((p,q)=>room(q)-room(p));
+  svg+=text(candidates[0],"f"+subscript[edited?mark:0],blue,19);
+  $("rods").innerHTML=svg;
+  put("mark",edited?"第 "+mark+" 格 · "+fmt(H+bump,1):"未标记 · 8");
+  $("mark").classList.toggle("mark",edited);
+  return tip;
+}
+const center=[230,164],R=116;
+const toScreen=(p,r=R)=>[center[0]+r*p[0],center[1]-r*p[1]];
+function drawCircle(j,t=1){
+  const data=answer.chords[j];
+  let svg=line([[76,164],[384,164]],"#c3d3cc")+line([[230,23],[230,305]],"#c3d3cc")+
+    dot(center,R,"none","#769b93",2.1)+dot(center,3,ink,ink);
+  $("arcText").classList.toggle("no",opposite);
+  if(!data||j<1){
+    const p=toScreen(one);
+    svg+=line([center,p],ink,2)+dot(p,5,ink);
+    const z=j===0?answer.Z[5]:null;
+    const near=z&&norm(sub(z,one))<.25;
+    svg+=text([369,near?183:164],"Z₀",ink);
+    if(z){
+      const tip=toScreen(z);
+      svg+=line([center,tip],jade,3)+dot(tip,6,jade);
+      svg+=text(near?[369,138]:toScreen(z,R+22),"Z₅",jade);
+      put("arcText","基准读数给出 Z₅，起始方向 Z₀ 已知。");
+      put("arcNote","还缺中间四个接头。下一步只加长第 2 格，量末点的变化。");
+    }else{
+      svg+=text([230,130],"已知起始方向",soft,16);
+      put("arcText","每个接头方向都是圆上的一点。");
+      put("arcNote","先读基准末点，确定最后一个方向。");
+    }
+    $("wheel").innerHTML=svg;
+    return;
+  }
+  const {A,B,C,theta,M,diff}=data;
+  if(t<.35){
+    const factor=div(C,diff),q=smooth(t/.35);
+    const moving=mul(diff,scl(1+q*(norm(factor)-1),direction(q*angle(factor))));
+    const a=toScreen(scl(.5,moving)),b=toScreen(scl(-.5,moving));
+    svg+=line([b,a],blue,4)+arrow(b,a,blue,15);
+    $("wheel").innerHTML=svg;
+    put("arcText","先旋转末点的差向量，再定弦。");
+    put("arcNote","顺时针转 "+fmt(-angle(factor)/rad,1)+"°，长度乘 "+fmt(norm(factor),3)+"。");
+    return;
+  }
+  const reach=smooth(fraction(t,.35,.80)),strength=fraction(t,.80,.97);
+  const first=opposite?scl(-1,B):A,second=opposite?scl(-1,A):B;
+  const color=opposite?rust:jade,other=opposite?jade:"#b37354";
+  function segment(side,paint,faint){
+    const mid=scl(side*reach,M);
+    const a=toScreen(add(mid,scl(.5,C))),b=toScreen(sub(mid,scl(.5,C)));
+    return line([b,a],paint,faint?2.8:4,side<0?'stroke-dasharray="6 5"':"")+
+      arrow(b,a,paint,16)+dot(a,4.2,paint)+dot(b,4.2,paint);
+  }
+  const a=toScreen(first),b=toScreen(second);
+  if(strength>0){
+    const delta=opposite?2*Math.PI-theta:theta,begin=angle(first);
+    const arc=Array.from({length:81},(_,i)=>toScreen(direction(begin+delta*i/80),77));
+    const lookback=Math.min(80,Math.ceil(80*20/(delta*77)));
+    svg+='<g opacity="'+strength+'">'+line([a,center,b],color,1.8,'stroke-dasharray="3 4"')+
+      line(arc,color,2.5)+arrow(arc[80-lookback],arc[80],color,12)+
+      text(toScreen(first,140),"A",color,19)+text(toScreen(second,140),"B",color,19)+'</g>';
+  }
+  if(reach>0)svg+=segment(opposite?1:-1,other,true);
+  svg+=segment(opposite?-1:1,color,false);
+  $("wheel").innerHTML=svg;
+  if(strength<.5){
+    put("arcText","方向和长度都已知，把弦平移到两侧。");
+    put("arcNote","两种放法都能让两端恰好落在单位圆上。");
+    return;
+  }
+  if(opposite){
+    put("arcText","A → B 逆时针 "+fmt(360-theta/rad,2)+"°，超过半圈。");
+    put("arcNote","同一个有向弦，转角却不合要求。这条候选已排除，不用于反算。");
+  }else{
+    put("arcText","A → B 逆时针 "+fmt(theta/rad,2)+"°，不到半圈。");
+    put("arcNote","留下 A = Z"+subscript[j-1]+"、B = Z"+subscript[j]+"。直箭头是差 A − B，从 B 指向 A；弧箭头才是转动方向。");
+  }
+}
+function scores(){
+  const values=answer.found,got=values.filter(v=>v!==null).length;
+  put("counter","已读回 "+got+" / 5 格");
+  $("ratios").innerHTML=values.map((v,k)=>'<div class="'+(v===null?"":"known")+'"><span>第 '+(k+1)+' 格</span><b>'+(v===null?"?":fmt(v,3))+'</b></div>').join("");
+  const error=got===5?Math.max(...values.map((v,i)=>Math.abs(v-ratios[i]))):null;
+  put("state",error!==null?"与样机核对，最大偏差 "+(error===0?"0":error.toExponential(2)):
+      got===2?"前两格已解开，还差 Z₃、Z₄":readings[0]?"末方向已知，等待第一条弦":"未知短长比 · 只量末点坐标");
+}
+function caption(j){
+  const info=answer.chords[j],v=readings[j];
+  put("reading",v?"末点 f"+subscript[j]+" = "+pair(v):"五格原装，等待测量。");
+  put("rodNote",j>0?"空心蓝圈是基准末点，实心蓝点是本次末点。此处保留测量时刻的画面。":
+    "每格的半周长都是 8。输入角保持不动，记录末点相对固定铰的横、纵坐标。");
+  const box=$("difference");
+  if(info){
+    const n=subscript[j];
+    box.innerHTML="① 相减　f"+n+" − f₀ = <b>"+pair(info.diff)+"</b><br>② 旋转、缩放　C"+n+" = <b>"+pair(info.C)+"</b>　<span class=\"hint\">长度 "+fmt(norm(info.C))+"</span>";
+  }else if(v)put("difference","用基准末点和已知输入角，算得 Z₅ = "+pair(answer.Z[5])+"。");
+  else put("difference","还没有读数。每次只记录末点的两个坐标，不读取内部铰点。");
+}
+function log(){
+  Array.from($("log").children).forEach(b=>{
+    const j=+b.dataset.mark;
+    b.disabled=!readings[j]||!!frame;
+    b.setAttribute("aria-pressed",String(shown===j));
+    b.querySelector("b").textContent=readings[j]?pair(readings[j]):"未读取";
+  });
+}
+function controls(){
+  const next=indices.find(j=>!readings[j]);
+  $("next").disabled=!!frame;
+  put("next",frame?"正在测量…":next===0?"读基准末点":next?"标记第 "+next+" 格并读数":"再测一轮");
+  put("auto",auto?"停止连播":"自动演示");
+  $("flip").disabled=shown<=0||!!frame;
+  put("flip",opposite?"回到正确侧":"试另一侧");
+  log();
+}
+function stopAuto(){
+  auto=false;clearTimeout(timer);timer=0;
+}
+function reset(){
+  stopAuto();cancelAnimationFrame(frame);frame=0;
+  shown=-1;opposite=false;readings={};
+  w=direction(psi*rad);answer=decode(readings,w);project=camera();
+  put("pose","手柄锁在 "+psi+"°");
+  drawRods(0,0);drawCircle(-1);caption(-1);scores();controls();
+}
+function take(mark){
+  if(frame)return;
+  const from=shown;
+  shown=mark;opposite=false;
+  let captured=false;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration=reduced?0:mark===0?620:2450;
+  const start=performance.now();
+  put("reading",mark?"重设半周长，手柄不动…":"记录原装末点…");
+  put("rodNote",from>0?"先恢复上一次的改动。":"从固定铰量到末点。");
+  put("state",mark?"本次只改第 "+mark+" 格":"正在读取基准");
+  put("difference","测量中…");
+  drawCircle(-1);
+  function tick(now){
+    const t=duration?fraction(now-start,0,duration):1;
+    const rollback=from>0?(mark ? .135 : .7):0;
+    if(t<rollback)drawRods(from,step*(1-smooth(t/rollback)));
+    else if(!captured){
+      const progress=mark?smooth(fraction(t,rollback,.31)):0;
+      const observed=drawRods(mark,mark?step*progress:0);
+      if(t>=(mark ? .31 : .8)){
+        // The inverse receives only the measured tip pairs and the known input.
+        readings[mark]=observed.slice();
+        answer=decode(readings,w);captured=true;
+        caption(mark);log();
+      }
+    }
+    if(captured)drawCircle(mark,fraction(t,.31,.96));
+    if(t<1){frame=requestAnimationFrame(tick);return;}
+    frame=0;scores();
+    const next=indices.find(j=>!readings[j]);
+    if(auto&&next!==undefined)timer=setTimeout(()=>take(next),1300);
+    else stopAuto();
+    controls();
+  }
+  frame=requestAnimationFrame(tick);controls();
+}
+function advance(){
+  if(frame)return;
+  let next=indices.find(j=>!readings[j]);
+  if(next===undefined){reset();next=0;}
+  take(next);
+}
+$("next").onclick=()=>{stopAuto();advance();};
+$("auto").onclick=()=>{
+  if(auto){stopAuto();controls();return;}
+  if(readings[4]&&!frame)reset();
+  auto=true;
+  if(frame)controls();else advance();
+};
+$("reset").onclick=reset;
+$("flip").onclick=()=>{opposite=!opposite;drawCircle(shown);controls();};
+for(const b of $("log").children)b.onclick=()=>{stopAuto();take(+b.dataset.mark);};
+function sync(){
+  [psi,...ratios].forEach((v,i)=>{
+    $("setting"+i).value=v;put("value"+i,i?fmt(v,2):v+"°");
+  });
+  reset();
+}
+for(let i=0;i<=5;i++){
+  const row=document.createElement("label");
+  const limits=i?'min=".10" max=".75" step=".01"':'min="55" max="150" step="1"';
+  row.innerHTML=(i?"第 "+i+" 格":"输入 ψ")+'<input type="range" id="setting'+i+'" '+limits+'><output id="value'+i+'"></output>';
+  $("knobs").append(row);
+  $("setting"+i).oninput=e=>{
+    if(i)ratios[i-1]=+e.target.value;else psi=+e.target.value;
+    sync();
+  };
+}
+$("default").onclick=()=>{ratios=base.slice();psi=115;sync();};
+$("random").onclick=()=>{ratios=base.map(()=>Math.floor(10+66*Math.random())/100);sync();};
+$("mix").onclick=()=>{
+  const before=ratios.join(",");
+  for(let j=4;j>0;j--){
+    const k=Math.floor(Math.random()*(j+1));
+    [ratios[k],ratios[j]]=[ratios[j],ratios[k]];
+  }
+  if(before===ratios.join(","))ratios.push(ratios.shift());
+  sync();
+};
+sync();
+</script>
+</body>
+</html>

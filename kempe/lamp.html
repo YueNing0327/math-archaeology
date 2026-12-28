@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一盏灯，两只钟 · 看概率能认出顺序吗？</title>
+<style>
+:root{--paper:#f7f5ed;--sheet:#fffef8;--ink:#142f3e;--muted:#476069;--line:#c3d1ca;--jade:#006759;--mint:#dcf0e6;--rust:#a83d18;--warm:#ffead7;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:15px 22px 26px}
+header,footer,nav,.row,.keys,.legend{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+header,footer,.hint,figcaption,.legend{color:var(--muted);font-size:13px}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.06em}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+a{color:var(--jade);text-underline-offset:4px}
+header a{text-decoration:none}
+nav,.keys,.legend{justify-content:flex-start}
+nav{gap:6px 15px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(29px,4vw,44px)}
+h1 span,.jade{color:var(--jade)}
+.rust{color:var(--rust)}
+.head{margin:14px 0 5px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #a9bdb6;border-radius:5px;background:var(--sheet);cursor:pointer;font-size:14px;line-height:1.4;min-height:36px;padding:5px 10px}
+button:hover{border-color:var(--jade);background:#e5f1eb}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db8437;outline-offset:3px}
+.keys{gap:5px}
+.tabs{display:flex;gap:0}
+.tabs button{border-radius:0;min-width:122px;font-size:15px}
+.tabs button:first-child{border-radius:6px 0 0 6px}
+.tabs button:last-child{border-radius:0 6px 6px 0}
+#rule{font-size:15px;color:var(--muted);margin-top:5px}
+.meter{display:grid;grid-template-columns:1fr minmax(225px,1.05fr) 1fr;align-items:center;background:#14383d;color:white;border-radius:10px;margin-top:13px;padding:13px 0;text-align:center}
+.meter>div{padding-inline:8px}
+.meter label{display:flex;align-items:center;justify-content:center;gap:6px;color:#d9e7e3;font-size:14px}
+.meter b{font:700 18px var(--mono);letter-spacing:.08em}
+.meter output{display:block;font:700 clamp(22px,2.5vw,27px)/1.4 var(--mono);letter-spacing:-.03em}
+#pA,#wordA{color:#a5efcf}
+#pB,#wordB{color:#ffc69f}
+.compare{border-inline:1px solid #577578}
+.compare strong{font-size:19px}
+#gap{display:block;color:#d0e6df;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:13px;margin:13px 0}
+.card{min-width:0;border:1px solid #bbc9c1;background:var(--sheet);border-radius:9px;padding:14px 16px}
+figure.card{display:flex;flex-direction:column}
+.legend{gap:5px 13px}
+.legend i{display:inline-block;vertical-align:middle;width:19px;margin-right:5px;border-top:3px solid var(--jade)}
+.legend i.orange{border-top:3px dashed var(--rust)}
+.legend i.safe{border:1px solid #abccba;width:13px;height:12px;background:#e3f2e6}
+#plot{width:100%;position:relative;margin:auto;touch-action:none;cursor:crosshair;user-select:none}
+#plot svg{display:block;width:100%;pointer-events:none}
+#plot svg+svg{position:absolute;inset:0}
+.adjust{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+#play{min-width:64px}
+#parameter{width:100%;min-width:0;display:block;accent-color:var(--jade);height:31px;margin:0;cursor:pointer}
+#now{font:600 16px var(--mono);color:var(--ink);text-align:right;white-space:nowrap;min-width:185px}
+#jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0 7px}
+#jump button{padding:6px 4px;display:grid;gap:2px;place-items:center;font-size:13px}
+#jump b{font:600 15px var(--mono)}
+#clock{color:var(--muted);font-size:14px;margin:7px 0 9px}
+#distribution{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+#distribution th,#distribution td{padding:5px 3px;border-bottom:1px solid #d9e1d9}
+#distribution th{color:var(--muted);font-size:13px;font-weight:500}
+#distribution th:nth-child(1){width:17%}
+#distribution th:nth-child(2){width:18%}
+#distribution td{font-size:14px}
+#distribution tr.lit{background:#fff7de}
+#distribution td.num{font:600 14px var(--mono);line-height:1.4}
+#distribution td.num i{display:block;height:4px;border-radius:2px;margin-top:3px;max-width:100%}
+#distribution .light{display:inline-block;height:12px;width:12px;border-radius:50%;background:#d5dedb;vertical-align:-1px;border:1px solid #869c96;margin-right:6px}
+#distribution tr.lit .light{background:#ffbc41;border-color:#af6911;box-shadow:0 0 0 2px #ffedb0}
+#distribution tfoot td{font-weight:700;border-bottom:0}
+.probabilities{display:flex;flex-direction:column}
+#countText{margin-top:12px;font-size:14px}
+.probabilities .hint{margin-top:auto;padding-top:9px}
+.notes{display:grid;grid-template-columns:1fr 1.12fr;gap:13px;margin-bottom:13px}
+.notes p{font-size:15px;margin-top:8px}
+.notes .hint{font-size:13px}
+#badge{color:var(--jade);background:var(--mint);font-size:13px;font-weight:600;border-radius:5px;padding:3px 7px}
+#badge.out{color:var(--rust);background:#fae7d7}
+details{border-top:1px solid var(--line);padding:11px 0}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin:8px 0 0}
+@media(max-width:960px){
+ main{padding:12px 15px 22px}
+ .card{padding:12px}
+ .grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}
+ h2{font-size:18px}
+ .notes p,#clock,#countText{font-size:14px}
+ .meter{grid-template-columns:repeat(3,1fr)}
+ .meter label{font-size:13px}
+ #gap{font-size:13px}
+ #distribution td.num{font-size:13px}
+}
+@media(max-width:790px){
+ main{max-width:638px;padding-inline:13px}
+ .grid,.notes{grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+ body{font-size:15px}
+ .head{margin-top:10px}
+ .meter{grid-template-columns:1fr 1fr;padding:9px 0}
+ .meter>div:last-child{border-left:1px solid #587976;grid-row:1;grid-column:2}
+ .meter .compare{grid-row:2;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1px 12px;align-items:center;justify-content:center;border:0;border-top:1px solid #587976;padding-top:6px;margin:5px 10px 0}
+ .compare strong{font-size:16px}
+ .meter output{font-size:21px}
+ .tabs button{min-width:106px;font-size:14px}
+ #distribution td.num{font-size:14px}
+}
+@media(max-width:525px){
+ main{padding:10px}
+ header{font-size:12px;letter-spacing:0}
+ h1{font-size:29px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;flex:1 1 100%}
+ .tabs button{min-height:37px}
+ .card{padding:10px}
+ #rule{font-size:14px}
+ .meter{margin-top:10px}
+ .meter b{font-size:16px}
+ .meter output{font-size:18px}
+ #jump{gap:4px}
+ #jump button{font-size:12px;padding-inline:2px}
+ #jump b{font-size:13px}
+ #now{font-size:14px;min-width:0}
+ .adjust{grid-template-columns:1fr auto;gap:3px 5px}
+ #play{justify-self:start;padding:4px 9px;font-size:13px;min-height:31px}
+ #parameter{grid-row:2;grid-column:1/-1}
+ .legend{font-size:12px;gap:4px 9px}
+ .legend i{width:15px}
+ details p{font-size:14px}
+}
+@media(max-width:350px){
+ main{padding-inline:7px}
+ .card{padding:8px}
+ .meter output{font-size:16px}
+ .meter label{font-size:12px}
+ .meter b{font-size:14px}
+ #now{font-size:13px}
+ #jump button{font-size:11px}
+ #jump b{font-size:12px}
+ #distribution td.num,#distribution td,#distribution th{font-size:12px}
+ #distribution .light{margin-right:3px;width:10px;height:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 数学考古 · 等待的顺序</a><span>离线实验　/　亮灯概率</span></header>
+<div class="row head">
+  <h1>一盏灯，<span>两只钟</span></h1>
+  <div class="tabs" role="group" aria-label="选择看灯的时机">
+    <button id="fixed">固定时刻 x</button><button id="alarm">随机闹钟 s</button>
+  </div>
+</div>
+<p>灯起初是暗的。每过一站就翻转一次，走完最后一站便保持。比较的是<strong>许多次独立试验中灯亮的概率</strong>，不是一次看到的亮或暗。</p>
+<p id="rule"></p>
+<div class="meter">
+  <div><label for="pA">甲 <b id="wordA"></b></label><output id="pA"></output></div>
+  <div class="compare" role="status"><strong id="leader"></strong><span id="gap"></span></div>
+  <div><label for="pB">乙 <b id="wordB"></b></label><output id="pB"></output></div>
+</div>
+<div class="grid">
+  <figure class="card">
+    <div class="row"><h2 id="chartTitle"></h2>
+      <div class="legend"><span><i></i>甲</span><span><i class="orange"></i>乙</span><span><i class="safe"></i>保证区间</span></div>
+    </div>
+    <div id="plot">
+      <svg id="graph" role="img" aria-label="两条亮灯概率曲线，下方色带显示哪条更高"></svg>
+      <svg id="cursor" aria-hidden="true"></svg>
+    </div>
+    <div class="adjust">
+      <button id="play">扫一遍</button>
+      <input id="parameter" type="range" min="0" max="5" step="any" aria-label="观察时刻">
+      <output id="now" for="parameter"></output>
+    </div>
+    <div id="jump"></div>
+    <figcaption>拖动竖线，或点选交点。下方色带标出哪一串更常亮，浅绿底标出能保证从概率认出顺序的区间。</figcaption>
+  </figure>
+  <section class="card probabilities">
+    <h2>看到灯时，已经过了几站？</h2>
+    <p id="clock"></p>
+    <table id="distribution">
+      <thead><tr><th>过站数</th><th>灯</th><th>甲</th><th>乙</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td colspan="2">亮行之和</td><td class="jade num" id="sumA"></td><td class="rust num" id="sumB"></td></tr></tfoot>
+    </table>
+    <p id="countText"></p>
+    <p class="hint">各站等待时间相互独立，都服从指数分布。数字是速率，不是秒数；速率越大，平均等得越短。先求和再舍入。</p>
+  </section>
+</div>
+<div class="notes">
+  <section class="card"><h2>只看眼前这两串</h2><p id="pair"></p><p class="hint" id="compareNote"></p></section>
+  <section class="card">
+    <div class="row"><h2>换成同类的任意清单呢？</h2><span id="badge"></span></div>
+    <p id="scope"></p>
+    <p class="hint">交替字典序：从头找第一个不同的站。若在奇数站，速率更大的一串更常亮；若在偶数站，则速率更小的一串更常亮。超出保证区间不等于一定撞上。</p>
+  </section>
+</div>
+<details>
+  <summary>怎么算出图上的概率？</summary>
+  <div id="fixedInfo">
+    <p>这里最大速率是 2。想象有一个速率为 2 的泊松钟。每响一次，若当前站速率为 t，就以 t/2 的概率过站，否则原地等。全部走完后不再动。</p>
+    <p>图中把各个响铃次数对应的过站分布，按它们在时刻 x 的泊松概率加权，再把奇数行相加。交点用概率差的零点定位，不是看像素是否重叠。</p>
+  </div>
+  <div id="alarmInfo">
+    <p>设闹钟与各站独立。当前站速率为 t，抢在闹钟前过站的概率是 q = t/(t + s)。若没过，灯还暗；若过了，灯已翻转，剩余等待从亮灯开始。</p>
+    <p>因此整串亮灯概率 R = q × (1 − 剩余串亮灯概率)。从空串的 0 出发，倒着逐站算就行。图中的横轴是闹钟速率，不是它实际响铃的时刻。</p>
+  </div>
+</details>
+<footer><nav><a href="one-lamp.md">固定时刻的界</a><a href="random-lamp.md">随机闹钟的界</a></nav><span>同一清单，不同排列</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const W=[["2211","1122"],["441111","114114"]];
+function poissonColumns(word){
+  const rates=Array.from(word,Number);
+  const rate=Math.max(...rates),n=word.length,p=Array(n+1).fill(0);
+  p[0]=1;
+  const rows=[];
+  for(let k=0;k<=100;k++){
+    rows.push(p.slice());
+    for(let j=n-1;j>=0;j--){
+      const moved=p[j]*rates[j]/rate;
+      p[j]-=moved;
+      p[j+1]+=moved;
+    }
+  }
+  return {rate,n,rows};
+}
+function fixed(chain,time){
+  const {rate,n,rows}=chain,mu=rate*time;
+  const p=Array(n+1).fill(0);let weight=Math.exp(-mu);
+  for(let k=0;k<rows.length;k++){
+    for(let j=0;j<=n;j++)p[j]+=weight*rows[k][j];
+    weight*=mu/(k+1);
+  }
+  return {p,R:p.reduce((s,v,j)=>j%2?s+v:s,0)};
+}
+function randomAlarm(word,s){
+  const q=Array.from(word,t=>Number(t)/(Number(t)+s));
+  let R=0;
+  for(let j=q.length-1;j>=0;j--)R=q[j]*(1-R);
+  const p=[];let reach=1;
+  for(const qi of q){p.push(reach*(1-qi));reach*=qi;}
+  p.push(reach);
+  return {p,R};
+}
+const clocks=W[0].map(poissonColumns);
+function probabilities(mode,x){
+  return mode?W[1].map(word=>randomAlarm(word,x)):clocks.map(c=>fixed(c,x));
+}
+
+function zero(f,left,right){
+  const positive=f(left)>0;
+  for(let i=0;i<60;i++){
+    const mid=(left+right)/2;
+    if((f(mid)>0)===positive)left=mid;
+    else right=mid;
+  }
+  return (left+right)/2;
+}
+// Removing the positive factor exp(-x) preserves every crossing.
+const fixedGap=x=>x-4+4*(x+1)*Math.exp(-x);
+const cutoff=Math.log((1+Math.sqrt(57))/4);
+const first=zero(fixedGap,.8,1),second=zero(fixedGap,3,4);
+const settings=[
+  {min:0,safe:cutoff,crossings:[first,second],axis:"x",initial:1.5,
+   buttons:[["保证边界",cutoff],["第一次相交",first],["第二次相交",second]]},
+  {min:.1,safe:2,crossings:[1],axis:"s",initial:1,
+   buttons:[["概率相等",1],["保证边界",2],["更快响铃",4]]}
+];
+const $=id=>document.getElementById(id);
+const put=(id,v)=>{$(id).textContent=v;};
+const jade="#006759",rust="#a83d18",ink="#17373c",muted="#48626b";
+const percent=(v,d=2)=>(100*v).toFixed(d)+"%";
+const numeric=(v,n=4)=>v.toFixed(n).replace(/\.?0+$/,"")||"0";
+const M=5;
+let mode=0,config=settings[0],x=config.initial,frame=0,pointer=null,layout;
+const last=settings.map(o=>o.initial);
+const ties=()=>config.crossings.includes(x);
+const inRange=()=>mode?x>=config.safe:x>0&&x<=config.safe;
+function label(x,y,t,color=ink,size=13,extra=""){
+  return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="system-ui,sans-serif" text-anchor="middle" fill="'+color+'" '+extra+'>'+t+'</text>';
+}
+function line(pts,color,width=1,extra=""){
+  return '<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" stroke-linejoin="round" '+extra+'/>';
+}
+const dot=(x,y,r,fill,stroke,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+function drawGraph(){
+  const width=$("plot").clientWidth;
+  const height=Math.round(Math.max(243,Math.min(357,width*.6)));
+  const axis=height-62,left=width<400?35:43,right=width-14,top=19;
+  const px=v=>left+(right-left)*(v-config.min)/(M-config.min);
+  const py=p=>axis-2*p*(axis-top);
+  const size=width<400?11:13;
+  layout={width,height,axis,left,right,px,py};
+  for(const id of ["graph","cursor"])$(id).setAttribute("viewBox","0 0 "+width+" "+height);
+  const r=mode?px(2):left,r2=mode?right:px(cutoff);
+  let art='<rect x="'+r+'" y="'+top+'" width="'+(r2-r)+'" height="'+(axis-top)+'" fill="#e3f2e6"/>';
+  for(let j=0;j<=5;j++){
+    const yy=py(j/10);
+    art+=line([[left,yy],[right,yy]],j?"#d1dcd6":"#8a9f98");
+    art+=label(left/2-2,yy+4,(j*10)+"%",muted,size);
+  }
+  const marks=[config.min,1,2,3,4,5];
+  for(const v of marks){
+    const xx=px(v);
+    art+=line([[xx,top],[xx,axis]],"#d5ddd7",1,'stroke-dasharray="3 4"');
+    art+=label(xx,axis+17,v,muted,size);
+  }
+  art+=line([[px(config.safe),top],[px(config.safe),axis]],"#66a18a",1.4,'stroke-dasharray="4 4"');
+  const stops=[config.min,...config.crossings,M];
+  for(let j=1;j<stops.length;j++){
+    const lo=stops[j-1],hi=stops[j],a=px(lo),b=px(hi);
+    const [p,q]=probabilities(mode,(lo+hi)/2),A=p.R>q.R;
+    art+='<rect x="'+a+'" y="'+(axis+26)+'" width="'+(b-a)+'" height="25" fill="'+(A?"#d7eee5":"#fbe1ce")+'"/>';
+    art+=label((a+b)/2,axis+43,A?"甲高":"乙高",A?jade:rust,size,'font-weight="600"');
+  }
+  const samples=Array.from({length:1001},(_,k)=>config.min+(M-config.min)*k/1000);
+  samples.push(...config.crossings,config.safe);
+  samples.sort((a,b)=>a-b);
+  const a=[],b=[];
+  for(const v of samples){
+    const [p,q]=probabilities(mode,v);
+    a.push([px(v),py(p.R)]);b.push([px(v),py(q.R)]);
+  }
+  art+=line(a,jade,2.9)+line(b,rust,2.6,'stroke-dasharray="7 4"');
+  for(const cross of config.crossings){
+    const xx=px(cross),yy=py(probabilities(mode,cross)[0].R);
+    art+=line([[xx,yy+7],[xx,axis]],"#8b918a",1,'stroke-dasharray="3 5"');
+    art+=dot(xx,yy,5.7,"#fffef8",ink,1.8)+dot(xx,yy,2,ink,"none");
+  }
+  $("graph").innerHTML=art;
+}
+function showPointer(a,b){
+  const {px,py,axis}=layout,X=px(x);
+  let s=line([[X,9],[X,axis]],ink,1.4,'stroke-dasharray="5 3"');
+  if(ties()||!x)s+=dot(X,py(a.R),8,"#fffef8",ink,2)+dot(X,py(a.R),3,ink,"none");
+  else s+=dot(X,py(a.R),5.5,jade,"#fffef8",1.5)+dot(X,py(b.R),4,"#fffef8",rust,2.3);
+  s+='<path d="M'+(X-5)+' '+(axis+57)+'l5 -7 5 7Z" fill="'+ink+'"/>';
+  $("cursor").innerHTML=s;
+}
+function showMass(a,b){
+  const cell=(p,lit,color)=>'<td class="num">'+percent(p)+'<i style="width:'+(100*p)+'%;background:'+(lit?color:"#9faea9")+'"></i></td>';
+  $("rows").innerHTML=a.p.map((p,i)=>{
+    const lit=i%2===1;
+    return '<tr class="'+(lit?"lit":"")+'"><td>'+i+'</td><td><span class="light"></span>'+(lit?"亮":"暗")+'</td>'+cell(p,lit,jade)+cell(b.p[i],lit,rust)+'</tr>';
+  }).join("");
+  put("sumA",percent(a.R,4));put("sumB",percent(b.R,4));
+  put("countText",mode?"过了 1、3、5 站才亮，走完 6 站后保持暗。最后一行甲乙总是相同：每串的总耗时分布不随先后顺序改变。":
+    "过了 1 站或 3 站才亮，走完 4 站后保持暗。注意最后一行：走完全程要等同样的四段时间，它们的和不分先后。");
+}
+function choose(){
+  const [a,b]=probabilities(mode,x);
+  const gap=a.R-b.R;
+  const tie=ties(),safe=inRange();
+  $("parameter").value=x;
+  put("pA",percent(a.R,6));put("pB",percent(b.R,6));
+  put("leader",!x?"起点都暗":tie?"亮灯概率相同":gap>0?"甲更常亮":"乙更常亮");
+  const size=Math.abs(gap)*100;
+  const digits=size<.000001?size.toExponential(2):size.toFixed(6);
+  put("gap",!x?"还没有过站":tie?mode?"都恰好是 9/25":"不同顺序，同一个读数":"相差 "+digits+" 个百分点");
+  const exactMark=!mode&&(tie||x===cutoff);
+  const number=exactMark?x.toFixed(14).slice(0,14)+"…":numeric(x,6);
+  put("now",config.axis+(exactMark?" ≈ ":" = ")+number);
+  $("parameter").setAttribute("aria-valuetext",$("now").textContent);
+  Array.from($("jump").children).forEach((button,j)=>button.setAttribute("aria-pressed",String(config.buttons[j][1]===x)));
+  put("clock",mode?"每次独立抽一个响铃时刻 U。现在平均等 "+numeric(1/x,4)+" 个时间单位。速率 s 越大，平均越早看灯。":
+    "每次都从起点等到同一时刻 x。表中按这时已完成的站数，列出每组所占的比例。");
+  put("badge",safe?"在保证区间内":!x?"起点不含在内":"在保证区间外");
+  $("badge").classList.toggle("out",!safe);
+  if(mode){
+    put("pair",tie?"s = 1 时，甲乙的概率都是 9/25。比较上表：亮的各行不必相同，合起来却分不出两串。":
+      x<1?"在 s < 1 的这一段，乙更常亮。把闹钟调快，到 s = 1 两串就打平。":x<2?"甲已更常亮，但还不能把这个排序规则推广到所有清单。":"第一站就不同：甲的速率是 4，乙是 1。这里符合交替字典序，甲的亮灯概率更高。");
+    put("compareNote","本例只在 s = 1 相交。s = 2 是另一件事：它是对所有同类清单的排序保证边界。");
+  }else{
+    put("pair",!x?"刚开始时两盏灯都暗，不论顺序是什么，概率都是零。":
+      tie?"这是第"+(x===first?"一":"二")+"个正时刻交点。虽然过站数的分布不同，只看亮灯概率却无法区分甲乙。":
+      x<first?"甲从快站出发，眼下更常亮。到第一个正时刻交点后，优势转给乙。":
+      x<second?"甲把快站排在最前，眼下反而是乙更常亮。第二个交点之后，甲又会反超。":"越过第二个交点，甲再次更常亮。两串最终都会走完四站，亮灯概率都趋近零。");
+    put("compareNote","两次相交的时刻约为 0.878189636187… 和 3.422973338498…。这不是普遍保证区间的端点。");
+  }
+  showPointer(a,b);showMass(a,b);
+}
+function stop(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;put("play","扫一遍");
+}
+function go(value){
+  stop();x=Math.min(M,Math.max(config.min,value));choose();
+}
+function switchMode(next){
+  stop();last[mode]=x;mode=next;config=settings[mode];x=last[mode];
+  $("fixed").setAttribute("aria-pressed",String(mode===0));
+  $("alarm").setAttribute("aria-pressed",String(mode===1));
+  put("wordA",W[mode][0]);put("wordB",W[mode][1]);
+  put("rule",mode?"随机闹钟：改用四个 1、两个 4。每次从起点独立启动速率为 s 的指数闹钟，响时看灯。":
+    "固定时刻：两串都有两个 1、两个 2，只有排列不同。每次都在出发后相同的时刻 x 看灯。");
+  put("chartTitle",mode?"亮灯概率与闹钟速率 s":"亮灯概率与时刻 x");
+  $("parameter").min=config.min;
+  $("parameter").setAttribute("aria-label",mode?"指数闹钟速率 s":"固定观察时刻 x");
+  $("fixedInfo").hidden=!!mode;$("alarmInfo").hidden=!mode;
+  $("jump").replaceChildren();
+  config.buttons.forEach(([title,v])=>{
+    const b=document.createElement("button");
+    b.innerHTML="<span>"+title+"</span><b>"+config.axis+(mode?" = ":" ≈ ")+numeric(v,6)+"</b>";
+    b.onclick=()=>go(v);
+    $("jump").append(b);
+  });
+  put("scope",mode?"速率只取 1 和 4。只要 s ≥ 2（含 2），对任意已知的有限清单，精确亮灯概率都能按交替字典序区分不同排列。":
+    "速率只取 1 和 2。只要 0 < x ≤ x★，其中 x★ ≈ 0.759617557345…，对任意已知的有限清单，精确亮灯概率都能按交替字典序区分不同排列。");
+  drawGraph();choose();
+}
+$("fixed").onclick=()=>switchMode(0);
+$("alarm").onclick=()=>switchMode(1);
+$("parameter").oninput=e=>go(+e.target.value);
+const plot=$("plot");
+function inspect(e,allowSnap){
+  const box=plot.getBoundingClientRect(),u=e.clientX-box.left,v=e.clientY-box.top;
+  if(allowSnap){
+    for(const t of config.crossings){
+      const d=Math.hypot(u-layout.px(t),v-layout.py(probabilities(mode,t)[0].R));
+      if(d<17){go(t);return;}
+    }
+  }
+  go(config.min+(u-layout.left)*(M-config.min)/(layout.right-layout.left));
+}
+plot.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  pointer=e.pointerId;plot.setPointerCapture(pointer);inspect(e,true);
+};
+plot.onpointermove=e=>{if(e.pointerId===pointer)inspect(e,false);};
+plot.onlostpointercapture=()=>{pointer=null;};
+$("play").onclick=()=>{
+  if(frame){stop();return;}
+  x=config.min;
+  const stops=[...config.crossings,config.safe].sort((a,b)=>a-b);
+  let previous=performance.now(),hold=0;
+  put("play","暂停");
+  function update(now){
+    if(now<hold){previous=now;frame=requestAnimationFrame(update);return;}
+    x=Math.min(M,x+Math.max(0,Math.min(80,now-previous))*(M-config.min)/13000);
+    previous=now;
+    if(stops.length&&x>=stops[0]){x=stops.shift();hold=now+950;}
+    choose();
+    if(x===M)stop();else frame=requestAnimationFrame(update);
+  }
+  frame=requestAnimationFrame(update);
+};
+window.addEventListener("resize",()=>{drawGraph();choose();});
+switchMode(0);
+</script>
+</body>
+</html>
