@@ -87,6 +87,10 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **多重 ζ 能消掉吗：** [全阶分类](ring-edge-propagation.md) · [动机与实数之间](ring-edge-motivic.md) · [五系数生成定理](ring-edge-span.md) · [二次和三次的分界](ring-edge-quadratic.md)
 
+**要用几重 ζ，能否生成全部：** [深度与覆盖面总览](ring-depth.md) · [深度无界](ring-depth-growth.md) · [逐阶算到八重](ring-edge-depth-finite.md) · [全阶仍不完备](ring-edge-capacity.md)
+
+**深度增长有多快：** [每三阶的锯齿规律](ring-slope.md) · [线性纪录](ring-slope-record.md) · [五坐标算法](ring-slope-more.md) · [全空间上界](ring-slope-upper.md) · [任意深度的精确例子](ring-slope-family.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。

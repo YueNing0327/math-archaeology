@@ -135,18 +135,19 @@ def check_grading(row, order, weight, min_power):
         require(type(c) is int and c, ("nonintegral numerator", c))
 
 
-def extract(row, degree, weight, denominator=1):
+def extract(row, degree, weight, denominator=1, *, reader=projection, min_power=2):
     """Sum over j and project the full word, keeping monomials distinct."""
-    check_grading(row, degree, weight, 2)
+    check_grading(row, degree, weight, min_power)
     out = Counter()
     for (p, word, mono), c in row.items():
-        out[mono] += projection((p,)+word)*c
+        out[mono] += reader((p,)+word)*c
     return {mono: value/denominator for mono, value in out.items() if value}
 
 
-def generate(weight):
+def generate(weight, *, reader=projection, check_primitive=False):
     """Return (F_w,G_{w,0},...,G_{w,w-2}) as exact polynomial dictionaries."""
-    require(weight in (3, 8, 11), weight)
+    if reader is projection:
+        require(weight in (3, 8, 11), weight)
     # sigma(q) = 1 + sum_r X_r e^r q^r.  Its reciprocal has the same grading.
     positions, steps, offset, inverse = [], [], [], []
     reciprocal = [{(): 1}]
@@ -209,7 +210,11 @@ def generate(weight):
                     comb(r, ell)*(scale//(ell+1)))
         for mono, c in reciprocal[r].items():
             collect(correction, row, c, mono)
-    coefficients = [extract(correction, weight-1, weight, scale)]
+    coefficients = [extract(correction, weight-1, weight, scale, reader=reader)]
+    if check_primitive:
+        # Only for a Lie reader that kills singles; steps can start with 1.
+        position = extract(steps[-1], weight-1, weight, reader=reader, min_power=1)
+        require(coefficients[0] == position, ("telescoping primitive", weight))
 
     # G_{w,p}: coefficient of y^p in the gap source. Its explicit factor
     # e^p is not part of the degree in X.
@@ -218,7 +223,7 @@ def generate(weight):
         for ell in range(p+1):
             collect(row, monomial(p-ell, ell+2, weight-2-p),
                     (ell+1)*comb(p+3, p-ell))
-        coefficients.append(extract(row, weight-2-p, weight))
+        coefficients.append(extract(row, weight-2-p, weight, reader=reader))
     monomial.cache_clear()
     return tuple(coefficients)
 
