@@ -8,6 +8,8 @@
 ```
 用 $`\mathcal H_j=\sum_{l=1}^j1/l`$ 表示调和数（$`\mathcal H_0=0`$），以免与场 $`H(z)`$ 混淆。记 $`\gamma_{\mathrm{E}}=\lim_{j\to\infty}(\mathcal H_j-\log j)`$。
 
+[后续：对整列都成立的绝对误差](ring-edge-uniform.md) · [下一阶为何出现立方倒数和](ring-edge-zeta.md)
+
 **首点。** 除了 $`A\sim(\tfrac32\log\eta)^{2/3}`$，还可以确定指数里面的常数：
 ```math
  \boxed{\displaystyle

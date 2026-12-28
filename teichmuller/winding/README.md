@@ -83,6 +83,10 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **临界权重列：** [斜率 3 与过零区](ring-edge-double.md) · [最左点与欧拉常数](ring-edge-euler.md) · [对数修正](ring-edge-log.md) · [完整响应与误差界](ring-edge-response.md)
 
+**欧拉常数之后：** [一把尺子量全列](ring-edge-uniform.md) · [平方和与立方和](ring-edge-zeta.md) · [首点系数的生成规则](ring-edge-generator.md) · [临界权重高阶项](ring-edge-high.md) · [两列幂次的任意阶定理](ring-edge-powers.md)
+
+**多重 ζ 能消掉吗：** [全阶分类](ring-edge-propagation.md) · [动机与实数之间](ring-edge-motivic.md) · [五系数生成定理](ring-edge-span.md) · [二次和三次的分界](ring-edge-quadratic.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。

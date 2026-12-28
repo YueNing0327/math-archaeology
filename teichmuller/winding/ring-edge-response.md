@@ -17,6 +17,8 @@
 ```
 这里 $`\gamma_{\mathrm{E}}`$ 是欧拉常数。这个写法把最左点的绝对定标吸收进 $`\Lambda_n`$。若仍按 $`\ell_n=\log(3n)`$ 展开，则 $`\ell_n^{-2}`$ 的系数为 $`(\gamma_{\mathrm{E}}-\log\pi)/2`$，并不是 0。消失的是中间计算中关于最左距离 $`A`$ 的两项。
 
+[再下一步](ring-edge-high.md)已识别这里余项的首个系数；[任意固定阶证明](ring-edge-powers.md)解释了幂次结构。
+
 ## 1. 把三类误差分别控制
 
 取 $`\eta=\eta_n`$，$`c=2-1/\eta`$，$`x_j=\eta^{-2/3}U_j(\eta)`$，$`x_n=0`$，$`A=-x_1`$，$`h=\eta^{-3/4}`$。记 $`H,F=F_c,u_c,D`$ 如[双尺度稿 (1)–(4)](ring-edge-double.md)，$`B(t)=\eta(H-F)(\mathrm i t)`$。设
