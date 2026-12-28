@@ -1,0 +1,7 @@
+Endpoint pairs: 406 with four neighbour patterns: 1624
+Templates by number of holes (0/1/2): [22, 32, 19] total 73
+Far neighbours (0, 0) cases 406 upper 0.001219666407 at (20, 124)
+Far neighbours (0, 1) cases 406 upper 0.001219690669 at (1, 121)
+Far neighbours (1, 0) cases 406 upper 0.001219438563 at (6, 127)
+Far neighbours (1, 1) cases 406 upper 0.001219701430 at (19, 123)
+W-null nine-site long branch <= 0.001220

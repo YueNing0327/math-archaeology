@@ -1,0 +1,3 @@
+Spaces: 32 grid polynomial controls: 512
+Mixed residual upper: 0.002659247111
+Sufficient B for 0.001: 0.003035797598

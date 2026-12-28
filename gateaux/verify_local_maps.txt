@@ -1,0 +1,5 @@
+W residual <= 0.000616467059
+Masks required (whole, left outlier, right outlier): 29 406 406
+Rank-six maps: 176
+Residual upper bounds: 0.001218701281 0.001228896677 0.001227792185
+Certified: C7(z) - ||WU z|| <= 0.001230000000 for all indicated short supports.

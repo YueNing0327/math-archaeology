@@ -1,0 +1,17 @@
+Corner 0 0 upper: 0.000796881200
+Corner 0 1 upper: 0.000841116240
+Corner 0 2 upper: 0.000855141940
+Corner 0 3 upper: 0.000859497710
+Corner 1 0 upper: 0.000856874920
+Corner 1 1 upper: 0.000927339230
+Corner 1 2 upper: 0.000950147630
+Corner 1 3 upper: 0.000957140120
+Corner 2 0 upper: 0.000875258440
+Corner 2 1 upper: 0.000953941800
+Corner 2 2 upper: 0.000979270530
+Corner 2 3 upper: 0.000987058810
+Corner 3 0 upper: 0.000881681990
+Corner 3 1 upper: 0.000962513140
+Corner 3 2 upper: 0.000988615970
+Corner 3 3 upper: 0.000996662110
+Total triples: 24576 Maximum: 0.000996662110

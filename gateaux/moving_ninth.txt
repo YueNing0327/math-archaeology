@@ -1,0 +1,7 @@
+Core numerators, denominator 10^6: [1000000, 1091000, 1255134, 1408469, 1573821, 1746967, 1913422, 2000000]
+Remainder bound times 10^37: 3387814386581274958706000
+Core and near-core upper bounds times 10^15: 829770555266 909770555266
+Leaf cells by level: [(0, 2), (1, 194), (2, 57), (3, 49), (4, 82), (5, 53), (6, 95), (7, 24), (8, 22), (9, 36), (10, 16)]
+Near-core: 17 other cells by insertion position: [0, 94, 68, 67, 70, 70, 66, 178, 0]
+Alternating/nonalternating upper bounds away from near-core times 10^15: 924869120605 924655179723
+Certified: for all y in [1,2], all signs and data, upper bound 0.000924869120605

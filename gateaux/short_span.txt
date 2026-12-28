@@ -1,0 +1,7 @@
+Window 0 104 error <= 0.000302840617 HS difference <= 1.755011306064
+Window 8 112 error <= 0.000248652603 HS difference <= 0.732202714593
+Window 16 120 error <= 0.000254493181 HS difference <= 0.818939682828
+Window 24 128 error <= 0.000283659542 HS difference <= 1.896375956307
+Switch value <= 0.000140423534
+Eight points, span <= 96/128: C7 - projected norm <= 0.001.
+Any eight points: sufficient projected norm >= 0.002381975144

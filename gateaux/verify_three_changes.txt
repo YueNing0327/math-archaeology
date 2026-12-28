@@ -1,0 +1,10 @@
+normalized residual derivative 0, upper estimate: [0.000001697, 0.000001698]
+normalized residual derivative 1, upper estimate: [0.000073360, 0.000073361]
+normalized residual derivative 2, upper estimate: [0.002023515, 0.002023516]
+normalized residual derivative 3, upper estimate: [0.047807056, 0.047807057]
+maximum coefficient correction, upper estimate: [0.002096875, 0.002096876]
+correction vector norm, upper estimate: [0.010749986, 0.010749987]
+global numerator rate: [0.437384079535, 0.437384079536]
+Leaf counts by depth: [(2, 1), (5, 3), (6, 10), (7, 8), (8, 22), (9, 35), (10, 65), (11, 116), (12, 202), (13, 363), (14, 517), (15, 788), (16, 650), (17, 407), (18, 218)]
+Root windows: 3405 control checks: 1310925
+Certified: at most three sign changes, seven-point gap <= 79/100000

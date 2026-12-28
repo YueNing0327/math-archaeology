@@ -1,0 +1,12 @@
+nodes x 10^6: [1000000, 1066703, 1195014, 1340203, 1493638, 1651191, 1804878, 1937000, 2000000]
+eight-subsets checked: 9 of which projected Gram used: 9
+maximum upper x 10^-15: 895018660337 at zero-based indices (0, 1, 2, 3, 4, 5, 6, 8)
+deletion upper, projection lower, surcharge upper x 10^-15: 643073544234 629527302173 251945116103
+nodes x 10^6: [1000000, 1069839, 1196486, 1340394, 1494137, 1651920, 1804570, 1934789, 2000000]
+eight-subsets checked: 9 of which projected Gram used: 9
+maximum upper x 10^-15: 896198776948 at zero-based indices (0, 1, 2, 3, 4, 5, 6, 8)
+deletion upper, projection lower, surcharge upper x 10^-15: 646011183159 635713312354 250187593789
+nodes x 10^6: [1000000, 1062500, 1125000, 1187500, 1250000, 1312500, 1375000, 1437500, 1500000, 1562500, 1625000, 1687500, 1750000, 1812500, 1875000, 1937500, 2000000]
+eight-subsets checked: 24310 of which projected Gram used: 6913
+maximum upper x 10^-15: 933394101379 at zero-based indices (0, 2, 4, 7, 9, 12, 15, 16)
+deletion upper, projection lower, surcharge upper x 10^-15: 773367440890 1109441598196 160026660489

@@ -1,0 +1,5 @@
+Coordinates t=128(x-1); middle: [8, 25, 44, 63, 83, 103, 120] exterior [0,8), (120,128].
+Positive edge minors checked: 903
+ordered controls (including shared boundaries): 128 unordered pairs: 8256
+  paired-control upper: [0.0009564822137, 0.0009564822137]
+  after interpolation and arithmetic margins: [0.0009569854278, 0.0009569854279]

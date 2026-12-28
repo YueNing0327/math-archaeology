@@ -1,0 +1,4 @@
+Positive edge minors checked: 903
+Uniform projection error <= 0.001273998475
+Spline shift <= 0.000003953400
+Loss for at most seven signed runs <= 0.001277958009

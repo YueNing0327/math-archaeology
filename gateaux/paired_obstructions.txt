@@ -1,0 +1,5 @@
+Units: 1e-6. Positive rational Gram, nodes: 19
+14: projected margin > 564, projection defect < 591, loss < 253
+3003: eight-site single deletion < 636, for all signs
+8128: seven-dimensional common-ray obstruction > 1400
+Radius 1/20000: loss < 997; common-ray > 1292; joint peel > 1020

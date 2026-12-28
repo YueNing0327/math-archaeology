@@ -1,0 +1,12 @@
+Numerators with denominator 10^6: [1000000, 1107500, 1275000, 1422500, 1580000, 1720000, 1785000, 1920000, 2000000]
+alternating : certified; scalar intervals = 1
+repeated edge 1-2 : certified; scalar intervals = 1
+repeated edge 2-3 : certified; scalar intervals = 1
+repeated edge 3-4 : certified; scalar intervals = 1
+repeated edge 4-5 : certified; scalar intervals = 1
+repeated edge 5-6 : certified; scalar intervals = 1
+repeated edge 6-7 : certified; scalar intervals = 2
+repeated edge 7-8 : certified; scalar intervals = 1
+repeated edge 8-9 : certified; scalar intervals = 1
+Eight-/nine-run sign classes certified: 9 of 9
+Together with the previous seven-run theorem: all data, gap <= 0.001.

@@ -1,0 +1,4 @@
+scalar separator absolute error <= 0.000005
+depths: [(0, 5), (1, 5), (2, 11), (3, 14), (4, 83), (5, 90), (6, 159), (7, 203), (8, 343), (9, 168), (10, 36)]
+boxes: 1117
+Certified: at most four sign changes, seven-point loss <= 9999/10000000

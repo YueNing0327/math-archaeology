@@ -1,0 +1,9 @@
+Positive edge minors checked: 903
+Projection error <= 0.001273998475
+Perturbation <= 0.000003953400
+Verified templates: 1727
+Accepted bins including overlaps: 65162
+All seven-bin choices covered: 621216192
+Loss on a support of at most seven sites <= 0.000990000000
+Loss with at most seven sign runs <= 0.000997906800
+Certified: loss < 0.000998 < 0.001 for at most seven sign runs.

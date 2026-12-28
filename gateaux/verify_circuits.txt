@@ -1,0 +1,13 @@
+Positive edge minors: 2048
+Rank-six local bound 0.000609357198
+Small-support local / transfer 0.000861280413 0.000082203668
+Long templates: 302
+After 50 templates: 2634 uncovered
+After 100 templates: 1206 uncovered
+After 150 templates: 583 uncovered
+After 200 templates: 274 uncovered
+After 250 templates: 77 uncovered
+After 300 templates: 2 uncovered
+After 302 templates: 0 uncovered
+Triples covered: 29370
+Certified for <=8 signed runs and W8 U z=0: C7(z) <= 0.001 ||z||_1.

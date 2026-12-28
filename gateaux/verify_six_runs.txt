@@ -1,0 +1,3 @@
+Box sizes and counts: [(2, 384), (4, 324), (8, 47), (16, 18), (32, 29)]
+Smallest certified relative slack in units 1e-14; box: (50162098198, [14, 252, 2])
+Certified for five changes within 1/256 of any progression; loss <= 0.000903.

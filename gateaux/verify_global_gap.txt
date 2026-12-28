@@ -1,0 +1,9 @@
+Endpoint cell pairs: 7850 short, 406 long; all interfaces passed.
+Replay matched: spectral
+Replay matched: spectral_faces
+Replay matched: verify_sleeves
+Replay matched: verify_anchors
+Replay matched: projected_bound
+Replay matched: verify_local_maps
+Replay matched: empty_intervals
+All seven certificates matched. Global bound: Delta_7 <= 0.001230.

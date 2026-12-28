@@ -1,0 +1,9 @@
+r <= .300: weighted angular bound passed.
+r >= .300: span > 99 passed.
+r >= .300: span > 104 passed.
+r >= .300: span > 112 passed.
+Pair boxes 2500; failed 0
+control norm x1e9 36410 eps x1e9 36802 span lower x1e6 {124: 987736, 120: 973436, 112: 938095, 104: 892685, 100: 864191, 94: 814259}
+control norm x1e9 25757 eps x1e9 26155 span lower x1e6 {124: 983970, 120: 965457, 112: 920510, 104: 864867, 100: 833144, 94: 780838}
+Span 99 contrast in 1e-6: 856400 824816
+D>99, t2<=50, t7>=78: C7-||WUp|| <= .001230.

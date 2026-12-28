@@ -1,0 +1,20 @@
+scalar separator absolute error <= 0.0000035
+basis tail squared <= 2e-10
+0 boxes 56 certified 0 total 0
+1 boxes 112 certified 14 total 14
+2 boxes 196 certified 41 total 55
+3 boxes 310 certified 58 total 113
+4 boxes 504 certified 107 total 220
+5 boxes 794 certified 169 total 389
+6 boxes 1250 certified 263 total 652
+7 boxes 1974 certified 444 total 1096
+8 boxes 3060 certified 890 total 1986
+9 boxes 4340 certified 1530 total 3516
+10 boxes 5620 certified 2565 total 6081
+11 boxes 6110 certified 2727 total 8808
+12 boxes 6766 certified 3258 total 12066
+13 boxes 7016 certified 4086 total 16152
+14 boxes 5860 certified 4762 total 20914
+15 boxes 2196 certified 2176 total 23090
+16 boxes 40 certified 40 total 23130
+Certified: at most five sign changes, seven-point loss <= 0.001

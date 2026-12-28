@@ -1,0 +1,16 @@
+Operator bound 1407 /1000
+control norm x1e9 36410 eps x1e9 36802 span lower x1e6 {124: 987736, 120: 973436, 112: 938095, 104: 892685, 100: 864191, 94: 814259}
+Triple boxes 53900; failed 0
+span 124 128 contrast >= 987736000 vs cap <= 986431705 in 1e-9
+span 120 124 contrast >= 973436000 vs cap <= 937263888 in 1e-9
+span 112 120 contrast >= 938095000 vs cap <= 840562213 in 1e-9
+Operator bound 1620 /1000
+control norm x1e9 25757 eps x1e9 26155 span lower x1e6 {124: 983970, 120: 965457, 112: 920510, 104: 864867, 100: 833144, 94: 780838}
+Pair boxes 2500; failed 0
+span 124 128 contrast >= 983970000 vs cap <= 892562148 in 1e-9
+span 120 124 contrast >= 965457000 vs cap <= 892562148 in 1e-9
+span 112 120 contrast >= 920510000 vs cap <= 892562148 in 1e-9
+span 104 112 contrast >= 864867000 vs cap <= 799978309 in 1e-9
+span 100 104 contrast >= 833144000 vs cap <= 616328228 in 1e-9
+span 94 100 contrast >= 780838000 vs cap <= 535204361 in 1e-9
+Every eight-point single-deletion gap <= 1/ 1004
