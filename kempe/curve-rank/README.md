@@ -22,6 +22,8 @@
 
 **[一次测试最少会惊动多少个分组？](segres.md)**　从两束根到任意两组一般位置的超平面；[割线指标问题的原文，§5](https://arxiv.org/pdf/2003.08481#page=21)。
 
+**[没有分组，最后一刀还能留下多少点？](nonsplit.md)**　[没有秩一方程的十点例](nonsplit-example.md) · [首个非零矩](moment.md) · [逐点梯度限制](polar.md) · [第二方程界](codim.md) · [已证范围](budget.md) · [用两条方程构造最后一刀](pencil-cut.md)
+
 **同一张抛物线上，有些四次读数可以用三张不同的秩二矩阵算出来。** 当两个实根相撞，再变成共轭复根，碰撞后却只剩一张。如果起初选的不是这一张，读数一直平滑，负责计算的矩阵却不得不跳变。
 
 [打开实验](switch.html)，先选一组配对，再选一对相邻的根相撞。九种组合中三种接得上，六种接不上。试着换一个初始配对：总有某条路线会逼它跳变。
@@ -141,6 +143,9 @@ python -B kempe/curve-rank/interpolation.py
 python -B kempe/curve-rank/blocks.py
 python -B kempe/curve-rank/isolated.py
 python -B kempe/curve-rank/segres.py
+python -B kempe/curve-rank/nonsplit.py
+python -B kempe/curve-rank/budget.py
+python -B kempe/curve-rank/pencil_cut.py
 python -B kempe/curve-rank/simplex.py
 python -B kempe/curve-rank/plane.py
 python -B kempe/curve-rank/pencil.py
