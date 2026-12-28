@@ -14,6 +14,14 @@
 
 **[哪些距离表能精确装进同一张多项式？](metric.md)**　[自己画图，找出阻碍](metric.html) · [为什么最短路过秩二点必须换惯性](cone.md)
 
+**[把秩上限从三放到四，距离表反而少了](four.md)**　[拖动点比较](four.html) · [平面五点的完整分类](five.md) · [单纯形的近最省次数](simplex.md)
+
+**[三维有八张表示，就能补齐十张](three.md)**　[点选六个根的十种分组](three.html) · [四维最多十二张](dozen.md) · [把多项式去掉以后](abstract.md)
+
+**[矩形矩阵的孤立低秩解有多少？](isolated.md)**　不限制行列数，允许相切，固定秩时总次数至多为 $\exp(O_r(\sqrt k))$。另有[只用初等工具的一阶版本](blocks.md)。
+
+**[一次测试最少会惊动多少个分组？](segres.md)**　从两束根到任意两组一般位置的超平面；[割线指标问题的原文，§5](https://arxiv.org/pdf/2003.08481#page=21)。
+
 **同一张抛物线上，有些四次读数可以用三张不同的秩二矩阵算出来。** 当两个实根相撞，再变成共轭复根，碰撞后却只剩一张。如果起初选的不是这一张，读数一直平滑，负责计算的矩阵却不得不跳变。
 
 [打开实验](switch.html)，先选一组配对，再选一对相邻的根相撞。九种组合中三种接得上，六种接不上。试着换一个初始配对：总有某条路线会逼它跳变。
@@ -71,6 +79,12 @@ $$
 | 固定多项式次数，最短路能被迫换多少次？ | [指数增长和模型内精确上界](capacity.md) · [不同窗口预算的价格](register.md) |
 | 不告诉矩阵终点，只给一串输入，能不能让它读对？ | [有外部读数检查的状态机](state-machine.md) · [整数实例](machine-aba.json) |
 | 能把任意地点间的距离写进矩阵吗？ | [精确判据、任意精度构造和次数下界](metric.md) · [三叶星反例](star.json) |
+| 放开到秩四，哪些距离仍能做到？ | [弦长判据与星形的最佳逼近](four.md) · [任意单纯形](simplex.md) · [正单纯形的有限参数](simplex-check.md) |
+| 四张表示能摆成什么形状？ | [正方形最低次数](square.md) · [无三点共线](quadrilateral.md) · [三点共线加一个线外点](wing.md) |
+| 为什么平面最多五点，而且必须排成两条射线？ | [平面上界](plane.md) · [经过一点的三点线](pencil.md) · [五点定理](five.md) · [任意调角](lens.md) |
+| 在给定仿射维数里能摆下多少张表示？ | [三维十点刚性](three.md) · [含三点线至多七点](arms.md) · [四维十二点](dozen.md) · [八次式的五维十七点](octic.md) |
+| 去掉多项式，哪些现象还在？ | [方向避开低秩](abstract.md) · [六维细化](abstract-six.md) · [任意矩形截面的总次数](isolated.md) · [分块法](blocks.md) |
+| 要几次测试才能认出任意一种分组？ | [逐阶插值秩、消去权和锐界](interpolation.md) · [最小非零支撑](segres.md) |
 | 为什么把两个各自能做的实验放到一起，会变得做不到？ | [双环面和系数容差](tori.md) |
 | 为什么只记录零直线，绕数会差一倍？ | [Vassiliev 作者稿的一个细节](zero-lines.md) |
 
@@ -117,6 +131,23 @@ python -B kempe/curve-rank/register.py
 python -B kempe/curve-rank/ports.py
 python -B kempe/curve-rank/state_machine.py
 python -B kempe/curve-rank/metric.py
+python -B kempe/curve-rank/four.py
+python -B kempe/curve-rank/three.py
+python -B kempe/curve-rank/arms.py
+python -B kempe/curve-rank/dozen.py
+python -B kempe/curve-rank/census4.py
+python -B kempe/curve-rank/abstract.py
+python -B kempe/curve-rank/interpolation.py
+python -B kempe/curve-rank/blocks.py
+python -B kempe/curve-rank/isolated.py
+python -B kempe/curve-rank/segres.py
+python -B kempe/curve-rank/simplex.py
+python -B kempe/curve-rank/plane.py
+python -B kempe/curve-rank/pencil.py
+python -B kempe/curve-rank/square.py
+python -B kempe/curve-rank/quadrilateral.py
+python -B kempe/curve-rank/wing.py
+python -B kempe/curve-rank/lens.py
 python -B kempe/curve-rank/pinch.py
 python -B kempe/curve-rank/tori.py
 python -B kempe/curve-rank/quartic.py

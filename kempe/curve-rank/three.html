@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选了八点，为什么会补成十点？ · 六根分组实验</title>
+<style>
+:root{--paper:#f5f4ed;--sheet:#fffef9;--ink:#133538;--muted:#496265;--rule:#c6d1ca;--teal:#00675b;--green:#def1e6;--orange:#a34316;--warm:#ffebd4;--red:#ac3927;--blue:#325898;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1090px;margin:auto;padding:14px 22px 26px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(26px,4.2vw,43px);margin:14px 0 5px}
+h1 span{color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+header,footer,nav,.row,.controls,.keys,.legend,.meter>div{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+header,footer,.hint,figcaption,.legend,.head{color:var(--muted);font-size:13px}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.06em}
+header a{text-decoration:none}
+footer{border-top:1px solid var(--rule);padding-top:13px;margin-top:14px}
+nav,.keys,.legend{justify-content:flex-start}
+nav{gap:6px 16px}
+button,select{border:1px solid #a9bbb4;border-radius:5px;background:var(--sheet);font:inherit;font-size:14px;line-height:1.4;min-height:36px;color:inherit;padding:5px 10px;cursor:pointer}
+button:enabled:hover,select:hover{background:#e2f0e8;border-color:var(--teal)}
+button:disabled{cursor:default;opacity:.48}
+button[aria-pressed=true],button[aria-pressed=true]:hover,button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:enabled:hover{background:#134940}
+:focus-visible{outline:3px solid #ce7531;outline-offset:3px}
+.controls{margin:14px 0 10px}
+.keys{gap:6px}
+.roots{font-size:14px}
+.roots b{font:600 17px var(--mono);letter-spacing:.08em;margin-left:3px}
+.roots button{font:600 17px var(--mono);width:38px;padding:3px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);margin:0;background:#14383b;color:white;border-radius:10px;padding:12px 0}
+.meter>div{justify-content:center;border-left:1px solid #537372}
+.meter>div:first-child{border:0}
+.meter dt{color:#def0ea;font-size:14px}
+.meter dd{margin:0;font:700 27px/1.3 var(--mono);color:#acedd2}
+.meter #extras{color:#ffc493}
+.grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:13px;margin:13px 0}
+.card{min-width:0;border:1px solid var(--rule);border-radius:10px;background:var(--sheet);padding:14px 16px}
+figure.card{display:flex;flex-direction:column}
+#angle{font-size:13px;padding:4px 9px;min-height:32px}
+.legend{gap:4px 14px;margin:7px 0}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px;border-radius:50%;background:var(--teal);border:1px solid var(--teal)}
+.legend span:nth-child(2)::before{background:var(--warm);border:1.5px solid var(--orange);border-radius:25%}
+.legend span:nth-child(3)::before{background:var(--sheet);border:1.5px dashed #718283}
+#plot{position:relative;aspect-ratio:498/348;margin:auto;width:100%;background-color:#f6f8f2;border-radius:7px;background-image:radial-gradient(#d3dfd6 .8px,transparent 1px);background-size:15px 15px}
+#plot svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+#plot .dot{position:absolute;transform:translate(-50%,-50%);width:min(9.8%,41px);min-height:0;padding:0;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 18px/1 var(--mono);box-shadow:0 0 0 2px var(--sheet)}
+#plot .dot.in{color:white;background:var(--teal);border:2px solid var(--teal)}
+#plot .dot.extra{color:var(--orange);background:var(--warm);border:2px solid var(--orange);border-radius:22%}
+#plot .dot.out{color:var(--muted);background:var(--sheet);border:2px dashed #849694}
+#plot .dot:hover,#plot .dot.hot{box-shadow:0 0 0 2px white,0 0 0 4px var(--ink)}
+figcaption{margin-top:9px}
+figcaption b{color:var(--teal)}
+#basisInfo{font-size:14px;color:var(--ink);margin-bottom:3px}
+.head,.entry{width:100%;display:grid;grid-template-columns:.65fr 1.3fr 1.3fr .85fr .96fr .68fr 1fr;align-items:center;text-align:center;gap:4px}
+.head{font-size:13px;padding:6px 3px 4px}
+.entry{border-color:transparent;background:#f3f5f0;margin:0 0 4px;font:600 16px var(--mono);padding:4px 3px;min-height:35px}
+.entry.in,.entry.in:hover{background:var(--green);color:var(--ink);border-color:transparent}
+.entry.extra,.entry.extra:hover{background:var(--warm);color:var(--ink)}
+.entry:hover,.entry.in:hover,.entry.hot{border-color:var(--ink)}
+.entry b{font:700 17px var(--mono)}
+.entry i{font:500 13px system-ui,"Microsoft YaHei",sans-serif}
+.entry.in i,.entry.in b{color:var(--teal)}
+.entry.extra i,.entry.extra b{color:var(--orange)}
+.entry.out i{color:var(--muted)}
+.entry .red,.entry .blue{letter-spacing:.1em}
+.red{color:var(--red)}
+.blue{color:var(--blue)}
+#groups{margin-bottom:8px}
+.acts{gap:5px}
+.acts button{font-size:13px;min-height:32px;padding:4px 8px}
+#conclusion{color:var(--orange);font-weight:700;font-size:16px}
+.proof p,.extraCase p{font-size:15px;margin-top:9px}
+#equations{font:600 17px/1.7 var(--mono);letter-spacing:-.02em;color:var(--ink);margin:10px 0 7px;display:grid;gap:4px}
+#equations div{padding:4px 10px;border-radius:5px;background:#f3f4ed}
+#equations strong{color:var(--orange)}
+.extraCase button{margin-top:11px}
+#contrast{color:var(--teal);font-weight:600}
+details{border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;font-weight:650}
+.inspect{display:grid;grid-template-columns:1.4fr 1fr;gap:10px 22px;align-items:center;margin-top:10px}
+.inspect p{font-size:15px;margin:7px 0}
+.inspect label{font-size:14px}
+#matrix{font:600 16px var(--mono);border-collapse:collapse;width:100%;border-inline:2px solid var(--ink)}
+td{text-align:right;padding:6px 9px}
+td.free{background:var(--green);color:var(--teal)}
+sub,sup{line-height:0}
+@media(max-width:960px){
+ main{padding:12px 15px 24px}
+ button{padding:5px 7px}
+ .card{padding:12px}
+ .grid{gap:10px}
+ .entry{font-size:14px}
+ .proof p,.extraCase p,.inspect p{font-size:14px}
+ #plot .dot{font-size:16px}
+}
+@media(max-width:820px){
+ main{max-width:590px;padding:10px 13px 24px}
+ body{font-size:15px}
+ .grid,.inspect{grid-template-columns:minmax(0,1fr);margin:10px 0}
+ .controls .keys{flex:1 1 100%;justify-content:center}
+ .controls{margin:10px 0}
+ .meter{padding:8px 0}
+ .meter>div{flex-direction:column;gap:1px}
+ .meter dt{font-size:13px}
+ .meter dd{font-size:22px}
+ .entry{font-size:16px}
+ h2{font-size:18px}
+ .inspect{gap:6px}
+ #matrix{max-width:420px;margin:auto}
+}
+@media(max-width:520px){
+ main{padding:10px}
+ header{font-size:12px;letter-spacing:0}
+ h1{font-size:clamp(22px,6.3vw,29px);margin-top:9px}
+ #sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #sets button{padding:4px;font-size:13px}
+ .card{padding:10px}
+ .entry{font-size:14px}
+ .entry i,.head{font-size:12px}
+ .head,.entry{gap:2px}
+ .meter dt{font-size:12px}
+ .meter dd{font-size:20px}
+ #equations{font-size:15px}
+ #equations div{padding:4px 7px}
+ .legend{gap:4px 10px;font-size:12px}
+}
+@media(max-width:370px){
+ main{padding:9px 7px}
+ h1{font-size:21px}
+ h2{font-size:17px}
+ .card{padding:9px}
+ .row{gap:6px}
+ .entry{font-size:13px}
+ .head,.entry i{font-size:11px}
+ #plot .dot{font-size:14px}
+ #equations{font-size:14px}
+ .acts button{font-size:12px;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 沿曲线降秩</a><span>三维截面　/　六根十点</span></header>
+<h1>选了八点，<span>为什么会补成十点？</span></h1>
+<p>把六个实根等分成两组，每种分法给出一张秩二矩阵。把矩阵当作点，看看选中的点张成的仿射空间里，还藏着哪几张。</p>
+<div class="controls">
+  <div class="keys roots" role="group" aria-label="选末根">
+    <span>前五根</span><b>1 2 3 4 5</b><span>末根</span><button data-root="6">6</button><button data-root="7">7</button>
+  </div>
+  <div id="sets" class="keys" role="group" aria-label="选点预设">
+    <button id="eight">另选八点</button>
+    <button data-set="ABCE">四点张满</button>
+    <button data-set="ABCD">四点共面</button>
+    <button data-set="ABC">三点补一</button>
+    <button data-set="ABFH">对称四点</button>
+    <button id="clear">清空</button>
+  </div>
+</div>
+<dl class="meter" aria-live="polite">
+  <div><dt>已选</dt><dd id="count"></dd></div>
+  <div><dt>仿射维数</dt><dd id="dimension"></dd></div>
+  <div><dt>还能补出</dt><dd id="extras"></dd></div>
+  <div><dt>包内秩二点</dt><dd id="total"></dd></div>
+</dl>
+<div class="grid">
+  <figure class="card">
+    <div class="row"><h2>三维仿射坐标的投影</h2><button id="angle"></button></div>
+    <div class="legend"><span>已选</span><span>补出的点</span><span>包外</span></div>
+    <div id="plot" role="group" aria-label="点选或取消三维点"><svg viewBox="0 0 498 348" id="wire" aria-hidden="true"></svg></div>
+    <figcaption>
+      <div id="basisInfo"></div>
+      细线只连接用来张成空间的基点，不是边界。画面做了线性换轴、缩放和投影，不能用屏幕距离或重叠判断共面。
+    </figcaption>
+  </figure>
+  <section class="card">
+    <div class="row">
+      <h2>点选分组</h2>
+      <div class="keys acts"><button id="reduce">只留基点</button><button id="add" class="primary">全部补入</button></div>
+    </div>
+    <div class="head" aria-hidden="true"><span>点</span><span class="red">红组</span><span class="blue">蓝组</span><span>x</span><span>y</span><span>z</span><span>位置</span></div>
+    <div id="groups" role="group" aria-label="十种分法与三维坐标"></div>
+    <p class="hint">每个数字代表一根。交换两组不改变矩阵，所以把根 1 固定在红组。点一行或图上的字母即可切换。</p>
+  </section>
+</div>
+<div class="grid">
+  <section class="card proof">
+    <div class="row"><h2>整数验算</h2><span id="conclusion"></span></div>
+    <p id="why"></p>
+    <div id="equations"></div>
+    <div class="hint" id="check"></div>
+  </section>
+  <section class="card extraCase">
+    <h2>八不是这里的最小数目</h2>
+    <p>在这个六次式里，四个仿射无关的点就能张满三维。八点定理说得更远：<strong>即使把次数升高</strong>，同一单根变号目标的一个三维仿射空间只要有八个秩二点，就恰有十个。</p>
+    <p id="contrast"></p>
+    <p>试试 A、B、F、H。末根为 6 时，四点都满足 2y + 7z = 343。把末根改为 7，再看还能不能维持。</p>
+    <button id="compare">对照这四点</button>
+  </section>
+</div>
+<details>
+  <summary>从分组到矩阵：三个坐标为什么够用？</summary>
+  <div class="inspect">
+    <div>
+      <label>检查 <select id="inspect" aria-label="选择要验算的分组"></select></label>
+      <p id="factors"></p>
+      <p>取基 (1, t, t², t³)，以 p、q 表示两组首一三次式的升幂系数列。右式给出 2K = pqᵀ + qpᵀ，代回 K 得到两组三次式的乘积，正好是同一个六次式。</p>
+      <p>固定七条反对角线的和，十个对称阵参数只剩三个自由量。取下标从 0 开始的 x = 2K<sub>02</sub>、y = 2K<sub>03</sub>、z = 2K<sub>13</sub>，其余各格就都确定了。</p>
+    </div>
+    <div><table id="matrix" aria-label="二倍秩二矩阵，绿色标出三个自由坐标"></table></div>
+  </div>
+</details>
+<footer><nav><a href="three.md">八补十定理</a><a href="returns.md">根的分组</a><a href="four.md">秩四的距离表</a></nav><span>离线实验 · 整数仿射判定</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const cubic=vals=>vals.reduce((a,r)=>[...a,0].map((_,i)=>(a[i-1]||0)-r*(a[i]||0)),[1]);
+function sextic(last){
+  const roots=[1,2,3,4,5,last],groups=[];
+  for(let i=2;i<6;i++)for(let j=i+1;j<=6;j++){
+    const red=[1,i,roots[j-1]],blue=roots.filter(r=>!red.includes(r));
+    const a=cubic(red),b=cubic(blue),H=a.map((v,i)=>b.map((w,j)=>v*w+b[i]*a[j]));
+    const xyz=[H[0][2],H[0][3],H[1][3]];
+    groups.push({red,blue,H,xyz});
+  }
+  return groups;
+}
+const ids=Array.from({length:10},(_,i)=>i);
+const plus=t=>String.fromCharCode(65+t);
+const names=ids=>ids.map(plus).join("");
+const diff=(p,q)=>p.map((x,k)=>x-q[k]);
+const dot=(a,b)=>a.reduce((s,x,k)=>s+x*b[k],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const det=(a,b,c)=>dot(a,cross(b,c));
+// All coordinate differences are < 1000. Even the 3D reconstruction
+// products stay below 6*1000^4, inside the exact integer range.
+function fit(groups,chosen){
+  const xyz=groups.map(g=>g.xyz);
+  const span=[],basis=[];
+  for(const i of chosen){
+    if(!basis.length){basis.push(i);continue;}
+    const v=diff(xyz[i],xyz[basis[0]]);
+    if(!span.length || span.length===1&&cross(span[0],v).some(Boolean)|| span.length===2&&det(...span,v)){
+      basis.push(i);span.push(v);
+    }
+  }
+  const dim=basis.length-1;
+  // Cofactor vectors solve the affine coordinates with one common denominator.
+  let dual=[];
+  if(dim===3)dual=span.map((_,k)=>cross(span[(k+1)%3],span[(k+2)%3]));
+  else if(dim===2){
+    const normal=cross(span[0],span[1]);
+    const axis=[0,0,0];axis[normal.findIndex(Boolean)]=1;
+    dual=[cross(span[1],axis),cross(axis,span[0])];
+  }else if(dim===1)dual=span;
+  const denominator=dim>0?dot(dual[0],span[0]):1;
+  const relations=ids.map(i=>{
+    if(dim<0)return null;
+    const v=diff(xyz[i],xyz[basis[0]]);
+    const raw=dual.map(r=>dot(v,r));
+    if(v.some((x,k)=>x*denominator!==raw.reduce((s,c,j)=>s+c*span[j][k],0)))return null;
+    const coeff=[denominator-raw.reduce((s,c)=>s+c,0),...raw];
+    const divisor=coeff.reduce(gcd,Math.abs(denominator))*Math.sign(denominator);
+    return {den:denominator/divisor,c:coeff.map(a=>a/divisor)};
+  });
+  const more=ids.filter(i=>relations[i]&&!chosen.includes(i));
+  return {dim,basis,more,relations,denominator};
+}
+function gcd(a,b){return b?gcd(Math.abs(b),Math.abs(a%b)):Math.abs(a);}
+// Gram-Schmidt rescales the three coordinate columns only for the view.
+function projection(groups,angle,tilt) {
+  const axes=[];
+  for(const k of [2,1,0]){
+    const raw=groups.map(g=>g.xyz[k]);
+    const mean=raw.reduce((a,b)=>a+b,0)/10;
+    let v=raw.map(x=>x-mean);
+    for(const prev of axes){
+      const overlap=dot(v,prev);
+      v=v.map((x,i)=>x-overlap*prev[i]);
+    }
+    const norm=Math.sqrt(dot(v,v));
+    axes.push(v.map(x=>x/norm));
+  }
+  const sin=a=>Math.sin(a*Math.PI/180),cos=a=>Math.cos(a*Math.PI/180);
+  const xy=ids.map(i=>{
+    const [z,y,x]=axes.map(v=>v[i]);
+    const lateral=x*cos(angle)-y*sin(angle),deep=x*sin(angle)+y*cos(angle);
+    return [lateral,deep*sin(tilt)-z*cos(tilt),deep*cos(tilt)+z*sin(tilt)];
+  });
+  for(let k=0;k<2;k++){
+    const a=xy.map(p=>p[k]),lo=Math.min(...a),hi=Math.max(...a),size=k?292:442;
+    xy.forEach(p=>p[k]=28+size*(p[k]-lo)/(hi-lo));
+  }
+  return xy;
+}
+
+function equation(i,rel,base){
+  const term=(n,k)=>(Math.abs(n)===1?"":Math.abs(n))+plus(k);
+  let rhs="";
+  rel.c.forEach((c,j)=>{
+    if(!c)return;
+    rhs+=(rhs?(c>0?" + ":" − "):c<0?"−":"")+term(c,base[j]);
+  });
+  return "<strong>"+term(rel.den,i)+"</strong> = "+rhs;
+}
+function countPlanes(groups){
+  let planes=0;
+  for(let a=0;a<7;a++)for(let b=a+1;b<8;b++)
+    for(let c=b+1;c<9;c++)for(let d=c+1;d<10;d++){
+      const v=[b,c,d].map(i=>diff(groups[i].xyz,groups[a].xyz));
+      if(det(...v)===0)planes++;
+    }
+  return planes;
+}
+const $=id=>document.getElementById(id);
+const put=(id,v)=>{$(id).textContent=v;};
+const views=[[40,-60],[-50,68],[46,82],[10,-60]];
+const pairs=ids.flatMap(i=>ids.slice(i+1).map(j=>[i,j]));
+let last=6,groups=sextic(6),chosen=ids.slice(0,8),camera=0,proof;
+const label=items=>items.map(plus).join("、");
+const state=i=>chosen.includes(i)?"in":proof.relations[i]?"extra":"out";
+const desc={in:"已选",extra:"可补",out:"包外"};
+function draw(){
+  const screen=projection(groups,...views[camera]);
+  const xy=i=>screen[i][0]+","+screen[i][1];
+  const basis=proof.basis;
+  let art="";
+  if(basis.length>=3){
+    const faces=basis.length===3?[basis]:basis.map(j=>basis.filter(i=>i!==j));
+    for(const f of faces)art+='<polygon points="'+f.map(xy).join(" ")+'" fill="#36977d" fill-opacity=".08"/>';
+  }
+  for(const i of basis)for(const j of basis)if(i<j)
+    art+='<path d="M'+xy(i)+' L'+xy(j)+'" fill="none" stroke="#508c7c" stroke-width="2"/>';
+  $("wire").innerHTML=art;
+  ids.forEach(i=>{
+    const dot=$("plot").children[i+1];
+    dot.style.left=screen[i][0]*100/498+"%";
+    dot.style.top=screen[i][1]*100/348+"%";
+  });
+  put("angle","换视角 "+(camera+1)+" / "+views.length);
+}
+function explain(){
+  const {dim,basis,more,denominator,relations}=proof;
+  put("count",chosen.length);put("dimension",dim<0?"—":dim);
+  put("extras",more.length);put("total",chosen.length+more.length);
+  put("basisInfo",dim===-1?"还没选点。":dim===0?"只有 "+label(basis)+" 一个点。":
+    "基点 "+label(basis)+" 张成"+["","一条直线","一个平面","整个三维空间"][dim]+"。");
+  put("conclusion",more.length?"补出 "+label(more):chosen.length?"没有新点":"等待选点");
+  const why=dim<0?"选一个字母开始，或试试上面的八点预设。":
+    dim===0?"单点的仿射包只有它自己。":
+    dim===1?"两个不同的点确定一条直线。这十点里没有三点共线。":
+    dim===2?"这组基点张成一个平面。其余各点逐一代入，平面内共有 "+(chosen.length+more.length)+" 个秩二点。":
+    "以 "+plus(basis[0])+" 为原点，到 "+label(basis.slice(1))+" 的三个差向量行列式是 "+denominator+"，不为零。这个仿射包已经包含整张三维纤维。";
+  put("why",why);
+  const witnesses=more.length?more:chosen.filter(i=>!basis.includes(i)).slice(0,1);
+  $("equations").innerHTML=witnesses.map(i=>"<div>"+equation(i,relations[i],basis)+"</div>").join("");
+  put("check",!more.length&&witnesses.length?"这条等式来自已选点：即使拿掉左边这一点，也能由其余基点补回来。":more.length?"字母代表矩阵。每行右边的系数之和都等于左边的系数。允许负系数，所以补出的点不一定在连线围成的图形内。":
+    dim<0?"清空时未指定仿射空间。":"用整数行列式和交叉相乘验算，不从投影或四舍五入的值判断。");
+  $("reduce").disabled=chosen.length===basis.length;
+  $("add").disabled=!more.length;
+  $("clear").disabled=!chosen.length;
+  $("eight").setAttribute("aria-pressed",String(chosen.length===8));
+  for(const b of document.querySelectorAll("[data-set]"))b.setAttribute("aria-pressed",String(b.dataset.set===names(chosen)));
+  for(const b of document.querySelectorAll("[data-root]"))b.setAttribute("aria-pressed",String(+b.dataset.root===last));
+  const comparing=names(chosen)==="ABFH";
+  put("compare",comparing?"末根换成 "+(13-last):"对照这四点");
+}
+function inspect(){
+  const g=groups[+$("inspect").value];
+  const formula=roots=>roots.map(r=>"(t−"+r+")").join("");
+  $("factors").innerHTML='<span class="red">p(t) = '+formula(g.red)+'</span><br><span class="blue">q(t) = '+formula(g.blue)+'</span>';
+  $("matrix").innerHTML=g.H.map((row,i)=>"<tr>"+row.map((v,j)=>
+    '<td class="'+(i===0&&j>=2||i===1&&j===3?"free":"")+'">'+v+"</td>").join("")+"</tr>").join("");
+}
+function choose(next){
+  chosen=ids.filter(i=>next.includes(i));
+  proof=fit(groups,chosen);
+  ids.forEach(i=>{
+    const g=groups[i],kind=state(i);
+    const dot=$("plot").children[i+1],entry=$("groups").children[i];
+    for(const b of [dot,entry]){
+      b.className=(b===dot?"dot ":"entry ")+kind;
+      b.setAttribute("aria-pressed",String(kind==="in"));
+      const reading=plus(i)+"，"+desc[kind]+"，红组 "+g.red.join("、")+"，蓝组 "+g.blue.join("、");
+      b.setAttribute("aria-label",reading+(b===dot?"":"，坐标 "+g.xyz.join("、")));
+    }
+    entry.innerHTML="<b>"+plus(i)+'</b><span class="red">'+g.red.join("")+'</span><span class="blue">'+
+      g.blue.join("")+"</span>"+g.xyz.map(v=>"<span>"+v+"</span>").join("")+"<i>"+desc[kind]+"</i>";
+  });
+  explain();draw();
+}
+function loadRoots(root){
+  last=root;groups=sextic(last);
+  const planes=countPlanes(groups);
+  put("contrast","末根为 "+last+"，枚举 210 种选四点的方式："+planes+" 组共面，"+(210-planes)+" 组张满三维。");
+  choose(chosen);inspect();
+}
+for(const i of ids){
+  const dot=document.createElement("button"),entry=document.createElement("button");
+  dot.textContent=plus(i);$("plot").append(dot);$("groups").append(entry);
+  $("inspect").add(new Option(plus(i),i));
+  for(const b of [dot,entry]){
+    b.dataset.index=i;
+    const peer=b===dot?entry:dot;
+    b.onmouseenter=()=>peer.classList.add("hot");
+    b.onmouseleave=()=>peer.classList.remove("hot");
+    b.onclick=()=>{
+      choose(chosen.includes(i)?chosen.filter(j=>j!==i):chosen.concat(i));
+      $("inspect").value=i;inspect();
+    };
+  }
+}
+for(const b of document.querySelectorAll("[data-set]"))
+  b.onclick=()=>choose(ids.filter(i=>b.dataset.set.includes(plus(i))));
+for(const b of document.querySelectorAll("[data-root]"))b.onclick=()=>loadRoots(+b.dataset.root);
+$("angle").onclick=()=>{camera=(camera+1)%views.length;draw();};
+$("eight").onclick=()=>{
+  const missing=names(ids.filter(i=>!chosen.includes(i)));
+  const at=pairs.findIndex(pair=>names(pair)===missing);
+  const next=pairs[(at+1)%pairs.length];
+  choose(ids.filter(i=>!next.includes(i)));
+};
+$("add").onclick=()=>choose(chosen.concat(proof.more));
+$("reduce").onclick=()=>choose(proof.basis);
+$("clear").onclick=()=>choose([]);
+$("compare").onclick=()=>{
+  if(names(chosen)==="ABFH")loadRoots(13-last);
+  else choose([0,1,5,7]);
+};
+$("inspect").onchange=inspect;
+loadRoots(last);
+</script>
+</body>
+</html>

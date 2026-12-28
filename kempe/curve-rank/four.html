@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多放开一秩，反而不能等距？ · 平面点集实验</title>
+<style>
+:root{--paper:#f5f4ed;--sheet:#fffef9;--ink:#143638;--muted:#486264;--rule:#c6d1ca;--green:#006659;--blue:#35579c;--rust:#a43a1d;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1090px;margin:auto;padding:15px 22px 25px}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(26px,4.1vw,42px);margin:14px 0 5px}
+h1 span{color:var(--green)}
+header,footer,nav,.row,.controls,.keys{display:flex;gap:6px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer,.hint,figcaption{font-size:13px;color:var(--muted)}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.06em}
+a{color:var(--green);text-underline-offset:4px}
+header a{text-decoration:none}
+footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:13px}
+nav,.keys{justify-content:flex-start}
+nav{gap:6px 16px}
+.controls{margin:15px 0 11px}
+.keys{gap:6px}
+button{font:inherit;font-size:14px;line-height:1.45;cursor:pointer;border:1px solid #aabcb5;background:var(--sheet);color:var(--ink);border-radius:5px;min-height:36px;padding:5px 10px;touch-action:manipulation}
+button:hover:enabled{border-color:var(--green);background:#e4f3ed}
+button:disabled{opacity:.44;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover:enabled{color:white;border-color:var(--green);background:var(--green)}
+:focus-visible{outline:3px solid #dc8b38;outline-offset:3px}
+.bar{display:grid;grid-template-columns:1fr 1fr;background:#14383b;color:var(--sheet);border-radius:10px;padding:12px 0}
+.bar>div{display:flex;gap:6px 16px;justify-content:center;align-items:center}
+.bar>div+div{border-left:1px solid #5c7877}
+.bar strong{font:700 clamp(20px,2.4vw,25px)/1.4 var(--serif);color:#a9f1cd}
+#answer.no{color:#ffba91}
+.bar span{font-size:15px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:13px;margin:13px 0}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:15px 16px;min-width:0}
+figure.card{display:flex;flex-direction:column}
+#coord{font:600 16px var(--mono);color:var(--green)}
+#board{user-select:none;-webkit-user-select:none;position:relative;width:100%;max-width:510px;aspect-ratio:12/10;margin:0 auto auto;touch-action:none;cursor:crosshair}
+#board svg{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#board .node{display:grid;place-items:center;padding:0;min-height:0;width:min(7.2%,36px);aspect-ratio:1;position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--sheet);border:2px solid var(--ink);color:var(--ink);box-shadow:0 0 0 1px var(--sheet);cursor:grab;font:700 17px/1 var(--mono);touch-action:none}
+#board .node[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#board .node:active,#board.drag{cursor:grabbing}
+#board .node.end{box-shadow:0 0 0 1px var(--sheet),0 0 0 4px #d5772b}
+#board .node:hover{border-color:var(--green);background:#d9eee5;color:var(--ink)}
+#board .node[aria-pressed=true]:hover{background:var(--green);color:white}
+#board .node:focus-visible{outline:3px dashed var(--green);outline-offset:3px}
+#board .node.warn{border-color:#c24b29;box-shadow:0 0 0 4px #e98660}
+figcaption{border-top:1px solid var(--rule);padding-top:8px}
+figcaption .row{min-height:32px;margin-bottom:4px}
+#nudge{font-size:13px;padding:4px 8px;min-height:31px}
+#edit{font-size:14px;color:var(--ink);font-weight:600}
+#edit.warning{color:var(--rust)}
+.side{min-width:0;display:grid;grid-template-rows:1fr auto;gap:13px}
+.status{font-size:14px;font-weight:650;border-radius:5px;padding:3px 9px;background:#e0f0e7;color:var(--green)}
+.status.no{background:#fbe4d8;color:var(--rust)}
+#why{font-size:16px;font-weight:600;line-height:1.6;margin:12px 0 6px}
+#chains{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.chain{display:inline-block;padding:4px 8px;border-radius:5px;background:#e4f1ea;color:var(--green);font:600 16px var(--mono)}
+.chain.second{background:#e5ebf7;color:var(--blue)}
+.chain.long{background:#f9e4d8;color:var(--rust)}
+#lengths{border-top:1px solid var(--rule);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin-top:12px}
+#lengths dt{font-weight:600;text-align:center}
+#lengths .active{color:var(--green);font-weight:700}
+#lengths.no .active{color:var(--rust)}
+.proof p{margin:7px 0;font-size:15px}
+#parts{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:8px 0 6px;font-size:14px}
+#parts span{font-weight:600;color:var(--green)}
+#parts span+span{color:var(--blue)}
+#example{font-size:14px}
+#matrix{margin:8px 0;overflow-x:auto}
+table{border-spacing:3px;text-align:center;font:600 15px/1.4 var(--mono);width:100%}
+td,th{padding:0;white-space:nowrap}
+th{font-weight:600;color:var(--muted);padding-inline:3px}
+th.focus{border-radius:4px;background:var(--ink);color:white}
+td button{font:inherit;letter-spacing:-.03em;min-height:32px;width:100%;border-color:transparent;background:#edf3ee;border-radius:4px;padding:3px 2px}
+td button:hover:enabled{background:#ffedd9;border-color:#d07c39}
+td button[aria-pressed=true],td button[aria-pressed=true]:hover:enabled{background:#fbe0bf;color:#80360c;border-color:#d78940}
+td button:focus-visible{outline-offset:-2px}
+td.diagonal{color:#738684}
+#measure{font-size:14px;min-height:23px;display:block}
+.note{font-size:15px}
+.note p{margin:9px 0}
+.note strong{color:var(--green)}
+.note .hint{border-top:1px solid var(--rule);padding-top:9px;margin:11px 0 0}
+@media(max-width:970px){
+ main{padding:12px 15px 22px}
+ .card{padding:13px}
+ .keys{gap:5px}
+ button{padding:5px 7px}
+ .proof p,#why,.note{font-size:14px}
+ #board .node{font-size:15px}
+ table{font-size:14px;border-spacing:2px}
+}
+@media(max-width:850px){
+ main{padding-inline:13px;max-width:590px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+ .side{gap:10px;grid-template-rows:auto auto}
+ .keys{flex:1 1 100%}
+ .controls button{flex:1}
+ .controls{margin:10px 0}
+ .bar{padding:8px 0}
+ .bar>div{flex-direction:column;gap:1px}
+ .bar span{font-size:14px}
+ .bar strong{font-size:20px}
+ #board{max-width:465px}
+ h2{font-size:18px}
+ body{font-size:15px}
+}
+@media(max-width:520px){
+ main{padding:10px 10px 20px}
+ h1{font-size:clamp(22px,6.6vw,29px);margin-top:10px}
+ header{letter-spacing:0}
+ .card{padding:10px}
+ #presets{display:grid;grid-template-columns:repeat(3,1fr)}
+ .controls button{font-size:13px;padding:5px 3px}
+ #board .node{font-size:14px}
+ #coord{font-size:15px}
+ #lengths{gap:4px 8px}
+ #edit{font-size:13px}
+ table{font-size:13px}
+}
+@media(max-width:375px){
+ main{padding-inline:7px}
+ header{font-size:12px}
+ .card{padding:9px}
+ h1{font-size:21px}
+ h2{font-size:17px}
+ #board .node{font-size:13px;border-width:1.5px}
+ .row{gap:4px}
+ #nudge{padding:4px 5px}
+ table{font-size:12px;border-spacing:1px}
+ .bar span{font-size:13px}
+ .bar strong{font-size:18px}
+ .status{font-size:13px;padding:3px 6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 沿曲线降秩</a><span>平面点集　/　两把尺子</span></header>
+<h1>多放开一秩，<span>反而不能等距？</span></h1>
+<p>把平面上的点换成秩二矩阵。要求所有矩阵和路径始终表示同一个单根、变号的实二元式。最短行程能否恰好等于图上的欧氏距离？</p>
+<div class="controls">
+  <div class="keys" id="presets" role="group" aria-label="例子">
+    <button data-set="arms">五点两臂</button><button data-set="cross">十字五点</button><button data-set="plain">普通五点</button>
+    <button data-set="square">正方形</button><button data-set="line">四点共线</button><button data-set="six">六点</button>
+  </div>
+  <div class="keys">
+    <button id="add">＋ 另加一点</button><button id="remove">− 删选中点</button><button id="undo">撤销</button>
+  </div>
+</div>
+<div class="bar" role="status">
+  <div><span>秩上限 3</span><strong>能精确实现</strong></div>
+  <div><span>秩上限 4</span><strong id="answer"></strong></div>
+</div>
+<div class="grid">
+  <figure class="card">
+    <div class="row"><h2 id="title"></h2><output id="coord"></output></div>
+    <div id="board" role="group" aria-label="拖动平面点，或选中点后按方向键。横坐标 0 到 10，纵坐标 0 到 8。">
+      <svg id="paper" viewBox="-100 -100 1200 1000" aria-hidden="true"></svg>
+      <svg id="drawing" viewBox="-100 -100 1200 1000" aria-hidden="true"></svg>
+    </div>
+    <figcaption>
+      <div class="row"><span id="edit" aria-live="polite"></span><button id="nudge"></button></div>
+      拖动编号点，或选中后点空网格、按方向键。自动吸附到整数格，点不能重合。粗线标出至少三点共线的位置。
+    </figcaption>
+  </figure>
+  <div class="side">
+    <section class="card">
+      <div class="row"><h2>秩上限 4 · 看共线关系</h2><span class="status" id="status"></span></div>
+      <p id="why"></p>
+      <div id="chains"></div>
+      <dl id="lengths">
+        <dt>2、3 点</dt><dd>任意形状都行。</dd>
+        <dt>4 点</dt><dd>不能全部在一条直线上。</dd>
+        <dt>5 点</dt><dd>恰有两条三点直线，交于这五点中的一点；它必须是两组三点共同的端点。</dd>
+        <dt>≥ 6 点</dt><dd>平面上没有能精确实现的点集。</dd>
+      </dl>
+    </section>
+    <section class="card proof">
+      <div class="row"><h2>秩上限 3 · 看转弯</h2><span class="status">总能二染色</span></div>
+      <p>以选中点为中心，只有位于相反射线上的两点，经中心走才不绕远。把上方和正右方的点归到甲侧，其余归到乙侧，每次这样的转弯一定跨侧。</p>
+      <div id="parts"><span id="first"></span><span id="second"></span></div>
+      <div id="example"></div>
+    </section>
+  </div>
+</div>
+<div class="grid">
+  <section class="card">
+    <div class="row"><h2>欧氏距离表</h2><span class="hint">点一个距离，在图中标出</span></div>
+    <div id="matrix"></div>
+    <output id="measure"></output>
+  </section>
+  <section class="card note">
+    <h2>为什么放宽限制反而会失败？</h2>
+    <p>两张秩二矩阵之间的直线段，秩至多四，多项式读数也不变。因此秩上限为四时，最短行程就等于矩阵间的直线距离。</p>
+    <p>秩上限为三时，某些直线捷径走不通。原来恰好合适的绕行距离，开放捷径后可能变短。<strong>两把尺子量的不是同一个内距。</strong></p>
+    <p><strong>任意精度近似：</strong>两种上限都可以。即使上限四不能精确实现，误差仍然可以任意小。</p>
+    <p class="hint">每次判定都允许另选目标和矩阵，按未加权单项式基的 Frobenius 弧长计算。此页只判定存在性，不求实系数。共线和端点判定只用整数，不靠图像或小数估计。</p>
+  </section>
+</div>
+<footer><nav><a href="four.md">秩四的直线距离</a><a href="five.md">五点分类证明</a><a href="metric.html">转弯图实验</a></nav><span>离线实验 · 2–8 点</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const presets={
+  arms:[[5,1],[3,4],[1,7],[7,4],[9,7]],
+  cross:[[5,4],[2,4],[8,4],[5,1],[5,7]],
+  plain:[[1,2],[2,7],[6,6],[9,3],[5,1]],
+  square:[[2,1],[8,1],[8,7],[2,7]],
+  line:[[2,4],[4,4],[6,4],[8,4]],
+  six:[[1,4],[3,1],[7,1],[9,4],[7,7],[3,7]]
+};
+const range=n=>Array.from({length:n},(_,k)=>k);
+const sq=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+const cross=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]);
+const dot=(o,p,q)=>(p[0]-o[0])*(q[0]-o[0])+(p[1]-o[1])*(q[1]-o[1]);
+const lex=(p,q)=>p[0]-q[0]||p[1]-q[1];
+const same=(p,q)=>p[0]===q[0]&&p[1]===q[1];
+const num=i=>i+1;
+function radical(k){
+  if(k===0)return "0";
+  for(let s=Math.floor(Math.sqrt(k));s>=1;s--){
+    if(k%(s*s)===0){
+      const rest=k/(s*s);
+      if(rest===1)return String(s);
+      return (s===1?"":s)+"√"+rest;
+    }
+  }
+}
+function classify(points){
+  const n=points.length,ids=range(n),lines=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const on=ids.filter(k=>cross(points[i],points[j],points[k])===0);
+    // Only the first pair of labels on a line may emit it.
+    if(on.length>=3&&on[0]===i&&on[1]===j)
+      lines.push(on.sort((a,b)=>lex(points[a],points[b])));
+  }
+  const long=lines.find(line=>line.length>=4);
+  const triples=lines.filter(line=>line.length===3);
+  const shape=triples.length===2?triples[0].find(i=>triples[1].includes(i)):undefined;
+  const ends=shape===undefined?0:triples.filter(line=>line[1]!==shape).length;
+  const exact=n<=3||(n===4&&!long)||(n===5&&!long&&triples.length===2&&ends===2);
+  return {n,lines,long,triples,shape,ends,exact};
+}
+function splitAt(points,c){
+  const o=points[c],upper=[],lower=[],turns=[];
+  points.forEach(([x,y],i)=>{
+    if(i!==c)(y>o[1]||y===o[1]&&x>o[0]?upper:lower).push(i);
+  });
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+    if(cross(o,points[i],points[j])===0&&dot(o,points[i],points[j])<0)turns.push([i,c,j]);
+  }
+  return {upper,lower,turns};
+}
+
+const $=id=>document.getElementById(id);
+const put=(id,v)=>{$(id).textContent=v;};
+const board=$("board"),stack=[];
+const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+const green="#007363",blue="#4266ac",rust="#b54c29";
+const group=line=>line.length>=4?"long":line===result.lines[0]?"":"second";
+const list=ids=>ids.map(num).join("、")||"无";
+const snapshot=()=>({points:points.map(p=>p.slice()),selected,pair});
+let points=presets.arms.map(p=>p.slice()),selected=0,pair=null,result,drag=null;
+function remember(before){
+  if(String(points)===String(before.points))return;
+  stack.push(before);if(stack.length>120)stack.shift();
+  $("undo").disabled=false;
+}
+function pickPreset(key){
+  const old=snapshot();
+  points=presets[key].map(p=>p.slice());
+  selected=key==="line"?3:0;pair=null;
+  remember(old);render();
+}
+function drawPaper(){
+  let s='<rect x="0" y="0" width="1000" height="800" fill="#f6f7f0"/>';
+  for(let i=0;i<=10;i++){
+    s+='<path d="M'+i*100+' 0v800" stroke="#cedbd3" stroke-width="2"/>';
+    s+='<text x="'+i*100+'" y="878">'+i+'</text>';
+  }
+  for(let i=0;i<=8;i++){
+    s+='<path d="M0 '+i*100+'h1000" stroke="#cedbd3" stroke-width="2"/>';
+    s+='<text x="-69" y="'+(i*100+12)+'">'+(8-i)+'</text>';
+  }
+  $("paper").innerHTML='<g text-anchor="middle" font-size="41" font-family="Consolas,monospace" fill="#4a6869">'+s+'</g>';
+}
+const xy=i=>[points[i][0]*100,(8-points[i][1])*100].join(" ");
+function segment(i,j,color,w,dash=""){
+  return '<path d="M'+xy(i)+' L'+xy(j)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+}
+function drawPoints(){
+  let svg="";
+  for(let i=0;i<points.length;i++)for(let j=0;j<i;j++)svg+=segment(i,j,"#bbcfc8",3);
+  for(const line of result.lines){
+    const color=group(line)==="long"?rust:group(line)==="second"?blue:green;
+    svg+=segment(line[0],line[line.length-1],color,10);
+  }
+  if(pair)svg+=segment(...pair,"#fffaf2",13)+segment(...pair,"#d17228",8,"20 12");
+  $("drawing").innerHTML=svg;
+  while(board.children.length>points.length+2)board.lastElementChild.remove();
+  points.forEach(([x,y],i)=>{
+    let node=board.children[i+2];
+    if(!node){
+      node=document.createElement("button");
+      node.className="node";node.dataset.id=i;
+      node.textContent=i+1;
+      node.onclick=event=>{
+        if(event.detail===0&&!drag){selected=i;render();}
+      };
+      board.append(node);
+    }
+    node.style.left=(100*(x+1)/12)+"%";node.style.top=(100*(9-y)/10)+"%";
+    node.classList.toggle("end",!!pair&&pair.includes(i));
+    node.classList.remove("warn");
+    node.setAttribute("aria-pressed",String(i===selected));
+    node.setAttribute("aria-label",(i+1)+" 号点，横坐标 "+x+"，纵坐标 "+y);
+  });
+  put("coord",(selected+1)+" 号 ("+points[selected].join(", ")+")");
+  put("title",points.length+" 个平面点");
+  put("edit","已选 "+(selected+1)+" 号 · 可拖动");
+  $("edit").classList.remove("warning");
+  put("nudge","试挪一格");
+}
+function explain(){
+  const {n,lines,long,shape,ends,exact}=result;
+  put("answer",exact?"能精确实现":"只能任意逼近");
+  put("status",exact?"通过":"不能等距");
+  for(const id of ["answer","status","lengths"])$(id).classList.toggle("no",!exact);
+  const row=n<=3?0:n===4?1:n===5?2:3;
+  Array.from($("lengths").children).forEach((e,k)=>e.classList.toggle("active",Math.floor(k/2)===row));
+  let text;
+  if(n<=3)text=n+" 个不同点，不论是否共线都能精确实现。";
+  else if(n>=6)text="已有 "+n+" 个不同点。无论怎么移动，点数不变就不能精确实现。";
+  else if(long)text="至少四个点在同一直线上，已经不可能等距。试把其中一点拖离直线。";
+  else if(n===4)text=lines.length?"只有三个点共线。第四点不在这条线上，仍可精确实现。":"四点不全共线，满足精确实现条件。";
+  else if(shape===undefined)text="现在有 "+lines.length+" 条三点直线。五点需要恰好两条，还要检查交点的位置。";
+  else if(ends===2)text="交点 "+(shape+1)+" 在两组中都是端点。从它出发，两条射线上各有一近一远两个点。";
+  else if(ends===1)text="交点 "+(shape+1)+" 在一组中是端点，却在另一组中间。只有一条臂符合要求。";
+  else text="虽然有两条三点直线，交点 "+(shape+1)+" 却在两组中都夹在另外两点之间，不能作为共同端点。";
+  put("why",text);
+  $("chains").innerHTML=lines.length?lines.map(line=>{
+    const seq=n===5&&shape!==undefined&&line[line.length-1]===shape?line.slice().reverse():line;
+    return '<span class="chain '+group(line)+'">'+seq.map(num).join("–")+'</span>';
+  }).join(""):'<span class="hint">没有三点共线。</span>';
+  const {upper,lower,turns}=splitAt(points,selected);
+  put("first","甲侧："+list(upper));put("second","乙侧："+list(lower));
+  const sample=turns.length?"有 "+turns.length+" 组，例如 "+turns[0].map(num).join("–")+"。":"没有。";
+  put("example","经 "+(selected+1)+" 号恰好等长的转弯："+sample);
+}
+function drawDistances(){
+  const box=$("matrix"),n=points.length;
+  const heads=i=>'<th class="'+(i===selected?"focus":"")+'">'+num(i)+'</th>';
+  const cell=(i,j)=>{
+    if(i===j)return '<td class="diagonal">0</td>';
+    const d=radical(sq(points[i],points[j])),key=[Math.min(i,j),Math.max(i,j)];
+    return '<td><button aria-label="'+num(i)+' 到 '+num(j)+' 的距离 '+d+'" data-pair="'+i+','+j+'" aria-pressed="'+(String(key)===String(pair))+'">'+d+'</button></td>';
+  };
+  const ids=range(n);
+  box.innerHTML='<table aria-label="各点间的欧氏距离"><thead><tr><th></th>'+ids.map(heads).join("")+'</tr></thead><tbody>'+
+    ids.map(i=>"<tr>"+heads(i)+ids.map(j=>cell(i,j)).join("")+"</tr>").join("")+"</tbody></table>";
+  if(!pair){
+    put("measure","表中保留根式，不做舍入。");return;
+  }
+  const [i,j]=pair,d=sq(points[i],points[j]);
+  const shown=radical(d)+(Number.isInteger(Math.sqrt(d))?"":" ≈ "+Math.sqrt(d).toFixed(3));
+  put("measure",num(i)+" 号到 "+num(j)+" 号："+shown+"。再点一次取消标记。");
+}
+function render(){
+  result=classify(points);
+  for(const b of $("presets").children)b.setAttribute("aria-pressed",String(String(points)===String(presets[b.dataset.set])));
+  $("add").disabled=points.length>=8;
+  $("remove").disabled=points.length<=2;
+  $("undo").disabled=!stack.length;
+  drawPoints();explain();drawDistances();
+}
+function free([x,y]){
+  return x>=0&&y>=0&&x<=10&&y<=8&&!points.some(p=>same(p,[x,y]));
+}
+function move(p){
+  if(same(points[selected],p)){drawPoints();return;}
+  if(!free(p)){
+    const overlap=points.findIndex(q=>same(q,p));
+    put("edit",overlap<0?"已到边界。":num(overlap)+" 号在这里，不能重合。");
+    $("edit").classList.add("warning");
+    board.children[selected+2].classList.add("warn");
+    return;
+  }
+  points[selected]=p;render();
+}
+function moveOnce(p){
+  const old=snapshot();move(p);remember(old);
+}
+function nearest(e){
+  const r=board.getBoundingClientRect(),x=(e.clientX-r.left)*12/r.width-1,y=9-(e.clientY-r.top)*10/r.height;
+  return [Math.max(0,Math.min(10,Math.round(x))),Math.max(0,Math.min(8,Math.round(y)))];
+}
+board.addEventListener("pointerdown",e=>{
+  if(drag||!e.isPrimary||e.button!==0)return;
+  const node=e.target.closest(".node");
+  if(node)selected=Number(node.dataset.id);
+  drag={id:e.pointerId,before:snapshot(),last:node?points[selected]:nearest(e)};
+  board.setPointerCapture(e.pointerId);board.classList.add("drag");
+  if(node)render();else move(drag.last);
+});
+board.addEventListener("pointermove",e=>{
+  if(e.pointerId!==drag?.id)return;
+  const target=nearest(e);
+  if(!same(target,drag.last)){move(target);drag.last=target;}
+});
+function release(e){
+  if(e.pointerId!==drag?.id)return;
+  const old=drag.before;drag=null;
+  board.classList.remove("drag");
+  if(e.type==="pointercancel"){points=old.points;render();}
+  else remember(old);
+}
+for(const type of ["pointerup","pointercancel","lostpointercapture"])board.addEventListener(type,release);
+board.addEventListener("keydown",e=>{
+  const dir=directions[e.key];
+  if(!dir||drag)return;
+  e.preventDefault();selected=Number(e.target.dataset.id);render();
+  moveOnce(points[selected].map((v,i)=>v+dir[i]));
+});
+$("matrix").onclick=e=>{
+  const b=e.target.closest("button");
+  if(!b||drag)return;
+  const key=b.dataset.pair,ids=key.split(",").map(Number).sort((a,b)=>a-b);
+  pair=String(ids)===String(pair)?null:ids;
+  drawPoints();drawDistances();
+  $("matrix").querySelector('[data-pair="'+key+'"]').focus({preventScroll:true});
+};
+$("presets").onclick=e=>{
+  if(e.target.dataset.set&&!drag)pickPreset(e.target.dataset.set);
+};
+$("add").onclick=()=>{
+  if(drag)return;
+  const old=snapshot();
+  const choices=range(99).map(i=>[i%11,Math.floor(i/11)]).filter(free);
+  const score=p=>Math.min(...points.map(q=>sq(p,q)))-.4*sq(p,[5,4]);
+  choices.sort((a,b)=>score(b)-score(a));
+  points.push(choices[0]);selected=points.length-1;pair=null;
+  remember(old);render();
+};
+$("remove").onclick=()=>{
+  if(drag)return;
+  const old=snapshot();
+  points.splice(selected,1);selected=Math.min(selected,points.length-1);pair=null;
+  remember(old);render();
+};
+$("undo").onclick=()=>{
+  if(drag)return;
+  ({points,selected,pair}=stack.pop());render();
+};
+$("nudge").onclick=()=>{
+  if(drag)return;
+  const [x,y]=points[selected];
+  const options=[[x,y+1],[x+1,y],[x,y-1],[x-1,y]].filter(free);
+  if(options.length)moveOnce(options[0]);
+  else{
+    put("edit","邻格已占满，请拖到更远处。");
+    $("edit").classList.add("warning");
+  }
+};
+drawPaper();render();
+</script>
+</body>
+</html>
