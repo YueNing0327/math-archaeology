@@ -76,6 +76,8 @@
 
 这说的是次序信息必须在某处保留，不是说每一个具体的换序差都在数值上独立。原来四列的 $`1/3`$ 上界、最后一个可能例外的阶数、同一奇偶尾部各项之间的独立性，以及对任意有序双终点模型的全域分离，都没有从这里推出。
 
+[后续的双终点证书](ring-tower-airy.md)使用权 425 和 430 的新括号，已把本页的高阶结论推广到整个双终点域。
+
 ~~~text
 python -B verify_ring_clock_flow.py
 python -B verify_ring_memory_even.py --literal22

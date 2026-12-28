@@ -95,6 +95,10 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **三分之一上界：** [总览与未决项](ring-ceiling-guide.md) · [平衡双间隙的精确极限](ring-ceiling-cone.md) · [高阶偏离](ring-ceiling-jets.md) · [全空间的对数改进](ring-ceiling-lie.md) · [符号首点判据](ring-ceiling-action.md)
 
+**深度上界再推进：** [权 48 以内的精确证书](ring-diagonal-grid.md) · [四余一的独立证明](ring-free-depth.md) · [三步递推](ring-diagonal-square.md) · [全权新界](ring-diagonal-depth.md)
+
+**深度分次与任意长度的降阶：** [总览](ring-gap-guide.md) · [星形首项与任意两方向自由](ring-gap-star.md) · [跨方向的整带降阶](ring-gap-four.md) · [路径投影与跨权带](ring-gap-tree.md) · [排除形式反例](ring-next-free.md) · [连续合并与导子判据](ring-gap-marks.md)
+
 **从两条线到三条线：** [总览](ring-bridge.md) · [换坐标](ring-bridge-action.md) · [权 18 首次缺口](ring-bridge-rank.md) · [李矩阵](ring-bridge-poles.md) · [原始四列](ring-bridge-airy.md) · [三线无穷族](ring-bridge-three.md) · [射影上界](ring-bridge-block.md)
 
 **任意线数的严格分层：** [总览](ring-ladder.md) · [三线至权 31](ring-ladder-trank.md) · [四线从权 32 起](ring-ladder-four.md) · [不重访路径](ring-ladder-path.md) · [每权的精确增长幂次](ring-ladder-width.md) · [所有线数的共同缺口](ring-ladder-limit.md)
@@ -104,6 +108,14 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 **Airy 超出全部单终点直线：** [结论总览](ring-clock-guide.md) · [权 211、219、227 的分离证书](ring-clock-separation.md) · [余切递推](ring-clock-flow.md) · [小哈密顿量](ring-clock-hamilton.md) · [同口径状态秩](ring-clock-airy.md) · [换计时规则](ring-clock-rank.md)
 
 **Airy 的换序记忆与全高阶结论：** [总览](ring-memory-guide.md) · [固定组成的秩](ring-memory-prefix.md) · [局部翻转](ring-memory-swap.md) · [阶乘尾演算](ring-memory-tail.md) · [传播判据](ring-memory-transfer.md) · [相邻两项独立](ring-memory-blind.md)
+
+**有序终点逐层变强：** [总览](ring-tower-guide.md) · [固定 Airy 超出双终点](ring-tower-airy.md) · [检测器的合成](ring-tower-ideal.md) · [任意层的严格扩张](ring-tower-general.md) · [逐字最少终点数](ring-tower-word.md) · [可变动量](ring-tower-symbol.md)
+
+**固定 Airy 没有终点数上限：** [总览](ring-anchor-guide.md) · [物理点的延迟读出](ring-anchor-transfer.md) · [下一余权](ring-anchor-next.md) · [两支传播](ring-anchor-tail.md) · [任意固定项数的独立性](ring-anchor-rank.md) · [有限范围与下密度](ring-anchor-density.md)
+
+**每个单项都要线性多个终点：** [总览与界](ring-pulse-guide.md) · [低次数种子](ring-pulse-seed.md) · [流的推进](ring-pulse-flow.md) · [末段切割](ring-pulse-cuts.md) · [奇权首项](ring-pulse-odd.md) · [无缺口计数](ring-pulse-count.md) · [双分量](ring-pulse-double.md) · [第二支](ring-pulse-source.md)
+
+**几何长环与有序终点是同一个临界值吗？** [总览](ring-cross-guide.md) · [有限反例与深度检验](ring-cross-test.md) · [局部价格极限](ring-cross-price.md) · [逐字的有限例外](ring-cross-shape.md) · [相邻差上界](ring-cross-hoffman.md) · [首次遗漏](ring-cross-cap.md)
 
 **如何把有限证书延伸到无穷：** [固定四次输入的逐项下界](ring-tooth-tangent.md) · [有限极点法](ring-tooth-poles.md)
 

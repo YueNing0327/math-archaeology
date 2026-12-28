@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-public sealed class ClockFlow
+public sealed partial class ClockFlow
 {
     int P, L, N, weight3, tau, third, columns;
     const int E=3, F=5, A=8;
@@ -24,7 +24,7 @@ public sealed class ClockFlow
     static void Check(bool ok,string msg){if(!ok) throw new Exception(msg);}
     sealed class Word
     {
-        public int h,i,j,r,id,cost,len,wt,count;
+        public int h,i,j,r,id,cost,len,wt,count,extra3;
         public int[] K, adK, powers;
         public int U,B,adU,adB,adZ;
         public int[][] powH;
@@ -57,10 +57,11 @@ public sealed class ClockFlow
     Dictionary<(int,int,int,int),Word> index=new Dictionary<(int,int,int,int),Word>();
     Field[][] fields;
     Word W(int h,int i,int j,int r){return index[(h,i,j,r)];}
-    void Setup(int limit,int prime,string tag,int maxWeight)
+    void Setup(int limit,int prime,string tag,int maxWeight,int spill=0,int direction=0)
     {
         L=limit;P=prime;N=maxWeight;
         Check((N==8*L+11 || N==8*L+14) && L>=0 && L<=30 && P>2*N+24 && (P==1009||P==1013),"range");
+        Check(spill>=0 && direction>=0 && P>2*(N+Math.Max(spill,direction))+24,"extended range");
         Check(tag=="C"||tag=="a"||tag=="Z","output");
         inv=new int[P]; inv[1]=1;
         for(int i=2;i<P;i++){inv[i]=Mod(-(long)(P/i)*inv[P%i]);Check(inv[i]!=0,"prime");}
@@ -72,8 +73,9 @@ public sealed class ClockFlow
         }
         int variation=tag=="Z"?1:0;
         weight3=3*N+variation*4;
-        columns=weight3+8;
-        int maskLimit=variation+(N==8*L+14?2:0);
+        columns=weight3+8+3*direction;
+        int maskLimit=variation+(N==8*L+14?2:0)+(direction>0?4:0);
+        N+=spill;
         for(int h=0;h<=maskLimit;h++)if((h&maskLimit)==h)
         for(int i=-1;i<=L;i++)
         for(int j=-1;j<=(i<0?-1:L-i);j++)
@@ -88,7 +90,8 @@ public sealed class ClockFlow
         BuildCircuit();
         for(int id=0;id<words.Count;id++){
             Word w=words[id];w.id=id;
-            w.wt=Mod(w.cost+4L*(w.h&1)*third);
+            w.extra3=4*(w.h&1)+((w.h&4)!=0?3*direction:0);
+            w.wt=Mod(w.cost+(long)w.extra3*third);
             w.K=new int[N+1];w.adK=new int[N+1];
             w.values=new int[ops.Count];
             w.powH=new int[6][];
@@ -252,7 +255,7 @@ public sealed class ClockFlow
             int[] values=t.l.values, pw=t.r.powers;
             for(int k=0;k<=5;k++){
                 if(values[lut[k]]==0) continue;
-                int l=3*(D-k+t.l.cost)+4*(t.l.h&1);
+                int l=3*(D-k+t.l.cost)+t.l.extra3;
                 int n=k*columns+l;
                 long x=Mod((long)t.c*values[lut[k]]*inv[2]);
                 long g=-k*x, r=l*x, q=2*(1-k)*x;
@@ -347,7 +350,7 @@ public sealed class ClockFlow
         Back(w,D,delta,grad);
     }
 
-    void Integrate(Word w){
+    void Integrate(Word w,bool primal=false){
         if(w.r>0){
             var past=W(w.h,w.i,w.j,w.r-1);
             Copy(w,fields[A][past.id]);
@@ -372,7 +375,7 @@ public sealed class ClockFlow
             if((d==A && w.len==L)||(d==E && w.count==2))continue;
             Field field=fields[d][w.id]=new Field(N+6,ops.Count);
             Forward(w,d,field);
-            if(d!=F)Reverse(w,d,field);
+            if(!primal && d!=F)Reverse(w,d,field);
         }
     }
     void Copy(Word w,Field f){
