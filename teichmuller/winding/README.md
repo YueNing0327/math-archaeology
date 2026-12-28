@@ -97,6 +97,14 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **从两条线到三条线：** [总览](ring-bridge.md) · [换坐标](ring-bridge-action.md) · [权 18 首次缺口](ring-bridge-rank.md) · [李矩阵](ring-bridge-poles.md) · [原始四列](ring-bridge-airy.md) · [三线无穷族](ring-bridge-three.md) · [射影上界](ring-bridge-block.md)
 
+**任意线数的严格分层：** [总览](ring-ladder.md) · [三线至权 31](ring-ladder-trank.md) · [四线从权 32 起](ring-ladder-four.md) · [不重访路径](ring-ladder-path.md) · [每权的精确增长幂次](ring-ladder-width.md) · [所有线数的共同缺口](ring-ladder-limit.md)
+
+**让间隙记住次序：** [总览](ring-order-guide.md) · [双终点的严格突破](ring-order-two.md) · [需要多少终点](ring-order-cap.md) · [单终点状态钟](ring-order-rethink.md) · [Airy 的精确状态秩](ring-order-geometry.md)
+
+**Airy 超出全部单终点直线：** [结论总览](ring-clock-guide.md) · [权 211、219、227 的分离证书](ring-clock-separation.md) · [余切递推](ring-clock-flow.md) · [小哈密顿量](ring-clock-hamilton.md) · [同口径状态秩](ring-clock-airy.md) · [换计时规则](ring-clock-rank.md)
+
+**Airy 的换序记忆与全高阶结论：** [总览](ring-memory-guide.md) · [固定组成的秩](ring-memory-prefix.md) · [局部翻转](ring-memory-swap.md) · [阶乘尾演算](ring-memory-tail.md) · [传播判据](ring-memory-transfer.md) · [相邻两项独立](ring-memory-blind.md)
+
 **如何把有限证书延伸到无穷：** [固定四次输入的逐项下界](ring-tooth-tangent.md) · [有限极点法](ring-tooth-poles.md)
 
 ## 1. 为什么是半圈？
