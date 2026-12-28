@@ -48,6 +48,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 18px}
 <nav aria-label="选择实验">
 <button type="button" id="solo" aria-pressed="true">一圈 · 交替的代价</button>
 <button type="button" id="duo" aria-pressed="false">两圈 · 找公约数</button>
+<button type="button" id="counter" aria-pressed="false">67 洞 · 拆开看</button>
 </nav>
 <section>
 <div class="deck">
@@ -58,9 +59,9 @@ footer{display:flex;flex-wrap:wrap;gap:6px 18px}
 <div class="panel">
 <div id="oneControls">
 <div class="range"><div class="row"><label for="size">一圈有多少个洞？</label><output for="size" id="sizeOut"></output></div>
-<input type="range" min="3" max="29" value="13" id="size"></div>
+<input type="range" min="3" max="87" value="13" id="size"></div>
 <div class="group" aria-label="对照洞数">
-<button data-size="11">11 洞</button><button data-size="13">13 洞</button><button data-size="25">25 洞</button><button data-size="27">27 洞</button>
+<button data-size="11">11 洞</button><button data-size="13">13 洞</button><button data-size="27">27 洞</button><button data-size="65">65 洞</button><button data-size="67">67 洞</button>
 </div>
 <div class="group" aria-label="排列方式">
 <button id="best" aria-pressed="true">最优排列</button><button id="evenly" aria-pressed="false">尽量交替</button>
@@ -74,6 +75,11 @@ footer{display:flex;flex-wrap:wrap;gap:6px 18px}
 <div class="group"><button data-pair="6,9">6 与 9</button><button data-pair="4,8">4 与 8</button><button data-pair="5,9">5 与 9</button></div>
 <div class="group"><button id="aligned" aria-pressed="true">同向起排</button><button id="tilted" aria-pressed="false">错开 √2 π</button></div>
 </div>
+<div id="counterControls" hidden>
+<div class="range"><div class="row"><label for="blocks">单串里重复几次 0011？</label><output for="blocks" id="blocksOut"></output></div>
+<input type="range" min="0" max="16" value="4" id="blocks"></div>
+<div class="group"><button id="oneBlock">最佳单串</button><button id="gaps">分三串</button></div>
+</div>
 <div aria-live="polite" aria-atomic="true">
 <div class="readout">
 <div class="row"><strong id="title"></strong><small id="kind"></small></div>
@@ -85,7 +91,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 18px}
 </div>
 <p class="dim note" id="note"></p>
 </section>
-<footer><a href="intrinsic.md">哪些算术是我们放进去的？</a><a href="ring.md">一圈的证明</a><a href="ring-defects.md">奇环下界</a><a href="beat.md">两圈的证明</a></footer>
+<footer><a href="ring-tilt.html">偏置与跳跃实验</a><a href="ring-next.html">半径反转实验</a><a href="ring-sharp.html">极限和自由位实验</a><a href="intrinsic.md">哪些算术是我们放进去的？</a><a href="ring.md">一圈的证明</a><a href="ring-search.md">搜到 81 洞</a><a href="ring-windows.md">短周期为何失效</a><a href="ring-splits.md">串数下界</a><a href="beat.md">两圈的证明</a></footer>
 </main>
 <script>
 "use strict";
@@ -93,7 +99,7 @@ const byId=id=>document.getElementById(id);
 const put=(id,value)=>byId(id).textContent=value;
 const press=(id,value)=>byId(id).setAttribute("aria-pressed",String(value));
 const active=(selector,value)=>document.querySelectorAll("[data-"+selector+"]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[selector]===String(value))));
-let two=false, alternate=false, tilted=false;
+let two=false, alternate=false, tilted=false, counter=false, separate=true;
 const tau=2*Math.PI;
 const xy=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r];
 const label=(text,y,size,color="ink",weight=550)=>'<text x="0" y="'+y+'" text-anchor="middle" font-weight="'+weight+'" font-size="'+size+'" fill="var(--'+color+')">'+text+'</text>';
@@ -108,7 +114,7 @@ function drawRing(bits,phase,r,radius,markEdges){
       path+='<path d="M'+xy(a,R)+' A'+R+','+R+' 0 0 1 '+xy(a+tau/n,R)+'" fill="none" stroke="var(--a)" stroke-width="6" stroke-linecap="round"/>';
     }
     const fill=s===0?"s":s===1?"m":"muted";
-    path+='<g transform="translate('+xy(a,r)+')"><circle r="'+radius+'" fill="var(--'+fill+')"/>'+label(s,5,15,"pane",650)+'</g>';
+    path+='<g transform="translate('+xy(a,r)+')"><circle r="'+radius+'" fill="var(--'+fill+')"/>'+(radius<10?"":label(s,5,15,"pane",650))+'</g>';
   });
   return path;
 }
@@ -119,7 +125,13 @@ function paint(content,description){
 }
 function regularWord(n,plain){
   if(n%2===0)return "01".repeat(n/2);
-  const r=plain?0:Number(n>=13)+Number(n>=27);
+  if(!plain && n>=67){
+    const starts=n<75?[0,2,6,8,10,14,16]:n<87?[0,2,6,8,10,12,14,18,20]:[0,2,6,8,10,12,14,16,18,22,24];
+    const bits=[0];
+    for(let i=0;i<n-1;i++)bits.push(starts.includes(i)?bits[i]:1-bits[i]);
+    return bits.join("");
+  }
+  const r=plain?0:[13,27,41,55].filter(threshold=>n>=threshold).length;
   return "0"+"01".repeat((n-1)/2-2*r)+"0011".repeat(r);
 }
 function score(word){
@@ -140,8 +152,9 @@ function showOne(){
   const word=alternate?plain:winner, bits=Array.from(word,Number);
   const count=bits.filter((s,i)=>s===bits[(i+1)%n]).length;
   const delta=score(plain)-score(winner);
+  const winnerCount=Array.from(winner).filter((s,i)=>s===winner[(i+1)%n]).length;
   put("sizeOut",n+" 个");active("size",n);press("best",!alternate);press("evenly",alternate);
-  paint(drawRing(bits,0,169,Math.min(18,450/n),true)
+  paint(drawRing(bits,0,169,Math.min(18,470/n),true)
       +label(n+" 个等距洞",-55,17,"muted")
       +label(count,20,71,count?"a":"s",650)+label("条同号边",55,18),
     n+" 个等距洞，顺时针绕数 "+word+"，"+count+" 条同号边。");
@@ -150,7 +163,7 @@ function showOne(){
   put("word",word);
   put("detail","弦长分数 "+score(word).toFixed(6)+"（越小越好）");
   put("explain",delta>0?
-    "尽量交替只留 1 条同号边。最优排列留下 "+(n>=27?5:3)+" 条，分数反而低 "+delta.toFixed(6)+"。多留几处同号，能减轻最吃亏的位置承受的误差。":
+    "尽量交替只留 1 条同号边。最优排列留下 "+winnerCount+" 条，分数反而低 "+delta.toFixed(6)+"。多留几处同号，能减轻最吃亏的位置承受的误差。":
     n%2?"奇数环首尾接起来，至少有一条边没法交替。这个尺寸的最优解恰好只留一条。试试 13 个洞。":
     "偶数环可以首尾交替，而且只有交替才能最优。隔偶数步一定同号，隔奇数步一定异号。");
   put("note","从顶部顺时针读。点径仅作示意。轨道半径 d = exp(−t)，洞半径 d³，取 t ≥ 8 倍洞数。这里展示证明及穷举确定的最优词，现场计算弦长分数，不是直接求解调和场。旋转或全体互换 0、1 同样最优。");
@@ -189,13 +202,42 @@ function showTwo(){
     "每块里 0 和 1 相差一个，所以只看合计信号的绝对值也能读出来。"));
   put("note","内圈从顶部、外圈从橙点顺时针读。两圈各自等距，半径不同，图不按比例。固定内圈首洞绕 0 圈；按已证明的角度公式逐洞取符号，再数保持整串不变的循环移位。结果适用于预定有限量程下充分小的两层尺度。");
 }
-function render(){
-  byId("oneControls").hidden=two;byId("twoControls").hidden=!two;byId("edgeKey").hidden=two;
-  press("solo",!two);press("duo",two);
-  if(two)showTwo();else showOne();
+function showSplit(){
+  const h=+byId("blocks").value, n=67;
+  const starts=[0,2,6,8,10,14,16];
+  const trial=[0];
+  for(let i=0;i<n-1;i++)trial.push(starts.includes(i)?trial[i]:1-trial[i]);
+  const single=j=>"0011".repeat(j)+"0"+"01".repeat(33-2*j);
+  const list=Array.from({length:17},(_,j)=>score(single(j)));
+  const bestIndex=list.indexOf(Math.min(...list));
+  const bits=separate?trial:Array.from(single(h),Number);
+  const word=bits.join("");
+  const edges=bits.map((x,i)=>x===bits[(i+1)%n]?i:-1).filter(i=>i>=0);
+  const gaps=edges.map((i,j)=>(edges[j+1]??(edges[0]+n))-i);
+  const chunks=gaps.filter(d=>d!==2).length;
+  const margin=list[bestIndex]-score(trial.join(""));
+  put("blocksOut",h+" 次");press("oneBlock",!separate&&h===4);press("gaps",separate);
+  paint(drawRing(bits,0,174,6.7,true)
+      +label("67 个等距洞",-63,18,"muted")
+      +label(chunks,6,62,"a",650)+label("串同号边",40,18)
+      +label("共 "+edges.length+" 条同号边",73,16,"muted"),
+    "67 洞：" + (separate?"分三串":"单串")+"，绕数 "+word);
+  put("title",separate?"分三串，留两处空隙":h===bestIndex?"最好的单串":"单串对照");
+  put("kind","分数 "+score(word).toFixed(7));
+  put("word","间距 "+gaps.join(" · "));
+  put("detail","分三串比最佳单串低 "+margin.toFixed(7)+"，分数越低越好。");
+  put("explain","滑动横条试遍 17 种单串。最好的一种有 9 条同号边。改用 7 条、分成 3 串，分数还能下降。另有全局搜索证明：这三串正是冠军。65 到 67 洞，同号边从 9 条降到了 7 条。");
+  put("note","从顶部顺时针读。橙弧标出同号边，间距按相邻橙弧起点之间的格数计算，首尾相接。间距连续为 2 的归到同一串。此页用弦长计算近似分数，独立有理区间证明排除了浮点误差；67 洞的搜索证明适用范围是 t ≥ 40。");
 }
-for(const [id,action] of Object.entries({solo:()=>two=false,duo:()=>two=true,best:()=>alternate=false,
-  evenly:()=>alternate=true,aligned:()=>tilted=false,tilted:()=>tilted=true})){
+function render(){
+  byId("oneControls").hidden=two||counter;byId("twoControls").hidden=!two;byId("edgeKey").hidden=two;
+  byId("counterControls").hidden=!counter;
+  press("solo",!two&&!counter);press("duo",two);press("counter",counter);
+  if(counter)showSplit();else if(two)showTwo();else showOne();
+}
+for(const [id,action] of Object.entries({solo:()=>{two=counter=false},duo:()=>{two=true;counter=false},
+  counter:()=>{counter=true;two=false},oneBlock:()=>{separate=false;byId("blocks").value=4},
+  gaps:()=>separate=true,best:()=>alternate=false,evenly:()=>alternate=true,aligned:()=>tilted=false,tilted:()=>tilted=true})){
   byId(id).onclick=()=>{action();render()};
 }
 document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{byId("size").value=b.dataset.size;render()});
@@ -203,7 +245,7 @@ document.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>{
   [byId("inner").value,byId("outer").value]=b.dataset.pair.split(",");
   tilted=false;render();
 });
-document.querySelectorAll("input").forEach(input=>input.oninput=render);
+document.querySelectorAll("input").forEach(input=>input.oninput=()=>{if(input.id==="blocks")separate=false;render()});
 render();
 </script>
 </body>

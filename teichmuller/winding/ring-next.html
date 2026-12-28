@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一圈洞，谁会反超？</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(13px,3vw,32px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(22px,5vw,38px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin:0 0 20px}small,a{color:var(--s)}a{text-underline-offset:4px}
+section{background:var(--pane);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,3vw,24px);margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+button,input{font:inherit;accent-color:var(--s);cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:14px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:var(--s);color:var(--s)}input{width:100%;margin:6px 0}
+
+
+header{margin-bottom:10px}nav,footer{display:flex;gap:8px;flex-wrap:wrap}button[aria-pressed=true]{background:var(--s);color:var(--pane);border-color:var(--s)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+section{padding:clamp(12px,2.4vw,24px)}output,strong{color:var(--s)}
+.scale{display:flex;border-radius:7px;overflow:hidden;margin:6px 0;min-height:8px}
+.scale div{background:var(--m)}.scale div:nth-child(2){background:var(--a)}.scale div:last-child{background:var(--s)}
+input[type=range]{display:block;margin:6px 0}
+.endpoints{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+article{background:var(--soft);border:2px solid transparent;border-radius:12px;min-width:0;text-align:center;padding:10px 14px}
+article.winner{border-color:var(--s)}article:nth-child(2).winner{border-color:var(--m)}
+svg{width:100%;max-width:294px;display:block;margin:auto}
+.badge{font-weight:600;font-size:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:14px;color:var(--muted)}
+.metrics b{display:block;color:var(--ink);font-size:18px}
+.s{color:var(--s)}.m{color:var(--m)}.a{color:var(--a)}
+.verdict{margin:14px 0 4px;font-size:19px;font-weight:650}
+footer{gap:5px 18px}details{margin-top:10px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer}p+p{margin-top:6px}
+@media(max-width:610px){.pair{gap:6px}article{padding:8px 3px}.metrics{grid-template-columns:1fr;font-size:12px}.metrics b{font-size:15px}button{padding:4px 9px}.badge{font-size:12px}article h2{font-size:15px}.endpoints{font-size:11px}.verdict{font-size:16px}.row{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header class="row"><div><small>半圈实验室 · 有限半径</small>
+<h1>同一圈洞，谁会反超？</h1></div>
+<nav aria-label="选择洞数"><button data-k="67">67 洞</button><button data-k="75">75 洞</button><button data-k="87">87 洞</button></nav></header>
+<p class="dim">保持等角排列。向右滑，洞心轨道半径 d 变小，每个洞的半径 d³ 也跟着变小。</p>
+<section>
+<div class="row"><label for="nu">当前轨道半径 <strong>d = 1 / <output id="value" for="nu"></output></strong></label>
+<button id="middle">跳到并列窗口</button></div>
+<input id="nu" type="range" step="1" aria-label="轨道半径的倒数">
+<div class="scale" aria-hidden="true"><div id="barY"></div><div id="barW"></div><div id="barX"></div></div>
+<div class="endpoints"><span class="m" id="early"></span><span class="a" id="mid"></span><span class="s" id="late"></span></div>
+<div id="verdict" class="verdict" aria-live="polite"></div>
+<div id="pair" class="pair"></div>
+<p class="dim"><b class="s">青色为 0 圈</b>，<b class="m">紫色为 1 圈</b>。放大的点决定离散分数。橙线长度 Δ 是两组关键点凸包之间的距离。这里橙线较长的排法能从第一项修正中受益更多。图按单位轨道重画。</p>
+<details><summary>怎样读这些数字？</summary>
+<p>底分是由同组弦长积得到的离散分数 S。修正量是第一项的估值，显示可减掉多少。两者相减只近似给出 2(E − t)，不能用来判定平局。</p>
+<p>胜负标签使用带余项的严格界。橙色区间内至少有一个并列点，不保证唯一，也不是说整段都并列。每种排法只画一个代表，省略旋转和整体取补。P 表示单串，S 表示分开的三串；下标 h 对应 2h+1 条同号边。</p>
+</details>
+</section>
+<footer><a href="ring-next-search.md">区间与反转证明</a><a href="ring-next-gain.md">大环的修正</a><a href="ring-sharp.html">极限实验</a><a href="ring.html">圆洞实验室</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), put=(id,val)=>$(id).textContent=val;
+const cases={67:["S3","P4",2000,2800,3450,4250],75:["S4","P5",10000,19000,20000,29000],87:["S5","S4",10000,19600,20500,30100]};
+const R=146;
+function shape(k,label){
+  const h=+label[1],sites=[0];
+  for(let j=1;j<=2*h;j++)sites.push(sites[j-1]+(label[0]==="S"&&(j===2||j===2*h-1)?4:2));
+  const axis=sites[sites.length-1]+1;
+  const bits=[0];
+  for(let i=0;i<k-1;i++)bits.push(sites.includes(i)?bits[i]:1-bits[i]);
+  const f=bits.map((_,i)=>bits.reduce((a,b,j)=>i!==j&&b?a-Math.log(2*Math.sin(Math.PI*Math.abs(i-j)/k)):a,0));
+  const a=Math.max(...f.filter((_,i)=>bits[i])),b=Math.min(...f.filter((_,i)=>!bits[i]));
+  const active=[[],[]];
+  bits.forEach((v,i)=>{if(Math.abs(f[i]-(v?a:b))<1e-9)active[v].push(i)});
+  const points=bits.map((v,i)=>{
+    const u=2*Math.PI*(i-axis/2)/k;
+    return [R*Math.sin(u),-R*Math.cos(u)];
+  });
+  const ya=points[active[1][0]][1],yb=points[active[0][0]][1];
+  const delta=Math.abs(ya-yb)/R;
+  let svg='<svg viewBox="-171 -171 342 342" role="img" aria-label="'+label+'，活跃点 '+active.flat().join("、")+'"><circle r="146" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+  for(const v of [0,1]){
+    const ends=active[v];
+    if(ends.length===2){
+      const [cx,cy]=points[ends[0]];
+      svg+='<path d="M'+cx+','+cy+' H'+(-cx)+'" stroke="var(--'+(v?"m":"s")+')" stroke-width="2.8"/>';
+    }
+  }
+  svg+='<path d="M0,'+ya+' V'+yb+'" stroke="var(--a)" stroke-width="5" stroke-linecap="round"/>';
+  for(const lit of [false,true])bits.forEach((v,i)=>{
+    if(active[v].includes(i)!==lit)return;
+    const [x,y]=points[i];
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(lit?8:Math.min(5.1,369/k))+'" fill="var(--'+(v?"m":"s")+')" stroke="var(--'+(lit?"ink":"soft")+')" stroke-width="'+(lit?2:1)+'"/>';
+  });
+  svg+='<text x="12" text-anchor="start" font-size="22" font-weight="600" fill="var(--ink)" y="9">Δ '+delta.toFixed(4)+'</text></svg>';
+  return {label,delta,svg,active,S:a-b,q:(Math.log(k)+a+b)/2,edges:sites.length};
+}
+let k=67, x,y;
+function card(p,nu,won,color){
+  const t=Math.log(nu),E=t+p.S/2,Q=-t/2+p.q;
+  const shift=4*E/Math.PI*Math.cos(Math.PI*Q/(2*E))*p.delta/nu;
+  return '<article class="'+(won?'winner':'')+'"><h2 class="'+color+'">'+p.label+' · '+p.edges+' 条同号边</h2>'+p.svg+
+   '<div class="metrics"><span>离散底分<b>'+p.S.toFixed(6)+'</b></span><span>首项可减约<b>'+shift.toFixed(6)+'</b></span></div></article>';
+}
+function update(){
+  const [,,min,a,b,max]=cases[k],v=+$("nu").value;
+  const winner=v<=a?y:v>=b?x:null;
+  put("value",v);
+  put("verdict",winner?winner.label+" 独胜 · "+(winner===x?"离散冠军守住了优势":"离散亚军反超"):"窗口内至少有一次并列 · 当前点未判定");
+  $("verdict").className="verdict "+(winner===x?"s":winner===y?"m":"a");
+  $("pair").innerHTML=card(x,v,winner===x,"s")+card(y,v,winner===y,"m");
+}
+function choose(n){
+  k=n;
+  const [a,b,min,left,right,max]=cases[k];
+  x=shape(k,a);y=shape(k,b);
+  for(const item of document.querySelectorAll("[data-k]"))item.setAttribute("aria-pressed",String(+item.dataset.k===k));
+  const input=$("nu");input.min=min;input.max=max;input.value=min;
+  for(const [id,size] of [["barY",left-min],["barW",right-left],["barX",max-right]])$(id).style.flex=size+" 0 0";
+  put("early",b+" · "+min+"–"+left);put("mid","并列窗口");put("late",a+" · "+right+" 起");
+  update();
+}
+document.querySelectorAll("[data-k]").forEach(t=>t.onclick=()=>choose(+t.dataset.k));
+$("middle").onclick=()=>{$("nu").value=(cases[k][3]+cases[k][4])/2;update()};
+$("nu").oninput=update;choose(67);
+</script>
+</body>
+</html>

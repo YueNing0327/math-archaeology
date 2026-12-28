@@ -132,6 +132,7 @@ python -B teichmuller/all-dimensions/local/verify.py --refine 2 --side
 - **乘除与逻辑。** [五洞乘法](winding/multiplier.md) · [同一板的四种刻度](winding/arithmetic.md) · [离线计算器](winding/multiplier.html) · [旋转卫星与整数除法](winding/satellite-product.md) · [双转角与三洞逻辑门](winding/rotor.md)
 - **一次优化，多级读数。** [两路汇合](winding/cascade.md) · [任意预定有限深度](winding/cascade-depth.md) · [先加后乘](winding/sum-product.md) · [七洞逻辑](winding/seven-logic.md) · [级联实验](winding/cascade.html)
 - **撤掉刻度。** [三洞比较器](winding/comparator.md) · [共线选点](winding/line-selection.md) · [等距环换型](winding/ring.md) · [渐近比例下界](winding/ring-density.md) · [两圈公约数](winding/beat.md) · [刻度的局限](winding/recoding.md) · [圆洞实验](winding/ring.html)
+- **从奇环到边缘刻度。** [奇环极限](winding/ring-sharp.md) · [下一阶的精确量级](winding/ring-order.md) · [偏置实验](winding/ring-tilt.html) · [Airy 零点](winding/ring-airy.md) · [加权刻度族](winding/ring-edge-guide.md) · [半格公式](winding/ring-edge-phase.md) · [直线实验](winding/ring-edge.html)
 
 树上的排序公式是精确的；回到等半径洞共同收拢的解析问题，通常只给出首阶渐近。有限多缝的构造让指定绕数严格胜出（整体互补除外）；无限多洞的例子允许不同的绕数同时并列。网格枚举和标量区间不替代一般证明。以下使用 Python 3.11 或更高版本及标准库。HTML 下载后可离线运行。
 

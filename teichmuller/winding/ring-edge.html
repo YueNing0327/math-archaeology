@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相邻多推一把 · 半圈实验室</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(21px,5vw,38px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+.controls,header,footer{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+header{justify-content:space-between;gap:2px 12px}
+.controls{margin:18px 0;align-items:flex-start}.controls>label{flex:1;min-width:198px}.controls>label:nth-child(1){flex:.56;min-width:124px}
+input,select{width:100%;accent-color:var(--a);font-size:16px;cursor:pointer}
+select{background:var(--pane);color:var(--ink);border-radius:6px;border:1px solid var(--line);padding:6px 8px;display:block;margin-top:3px}
+input{display:block;margin:3px auto 0;height:36px}#rank{accent-color:var(--s)}
+output{float:right;font-weight:600}section{background:var(--pane);padding:clamp(12px,2.1vw,22px);border-radius:14px;border:1px solid var(--line);margin-top:14px}
+svg{display:block;width:100%;overflow:visible}svg text{font-size:13px;fill:var(--muted)}.base{color:var(--s)}.change{color:var(--a)}.label,.hint{font-size:14px}.hint{color:var(--muted)}.num{font-size:clamp(21px,3.4vw,30px);font-weight:600;letter-spacing:-.02em}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:3px 0 10px}
+.values>div{background:var(--soft);padding:10px 16px;border-radius:9px}.values p{font-size:14px}
+details{font-size:14px;line-height:1.8;margin:17px 0;color:var(--muted)}
+summary{cursor:pointer;color:var(--ink)}a{color:var(--s);text-underline-offset:4px}
+footer{border-top:1px solid var(--line);padding-top:14px;gap:6px 16px}
+@media(max-width:600px){.controls{display:grid;grid-template-columns:90px 1fr;gap:5px 18px}.controls>label,.controls>label:nth-child(1){min-width:0}.controls>label:last-child{grid-column:1/-1}.values>div{padding:8px 9px}.values p{font-size:13px}input{height:29px}.controls{margin:12px 0 5px}}
+</style>
+</head>
+<body>
+<main>
+<small>半圈实验室　/　直线上的点</small>
+<h1>相邻多推一把，边缘会挪多远？</h1>
+<p>所有点两两排斥，离得越近推得越强。现在只给左右邻居多加一份力，其他点对不变。</p>
+<div class="controls">
+<label>总点数 N<select id="size"><option>32</option><option>64</option><option>128</option><option selected>256</option><option>512</option></select></label>
+<label>相邻排斥倍数 <output id="wout" for="weight" class="change">2.0 倍</output><input type="range" id="weight" value="10" min="0" max="20" step="1"></label>
+<label>从左边数 <output id="rout" for="rank" class="base">第 4 点</output><input type="range" id="rank" value="4" min="1" max="8" step="1"></label>
+</div>
+<section>
+<header><h2>整排看，放大左端看</h2><div class="label"><span class="base">● 等权</span>　<span class="change">◆ 相邻加权</span></div></header>
+<svg role="img" aria-label="前八点在两种排斥下的相对位移及整排概览" id="plot"></svg>
+<div class="values" aria-live="polite">
+<div><p id="actual">当前点的有限位移</p><div class="num change" id="shift"></div></div>
+<div><p>两次极限后的位移</p><div class="num base" id="limit"></div></div>
+</div>
+<p class="hint" id="explain"></p>
+</section>
+<section>
+<h2>把头两点对齐，还能重合吗？</h2>
+<p>把第一段间距当作 1，用它量第二段和第三段。</p>
+<p id="ratios" class="label" style="margin:10px 0"></p>
+<p class="hint">标准 Airy 刻度为 0.81871、0.72358。相邻排斥恰好加倍时，证明能排除整个矩形 [0.81, 0.83] × [0.71, 0.73]，不只是这两个数。</p>
+</section>
+<details><summary>这张图怎么算的？</summary>
+<p>这是实数直线模型，不是原奇环的枚举。以零为中心，最小化 N/2 倍的位置平方和，减去所有点对的距离对数之和，再减去 η 倍相邻距离对数之和。η 等于滑杆倍数减 1。页面离线用牛顿法求解，图上两排共用坐标，横轴向右增大。</p>
+<p id="res"></p>
+<p>“一格”是等权排法中所选点到下一点的距离，不是整数网格。有限值是双精度数值实验，右侧理论值 −η/2 要先让总点数 N 趋向无穷，再让所选编号趋向无穷。不能拿某个固定编号的偏差否定该极限。</p>
+</details>
+<footer><a href="ring-edge-guide.md">研究导读</a><a href="ring-edge-counter.md">前四点反例</a><a href="ring-edge-family.md">刻度族</a><a href="ring-edge-phase.md">半格公式</a><a href="ring-tilt.html">回到奇环</a></footer>
+</main>
+<script>
+'use strict';
+const cache=new Map();
+function initial(n){
+ const x=new Float64Array(n);
+ for(let i=0;i<n;i++){
+  let a=0,b=Math.PI;
+  for(let s=0;s<48;s++){
+   let m=(a+b)/2;
+   if((m-Math.sin(2*m)/2)/Math.PI<(i+.5)/n)a=m;else b=m;
+  }
+  x[i]=-Math.SQRT2*Math.cos((a+b)/2);
+ }
+ return x;
+}
+function build(x,w,mat){
+ const n=x.length, f=new Float64Array(n);
+ for(let i=0;i<n;i++){f[i]=-n*x[i];if(mat)mat[i*n+i]=n}
+ for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+  const z=x[i]-x[j], a=(i-j===1?1+w:1)/z;
+  if(!(z>0))throw Error('order');
+  f[i]+=a; f[j]-=a;
+  if(mat){let b=a/z;mat[i*n+i]+=b;mat[j*n+j]+=b;mat[i*n+j]=-b}
+ }
+ return f;
+}
+function direction(m,f){
+ const n=f.length;
+ for(let i=0;i<n;i++){
+  for(let j=0;j<=i;j++){
+   let s=m[i*n+j];for(let k=0;k<j;k++)s-=m[i*n+k]*m[j*n+k];
+   m[i*n+j]=i===j?Math.sqrt(s):s/m[j*n+j];
+  }
+  for(let j=0;j<i;j++)f[i]-=m[i*n+j]*f[j];
+  f[i]/=m[i*n+i];
+ }
+ for(let i=n-1;i>=0;i--){
+  for(let j=i+1;j<n;j++)f[i]-=m[j*n+i]*f[j];
+  f[i]/=m[i*n+i];
+ }
+}
+function equilibrium(n,w){
+ const key=n+':'+w;if(cache.has(key))return cache.get(key);
+ const x=initial(n), m=new Float64Array(n*n);
+ for(let it=0;it<24;it++){
+  const f=build(x,w,m), residual=Math.hypot(...f)/n;
+  if(residual<1e-10){let result={x,residual};cache.set(key,result);return result}
+  direction(m,f);
+  let step=1;for(let i=1;i<n;i++)if(f[i]<f[i-1])step=Math.min(step,.75*(x[i]-x[i-1])/(f[i-1]-f[i]));
+  for(let i=0;i<n;i++)x[i]+=step*f[i];
+ }
+ throw Error('no convergence');
+}
+const $=id=>document.getElementById(id);
+function display(){
+ const n=+$("size").value,w=+$("weight").value/10,k=+$("rank").value-1;
+ $("wout").textContent=(1+w).toFixed(1)+' 倍';$("rout").textContent='第 '+(k+1)+' 点';
+ const p=equilibrium(n,0),q=equilibrium(n,w),a=p.x,b=q.x;
+ const gap=a[k+1]-a[k], shift=(b[k]-a[k])/gap;
+ $("actual").textContent='第 '+(k+1)+' 点的位移';
+ $("shift").textContent=shift.toFixed(4)+' 格';
+ $("limit").textContent=(-w/2).toFixed(2)+' 格';
+ $("explain").textContent='负号表示向左，1 格取等权时所选点到右邻的距离。右栏要先让总点数趋于无穷，再让编号增大；它不是对第 '+(k+1)+' 点的预测。';
+ const ratios=x=>[1,2].map(i=>((x[i+1]-x[i])/(x[1]-x[0])).toFixed(5)).join('、');
+ $("ratios").innerHTML='<span class="base">● 等权　'+ratios(a)+'</span><br><span class="change">◆ 加权　'+ratios(b)+'</span>';
+ $("res").textContent='当前两组排法的梯度二范数除以 N，较大值为 '+Math.max(p.residual,q.residual).toExponential(2)+'。这是浮点残差，不是严格区间证书。';
+ const svg=$("plot"),W=svg.clientWidth,H=226,lo=Math.min(a[0],b[0]),hi=Math.max(a[7],b[7]);
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ const full=x=>W/2+x*(W-28)/(-2*lo), magnify=x=>14+(W-28)*(x-lo)/(hi-lo);
+ const s="var(--s)",r="var(--a)",l="var(--line)",ink="var(--ink)";
+ let html='';
+ const line=(x,y,t,u,c,width=1,opacity=1)=>{html+='<path d="M'+x+','+y+' L'+t+','+u+'" fill="none" stroke="'+c+'" stroke-width="'+width+'" opacity="'+opacity+'"/>'};
+ html+='<rect x="8" y="10" rx="4" width="'+(full(hi)-2)+'" height="40" fill="var(--soft)" stroke="'+l+'"/>';
+ for(let i=0;i<n;i++){
+  line(full(a[i]),16,full(a[i]),27,s,1.1,.7);line(full(b[i]),33,full(b[i]),44,r,1.1,.7)
+ }
+ line(8,50,8,76,l);line(full(hi)+6,50,W-8,76,l);
+ line(6,114,W-6,114,l,1.4);line(6,176,W-6,176,l,1.4);
+ for(let i=0;i<8;i++){
+  const x=magnify(a[i]),y=magnify(b[i]),hit=i===k, size=hit?7:4.5;
+  line(x,114,y,176,hit?ink:l,hit?2.5:1.4);
+  if(hit&&i<7){line(x,114,magnify(a[i+1]),114,s,2.3,.65)}
+  html+='<text text-anchor="middle" x="'+x+'" y="94" style="font-weight:'+(hit?'700;fill:'+s:'400')+'">'+(i+1)+'</text>';
+  html+='<circle cx="'+x+'" cy="114" r="'+size+'" fill="'+s+'"/><rect x="'+(y-size*.8)+'" y="'+(176-size*.8)+'" width="'+(size*1.6)+'" height="'+(size*1.6)+'" transform="rotate(45 '+y+' 176)" fill="'+r+'"/>';
+  if(hit)html+='<text x="'+y+'" y="204" text-anchor="middle" style="font-weight:700;fill:'+r+'">'+(i+1)+'</text>';
+ }
+ svg.innerHTML=html;
+}
+let scheduled=0;function plan(){cancelAnimationFrame(scheduled);scheduled=requestAnimationFrame(display)}
+for(const el of document.querySelectorAll('input, select'))el.addEventListener('input',plan);
+window.addEventListener('resize',plan);display();
+</script>
+</body></html>

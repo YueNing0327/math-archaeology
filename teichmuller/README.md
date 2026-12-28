@@ -36,6 +36,7 @@
 | 只动两个输入洞，固定输出洞能读出乘积吗？ | [加法构造](winding/adder.md) · [五洞乘法](winding/multiplier.md) · [四种刻度](winding/arithmetic.md) · [三洞逻辑门](winding/rotor.md) | [加法实验](winding/adder.html) · [五洞计算器](winding/multiplier.html) | 预定有限量程，输入是位置 |
 | 一次优化能把上一步的整数传给下一步吗？ | [两路汇合](winding/cascade.md) · [有限深度](winding/cascade-depth.md) · [先加后乘](winding/sum-product.md) · [七洞逻辑](winding/seven-logic.md) | [级联实验](winding/cascade.html) | 专门构造，不是任意两块板都能互插 |
 | 撤掉输入刻度，还会出现什么规律？ | [从整数到读数](winding/intrinsic.md) · [奇数环同号边](winding/ring-density.md) · [两圈公约数](winding/beat.md) | [一圈与两圈](winding/ring.html) | 区分最优排列与对它的读法 |
+| 奇环最优值怎样靠近 1/16？哪些边缘会出现 Airy 零点？ | [奇环修正量级](winding/ring-order.md) · [边缘刻度的判据](winding/ring-edge-guide.md) | [偏置与跳跃](winding/ring-tilt.html) · [近邻排斥](winding/ring-edge.html) | 区分全体冠军、构造词与直线模型 |
 
 HTML 是不依赖服务器的单页工具。下载后用浏览器打开，保留目录结构以便同时查阅推导。多数页面的可调读数是浮点估算；双点默认例、有限精度码表和四洞换挡页另有脚本核验的区间或整数证书。
 

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个极限，多少种排法？ · 半圈实验室</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(21px,5vw,38px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin:0 0 20px}small,a{color:var(--s)}a{text-underline-offset:4px}
+section{background:var(--pane);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,3vw,24px);margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+button,input{font:inherit;accent-color:var(--s);cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:14px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:var(--s);color:var(--s)}input{width:100%;margin:6px 0}
+
+
+[hidden]{display:none!important}nav,footer,.toggles{display:flex;gap:.45rem;flex-wrap:wrap}
+button[aria-pressed=true]{background:var(--s);border-color:var(--s);color:var(--pane)}button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav button{font-weight:600;font-size:15px;border-radius:20px}svg{width:100%;display:block;overflow:visible}
+figure{margin:18px 0}figcaption{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+.grid div{border-top:1px solid var(--line);padding-top:9px}
+.grid b{display:block;font-size:clamp(17px,3.3vw,26px);font-weight:620}
+.grid span{font-size:14px;color:var(--muted)}
+.band{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:16px 0}
+.band div{padding:6px 0;text-align:center;border-radius:6px;background:var(--soft)}
+.band .variable{box-shadow:inset 0 0 0 2px var(--s)}
+.band code{display:block;font:600 clamp(12px,2.5vw,22px) ui-monospace,monospace;letter-spacing:.045em}
+.band span{font-size:12px;color:var(--muted)}.take{border-left:3px solid var(--s);padding-left:12px;margin:14px 0}
+footer{font-size:14px;gap:10px 20px}.teal{color:var(--s)}.orange{color:var(--a)}.purple{color:var(--m)}
+@media(max-width:540px){.band{gap:3px}.grid{gap:3px}.grid span,figcaption{font-size:12px}p{font-size:14px}.band code{letter-spacing:0}button{padding:5px 8px}.band span{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>泰希米勒 · 半圈实验室</small>
+<h1>同一个极限，多少种排法？</h1>
+<p class="dim">每个洞还是要求半圈。把奇数个等大的洞排成一圈，最优值有了答案，最优图案还有悬念。</p></header>
+<nav aria-label="实验"><button id="modeR" aria-pressed="true">最优分数的极限</button><button id="modeB" aria-pressed="false">试着写入两位</button></nav>
+<section id="value">
+<div class="row"><h2>奇数环 · <span id="sizeText"></span> 洞</h2><div class="toggles"><button data-k="13">13</button><button data-k="65">65</button><button data-k="67">67</button><button data-k="87">87</button></div></div>
+<input aria-label="奇数洞数" type="range" id="size" min="3" max="87" step="2" value="67">
+<figure><svg id="trace" role="img" aria-label="最优归一化弦长积和二次取整参考词的比较"></svg>
+<figcaption><span class="teal">● 确认的冠军</span><span class="purple">◆ 二次取整参考词</span><span class="orange">┄ 极限 1/16</span></figcaption></figure>
+<div class="grid" aria-live="polite"><div><span>冠军 R</span><b class="teal" id="bestR"></b></div><div><span>参考 R</span><b class="purple" id="refR"></b></div><div><span>同号边数</span><b id="F"></b></div></div>
+<p class="take" id="obs"></p>
+<p class="dim">R 是两组最小弦长积的乘积除以洞数的平方，越大越好。图中从左到右是全部 3 到 87 的奇数；同号边数按冠军、参考词排序。冠军词来自严格搜索，图上数值用弦长重新计算。虚线来自一般证明，不是对这些点的拟合。</p>
+</section>
+<section id="bits" hidden>
+<div class="row"><h2>24 格里，改两处</h2><div class="toggles"><button id="guard" aria-pressed="true">有护栏</button><button id="raw" aria-pressed="false">全用原底色</button><button id="slit" aria-pressed="false">整体调节</button></div></div>
+<p class="dim">把 0110 看成一个块。翻转时它变成 1001。点击 X、Y，试试四种写法。</p>
+<div id="blocks" class="band"></div>
+<div class="row"><div class="toggles"><button id="X" aria-pressed="true">翻转 X</button><button id="Y" aria-pressed="false">翻转 Y</button></div>
+<b class="teal" id="read"></b></div>
+<figure><svg id="profile" role="img" aria-label="窗口内的对数势与两条阈值线"></svg>
+<figcaption><span class="teal">● 绕 0 圈</span><span class="purple">● 绕 1 圈</span><span class="orange">┄ ±log(16/π)</span></figcaption></figure>
+<div class="grid" aria-live="polite"><div><span>窗口最低势</span><b id="lo"></b></div><div><span>窗口最高势</span><b id="hi"></b></div><div><span>同号边数</span><b id="edge"></b></div></div>
+<p class="take" id="explain"></p>
+<p class="dim">这是重复 0110 的背景里的局部计算，图中左右各多画 4 格；同号边按每格与前一格比较，计中间 24 格。虚线标出本构造的目标范围。「整体调节」用连续自由带中心的极限值示意，并非有限环精确并列。</p>
+</section>
+<footer><a href="ring-next.html">半径反转实验</a><a href="ring-sharp.md">极限证明</a><a href="ring-search.md">冠军证书</a><a href="ring-embed.md">自由块如何嵌入</a><a href="ring-slit.md">连续自由带</a><a href="ring-band.md">同号边比例</a><a href="ring-phase.md">闭合约束</a><a href="ring.html">返回圆洞实验室</a></footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const put=(id,v)=>$(id).textContent=v;
+const press=(id,v)=>$(id).setAttribute("aria-pressed",String(v));
+function champion(k){
+  if(k>=67){
+    const sites=k<=73?[0,2,6,8,10,14,16]:k<87?[0,2,6,8,10,12,14,18,20]:[0,2,6,8,10,12,14,16,18,22,24];
+    const w=[0];for(let i=0;i+1<k;i++)w.push(sites.includes(i)?w[i]:1-w[i]);
+    return w;
+  }
+  const h=[13,27,41,55].filter(n=>k>=n).length;
+  return Array.from("0"+"01".repeat((k-1)/2-2*h)+"0011".repeat(h),Number);
+}
+function reference(k){
+  const w=[0],b=((k-1)/2)%2;
+  let old=0;
+  for(let j=1;j<=(k-1)/2;j++){
+    const r=Math.floor(j*(j-b)/k+.5);
+    w.push(1-r+old,r-old);old=r;
+  }
+  return w;
+}
+function stats(w){
+  const n=w.length, small=[Infinity,Infinity];
+  let f=0;
+  for(let i=0;i<n;i++){
+    let p=1;
+    for(let j=0;j<n;j++)if(i!==j&&w[i]===w[j])p*=2*Math.sin(Math.PI*Math.abs(i-j)/n);
+    small[w[i]]=Math.min(p,small[w[i]]);
+    if(w[i]===w[(i+1)%n])f++;
+  }
+  return {R:small[0]*small[1]/n**2,F:f};
+}
+const points=Array.from({length:43},(_,i)=>2*i+3).map(k=>({k,win:stats(champion(k)),ref:stats(reference(k))}));
+function line(x1,y1,x2,y2,c="line",width=1,dash=""){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--'+c+')" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+}
+function label(x,y,t,c="muted",align="middle"){
+  return '<text x="'+x+'" y="'+y+'" fill="var(--'+c+')" text-anchor="'+align+'" font-size="12">'+t+'</text>';
+}
+function dot(x,y,c,r=3){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="var(--'+c+')"/>';
+}
+function chart(id){
+  const w=Math.max(240,$(id).clientWidth);
+  $(id).setAttribute("viewBox","0 0 "+w+" 244");
+  return w;
+}
+function drawValues(){
+  const k=+$("size").value,p=points[(k-3)/2],w=chart("trace");
+  const X=n=>43+(w-54)*(n-3)/84, Y=v=>218-(v-.05)*1360;
+  let g="";
+  for(const h of [.20,.16,.12,.09,.0625]){
+    const c=h===.0625?"a":"line";
+    g+=line(42,Y(h),w-6,Y(h),c,1,c==="a"?"5 4":"")+label(36,Y(h)+4,c==="a"?"1/16":h.toFixed(2),c==="a"?"a":"muted","end");
+  }
+  for(const h of (w<440?[3,27,55,87]:[3,13,27,41,55,67,87]))g+=label(X(h),238,h);
+  g+=line(X(k),9,X(k),216,"muted",1,"2 4");
+  for(let i=0;i<points.length;i++){
+    const a=points[i],b=points[i-1],x=X(a.k),s=a===p?5:w<410?2:3;
+    if(b)g+=line(X(b.k),Y(b.win.R),x,Y(a.win.R),"s",1.4);
+    g+=dot(x,Y(a.win.R),"s",s);
+    g+='<rect x="'+(-s*.8)+'" y="'+(-s*.8)+'" width="'+(s*1.6)+'" height="'+(s*1.6)+'" transform="translate('+x+','+Y(a.ref.R)+') rotate(45)" fill="var(--m)"/>';
+  }
+  $("trace").innerHTML=g;
+  put("sizeText",k);put("bestR",p.win.R.toFixed(5));put("refR",p.ref.R.toFixed(5));put("F",p.win.F+" / "+p.ref.F);
+  put("obs",Math.abs(p.win.R-p.ref.R)<1e-9?"这个尺寸两种排法的分数相同。放大到 67 洞，看看同号边数如何分开。":
+  "这里冠军与参考词还相差 "+(p.win.R-p.ref.R).toFixed(6)+"。已证明两条序列都趋于 0.0625，但这并不要求同号边数相同。");
+  document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));
+}
+let shift=false, guarded=true, xbit=true,ybit=false, local=false;
+function response(i){
+  if(i===0||i===3)return 2*Math.log(4/3);
+  if(i===1||i===2)return -2*Math.log(4);
+  const d=i<0?-i:i-3;
+  return 2*Math.log1p(2/(d*(d+3)));
+}
+function drawBits(){
+  const f=[xbit,guarded,guarded,ybit,false,false];
+  const block=i=>f[Math.floor(i/4)]||false;
+  const base=i=>[1,-1,-1,1][(i+4)%4];
+  const bit=i=>(1-base(i)*(block(i)?-1:1))/2;
+  const seq=Array.from({length:32},(_,j)=>j-4);
+  const r=.56, C=-Math.log(4*r/(1+r)**2);
+  const offset=shift?-.5*(Math.log(r)+C*(1+4*r/3+r*r/3)):0;
+  const v=seq.map(i=>offset-Math.log(8/Math.PI)*base(i)+f.reduce((s,b,j)=>s+(b?response(i-4*j):0),0));
+  const a=Math.log(16/Math.PI), w=chart("profile");
+  const X=i=>10+(w-20)*(i+4)/31, Y=x=>122-54*x;
+  let g=line(0,122,w,122);
+  for(const h of [a,-a])g+=line(0,Y(h),w,Y(h),"a",1.5,"5 4");
+  for(const j of [0,3])g+='<rect x="'+X(j*4-.5)+'" width="'+(X(4)-X(0))+'" y="19" height="205" fill="var(--s)" opacity=".07"/>'+label(X(j*4+1.5),14,j===0?"X":"Y","s");
+  seq.forEach((i,j)=>{
+    const c=Math.abs(v[j])>a?"a":bit(i)?"m":"s";
+    g+=line(X(i),122,X(i),Y(v[j]),c,w<420?1.7:3)+dot(X(i),Y(v[j]),c,w<420?2.8:4);
+  });
+  $("profile").innerHTML=g;
+  $("blocks").innerHTML=f.map((flip,j)=>'<div class="'+([0,3].includes(j)?"variable":"")+'"><span>'+["X","固定","固定","Y","固定","固定"][j]+'</span><code>'+(flip?"1001":"0110")+'</code></div>').join("");
+  put("lo",Math.min(...v).toFixed(5));put("hi",Math.max(...v).toFixed(5));
+  put("edge",seq.filter(i=>i>=0&&i<24&&bit(i)===bit(i-1)).length);
+  put("read","读数 "+Number(xbit)+Number(ybit));
+  press("guard",guarded);press("raw",!guarded&&!shift);press("slit",shift);press("X",xbit);press("Y",ybit);
+  put("explain",shift?"局部仍用原底色，改变整圈的布局，把中央的势抬高约 0.21318。翻转 X 和 Y，读数各自独立，势仍在目标内。":guarded?"第 2、3 块改用 1001 作护栏。无论 X、Y 怎么翻，图中都不会越线，同号边也总是 10 条。":
+    (Math.max(...v.map(Math.abs))>a?"单独翻转时，局部势跌破下限。这说明直接贴到二次参考词的纯底色区有问题。试试加护栏。":"这里还没有翻转。试试单独翻转 X，再观察下方的虚线。"));
+}
+function render(){
+  $("value").hidden=local;$("bits").hidden=!local;
+  press("modeB",local);press("modeR",!local);
+  if(local)drawBits();else drawValues();
+}
+for(const [id,act] of Object.entries({modeR:()=>local=false,modeB:()=>local=true,
+ guard:()=>{shift=false;guarded=true},raw:()=>{shift=guarded=false},slit:()=>{shift=true;guarded=false},X:()=>xbit=!xbit,Y:()=>ybit=!ybit})){
+  $(id).onclick=()=>{act();render()};
+}
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{$("size").value=b.dataset.k;render()});
+$("size").oninput=render;
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>

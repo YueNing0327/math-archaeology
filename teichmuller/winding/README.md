@@ -69,6 +69,16 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **撤掉刻度以后：** [从整数到读数](intrinsic.md) · [一圈与两圈交互实验](ring.html) · [三洞比较器](comparator.md) · [等距环换型](ring.md) · [同号边短证](ring-defects.md) · [渐近比例](ring-density.md) · [共线分组](line-selection.md) · [两圈与公约数](beat.md) · [两把尺子的极限](recoding.md)
 
+**奇环的结构与极限：** [首次拆串与全局搜索](ring-search.md) · [三连禁形](ring-ceiling.md) · [两侧密度界](ring-splits.md) · [任意周期菜单](ring-windows.md) · [参考词极限与自由度](ring-limit.md) · [搜索复算](verify_ring_search.py)
+
+**闭合究竟限制了什么：** [最优值极限 1/16](ring-sharp.md) · [两位自由码实验](ring-sharp.html) · [相位全支撑](ring-phase.md) · [护栏构造](ring-embed.md) · [连续自由带](ring-slit.md) · [近优比例区间](ring-band.md) · [镜面对称与山口](ring-lock.md) · [旋转分离](ring-lock-shifts.md)
+
+**下一阶修正：** [结果与边界](ring-next.md) · [镜轴能量族](ring-next-gain.md) · [稀疏异常与双峰](ring-next-pair.md) · [一般速度界](ring-next-rate.md) · [二次词振荡](ring-next-quadratic.md) · [有限半径反转](ring-next-search.md) · [切换实验](ring-next.html)
+
+**奇环修正的确切量级：** [结论与证明路线](ring-order.md) · [能量和最坏点何时一致](ring-abstract.md) · [偏置为什么跳过冠军](ring-tilt.html) · [最小割证书](ring-tilt-path.md) · [两面护栏](ring-corridor.md) · [前沿刚性](ring-rigid-front.md) · [Airy 零点](ring-airy.md)
+
+**从奇环到直线：** [Airy 适用条件与加权刻度族](ring-edge-guide.md) · [交互实验](ring-edge.html) · [有限误差](ring-edge-rate.md) · [格点证明](ring-edge-grid.md) · [半格公式](ring-edge-phase.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。
