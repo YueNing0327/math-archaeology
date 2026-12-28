@@ -79,6 +79,10 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **从奇环到直线：** [Airy 适用条件与加权刻度族](ring-edge-guide.md) · [交互实验](ring-edge.html) · [有限误差](ring-edge-rate.md) · [格点证明](ring-edge-grid.md) · [半格公式](ring-edge-phase.md)
 
+**能否像 Airy 方程一样直接求解：** [可计算的有限运动方程](ring-edge-motion.md) · [二阶排除](ring-edge-obstruction.md) · [调和数极限](ring-edge-harmonic.md) · [第一点穿过原点的权重](ring-edge-crossing.md)
+
+**临界权重列：** [斜率 3 与过零区](ring-edge-double.md) · [最左点与欧拉常数](ring-edge-euler.md) · [对数修正](ring-edge-log.md) · [完整响应与误差界](ring-edge-response.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。
