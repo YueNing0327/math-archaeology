@@ -1,5 +1,7 @@
 # 用共享子序列把三分之一证书推进到权 48
 
+**后续。** [权 49、50 的全空间证书](ring-edge-completion.md)与[权 51 补齐](ring-edge-51.md)将有限上界和固定四列结论都推进到权 51。本页保留到权 48 的原始表和复算命令。
+
 [原始上界和提升的证明](ring-slope-upper.md) · [对应的非零下界](ring-slope-teeth.md) · [新网格脚本](verify_ring_diagonal_grid.py) · [全权估计](ring-diagonal-depth.md)
 
 **有限定理。** 对所有 $`3\le W\le48`$，权 $`W`$ 的每一个普通收敛多重 ζ 都能写成单个因子深度不超过 $`\lfloor W/3\rfloor`$ 的多重 ζ 的有理多项式。权 $`W=3d+1,\ d\ge2`$ 还可收紧到 $`d-1`$。这是对整个权重空间的上界，不只对 Airy 四列成立。权 2 单独用普通 ζ。

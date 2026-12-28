@@ -2,7 +2,7 @@
 
 [逐字计算的下界](ring-edge-depth-finite.md) · [深度与覆盖面](ring-depth.md) · [上界证书脚本](verify_ring_slope_upper.py)
 
-**后续证明。** [共享网格证书](ring-diagonal-grid.md)已将下述有限范围从 37 延伸至 48。这里保留早先的独立算法和取值表。
+**后续证明。** [共享网格证书](ring-diagonal-grid.md)、[权 49、50](ring-edge-completion.md)及[权 51](ring-edge-51.md)已将下述有限范围从 37 延伸至 51。这里保留早先的独立算法和取值表。
 
 **结论。** 对 $`3\le W\le37`$，每个权重为 $`W`$ 的收敛多重 ζ 都是深度不超过 $`\lfloor W/3\rfloor`$ 的收敛多重 ζ 的有理系数多项式。若 $`W=3d+1`$、$`d\ge2`$，还能改成 $`d-1`$。这两个上界**无需假定 Broadhurst–Kreimer 猜想**。这里度量的是表达式中单个 ζ 的最大深度，允许乘积，不是将所有乘积重新展开成词后的深度。
 

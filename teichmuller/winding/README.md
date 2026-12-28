@@ -95,7 +95,7 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **三分之一上界：** [总览与未决项](ring-ceiling-guide.md) · [平衡双间隙的精确极限](ring-ceiling-cone.md) · [高阶偏离](ring-ceiling-jets.md) · [全空间的对数改进](ring-ceiling-lie.md) · [符号首点判据](ring-ceiling-action.md)
 
-**深度上界再推进：** [权 48 以内的精确证书](ring-diagonal-grid.md) · [四余一的独立证明](ring-free-depth.md) · [三步递推](ring-diagonal-square.md) · [全权新界](ring-diagonal-depth.md)
+**深度上界再推进：** [权 50 以内的精确证书](ring-edge-completion.md) · [四余一的独立证明](ring-free-depth.md) · [三步递推](ring-diagonal-square.md) · [全权新界](ring-diagonal-depth.md)
 
 **深度分次与任意长度的降阶：** [总览](ring-gap-guide.md) · [星形首项与任意两方向自由](ring-gap-star.md) · [跨方向的整带降阶](ring-gap-four.md) · [路径投影与跨权带](ring-gap-tree.md) · [排除形式反例](ring-next-free.md) · [连续合并与导子判据](ring-gap-marks.md)
 
@@ -104,6 +104,12 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 **偏移 6 的整带证明：** [结论与分层维数](ring-gap-six.md) · [首层起点](ring-gap-six-seed.md) · [非星路径找回缺口](ring-fresh-order.md) · [两次提升和三个自由族](ring-gap-six-lift.md)
 
 **坐标里藏着多少信息：** [四个位置与四条线](ring-gap-compare.md) · [系数交换与稀疏下界](ring-gap-trade.md) · [三分之一边界的显式独立族](ring-gap-trade-ray.md)
+
+**三分之一边界向内数：** [三条路线与范围](ring-edge-front.md) · [第二格](ring-edge-all-depth.md) · [第三格](ring-edge-three.md) · [统一生成公式](ring-edge-series.md) · [225 维的观测成本](ring-edge-cost.md) · [位置窗口](ring-edge-window.md) · [第二层交换](ring-edge-gap-test.md)
+
+**边界的新进展：** [权 51 与 Airy 三列](ring-edge-51.md) · [十六列自由性](ring-edge-mixed.md) · [第四格的十五个起点](ring-edge-four.md) · [窗口漂移](ring-edge-drift.md) · [最后一个方向](ring-edge-last.md) · [全空间能读多少](ring-edge-full-window.md)
+
+**有限阶判据：** [第四至六格的全深度证明、94 个自由生成元](ring-edge-center.md) · [形式商至第 37 格与两处首核](ring-edge-relations.md) · [直接算到深度 18 的网格](verify_ring_edge_four_grid.py)
 
 **从两条线到三条线：** [总览](ring-bridge.md) · [换坐标](ring-bridge-action.md) · [权 18 首次缺口](ring-bridge-rank.md) · [李矩阵](ring-bridge-poles.md) · [原始四列](ring-bridge-airy.md) · [三线无穷族](ring-bridge-three.md) · [射影上界](ring-bridge-block.md)
 
