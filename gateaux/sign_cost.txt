@@ -1,0 +1,25 @@
+Exhaustive cyclotomic / energy comparison: 32766 words, lengths 1..14
+Checked constructors through denominator 256: 202
++ orders [1]
+  J/d = 2 ; enclosure x1e12: 2000000000000 2000000000000
+  width at d0 on [1,2], best analytic-interior target x1e12: 1000000000000 1000000000000
+++-- orders [4]
+  J/d = 1 ; enclosure x1e12: 1000000000000 1000000000000
+  width at d0 on [1,2], best analytic-interior target x1e12: 2000000000000 2000000000000
+++++---- orders [8]
+  J/d = 2*cos(pi/4) ; enclosure x1e12: 1414213562373 1414213562374
+  width at d0 on [1,2], best analytic-interior target x1e12: 1414213562373 1414213562374
+Checked 257 coefficients of each of the three rational profiles.
+++++++------ orders [4, 12]
+  J/d = 2*cos(pi/6) ; enclosure x1e12: 1732050807568 1732050807569
+  width at d0 on [1,2], best analytic-interior target x1e12: 1154700538379 1154700538380
+++++++++-------- orders [16]
+  J/d = 2*cos(pi/8) ; enclosure x1e12: 1847759065022 1847759065023
+  width at d0 on [1,2], best analytic-interior target x1e12: 1082392200292 1082392200293
+--++++++----++--++--++--++--++++---- orders [3, 4, 6, 9, 12, 18]
+  J/d = 2*cos(pi/9) ; enclosure x1e12: 1879385241571 1879385241572
+  width at d0 on [1,2], best analytic-interior target x1e12: 1064177772475 1064177772476
+++++++++++---------- orders [4, 20]
+  J/d = 2*cos(pi/10) ; enclosure x1e12: 1902113032590 1902113032591
+  width at d0 on [1,2], best analytic-interior target x1e12: 1051462224238 1051462224239
+No cost J/d strictly between 1 and sqrt(2), or between sqrt(2) and sqrt(3).

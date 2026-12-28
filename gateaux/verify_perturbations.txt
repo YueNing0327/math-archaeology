@@ -1,0 +1,7 @@
+Matched normal and -OO: tolerance_cost 26 lines
+Matched normal and -OO: lattice_error 9 lines
+Matched normal and -OO: sparse_flips 6 lines
+Matched normal and -OO: periodic_sign_angles 16 lines
+Matched normal and -OO: sign_cost 25 lines
+Matched normal and -OO: gluing_examples 25 lines
+Finite checks only; the infinite statements use the analytic proofs.

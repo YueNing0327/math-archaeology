@@ -1,0 +1,8 @@
+Exact coefficient extraction checks: 1072
+Matched normal and -OO: parity_locks 7 lines
+Matched normal and -OO: lock_cost 33 lines
+Matched normal and -OO: tolerance_cost 26 lines
+Matched normal and -OO: lattice_error 9 lines
+Matched normal and -OO: sign_cost 25 lines
+Matched normal and -OO: gluing_examples 25 lines
+Finite checks only; the infinite statements use the analytic proofs.

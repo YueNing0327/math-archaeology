@@ -52,6 +52,16 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 区间拼接与带宽拼接有何不同？ | [无限开关与拼接障碍](gluing_quotient.md) · [不缩短闭区间的窄带拼合](compatible_strips.md) |
 | 每个有限正区间都能做的余弦，为什么整条半直线做不到？ | [求逆、频率与代价](half_line.md) |
 
+### 端点导数：改符号、改大小，还是固定其中几阶？
+
+同样是固定一半导数，锁住全部偶数阶，与每四阶锁住前两阶，能得到不同的延拓代价。先看[四正四负的例子](locked-derivatives.md)。若关心任意导数列，直接看[双弧判据](parabolic_lens.md)：把端点数据变成一个幂级数，考察它能单值全纯延拓到哪里。
+
+| 想比较什么 | 研究笔记与工具 |
+|---|---|
+| 固定每阶绝对值，代价为何会跳档？ | [第二十二轮：只换正负号](derivative-signs.md) · [周期角度](periodic_sign_angles.md) · [不循环的串](aperiodic_signs.md) · [从导数到真实曲线](analytic_smoothing.md) |
+| 不换符号，只改极小的量，结果还稳吗？ | [第二十三轮：只改大小](magnitude-perturbations.md) · [显式微扰曲线](perturbed_curves.md) · [精度与代价](exponential_tolerance.md) · [任意有界串的右极限](right_limits.md) |
+| 哪些阶完全不能动？ | [第二十四轮：锁一半导数](locked-derivatives.md) · [两条奇偶链](parity_locks.md) · [周期锁判据](periodic_locks.md) · [稀疏锁位](sparse_locks.md) · [只准动稀疏位置](sparse_free_indices.md) |
+
 ## 有限反证：七个位置够不够？
 
 把 129 个读数分在八个小区间。漏掉其中一区，哪怕检查其余 113 处也能过关；每区只取一个，却一定超差。这是一个[有测量误差仍成立的例子](eight-plateaus.md)。它说明**这个例子**需要八处，不等于所有曲线都要八处才能估准到 0.001。
@@ -139,7 +149,23 @@ python -I -B -OO -X utf8 gateaux/verify_alternating_nine.py
 python -I -B -X utf8 gateaux/verify_gluing.py
 ~~~
 
-第五至二十一轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
+第二十二至二十四轮：[符号尺](sign_cost.py) · [容差尺](tolerance_cost.py) · [锁位尺](lock_cost.py)。下面三行依次检查四正四负的循环、允许微调的代价区间、每四阶固定前两阶时的结果。后两行中的 0.9 是趋零误差的根极限，不是固定的 90% 误差。锁位从第 0 阶起，1 表示固定，0 表示自由。
+
+~~~sh
+python -I -B -OO -X utf8 gateaux/sign_cost.py '++++----'
+python -I -B -OO -X utf8 gateaux/tolerance_cost.py '++++----' 0.9
+python -I -B -OO -X utf8 gateaux/lock_cost.py 1100 0.9
+~~~
+
+整套复算只需 Python 3.10+ 标准库：[符号与角度](sign_cost.txt) · [微扰复算](verify_perturbations.txt) · [锁位复算](verify_locks.txt)。数值核验不替代解析证明。
+
+~~~sh
+python -I -B -OO -X utf8 gateaux/sign_cost.py
+python -I -B -X utf8 gateaux/verify_perturbations.py
+python -I -B -X utf8 gateaux/verify_locks.py
+~~~
+
+第五至二十四轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
 
 - [矩与积分](verify_moments.py)：对照 64 个正阶矩、连续混合的积分余项及插值积。
 - [短窗检验](verify_filter.py) · [有理数证书输出](verify_filter.txt)：同时保留绝对值估计失效和通过的参数。
