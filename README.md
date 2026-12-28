@@ -23,7 +23,7 @@
 
 ## 跨人物资料
 
-**[工具查新对照](prior-art/README.md)**　哪些已有直接先例，哪些还需要另证？按具体结论查原文与差别。例如：[已有重排反例，是否已有判别式？](prior-art/teichmuller.md#t07) · [净流相同，为什么费用不同？](prior-art/cycles.md#c02)
+**[工具查新对照](prior-art/README.md)** · [三线增量：删点、截面与多重 ζ](prior-art/a39f9dc/README.md)　哪些已有直接先例，哪些还需要另证？按具体结论查原文与差别。例如：[已有重排反例，是否已有判别式？](prior-art/teichmuller.md#t07) · [净流相同，为什么费用不同？](prior-art/cycles.md#c02)
 
 本次补充：[肯普连杆](prior-art/kempe.md) · [观测盲点](prior-art/observability.md) · [加托线](prior-art/gateaux.md) · [半圈与绕数](prior-art/winding.md) · [最优盒与投影](prior-art/geometry.md)
 

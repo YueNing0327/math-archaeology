@@ -1,5 +1,7 @@
 # 工具查新对照
 
+**[三线增量查新 · a39f9dc](a39f9dc/README.md)**　[加托：保矩删点](a39f9dc/check-g11-15.md) · [肯普：Segre 截面](a39f9dc/check-k-segre.md) · [泰希米勒：多重 ζ](a39f9dc/check-t-zeta.md)
+
 [数学考古首页](../README.md) · [肯普连杆](kempe.md) · [观测盲点](observability.md) · [加托线](gateaux.md) · [泰希米勒线](teichmuller.md) · [半圈与绕数](winding.md) · [最优盒与投影](geometry.md) · [共同拆环](cycles.md) · [素数配对](prime-pairs.md)
 
 **给前人同样的输入，能否直接拿到我们需要的答案？** 每行只判一个具体功能。点编号看原文、定理位置和差别，点工具名看仓库里的证明或实验。

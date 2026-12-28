@@ -1,5 +1,7 @@
 # 多洞绕数：能否开方、怎样逼近、什么时候换绕法？
 
+[后续查新：泰希米勒：级联、奇环与多重 ζ](a39f9dc/README.md)
+
 [回到查新总表](README.md) · [双洞](../teichmuller/winding/README.md) · [正三角形三洞](../teichmuller/winding/triangle.md) · [多尺度树](../teichmuller/winding/tree.md) · [复算范围](#checks)
 
 在单位盘内挖去若干互不相交、也不碰外圆的闭圆盘，半径均为 $`\varepsilon`$，洞心为 $`z_i`$。用单值、无零点全纯函数的模逼近 $`\sqrt{\prod_i |z-z_i|}`$，比较的是**对数模的最大绝对误差** $`E_*`$。绕第 $`i`$ 个洞的整数圈数为 $`n_i`$，偏差为 $`p_i=n_i-1/2`$，下文记 $`L=\log(1/\varepsilon)`$。
