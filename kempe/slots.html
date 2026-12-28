@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两条折杆怎样给方程找根？ · 利金的纵槽</title>
+<style>
+:root{--paper:#f7f5ed;--sheet:#fffef8;--ink:#142f3e;--soft:#475e68;--line:#c6d2ca;--blue:#28558d;--rust:#aa3d18;--jade:#006858;--mint:#e1f0e8;--warm:#fbe7d6;--serif:"Noto Serif SC","Songti SC",SimSun,serif;--math:Georgia,"Times New Roman",var(--serif);--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,94%);margin:auto;padding:16px 0 25px}
+header,footer,nav,.row,.keys,.time,.legend,.intro{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 12px}
+header,footer,.hint,.legend,figcaption{font-size:13px;color:var(--soft)}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.07em}
+a{color:var(--jade);text-underline-offset:3px}
+header a{text-decoration:none}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(27px,4vw,43px);margin:14px 0 5px}
+h1 span{color:var(--jade)}
+sub,sup{line-height:0}
+.math{font:1.1em var(--math)}
+button,input{font:inherit}
+button{color:var(--ink);background:var(--sheet);border:1px solid #a9bbb5;border-radius:5px;padding:5px 10px;min-height:35px;font-size:14px;cursor:pointer;line-height:1.4}
+button:enabled:hover{border-color:var(--jade);background:#e8f3eb}
+button[aria-pressed=true],button[aria-pressed=true]:hover,#play{border-color:var(--ink);color:white;background:var(--ink)}
+button:disabled{cursor:default;opacity:.48}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dc8e42;outline-offset:3px}
+input[type=range]{display:block;min-width:0;width:100%;height:29px;margin:0;accent-color:var(--jade);cursor:pointer}
+.keys,nav,.legend{justify-content:flex-start}
+.keys{gap:5px}
+.intro{margin-bottom:12px}
+.intro span{font-size:14px;color:var(--soft)}
+.time{flex-wrap:nowrap;gap:13px;margin:13px 0 11px}
+#play{min-width:86px}
+#play:hover{background:var(--blue)}
+.time label{font:700 19px var(--math);width:124px;white-space:nowrap}
+.time .keys button{min-width:48px}
+#theta{flex:1}
+.readings{display:grid;grid-template-columns:repeat(4,1fr);background:#15383e;color:var(--sheet);border-radius:9px;padding:12px 0}
+.readings div{display:flex;justify-content:center;align-items:baseline;gap:1px 11px;flex-wrap:wrap}
+.readings div+div{border-left:1px solid #597675}
+dt{font-size:14px;color:#ddece6}
+.readings dd{font:700 21px/1.3 var(--mono);letter-spacing:-.035em}
+#fValue{color:#aaefcb}
+#gValue,#delta{color:#ffca9c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:13px 0}
+.card{background:var(--sheet);border:1px solid #bac6c0;border-radius:9px;padding:14px 16px;min-width:0}
+figure{display:flex;flex-direction:column}
+.row .keys button,.small{font-size:13px;min-height:32px;padding:4px 8px}
+.legend{gap:4px 13px;font-size:14px}
+.legend i{display:inline-block;vertical-align:middle;width:20px;border-top:3px solid var(--jade);margin-right:5px}
+.legend .dash{border-top:3px dashed var(--rust)}
+.legend .blue{border-color:var(--blue)}
+#formula{font:600 19px/1.5 var(--math);margin-top:8px;color:var(--jade)}
+#function svg,#links{display:block;width:100%;margin:auto}
+#function{position:relative;width:100%;margin:auto;touch-action:none;cursor:crosshair}
+#function svg+svg{position:absolute;inset:0;pointer-events:none}
+#links{max-height:374px}
+.roots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.roots button{font:600 15px var(--mono);padding:5px 2px}
+#where{font-size:14px;color:var(--jade);font-weight:650}
+#rootHint{font-size:14px;color:var(--soft)}
+figcaption{border-top:1px solid var(--line);padding-top:9px;margin-top:8px}
+#readout{display:flex;flex-wrap:wrap;gap:0 15px;justify-content:space-between;font-size:14px}
+#readout output{font-weight:600}
+#readout span:nth-child(2){color:var(--blue)}
+#coeff{display:grid;gap:5px;margin:11px 0 8px}
+.term{display:grid;grid-template-columns:48px minmax(0,1fr) 62px;align-items:center;gap:8px;padding:2px 8px;border-radius:6px}
+.term.focus{background:var(--mint)}
+.term label{font:italic 19px var(--math);cursor:pointer}
+.term output{font:600 16px var(--mono);text-align:right}
+#lengths{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margin:10px 0 8px}
+#lengths th,#lengths td{padding:6px 5px;border-bottom:1px solid #dae2d9}
+#lengths th{font-weight:500;color:var(--soft);white-space:nowrap}
+#lengths td{font:600 16px/1.4 var(--mono)}
+#lengths tr.hit td{color:var(--rust);background:var(--warm)}
+#lengths tr.hit td:last-child{color:var(--blue);background:transparent}
+#lengths tr.hit td:first-child{border-radius:5px 0 0 5px}
+#lengths tr.hit td:nth-child(3){border-radius:0 5px 5px 0}
+#base{padding:3px 8px;border-radius:5px;font:600 16px var(--mono)}
+#base.hit{background:var(--warm);color:var(--rust)}
+#change{font-weight:650;font-size:15px;color:var(--rust);margin:4px 0}
+.card .row h2{margin-right:auto}
+.note{margin:15px 0;border-left:3px solid var(--rust);padding-left:13px;font-size:15px}
+.note p+p{margin-top:5px}
+details{border-top:1px solid #bac6c0;padding:11px 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:8px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:7px;padding-top:12px}
+@media(max-width:980px){
+ .readings div{display:block;text-align:center}
+ .grid{gap:10px;margin:10px 0}
+ .card{padding:12px}
+ h2{font-size:18px}
+ button{padding:5px 7px}
+ .roots button{font-size:14px}
+ .legend{font-size:13px}
+}
+@media(max-width:780px){
+ body{font-size:15px}
+ main{max-width:590px;padding-top:12px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .time{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 8px}
+ .time label{text-align:right;width:auto}
+ #theta{grid-column:1/-1;grid-row:2}
+ .time .keys{justify-self:end}
+ .time .keys button{min-width:45px}
+ .readings{padding:9px 0}
+ dt{font-size:13px}
+ .readings dd{font-size:17px}
+ #links{max-height:none}
+ .intro{gap:3px}
+}
+@media(max-width:490px){
+ h1{font-size:clamp(23px,6.5vw,30px);margin:10px 0 4px}
+ header{font-size:12px;letter-spacing:0}
+ .intro span,.hint,figcaption,#rootHint,.legend{font-size:13px}
+ .card{padding:10px}
+ .readings dd{font-size:clamp(13px,3.5vw,17px)}
+ .readings dt{font-size:12px}
+ .time{margin:9px 0 7px}
+ .time .keys button{min-width:37px;padding-inline:5px;font-size:13px}
+ .time label{font-size:17px}
+ #play{min-width:67px;padding-inline:5px;font-size:13px}
+ .term{gap:6px;padding:2px 5px;grid-template-columns:31px minmax(0,1fr) 54px}
+ .term output{font-size:15px}
+ .row{gap:6px}
+ .row .keys button{font-size:13px;padding-inline:6px}
+ #formula{font-size:17px}
+ .roots button{font-size:13px}
+ #readout{font-size:13px;gap:0 9px}
+ #lengths th,#lengths td{padding:6px 2px;font-size:13px}
+ #lengths td{font-size:15px}
+ .note,details p{font-size:14px}
+}
+@media(max-width:350px){
+ .time{grid-template-columns:1fr auto}
+ .time .keys{grid-column:1/-1;justify-self:stretch}
+ .time .keys button{flex:1;min-height:29px}
+ .time button{justify-self:start}
+ #theta{grid-row:3}
+ .readings{grid-template-columns:1fr 1fr;row-gap:6px}
+ .readings div:nth-child(3){border-left:0}
+ .readings dd{font-size:16px}
+ .roots{grid-template-columns:1fr 1fr}
+ h2{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 数学考古 · 连杆机构</a><span>利金 Liguine　/　1877</span></header>
+<h1>两条折杆怎样<span>给方程找根？</span></h1>
+<div class="intro"><p>试点一个示例根。两条链的末点不必重合，只要上下对齐，方程就有了解。</p><span>现代差动重构，非原刊图版</span></div>
+<div class="time">
+  <button id="play">扫角</button>
+  <input type="range" id="theta" aria-label="输入角，单位度" min="0" max="180" step="any" value="48">
+  <label for="theta">θ = <output id="degrees">48°</output></label>
+  <div class="keys"><button data-deg="0">0°</button><button data-deg="90">90°</button><button data-deg="180">180°</button></div>
+</div>
+<dl class="readings">
+  <div><dt>x = cos θ</dt><dd id="xVal"></dd></div>
+  <div><dt>方程值 F</dt><dd id="fValue"></dd></div>
+  <div><dt>改写值 G</dt><dd id="gValue"></dd></div>
+  <div><dt>末点横差 Δ</dt><dd id="delta"></dd></div>
+</dl>
+<div class="grid">
+  <figure class="card">
+    <div class="row"><h2>同一组零点</h2><div class="legend"><span><i></i>F</span><span><i class="dash"></i>G = (1.25 − x) F</span></div></div>
+    <div id="formula"></div>
+    <div id="function">
+      <svg id="curves" viewBox="0 0 480 259" role="img" aria-label="区间负一到一上 F 和 G 的函数图"></svg>
+      <svg id="cursor" viewBox="0 0 480 259" aria-hidden="true"></svg>
+    </div>
+    <div class="row"><span id="rootHint">示例的四个根</span><button id="restore" class="small">恢复示例</button></div>
+    <div id="roots" class="roots" role="group" aria-label="示例根"></div>
+    <figcaption>拖动图中竖线也可改角度。这里 −1 ≤ x ≤ 1，所以乘数 1.25 − x 至少为 0.25，既不丢根也不添根。</figcaption>
+  </figure>
+  <figure class="card">
+    <div class="row"><h2>五级 Hart 折杆</h2>
+      <div class="keys"><button id="both">两链对照</button><button id="zoom">放大主链</button></div>
+    </div>
+    <svg id="links" viewBox="0 0 480 392" role="img" aria-label="五格交叉折杆与两链末点的横坐标"></svg>
+    <div id="readout"><span>主链 <output id="mainX"></output></span><span>参照 <output id="refX"></output></span><span id="where"></span></div>
+    <figcaption id="caption"></figcaption>
+  </figure>
+</div>
+<div class="grid">
+  <section class="card">
+    <div class="row"><h2>改一个系数</h2><div class="keys"><button id="zero">全置零</button><button id="reset">恢复示例</button></div></div>
+    <div id="coeff"></div>
+    <p class="hint">取 F = c₀ + c₁T₁ + ⋯ + c₄T₄，其中 Tⱼ(cos θ) = cos(jθ)。每个系数可在 −1 到 1 之间独立调节。</p>
+  </section>
+  <section class="card">
+    <div class="row"><h2>牵动哪几格？</h2><output id="base"></output></div>
+    <table id="lengths">
+      <thead><tr><th>格号 j</th><th>增量 Aⱼ</th><th>主链 aⱼ</th><th>参照链</th></tr></thead>
+      <tbody id="data"></tbody>
+    </table>
+    <div id="change"></div>
+    <p class="hint">橙色标出需要重设的杆长和起点。其他格的长度不变，但位置仍会跟着动。调好铰点再锁住，扫角时不改长度。</p>
+  </section>
+</div>
+<div class="note">
+  <p><strong>这不是利金原图的复刻。</strong>利金在 1877 年讨论了在杆上开纵槽、沿槽调铰再固定的办法。这里的两链相减与系数处方是现代改写。</p>
+  <p>只画指定的交叉支，不代表全部装配。θ = 0、π 时显示压平的极限位置，不模拟杆件碰撞。</p>
+</div>
+<details>
+  <summary>为什么要多装一格？</summary>
+  <p>把四次式乘以正因子 1 + r² − 2rx，取 r = 1/2，会出现第五次项。令 c₅ = 0，置 A₁ = c₁ − 2rc₀，后面四格 Aⱼ = cⱼ − r cⱼ₋₁。主链长杆取 aⱼ = 6 + Aⱼ，参照链全取 6。两链起点的横坐标分别是 g₀ = (1 + r²)c₀ − r c₁ 和 0。</p>
+  <p>每格沿 jθ 方向前进 aⱼ − r aⱼ₊₁，末尾约定 a₆ = 0。两链末点横坐标相减，恰是 G。上方 Δ 从机构的末点坐标独立计算，数字经四舍五入，显示为零不代表数值上精确相等。</p>
+</details>
+<details>
+  <summary>四个示例根怎么算？</summary>
+  <p>示例 F = T₄ + ½T₂ = 8x⁴ − 7x² + ½。令 y = x²，先解 8y² − 7y + ½ = 0，得 y = (7 ± √33) / 16，再取正负平方根。按钮用这个公式定位，不是从折线图上估读。</p>
+</details>
+<footer><nav><a href="slots.md">差动处方与证明</a><a href="liguin.md">利金原文与复原</a><a href="slot-clock.md">用另一根杆校准</a><a href="return.html">角运算实验</a></nav><span>离线实验 · 五格差动</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const r=.5,N=5,reference=[6,6,6,6,6],sample=[0,0,.5,0,1];
+const add=(p,q)=>[p[0]+q[0],p[1]+q[1]];
+const scale=(t,p)=>[t*p[0],t*p[1]];
+const mul=([x,y],[u,v])=>[x*u-y*v,x*v+y*u];
+function prescribe(c){
+  const extended=[...c,0];
+  const A=Array.from({length:N},(_,i)=>extended[i+1]-r*extended[i]*(i===0?2:1));
+  return {A,a:A.map(x=>6+x),g0:(1+r*r)*c[0]-r*c[1]};
+}
+function mechanism(a,g0,theta){
+  const x=Math.cos(theta),y=Math.sin(theta);
+  const z=[x,y],den=1+r*r-2*r*x;
+  const phi=scale(1/den,mul([x-r,y],[1-r*x,r*y]));
+  const cells=[];
+  let S=[g0,0],power=[1,0];
+  for(let i=0;i<N;i++){
+    const next=mul(power,z),length=a[i];
+    const L=add(S,scale(r*length,power));
+    const M=add(L,scale(length,mul(power,phi)));
+    const tip=add(S,scale(length,next));
+    const end=add(S,scale(length-r*(a[i+1]||0),next));
+    cells.push({S,L,M,tip,end});
+    S=end;power=next;
+  }
+  return {cells,start:[g0,0],end:S};
+}
+function evaluate(c,x){
+  let prev=1,now=x,f=c[0]+c[1]*x;
+  for(let j=2;j<=4;j++){
+    [prev,now]=[now,2*x*now-prev];
+    f+=c[j]*now;
+  }
+  return {f,g:(1+r*r-2*r*x)*f};
+}
+const roots=[-1,-1,1,1].map((sign,i)=>sign*Math.sqrt((7+(i===0||i===3?1:-1)*Math.sqrt(33))/16));
+const $=id=>document.getElementById(id);
+const put=(id,v)=>{$(id).textContent=v;};
+const jade="#006858",rust="#b04219",blue="#2b568e",ink="#15353e",mute="#546c72",light="#bdd2c7",sheet="#fffef8";
+const sub="₀₁₂₃₄₅",rad=Math.PI/180;
+let c=sample.slice(),theta=48*rad,active=2,zoom=false,frame=0,pointer=null,half;
+const sampleOn=()=>c.every((v,i)=>v===sample[i]);
+const fmt=(n,d=5)=>(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d).replace("-","−");
+const hot=j=>j===active||j===active+1;
+const path=(pts,col,width=1,extra="")=>'<polyline points="'+pts.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="'+width+'" stroke-linejoin="round" '+extra+'/>';
+const circle=(p,radius,fill,col,width=1)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+radius+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+width+'"/>';
+const label=(x,y,t,color=ink,size=16,anchor="middle")=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-family="system-ui, sans-serif" text-anchor="'+anchor+'">'+t+'</text>';
+function showFormula(){
+  let s="";
+  for(let i=4;i>=0;i--){
+    if(!c[i])continue;
+    const magnitude=Math.abs(c[i]);
+    s+=(c[i]<0?s?" − ":"−":s?" + ":"")+(i&&magnitude===1?"":magnitude)+(i?"T"+sub[i]:"");
+  }
+  put("formula","F = "+(s||"0"));
+}
+function showLengths(){
+  const {A,a,g0}=prescribe(c);
+  put("base","g₀ = "+fmt(g0,4));
+  $("base").classList.toggle("hit",active<=1);
+  let rows="";
+  a.forEach((v,i)=>{
+    const j=i+1;
+    rows+='<tr class="'+(hot(j)?"hit":"")+'"><td>'+j+'</td><td>'+fmt(A[i],3)+'</td><td>'+fmt(v,3)+'</td><td>6</td></tr>';
+  });
+  $("data").innerHTML=rows;
+  put("change","改 c"+sub[active]+"：调第 "+(active?active+"、"+(active+1):"1")+" 格"+(active<=1?"，还要调起点 g₀。":"，起点不动。"));
+  c.forEach((v,i)=>{
+    $("c"+i).closest(".term").classList.toggle("focus",active===i);
+    put("v"+i,fmt(v,2));
+  });
+}
+const px=x=>54+205*(x+1),py=y=>125-106*y/half;
+function plot(){
+  const data=Array.from({length:481},(_,i)=>{const x=i/240-1;return {x,...evaluate(c,x)};});
+  const extent=Math.max(...data.map(({f,g})=>Math.max(Math.abs(f),Math.abs(g))));
+  half=extent===0?1:Math.ceil(extent*2)/2;
+  let drawing="";
+  for(const y of [-half,-half/2,0,half/2,half]){
+    drawing+=path([[54,py(y)],[464,py(y)]],y?light:"#7f9b93",y?1:1.6);
+    if(y===0||Math.abs(y)===half)drawing+=label(47,py(y)+5,String(y).replace("-","−"),mute,15,"end");
+  }
+  for(const x of [-1,-.5,0,.5,1]){
+    drawing+=path([[px(x),19],[px(x),231]],x?light:"#98aaa4",1,x?'stroke-dasharray="4 6"':"");
+    drawing+=label(px(x),253,String(x).replace("-","−"),mute,15);
+  }
+  drawing+=path(data.map(p=>[px(p.x),py(p.f)]),jade,3.5);
+  drawing+=path(data.map(p=>[px(p.x),py(p.g)]),rust,3,'stroke-dasharray="8 5"');
+  if(sampleOn())for(const x of roots)drawing+=circle([px(x),py(0)],5,sheet,jade,2);
+  $("curves").innerHTML=drawing;
+  put("rootHint",sampleOn()?"四个示例根 · 点选 x":extent?"恢复示例后可选根":"F 恒为零，任意角度都对齐");
+  $("restore").disabled=sampleOn();
+  Array.from($("roots").children).forEach(b=>b.disabled=!sampleOn());
+}
+function linkDrawing(main,ref){
+  const nodes=chain=>chain.cells.flatMap(q=>[q.S,q.L,q.M,q.tip]);
+  const bounds=pts=>{
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+    const lo=Math.min(...xs),hi=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
+    return {w:hi-lo,h:top-bottom,cx:(lo+hi)/2,cy:(top+bottom)/2};
+  };
+  const a=nodes(main),b=nodes(ref),m=bounds(a),f=bounds(b);
+  const common=zoom?m:bounds(a.concat(b));
+  const unit=Math.min(430/common.w,zoom?304/m.h:144/Math.max(m.h,f.h));
+  const tx=x=>240+unit*(x-common.cx);
+  const project=(p,isRef)=>[tx(p[0]),(zoom?196:isRef?293:99)-unit*(p[1]-(isRef?f:m).cy)];
+  const tip=project(main.end,false),base=project(ref.end,true);
+  const same=Math.abs(main.end[0]-ref.end[0])<1e-9;
+  let drawing="";
+  if(!zoom){
+    drawing+=path([[5,196],[475,196]],light,1.5);
+    const guide=(from,y,color)=>path([from,[from[0],y]],color,1.8,'stroke-dasharray="4 4" opacity=".85"');
+    drawing+=guide(tip,196,jade)+guide(base,196,blue);
+    drawing+=path([[tip[0],196],[base[0],196]],rust,4);
+    for(const x of [tip[0],base[0]])drawing+=path([[x,189],[x,203]],same?jade:rust,2);
+    drawing+=label(8,22,"主链",jade,17,"start")+label(8,383,"参照链",blue,17,"start");
+    drawing+=label(472,22,"起点 "+fmt(main.start[0],4),mute,16,"end")+label(472,383,"起点 0",mute,16,"end");
+  }
+  function chainDrawing(chain,isRef){
+    const view=p=>project(p,isRef);
+    const color=isRef?blue:jade;
+    let out="";
+    const cells=chain.cells.map((q,i)=>({...q,hot:!isRef&&hot(i+1)}));
+    for(const highlighted of [false,true]){
+      for(const q of cells){
+        if(q.hot!==highlighted)continue;
+        const pts=[q.S,q.L,q.M,q.tip,q.S].map(view);
+        out+=path(pts,q.hot?rust:color,q.hot?3.8:2.6,'opacity="'+(q.hot?1:.82)+'"');
+      }
+    }
+    for(const q of cells){
+      for(const p of [q.L,q.M,q.tip]){
+        out+=circle(view(p),zoom?4:3,sheet,q.hot?rust:color,1.5);
+      }
+      out+=circle(view(q.S),zoom?4.5:3.5,q.hot?rust:color,sheet,1);
+    }
+    const [sx,sy]=view(chain.start);
+    out+='<rect x="'+(sx-5)+'" y="'+(sy-5)+'" width="10" height="10" fill="'+sheet+'" stroke="'+ink+'" stroke-width="2"/>';
+    out+=circle(view(chain.end),zoom?8:6.5,color,sheet,2);
+    return out;
+  }
+  drawing+=chainDrawing(main,false);
+  if(!zoom)drawing+=chainDrawing(ref,true);
+  else{
+    drawing+=label(8,22,"主链放大",jade,18,"start");
+    drawing+=label(472,22,"末点横坐标 "+fmt(main.end[0],4),ink,16,"end");
+  }
+  $("links").innerHTML=drawing;
+}
+function render(){
+  const x=Math.cos(theta),{f,g}=evaluate(c,x),{a,g0}=prescribe(c);
+  const main=mechanism(a,g0,theta),ref=mechanism(reference,0,theta);
+  const delta=main.end[0]-ref.end[0];
+  put("degrees",fmt(theta/rad,2)+"°");$("theta").value=theta/rad;
+  put("xVal",fmt(x));put("fValue",fmt(f));put("gValue",fmt(g));put("delta",fmt(delta));
+  put("mainX",fmt(main.end[0],4));put("refX",fmt(ref.end[0],4));
+  put("where",Math.abs(delta)<1e-9?"横坐标对齐":delta<0?"主链末点偏左":"主链末点偏右");
+  const yF=py(f),yG=py(g);
+  $("cursor").innerHTML=path([[px(x),10],[px(x),233]],ink,1.6,'stroke-dasharray="4 4"')+
+    circle([px(x),yF],5,jade,sheet,1.4)+circle([px(x),yG],7,"none",rust,2.4);
+  Array.from($("roots").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(sampleOn()&&Math.abs(x-roots[i])<1e-10)));
+  linkDrawing(main,ref);
+}
+function update(){
+  showFormula();showLengths();plot();render();
+}
+function stop(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;put("play","扫角");
+}
+function setAngle(angle){
+  stop();theta=Math.max(0,Math.min(Math.PI,angle));render();
+}
+function setC(values){
+  stop();c=values.slice();active=2;
+  c.forEach((v,i)=>{$("c"+i).value=v;});
+  update();
+}
+function showMode(magnify){
+  zoom=magnify;
+  $("both").setAttribute("aria-pressed",String(!zoom));
+  $("zoom").setAttribute("aria-pressed",String(zoom));
+  put("caption",zoom?"方框是起点，实心大圆是末点。橙色表示所调系数控制的格。下方仍列出两条链的末点横坐标。":
+    "方框是起点，实心大圆是末点。两图只在竖直方向错开，共用横坐标和缩放比例。虚线把末点投到同一标尺。");
+  render();
+}
+$("play").onclick=()=>{
+  if(frame){stop();return;}
+  if(theta>=Math.PI-1e-9)theta=0;
+  const start=performance.now(),from=theta;
+  put("play","暂停");
+  function animate(now){
+    theta=Math.min(Math.PI,from+Math.max(0,now-start)*Math.PI/16000);
+    render();
+    if(theta<Math.PI)frame=requestAnimationFrame(animate);else stop();
+  }
+  frame=requestAnimationFrame(animate);
+};
+for(const b of document.querySelectorAll("[data-deg]"))b.onclick=()=>setAngle(Number(b.dataset.deg)*rad);
+$("theta").oninput=e=>setAngle(Number(e.target.value)*rad);
+$("restore").onclick=$("reset").onclick=()=>setC(sample);
+$("zero").onclick=()=>setC([0,0,0,0,0]);
+$("both").onclick=()=>showMode(false);
+$("zoom").onclick=()=>showMode(true);
+roots.forEach((x,i)=>{
+  const b=document.createElement("button");
+  b.textContent=fmt(x,5);b.onclick=()=>setAngle(Math.acos(x));
+  b.setAttribute("aria-label","示例根 "+(i+1)+"，x 约等于 "+fmt(x));
+  $("roots").append(b);
+});
+c.forEach((v,i)=>{
+  const box=document.createElement("div");box.className="term";
+  const name="c"+i;
+  box.innerHTML='<label for="'+name+'">c'+sub[i]+'</label><input type="range" id="'+name+'" min="-1" max="1" step="0.01" value="'+v+'"><output id="v'+i+'" for="'+name+'"></output>';
+  $("coeff").append(box);
+  const slider=$(name);
+  slider.oninput=()=>{stop();active=i;c[i]=Number(slider.value);update();};
+  slider.onfocus=slider.onpointerdown=()=>{active=i;showLengths();render();};
+});
+const chart=$("function");
+function setFromPlot(e){
+  const rect=chart.getBoundingClientRect();
+  const x=((e.clientX-rect.left)*480/rect.width-54)/205-1;
+  setAngle(Math.acos(Math.max(-1,Math.min(1,x))));
+}
+chart.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  pointer=e.pointerId;chart.setPointerCapture(pointer);setFromPlot(e);
+};
+chart.onpointermove=e=>{if(pointer===e.pointerId)setFromPlot(e);};
+chart.onlostpointercapture=()=>{pointer=null;};
+update();showMode(false);
+</script>
+</body>
+</html>

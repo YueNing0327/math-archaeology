@@ -2,6 +2,12 @@
 
 [史料与原页](sources.md)　·　[两根输入杆：拖动看复位](return.html)　·　[九臂试验台：切换装法](cognates/nine.html)　·　[连杆查新](../prior-art/kempe.md)　·　[仓库总览](../README.md)
 
+**[找回利金 1877 年的机械求根札记](liguin.md)**　[试着调一格](slots.html) · [为什么多一格反而少调半台](slots.md) · [半径与量程的最优交换](slot-range.md) · [保留纵坐标，一次定位单错](slot-fault.md)
+
+**[求根机上另一根杆，恰好是校准用的钟](slot-clock.md)**　同一个比例既决定调槽公式，又决定另一根杆的瞬时转速。按那根杆的转角加权，多个误差就能分别读出。
+
+**[走错支后，速度和加速度全能接上](toggle/README.md)**　[七杆的四、五、六、八阶](toggle/contact.md) · [怎样摆点才对转动最敏感](toggle/plate.md) · [单位球里的五点定理](toggle/five.md)
+
 **[继续深挖行程图](cognates/next.md)**　为什么可以任丢五行，测起来仍不稳？[原三种装法的连续极限](cognates/continuous.md) · [任意矩形的换装预算](cognates/budget.html) · [向单探测器干涉测量迁移](cognates/transfer.md)
 
 **[把连杆拿掉：批量寻找观测盲点](observability/README.md)**　同样十二个站、两条额外信息，为什么排成链必须跳过两条边，接成环却每条边都要测？[动手分预算](observability/chain.html) · [树上多中心定理](observability/tree.md) · [共同证书的最坏误差](observability/gap.md) · [观测查新](../prior-art/observability.md)
@@ -55,11 +61,16 @@ Kempe 讲义里的 4:5:2 四杆只画近似直线。把两根侧杆做成不等�
 
 ## 复算与换题
 
-在仓库根目录，用 Python 3.11 或以上运行，不需第三方包。两个 HTML 下载后本地打开即可。
+在仓库根目录，用 Python 3.11 或以上运行，不需第三方包。各个 HTML 下载后本地打开即可。
 
 ~~~sh
 python -B kempe/verify.py
 python -B kempe/bar_check.py
+python -B kempe/slots.py
+python -B kempe/slot_fault.py --self-test
+python -B kempe/slot_clock.py
+python -B kempe/toggle/contact.py
+python -B kempe/toggle/plate.py
 python -B kempe/cognates/verify.py
 python -B kempe/cognates/design.py
 python -B kempe/cognates/finite.py

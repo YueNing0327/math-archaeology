@@ -38,7 +38,7 @@ Kempe 先用实根范围选一个尺度 $c$，代入 $x=c\cos\theta$，把一元
 
 **从四件机构到误判试验。** [Kempe，《On Conjugate Four-piece Linkages》，首面 p. 133](https://archive.org/download/london-mathematical-society-proceedings_1877-1878_9/page/n138.jpg) 与 [p. 142 图 9](https://archive.org/download/london-mathematical-society-proceedings_1877-1878_9/page/n147.jpg)（1878 年 5 月 9 日，平台[卷目](https://academic.oup.com/plms/issue/s1-9/1)列 1877 年 11 月）。[Darboux，1879，pp. 151–157](https://www.numdam.org/article/BSMA_1879_2_3_1_151_1.pdf#page=2) 沿用拆成两部分的对称性，再研究接点约束。这里没有重做他对原问题的分类。我们保留共同轴上的消元，允许任意多条折臂，得到[行程图](cognates/README.md)和[低次数测量的最少装法](cognates/design.md)。
 
-**仅是线索，不当作实读。** Liguine 的[目录第 117 条](https://www.numdam.org/article/BSMA_1883_2_7_1_145_0.pdf#page=14) 还列出他自己关于 Kempe 机械解方程法的俄文短文（敖德萨大学学报卷 XXII，pp. 149–156）。这次核到目录，未取到正文；不猜它批评或改进了哪一步。
+**从目录找回的异议。** [Liguine 1883 年目录第 117 条](https://www.numdam.org/article/BSMA_1883_2_7_1_145_0.pdf#page=14) 所列俄文短文现已核到[敖德萨原卷，1877，学术部印页 149–156](https://upload.wikimedia.org/wikipedia/commons/6/6d/Записки_Императорского_Новороссийского_университета_1877_Том_022.pdf#page=327)。他指出特定共铰接法会把余弦系数绑成等比数列，改在同一根杆上另取铰，并建议开槽调节。原扫描未见图 2、3，文字、末点约定和我们的坐标复原分开写在[八页札记](liguin.md)。由此另问：[只要求判根，能否让设置只看相邻系数？](slots.md)
 
 ## 查新边界
 
