@@ -1,0 +1,5 @@
+Endpoint pairs 496, four distance bands per side; cases 6235
+Earlier templates used 47 cases 4513 remaining 1722
+Additional templates used 266 cases 1722 remaining 0
+Largest certified upper 0.001119997146 at (5, 102, 13, 21, 0, 13)
+Long nine-site branch, WUz=0: C7(z) <= 0.001120 times mass.

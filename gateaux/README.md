@@ -45,9 +45,9 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 
 把 129 个读数分在八个小区间。漏掉其中一区，哪怕检查其余 113 处也能过关；每区只取一个，却一定超差。这是一个[有测量误差仍成立的例子](eight-plateaus.md)。它说明**这个例子**需要八处，不等于所有曲线都要八处才能估准到 0.001。
 
-在区间 [1,2]、半带宽与范数预算均为 1 的模型里，要把最坏的低估量限制在 0.001 以内，六点不够，八点足够，七点仍未决。测点可以根据目标挑选，模型可以在这些测点上重新拟合。[第十轮的整段上界与未决问题](global-gap.md)
+在区间 [1,2]、半带宽与范数预算均为 1 的模型里，要把最坏的低估量限制在 0.001 以内，六点不够，八点足够，七点仍未决。测点可以根据目标挑选，模型可以在这些测点上重新拟合。[第十一轮的整段上界与未决问题](axis-bound.md)
 
-**目前能保证什么？** 任意八处读数里挑七处，漏差不超过 1/1004；在 [1,2] 内跨度不超过 3/4 的位置上，哪怕读数任意多，也不超过 0.000999688330。对整段连续目标，已证最坏漏差介于 0.00079461811461233370 和 0.001230 之间。
+**目前能保证什么？** 任意八处读数里挑七处，漏差不超过 1/1004；在 [1,2] 内跨度不超过 3/4 的位置上，哪怕读数任意多，也不超过 0.000999688330。对整段连续目标，已证最坏漏差介于 0.00079461811461233370 和 0.001120 之间。
 
 | 问题 | 研究笔记与工具 |
 |---|---|
@@ -57,6 +57,7 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 如果七点不够，反例会是什么样子？ | [第八轮：同号段](seven-signs.md) · [最坏曲线存在定理](active-set.md) · [两层投影与三割线](three-secants.md) |
 | 哪些正负排列还可能漏过千分线？ | [第九轮：两头收紧](sign-runs.md) · [只剩八段或九段](remaining-runs.md) · [七点压缩实例](six-run-compression.md) |
 | 任意八处与整条曲线有何区别？ | [第十轮：从八点到整段](global-gap.md) · [任意八点](arbitrary-eight.md) · [跨度至多四分之三](short_mixture.md) · [投影法的限制](hidden_cost.md) |
+| 九点相消时，漏掉的长度能算回来吗？ | [第十一轮：多算一根轴](axis-bound.md) · [孤点界](single_outlier.md) · [固定质量双删公式](double-deletion.md) · [正交投影的限制](orthogonal_obstruction.md) · [多点判据](remaining_mass.md) |
 
 ## 原始材料
 
@@ -88,9 +89,10 @@ python -I gateaux/verify_widths.py
 python -I gateaux/verify_secants.py
 python -I -B -X utf8 gateaux/verify_global_gap.py
 python -I -B -X utf8 gateaux/short_mixture.py
+python -I -B -X utf8 gateaux/verify_axis_bound.py
 ~~~
 
-第五至十轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[全段复算](verify_global_gap.py)会运行七个子检查并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与第十轮全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
+第五至十一轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
 
 - [矩与积分](verify_moments.py)：对照 64 个正阶矩、连续混合的积分余项及插值积。
 - [短窗检验](verify_filter.py) · [有理数证书输出](verify_filter.txt)：同时保留绝对值估计失效和通过的参数。

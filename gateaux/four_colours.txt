@@ -1,0 +1,5 @@
+Outer positions and radius in 1/128: (0, 8, 24, 104, 120, 128) 4/5
+Coefficient caps: 1.018143316726 1.233907588197 1.363088589629 1.016983021033
+Weighted residual, scale, remainder: 0.000676940205 1.103075596312 0.000004213572
+Projected-null charge bound: 0.000750929791
+Norm coefficient: 24.248996918564

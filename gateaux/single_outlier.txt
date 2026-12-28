@@ -1,0 +1,6 @@
+Width 78 small t maps 71 leakage <= 0.198797285905 residual <= 0.000882519342
+Width 78 large t maps 176 leakage <= 0.134138135049 residual <= 0.001228896677
+Single outlier, core width 78 bound <= 0.000910000000
+Width 82 small t maps 75 leakage <= 0.167883805632 residual <= 0.000995995984
+Width 82 large t maps 611 leakage <= 0.127797002730 residual <= 0.001369288627
+Single outlier, core width 82 bound <= 0.001000000000

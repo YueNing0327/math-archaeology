@@ -1,0 +1,60 @@
+rank 8 window 0 127 depth 0 bound >= 1504
+rank 8 window 1 128 depth 0 bound >= 1503
+rank 8 window 0 120 depth 0 bound >= 1840
+rank 8 window 3 123 depth 0 bound >= 1837
+rank 8 window 6 126 depth 0 bound >= 1837
+rank 8 window 8 128 depth 0 bound >= 1838
+rank 8 window 0 113 depth 0 bound >= 2298
+rank 8 window 4 117 depth 0 bound >= 2298
+rank 8 window 8 121 depth 0 bound >= 2303
+rank 8 window 12 125 depth 0 bound >= 2313
+rank 8 window 15 128 depth 0 bound >= 2322
+rank 7 window 0 104 depth 0 bound >= 856
+rank 7 window 4 108 depth 0 bound >= 852
+rank 7 window 8 112 depth 0 bound >= 851
+rank 7 window 12 116 depth 0 bound >= 852
+rank 7 window 16 120 depth 0 bound >= 855
+rank 7 window 20 124 depth 0 bound >= 859
+rank 7 window 24 128 depth 0 bound >= 864
+rank 7 window 0 91 depth 0 bound >= 1389
+rank 7 window 37 128 depth 0 bound >= 1486
+Window 0 104 error <= 0.000302840617 HS difference <= 1.755011306064
+Window 3 107 error <= 0.000262626808 HS difference <= 1.199655358217
+Window 6 110 error <= 0.000249724639 HS difference <= 0.868422955907
+Window 9 113 error <= 0.000248956860 HS difference <= 0.687515802276
+Window 12 116 error <= 0.000250820421 HS difference <= 0.650459337298
+Window 15 119 error <= 0.000253366504 HS difference <= 0.755560792877
+Window 18 122 error <= 0.000257738305 HS difference <= 0.985649186997
+Window 21 125 error <= 0.000266090202 HS difference <= 1.346446014391
+Window 24 128 error <= 0.000283659542 HS difference <= 1.896375956307
+rank 7 window 0 98 depth 0 bound >= 1057
+rank 7 window 30 128 depth 0 bound >= 1092
+F8(109,117,126) >= (2297,1837,1503); F7(100)>=851; faces(91)>=1389.
+checking 550 980
+control norm x1e9 113922 eps x1e9 114305 span lower x1e6 {124: 981959, 120: 962194, 112: 916631, 104: 854538, 100: 818923, 94: 761829}
+Pair boxes 2704; failed 0
+checking 650 1090
+control norm x1e9 87307 eps x1e9 87691 span lower x1e6 {124: 983319, 120: 964409, 112: 920715, 104: 869914, 100: 841850, 94: 795345}
+Pair boxes 2704; failed 0
+checking 750 1220
+control norm x1e9 63486 eps x1e9 63872 span lower x1e6 {124: 983536, 120: 964612, 112: 919853, 104: 866559, 100: 836823, 94: 788212}
+Pair boxes 2704; failed 0
+checking 920 1475
+control norm x1e9 19636 eps x1e9 20040 span lower x1e6 {124: 985102, 120: 967567, 112: 924578, 104: 871133, 100: 840548, 94: 789886}
+Pair boxes 2704; failed 0
+checking 1000 1455
+control norm x1e9 28198 eps x1e9 28594 span lower x1e6 {124: 987560, 120: 973063, 112: 936639, 104: 890246, 100: 863113, 94: 816155}
+Triple boxes 68450 failed 0
+checking 1000 1364
+control norm x1e9 44202 eps x1e9 44592 span lower x1e6 {124: 988315, 120: 974423, 112: 939897, 104: 893044, 100: 863024, 94: 811170}
+Triple boxes 39600 failed 0
+Span > 96 boxes 251 max depth 15
+Span > 101 boxes 117 max depth 12
+Span > 104 boxes 101 max depth 12
+Span > 109 boxes 131 max depth 13
+Span > 112 boxes 95 max depth 12
+Span > 117 boxes 71 max depth 10
+Span > 120 boxes 181 max depth 14
+Span > 124 boxes 85 max depth 10
+Span > 126 boxes 257 max depth 14
+Long eight-point W inequality <= 1120 x 1e-6

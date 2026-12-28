@@ -1,0 +1,10 @@
+Endpoint pairs: 7760 short, 496 long. Nine-site band boxes: 6235
+Certificate matched: four_bands
+Certificate matched: single_outlier
+Certificate matched: weighted_angles
+Certificate matched: short_mixture
+Certificate matched: verify_anchors
+Certificate matched: verify_sleeves
+Certificate matched: spectral
+Certificate matched: spectral_faces
+All eight certificates matched. Delta_7 <= 0.001120.

@@ -1,0 +1,6 @@
+Scalar templates: 50 cases: 1984
+upper 0.000951543357 at (0, 109, 1, 1)
+rho 0.000918593485 at (0, 120, 1, 1)
+gain 1.506080941419 at (30, 127, 1, 1)
+m 46.886295216076 at (30, 127, 1, 1)
+Coefficient of W after blending: 31.467350030250

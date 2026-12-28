@@ -1,0 +1,7 @@
+Outer-window example with t_7=104: signed inverse coefficients > 160693
+Long nine-site cases 1984
+Constant for W zero, plus absolute scalar: 0.000939550904
+Constant at r <= 2.1e-6, plus absolute scalar: 0.000999578174
+Long branch slope at intercept .000999688330: 19.391485317308
+No positive nine-coordinate kernel: sufficient W norm <= 1.4e-8
+All supports: sufficient if .000120311670*alpha + 21*r <= .000000311670

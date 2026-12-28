@@ -1,0 +1,4 @@
+Rank-five residual, 57 positions: 0.000980580584
+Ridge operators: 101
+Projected norm <= 0.000000000000 all 1984 cases; upper 0.000981553986 at (30, 127, 0, 0)
+Projected norm <= 0.000000800000 all 1984 cases; upper 0.000999334673 at (30, 127, 0, 0)
