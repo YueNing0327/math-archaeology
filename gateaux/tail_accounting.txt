@@ -1,0 +1,10 @@
+Tail lower bounds (x 1e4): 489 200
+Z, h: 31/20 297/200 C floor x1e8 361567067
+  36 pairs, nonempty leaves: 877 max depth: 37
+  Excluded maximizing length >= 1550 / 1e6
+Z, h: 196/125 188/125 C floor x1e8 363152391
+  36 pairs, nonempty leaves: 875 max depth: 37
+  Excluded maximizing length >= 1568 / 1e6
+Z, h: 1491/1000 143/100 C floor x1e8 379710000
+  36 pairs, nonempty leaves: 887 max depth: 37
+  Excluded maximizing length >= 1491 / 1e6

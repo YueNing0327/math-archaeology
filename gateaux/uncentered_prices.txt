@@ -1,0 +1,2 @@
+128 continuous cells, depth 1
+Upper square (scaled by 1e6): 5448721395845627449/1000000000000000000

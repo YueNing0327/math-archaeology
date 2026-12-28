@@ -1,0 +1,4 @@
+Any P>=P0 alpha >= 515972555/10^9
+Any P>=P0 Z = 1837/1000 h = 133/100 F floor >= 4311083687/10^9 quadratic >= 8479169/10^9
+Identity alpha >= 514690543/10^9
+Identity Z = 87/50 h = 13/10 F floor >= 4390000000/10^9 quadratic >= 13641274/10^9

@@ -1,0 +1,6 @@
+Z, h: 157/100 301/200 C >= 363440427 / 1e8
+  36 pairs, nonempty leaves: 866 max depth: 37
+  Excluded maximizing length >= 1570 / 1e6
+Z, h: 299/200 29/20 C >= 378750000 / 1e8
+  36 pairs, nonempty leaves: 858 max depth: 37
+  Excluded maximizing length >= 1495 / 1e6

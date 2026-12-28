@@ -1,0 +1,3 @@
+strips 45 boxes 98 tests 784
+margin floor x 10^8 177445
+cutoff x 10^6 1850

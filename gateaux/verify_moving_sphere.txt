@@ -1,0 +1,16 @@
+Matched: uncentered_prices
+Matched: eight_column_barrier
+Matched: two_root_test
+Matched: shifted_ball
+Matched: spectral_tail
+Matched: translated_bound
+Matched: projective_support
+Matched: residual_price
+Matched: double_energy
+Matched: projection_regression
+Matched: verify_secants
+Matched: mass_angles
+Matched: small_projection
+Replay: 7 new and 6 earlier certificates.
+Cutoffs for maximizing weights only: projection 1570, actual 1495 / 1e6.
+The global 0.001 question remains open.

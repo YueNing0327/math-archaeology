@@ -41,13 +41,24 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 不先猜生成函数，怎样只检验曲线的取值？ | [关联矩阵](gram.md) · [不预设大小的极限检验](limits.md) |
 | 已知一组上界时，能否用有限组观测反证？ | [联合插值与半正定规划](pick.md) · [频带关联与误差控制](bands.md) |
 
+### 回到伸缩和：拼接与延拓
+
+[第二十一轮：局部能做，为什么拼不起来？](gluing-obstruction.md) 一条正的递增曲线，在两个重叠了 99.9% 的区间上分别能精确生成，并起来却不行。换一组端点导数符号，保留每一阶的绝对值，最大可用解析带宽能恰好翻倍。
+
+| 问题 | 证明与例子 |
+|---|---|
+| 保留右端，左端能挪多远？ | [显式曲线与端点判据](endpoint_jets.md) · [单侧导数的延拓代价](jet_extension.md) · [内部约束传到端点](endpoint_propagation.md) |
+| 能否为同一条曲线给出所有可实现区间？ | [按位置给保证](position_threshold.md) · [所有区间的共同分界](simultaneous_intervals.md) |
+| 区间拼接与带宽拼接有何不同？ | [无限开关与拼接障碍](gluing_quotient.md) · [不缩短闭区间的窄带拼合](compatible_strips.md) |
+| 每个有限正区间都能做的余弦，为什么整条半直线做不到？ | [求逆、频率与代价](half_line.md) |
+
 ## 有限反证：七个位置够不够？
 
 把 129 个读数分在八个小区间。漏掉其中一区，哪怕检查其余 113 处也能过关；每区只取一个，却一定超差。这是一个[有测量误差仍成立的例子](eight-plateaus.md)。它说明**这个例子**需要八处，不等于所有曲线都要八处才能估准到 0.001。
 
 在区间 [1,2]、半带宽与范数预算均为 1 的模型里，要把最坏的低估量限制在 0.001 以内，六点不够，八点足够，七点仍未决。测点可以根据目标挑选，模型可以在这些测点上重新拟合。[第十四轮：整段上界](inner-triangle-bound.md) · [第十五轮：从抽样回到七点问题](unbiased-compression.md)
 
-**目前能保证什么？** 任意八处读数里挑七处，漏差不超过 [0.000984](mass_angles.md)；在 [1,2] 内跨度不超过 3/4 的位置上，哪怕读数任意多，也不超过 0.000999688330。对整段连续目标，已证最坏漏差介于 0.00079461811462842009319085 和 0.001050 之间。另有一个位置族已经过线：从九个参考位置中任留七个，另外两处在全段随意移动，真实漏差不超过 0.000998。
+**目前能保证什么？** 任意八处读数里挑七处，漏差不超过 [0.000900](eight_point_cost.md)；在 [1,2] 内跨度不超过 3/4 的位置上，哪怕读数任意多，也不超过 0.000999688330。对整段连续目标，已证最坏漏差介于 0.00079461811462842009319085 和 0.001050 之间。另有一个位置族已经过线：从九个参考位置中任留七个，另外两处在全段随意移动，真实漏差不超过 0.000998。
 
 | 问题 | 研究笔记与工具 |
 |---|---|
@@ -65,8 +76,10 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 一次删两种，能否比连删两次便宜？ | [第十六轮：直接双删与三锚](direct-double-delete.md) · [协方差界](covariance_bound.md) · [方向证书](directional_certificate.md) · [三个活动位置](three_anchors.md) |
 | 原料种数不限，每袋只留 k 种，要付多少均方代价？ | [第十七轮：一般删点界](arbitrary-compression.md) · [证明](lorentz_descent.md) · [取等分类](equality_rigidity.md) · [连续分布](continuous_measures.md) · [有理配方](rational_allocation.md) |
 | 不能取等，究竟能省多少？ | [第十八轮：从严格号到余量](quantitative-gaps.md) · [加托曲线](strict_variance.md) · [二阶表](minor_pairs.md) · [单侧方向法](one_sided_price.md) |
+| 把极值配重的方向用进几何检验，能排掉什么？ | [第十九轮：移动空球](moving-the-sphere.md) · [双根判据](two_root_test.md) · [人工八列](eight_column_barrier.md) |
+| 同一组九点为何能解三道不同的极值题？ | [第二十轮：八点面与交替九点](alternating-nine.md) · [九点合力等于八宽](alternating_width.md) · [最坏分布](optimal_design.md) · [接触区与分组](contact_neighborhoods.md) |
 
-**极值配重的限制。** 对固定有限清单，若最大真差超过 0.001，则每份使它最大的配重，其合成向量长度都小于 0.001990。这个数是对潜在反例的限制，不是新的全段漏差上界。[投影差与真差的区别](one_sided_price.md)
+**极值配重的限制。** 对固定有限清单，若最大真差超过 0.001，则每份使它最大的配重，其合成向量长度都小于 [0.001491](tail_accounting.md)。这个数是对潜在反例的限制，不是新的全段漏差上界。[投影差与真差的区别](one_sided_price.md)
 
 ## 原始材料
 
@@ -118,7 +131,15 @@ python -I -B -OO -X utf8 gateaux/verify_arbitrary_compression.py
 python -I -B -OO -X utf8 gateaux/verify_quantitative_gaps.py
 ~~~
 
-第五至十八轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
+第十九至二十一轮：[移动空球](verify_moving_sphere.py) · [交替九点](verify_alternating_nine.py) · [拼接与延拓](verify_gluing.py)。仅需标准库，在仓库根目录运行：
+
+~~~sh
+python -I -B -OO -X utf8 gateaux/verify_moving_sphere.py
+python -I -B -OO -X utf8 gateaux/verify_alternating_nine.py
+python -I -B -X utf8 gateaux/verify_gluing.py
+~~~
+
+第五至二十一轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
 
 - [矩与积分](verify_moments.py)：对照 64 个正阶矩、连续混合的积分余项及插值积。
 - [短窗检验](verify_filter.py) · [有理数证书输出](verify_filter.txt)：同时保留绝对值估计失效和通过的参数。

@@ -1,0 +1,6 @@
+Positive edge minors: 2048
+Interpolation error times 1e18, ceiling: 61
+Full : alternating chord and width between 606659961676 and 606659961677 over 1000000000000000
+256 cells, degree 40 max depth 14
+P0 : alternating chord and width between 606593032422 and 606593032423 over 1000000000000000
+256 cells, degree 40 max depth 13

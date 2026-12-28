@@ -1,0 +1,10 @@
+Full rounded nodes x1e6: [1000000, 1061977, 1191197, 1339001, 1494358, 1652796, 1807707, 1940918, 2000000]
+  size=8 subsets=9 max upper (alt/non-alt): 661042374293 206810244807 x 10^-15
+  size=9 subsets=1 max upper (alt/non-alt): 936062207865 727404087494 x 10^-15
+All-sign projected gap ceil x1e12: 938257427
+P0 rounded nodes x1e6: [1000000, 1061760, 1190698, 1338336, 1493676, 1652210, 1807274, 1940749, 2000000]
+  size=8 subsets=9 max upper (alt/non-alt): 659222959651 206918249824 x 10^-15
+  size=9 subsets=1 max upper (alt/non-alt): 934285564148 725522095445 x 10^-15
+All-sign projected gap ceil x1e12: 936897544
+Tube bound x1e9: 998752
+Tail saving lower x1e21: 264375

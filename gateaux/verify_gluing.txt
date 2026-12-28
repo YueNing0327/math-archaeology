@@ -1,0 +1,7 @@
+Matched: gluing_examples 25 lines
+Matched: half_line 19 lines
+Matched: verify_interval 27 lines
+Matched: verify_correlation 39 lines
+Ran: verify_moments 6 lines; last: 128 signed interpolation products match the tail formula exactly.
+Ran: verify_threshold 12 lines; last: All finite checks passed.
+Finite checks only; no claim of a machine proof of the analysis.

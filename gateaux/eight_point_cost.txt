@@ -1,0 +1,21 @@
+Seven-column window [0, 76] floor x1000 2779999 depth 0
+Seven-column window [52, 128] floor x1000 2779999 depth 0
+rank 8 window 0 128 depth 0 bound >= 1464
+control norm x1e9 91189 eps x1e9 91573 span lower x1e6 {124: 986328, 120: 971374, 112: 934649, 104: 884408, 100: 853530, 94: 800449}
+Triple boxes 35712 failed 0
+control norm x1e9 91131 eps x1e9 91515 span lower x1e6 {124: 984364, 120: 967613, 112: 927040, 104: 872334, 100: 838983, 94: 781826}
+New multiplier 1237: refined boxes 18 leaves 8838 depth 3
+Span 78 to 93 true yes; (boxes,depth) [(3, 1), (19, 5), (179, 13)]
+Span 93 to 100 true yes; (boxes,depth) [(5, 2), (9, 3), (25, 6)]
+Span 100 to 104 true yes; (boxes,depth) [(7, 3), (13, 5), (29, 7)]
+Span 104 to 110 true yes; (boxes,depth) [(7, 3), (23, 7), (25, 6)]
+Span 110 to 114 true yes; (boxes,depth) [(11, 5), (71, 11), (21, 6)]
+Span 114 to 116 true yes; (boxes,depth) [(7, 3), (33, 9), (17, 5)]
+Span 116 to 118 true yes; (boxes,depth) [(9, 4), (35, 8), (17, 5)]
+Span 118 to 120 true yes; (boxes,depth) [(9, 4), (59, 12), (15, 5)]
+Span 120 to 122 true yes; (boxes,depth) [(17, 5), (65, 11), (13, 5)]
+Span 122 to 124 true yes; (boxes,depth) [(23, 7), (147, 18), (11, 4)]
+Span 124 to 125 true yes; (boxes,depth) [(61, 12), (107, 15), (11, 4)]
+Span 125 to 126 true yes; (boxes,depth) [(185, 19), (193, 20), (15, 4)]
+Span 126 to 128 true yes; (boxes,depth) [(163, 18), (143, 18), (15, 4)]
+Total boxes [507, 917, 393] true cutoff 9/10 projected cutoff 487/500

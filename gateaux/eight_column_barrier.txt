@@ -1,0 +1,4 @@
+Eight orthogonal sign rows, eight contacts and exact mass: OK
+Price energies: 27225126646587/5000000000000 5370654379 /1e9 (old floor)
+z: 57/40 radius squared: 19302124590000/5012907054461
+Synthetic maximum in (1.000100, 1.000101), not on the original curve.

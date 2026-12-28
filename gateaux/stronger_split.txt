@@ -1,0 +1,6 @@
+F = 1536/1375 T = 2083/6875 trial gap floor: 1.008107229486
+All proper faces: gap < .700; square increase < 1.812.
+Table 0 cost ceil x1e9: 5037937786 budget floor x1e9: 5489930163
+Table 1 cost ceil x1e9: 5033248986 budget floor x1e9: 5448721395
+Table 2 cost ceil x1e9: 5028848986 budget floor x1e9: 5348080407
+Table 3 cost ceil x1e9: 5033248986 budget floor x1e9: 5399063085

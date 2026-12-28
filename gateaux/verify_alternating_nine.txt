@@ -1,0 +1,23 @@
+Matched: positive_rays
+Matched: alternating_width
+Matched: optimal_design
+Matched: eight_point_cost
+Matched: rotating_center
+Matched: rotated_bounds
+Matched: face_prices
+Matched: tail_accounting
+Matched: split_column
+Matched: stronger_split
+Matched: contact_neighborhoods
+Matched: uncentered_prices
+Matched: two_root_test
+Matched: residual_price
+Matched: mass_angles
+Matched: projection_regression
+Matched: small_projection
+Matched: verify_sleeves
+Matched: spectral_faces
+Replay: 11 new and 8 earlier certificates.
+For maximizing weights only (x1e6): P0 1550, P>=P0 1568, I 1491.
+Nine alternating sites: P>=P0 1216, I 1138.
+The global 0.001 question remains open.

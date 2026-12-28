@@ -1,0 +1,7 @@
+Positive edge minors: 2048
+Full : verified stationary box of radius 1e-48.
+Lower controls times 1e15 (247 remote, 7 interior, 2 end): [7870, 1201919, 270195096]
+A9 = d8, floor after scaling by 1e50: 60665996167669764246080550247381895184701079400
+P0 : verified stationary box of radius 1e-48.
+Lower controls times 1e15 (247 remote, 7 interior, 2 end): [4980, 8402026, 278652507]
+A9 = d8, floor after scaling by 1e50: 60659303242252331663256258959107182308080588823
