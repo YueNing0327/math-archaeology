@@ -99,6 +99,12 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **深度分次与任意长度的降阶：** [总览](ring-gap-guide.md) · [星形首项与任意两方向自由](ring-gap-star.md) · [跨方向的整带降阶](ring-gap-four.md) · [路径投影与跨权带](ring-gap-tree.md) · [排除形式反例](ring-next-free.md) · [连续合并与导子判据](ring-gap-marks.md)
 
+**偏移量能否任意增大：** [两个盲方向与首层降阶](ring-gap-five.md) · [第二层不再抵消](ring-gap-five-lift.md) · [所有偏移量的形状秩与第一次缺口](ring-gap-slots.md) · [两叶的有限归约与四位置公式](ring-gap-align.md)
+
+**偏移 6 的整带证明：** [结论与分层维数](ring-gap-six.md) · [首层起点](ring-gap-six-seed.md) · [非星路径找回缺口](ring-fresh-order.md) · [两次提升和三个自由族](ring-gap-six-lift.md)
+
+**坐标里藏着多少信息：** [四个位置与四条线](ring-gap-compare.md) · [系数交换与稀疏下界](ring-gap-trade.md) · [三分之一边界的显式独立族](ring-gap-trade-ray.md)
+
 **从两条线到三条线：** [总览](ring-bridge.md) · [换坐标](ring-bridge-action.md) · [权 18 首次缺口](ring-bridge-rank.md) · [李矩阵](ring-bridge-poles.md) · [原始四列](ring-bridge-airy.md) · [三线无穷族](ring-bridge-three.md) · [射影上界](ring-bridge-block.md)
 
 **任意线数的严格分层：** [总览](ring-ladder.md) · [三线至权 31](ring-ladder-trank.md) · [四线从权 32 起](ring-ladder-four.md) · [不重访路径](ring-ladder-path.md) · [每权的精确增长幂次](ring-ladder-width.md) · [所有线数的共同缺口](ring-ladder-limit.md)
