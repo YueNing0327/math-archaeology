@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三秩需要借多久？ · 六次式换组实验</title>
+<style>
+:root {
+  --sheet:#fffef8; --paper:#f7f5ed; --ink:#142f3e; --quiet:#465f69; --line:#c7d1ca;
+  --green:#006659; --rust:#a33d18; --blue:#375c94;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif)
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1080px,94%); margin:auto; padding:15px 0 26px }
+header,footer,nav,.line,.buttons,.legend,.adjust,.pace { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 11px }
+header { font-size:13px; letter-spacing:.08em; padding-bottom:8px; border-bottom:1px solid var(--ink) }
+header span,footer,.hint,.legend { color:var(--quiet) }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { font:bold 19px/1.4 var(--serif) }
+h1 { font-size:clamp(26px,3.8vw,41px); margin:14px 0 5px }
+h3 { font-size:16px }
+button,input { font:inherit; color:inherit }
+var,.math { font:1.1em var(--math) }
+var { font-style:italic }
+button { min-height:35px; padding:4px 10px; font-size:14px; background:var(--sheet); border:1px solid #9cb1ae; border-radius:5px; cursor:pointer }
+button:hover { border-color:var(--green); background:#e8f0e8 }
+button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink) }
+:focus-visible { outline:3px solid #d07e30; outline-offset:3px }
+a { color:var(--green); text-underline-offset:3px }
+sub,sup { line-height:0; font-size:.73em }
+.rust { color:var(--rust) }
+.green { color:var(--green) }
+.hint,footer,.legend,.adjust,.pace { font-size:14px }
+input[type=range] { margin:0; width:100%; min-width:0; height:30px; cursor:pointer; accent-color:var(--green) }
+input#inside { accent-color:var(--rust) }
+.pace { display:grid; grid-template-columns:auto minmax(90px,1fr) auto; gap:10px; margin:15px 0 10px }
+#bound { display:inline-block; min-width:78px; font-weight:bold; color:var(--green); font-size:16px }
+.buttons { gap:5px; justify-content:flex-start }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid #bac9c1; border-radius:8px; overflow:hidden; background:var(--sheet) }
+.stats section { padding:10px 15px }
+.stats section+section { border-left:1px solid var(--line) }
+.stats section:first-child { color:var(--rust); background:#fcefe4 }
+.stats span { color:var(--quiet); font-size:14px }
+.stats strong { display:block; font:700 23px/1.32 var(--math) }
+.board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px }
+.card { min-width:0; background:var(--sheet); border:1px solid #bac9c1; border-radius:9px; padding:13px 17px }
+.pill { font-size:13px; font-weight:bold; color:var(--green) }
+#rank { border:1px solid currentColor; padding:1px 7px; border-radius:4px }
+#rank.third { color:var(--rust) }
+svg { display:block; width:100%; touch-action:pan-y; user-select:none; cursor:crosshair; margin-top:3px; font-family:system-ui,"Microsoft YaHei",sans-serif }
+#whole,#zoom { height:165px }
+#speed { height:120px; margin-top:2px }
+.legend { justify-content:center; font-size:13px; gap:3px 13px }
+.legend i { width:15px; height:0; display:inline-block; border-top:2px solid currentColor; vertical-align:4px; margin-right:4px }
+.legend i.dashed { border-top:2px dashed currentColor }
+.adjust { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:9px; margin:3px 0 }
+.adjust output { min-width:76px; text-align:right; font-weight:700 }
+#clockValue { min-width:94px }
+#progress { color:var(--rust) }
+.controls { display:grid; grid-template-columns:repeat(5,1fr) }
+.controls button { padding:3px }
+.sub { border-top:1px solid var(--line); padding-top:9px; margin-top:10px }
+.entry { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:12px }
+#matrix { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); font-size:13px; border:2px solid var(--ink); border-width:0 2px; padding:3px 0; border-radius:9px; text-align:center; line-height:2.02; margin:7px 0 }
+#matrix .test { color:#88300b; background:#fce7d7; font-weight:700 }
+#matrix .check { color:var(--blue); background:#e4edf9; font-weight:700 }
+.values { font-size:13px; color:var(--quiet) }
+.values output { font:700 21px/1.4 var(--math); display:block }
+#sample,#status { font-size:14px; color:var(--quiet) }
+.note { margin-top:12px; padding-left:12px; border-left:3px solid var(--rust) }
+.note p { font-size:15px; color:var(--quiet); margin-top:3px }
+details { border-top:1px solid var(--line); padding:11px 0 }
+details:first-of-type { margin-top:12px }
+summary { cursor:pointer; font-weight:700 }
+details p { margin-top:8px }
+footer { border-top:1px solid var(--line); padding-top:12px }
+nav { justify-content:flex-start }
+@media(max-width:910px) {
+  .pace { grid-template-columns:auto minmax(100px,1fr); gap:2px 10px }
+  .pace .buttons { grid-column:1/-1 }
+  .pace button { flex:1 }
+  .stats section { padding:8px 10px }
+  .stats strong { font-size:20px }
+  .card { padding:11px }
+  .board { gap:8px }
+  .entry { gap:7px; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) }
+  #matrix { font-size:12px }
+  .adjust { gap:6px }
+  .values output { font-size:18px }
+}
+@media(max-width:760px){
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.03em }
+  .stats { grid-template-columns:1fr 1fr }
+  .stats section:nth-child(3) { border-left:none }
+  .stats section:nth-child(n+3) { border-top:1px solid var(--line) }
+  .board { grid-template-columns:minmax(0,1fr); margin-top:9px }
+  h1 { margin-top:9px }
+  h2 { font-size:18px }
+  .hint,#sample,#status,footer,.stats span,.adjust,.pace { font-size:13px }
+  input[type=range] { height:32px }
+  .entry { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) }
+  #matrix { font-size:13px }
+  .pace button { padding:4px 7px; min-height:36px }
+  .pace { margin:9px 0 }
+  .note p { font-size:14px }
+}
+@media(max-width:465px){
+  .buttons { gap:4px }
+  button { font-size:13px }
+  .card { padding:10px }
+  .pace button { padding:4px 3px }
+  .legend { gap:3px 7px; font-size:12px }
+  .legend i { width:12px; margin-right:2px }
+  .stats section { padding:7px 9px }
+  .stats strong { font-size:19px }
+  .entry { grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); gap:5px }
+  #matrix { font-size:11px; line-height:2.23 }
+  .values { font-size:12px }
+  .values output { font-size:17px }
+  .line { gap:4px 6px }
+  .pill { font-size:12px }
+  #bound { min-width:63px; font-size:14px }
+}
+@media(max-width:355px){
+  .legend { gap:3px 8px }
+  #matrix { font-size:10px }
+  .entry { grid-template-columns:minmax(0,1fr) }
+  .values { display:flex; justify-content:space-between; gap:5px }
+  .stats strong { font-size:17px }
+  .stats section { padding:6px }
+  .pace button { font-size:12px }
+  .controls button { font-size:12px; padding:2px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　沿曲线降秩</strong><span>六次式 · 限速换组</span></header>
+<h1>第三秩需要借多久？</h1>
+<p>只用秩二走一圈，读数复原，矩阵却没有回来。现在让目标照常走，在半圈附近临时升到秩三，借这段时间从 H₊ 切到 H₋。调高矩阵的速度上限，看看这扇窗口能缩多小。</p>
+<section class="pace" aria-label="速度预算">
+  <label for="rate">限速 <var>V</var> = <output id="bound" for="rate"></output></label>
+  <input id="rate" type="range" min="200" max="600" step="1" value="300" aria-label="速度上限，对数刻度">
+  <div class="buttons" role="group" aria-label="速度预设">
+    <button data-v="200">100</button><button data-v="300">1,000</button><button data-v="400">10,000</button>
+    <button data-v="500">10 万</button><button data-v="600">100 万</button>
+  </div>
+</section>
+<div class="stats" aria-live="polite">
+  <section><span>本方案借用时间 <var>T</var></span><strong id="width"></strong></section>
+  <section><span>占完整一圈</span><strong id="share"></strong></section>
+  <section><span>限速 × 时间 <var>VT</var></span><strong id="product"></strong></section>
+  <section><span>窗内速度采样峰值</span><strong id="peak"></strong></section>
+</div>
+
+<div class="board">
+  <section class="card">
+    <div class="line"><h2>一圈看回位</h2><span class="pill" id="rank"></span></div>
+    <p class="hint">纵轴：原先从 49 变成 9 的那一格，H₁₁。</p>
+    <svg id="whole" role="img" aria-label="两张秩二矩阵与实际路线的同一格 H11，横轴为整圈时间"></svg>
+    <div class="legend">
+      <span class="green"><i></i>实际秩二段</span><span class="rust"><i></i>借用段</span><span><i class="dashed"></i>未选的分支</span>
+    </div>
+    <div class="adjust">
+      <label for="clock">整圈 θ</label>
+      <input type="range" id="clock" min="0" max="1000000" value="500000" step="1">
+      <output for="clock" id="clockValue"></output>
+    </div>
+    <div class="buttons controls" role="group" aria-label="跳到关键时刻">
+      <button data-stop="start">起点</button><button data-stop="entry">入窗</button><button data-stop="middle">半圈</button><button data-stop="exit">出窗</button><button data-stop="end">回位</button>
+    </div>
+    <div class="sub">
+      <div class="line"><h3>此刻的矩阵 H</h3><span class="hint" id="position"></span></div>
+      <div class="entry">
+        <div id="matrix" aria-label="当前四阶对称矩阵"></div>
+        <div class="values">
+          <div>H₁₁ · <var>t</var> × <var>t</var><output id="diag" class="rust"></output></div>
+          <div>H₀₃ · 1 × <var>t</var>³<output id="cross" style="color:var(--blue)"></output></div>
+        </div>
+      </div>
+      <p id="status"></p>
+    </div>
+  </section>
+  <section class="card">
+    <div class="line"><h2>放大借用窗口</h2><span class="pill" id="scale"></span></div>
+    <p class="hint">横轴是窗口内的时间比例，从入窗到出窗。</p>
+    <svg id="zoom" role="img" aria-label="窗口内 H11 的两种配对和秩三过渡路线"></svg>
+    <div class="legend">
+      <span class="rust"><i></i>实际 H₁₁</span>
+      <span class="green"><i class="dashed"></i>H₊</span>
+      <span style="color:var(--blue)"><i class="dashed"></i>H₋</span>
+    </div>
+    <div class="adjust">
+      <label for="inside">窗内时间</label>
+      <input type="range" id="inside" min="0" max="10000" value="5000" step="1">
+      <output for="inside" id="progress"></output>
+    </div>
+    <div class="sub">
+      <div class="line"><h3>矩阵速度 / 限速</h3><span id="speedNow" class="pill"></span></div>
+      <svg id="speed" role="img" aria-label="窗口内 Frobenius 速度与上限之比，纵轴局部放大"></svg>
+      <p id="sample"></p>
+    </div>
+  </section>
+</div>
+<div class="note">
+  <strong id="message"></strong>
+  <p>把最短借用时间记作 <var>τ</var>(<var>V</var>)。高速极限为 <span class="math">Vτ(V) → D</span>，<a href="turn.md">16.59052893 &lt; <var>D</var> &lt; 16.593853</a>。图中的 <var>T</var> 是一条显式路线的用时，<span class="math">VT → 16.59390</span>，略高于这个上界，不能当成最优常数。</p>
+</div>
+
+<details>
+  <summary>两条虚线在半圈相交，为什么还不能直接换？</summary>
+  <p>沿用<a href="loop.html">两圈回位实验</a>：<span class="math">a = 2i + e<sup>iθ</sup>，b = 2i − e<sup>iθ</sup>，f<sub>θ</sub>(t) = (t² − 1)|t − a|²|t − b|²</span>。把 <span class="math">v = (1,t,t²,t³)ᵀ</span> 代入 <span class="math">vᵀHv</span>，读数应等于整个六次式。下标从 0 开始。</p>
+  <p>θ 从 0 到 π 时，两个上半平面根对调，H₊(π) = H₋(0)，H₋(π) = H₊(0)。半圈时两个配对的 H₁₁ 都等于 9，H₀₃ 却分别为 −4 和 4。只看一格以为接上了，直接切换会使矩阵跳变。图中路线用第三秩把两端接起来。</p>
+  <p>这里的时间就是 θ，单位为弧度。限速针对所有矩阵元的 Frobenius 范数，即所有导数平方相加后开根号，非对角元算两次。单个矩阵元的变化率不等于矩阵速度。</p>
+</details>
+<details>
+  <summary>怎么计算这段时间和速度？</summary>
+  <p>令 <span class="math">e = 1/V，w = u²，u</span> 从 1 走到 −1。用 <span class="math">cos θ = eu(A + Bw + Cw² + 0.00090w³)</span> 调时，其中 <span class="math">A = 8 + 65e + 1800e²，B = 0.31015 + 24e + 4400e²，C = −0.01410 − 4e + 2000e²</span>。窗口关于 π/2 对称，宽度正是</p>
+  <p class="math">T = 2 arcsin(e(8.29695 + 85e + 8200e²))。</p>
+  <p>两端矩阵的加权平均再加上不改变六次读数的修正。用二分法跟踪行列式方程的指定实根，再用隐函数求导和链式法则计算速度。入窗和出窗时矩阵连续，但速度可以跳变，速度图显示窗内侧的导数。</p>
+  <p id="accuracy"></p>
+  <p>窗口内曲线和峰值用 501 个等间距时刻采样，纵轴自动局部放大。浮点图不能证明全段限速，也不声称数值矩阵精确奇异。理论秩和全段估计请看<a href="moving.md">移动中的换组</a>。</p>
+</details>
+<details>
+  <summary>三种长度，不能混在一起</summary>
+  <p><var>D</var> 是沿整条输入闭路寻找最有利的固定目标，再在相应纤维里求两配对之间的最短秩三路长。它决定最短借用时间的一阶极限。</p>
+  <p>固定在 θ = π/2 的某一条显式桥只给出 <var>D</var> 的上界。把这条桥搬回不停下来的目标，还要安排窗口时钟。限速乘借用时间是这套安排的可用预算，不是已走路长，更不是全局最优的证明。</p>
+</details>
+<footer>
+  <nav><a href="speed.md">限速主定理</a><a href="turn.md">半圈静态桥</a><a href="moving.md">移动中的换组</a><a href="loop.html">原来的两圈实验</a></nav>
+  <span>离线实验 · 可拖动图线</span>
+</footer>
+<noscript>此页需开启 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const halfPi=Math.PI/2, correction=3/4;
+function timing(V){
+  const e=1/V,A=8+65*e+1800*e*e,B=.31015+24*e+4400*e*e,C=-.01410-4*e+2000*e*e,D=.00090;
+  const h=Math.asin(e*(A+B+C+D));
+  return {V,e,A,B,C,D,h,width:2*h};
+}
+function clock(p,u){
+  const w=u*u,v=p.e*(p.A+w*(p.B+w*(p.C+w*p.D))), c=u*v;
+  return {v,c,s:Math.sqrt(1-c*c),dc:p.e*(p.A+w*(3*p.B+w*(5*p.C+7*w*p.D))),offset:-Math.asin(c)};
+}
+// Determinant equation after cancelling (1-u^2)^2, valid up to u=+/-1.
+// If dw or db is supplied, return its directional derivative.
+function equation(p,w,b,dw=0,db=0){
+  const k=1-w,v=p.e*(p.A+w*(p.B+w*(p.C+w*p.D))),v2=v*v;
+  const S=1-w*v2,delta=25-16*k*S;
+  const t=12*(1+k)+80*b+4*k*b*b;
+  const x=320+50*b+v*t-320*w*v2-256*w*v2*v;
+  const y=56.5-52*v-64*w*v2*(1+v);
+  const z=-3+20*b-144*v-128*v2;
+  const P=144+.75*(9+16*w)+45*b+2.25*k*b*b+w*v*x;
+  const Q=12.25+9*k/64-delta*b+w*v*y;
+  const R=56.5+(10-.75*k)*b-109*v+w*v*z;
+  if(dw===0&&db===0)return P*Q+w*S*R*R;
+  const dv=p.e*(p.B+2*p.C*w+3*p.D*w*w)*dw,dwv=dw*v+w*dv;
+  const dS=-dw*v2-2*w*v*dv,dd=16*(dw*S-k*dS);
+  const dt=-12*dw+80*db-4*dw*b*b+8*k*b*db;
+  const dx=50*db+dv*t+v*dt+320*dS+256*(v*dS-w*v2*dv);
+  const dy=-52*dv+64*((1+v)*dS-w*v2*dv);
+  const dz=20*db-(144+256*v)*dv;
+  const dP=12*dw+45*db+2.25*(-dw*b*b+2*k*b*db)+dwv*x+w*v*dx;
+  const dQ=-9*dw/64-dd*b-delta*db+dwv*y+w*v*dy;
+  const dR=.75*dw*b+(10-.75*k)*db-109*dv+dwv*z+w*v*dz;
+  return dP*Q+P*dQ+(dw*S+w*dS)*R*R+2*w*S*R*dR;
+}
+function beta(p,w){
+  let lo=1.19,hi=1.38;
+  if(equation(p,w,lo)<=0||equation(p,w,hi)>=0)throw Error("Branch not bracketed");
+  for(let j=0;j<48;j++){
+    const b=(lo+hi)/2;
+    if(equation(p,w,b)>0)lo=b;else hi=b;
+  }
+  return (lo+hi)/2;
+}
+function sym4(a,b,c,d,e,f,g,h,i,j){
+  return [a,b,c,d,b,e,f,g,c,f,h,i,d,g,i,j];
+}
+// 1,t,t^2,t^3 use indices 0..3. H[5] is the t*t entry.
+function form(u,c,s,b){
+  const k=1-u*u, w=u*c, v=u*s;
+  return sym4(16*s*s-25,-8*c*s,-5-10*w+k*correction/2,-4*v,
+       25+20*w+4*c*c-16*s*s-k*correction,4*v+8*c*s,5+2*w+k*b/2,
+       -1-4*w-4*c*c-k*b,0,1);
+}
+function slope(u,c,s,b,du,dc,ds,db){
+  const X=du*c+u*dc, Y=du*s+u*ds, Z=dc*s+c*ds;
+  const da=-2*u*du*correction,dy=(1-u*u)*db-2*u*du*b;
+  return sym4(32*s*ds,-8*Z,-10*X+da/2,-4*Y,
+         20*X+8*c*dc-32*s*ds-da,4*Y+8*Z,2*X+dy/2,
+         -4*X-8*c*dc-dy,0,0);
+}
+function arcAtU(p,u){
+  const {c,s,dc,offset}=clock(p,u), w=u*u, b=beta(p,w);
+  const db=-equation(p,w,b,2*u)/equation(p,w,b,0,1);
+  const derivative=slope(u,c,s,b,1,dc,-c*dc/s,db);
+  const H=form(u,c,s,b);
+  return {u,c,s,b,offset,H,derivative,speed:Math.hypot(...derivative)*s/dc};
+}
+function arcAtOffset(p,offset){
+  if(offset<=-p.h) return arcAtU(p,1);
+  if(offset>=p.h) return arcAtU(p,-1);
+  if(offset===0) return arcAtU(p,0);
+  let lo=-1,hi=1;
+  const value=-Math.sin(offset);
+  for(let j=0;j<52;j++){
+    const mid=(lo+hi)/2;
+    if(clock(p,mid).c<value)lo=mid;else hi=mid;
+  }
+  return arcAtU(p,(lo+hi)/2);
+}
+function follow(sign,offset){
+  const c=-Math.sin(offset),s=Math.abs(offset)===halfPi?0:Math.cos(offset);
+  return {H:form(sign,c,s,0),offset,c,s,u:sign,speed:Math.hypot(...slope(sign,c,s,0,0,-s,c,0))};
+}
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=value;};
+const palette={ink:"#143445",rust:"#a33d18",teal:"#006659",blue:"#375c94",line:"#d7ded7",soft:"#475f69",sheet:"#fffef8"};
+const fullSteps=1e6,closeSteps=1e4;
+const rates=Array.from(document.querySelectorAll("[data-v]"));
+const jumps=Array.from(document.querySelectorAll("[data-stop]"));
+let route,offset=0,windowRows,peakSpeed,minimumSpeed,error,views={};
+function fixed(x,d){
+  const s=x.toFixed(d);
+  return Number(s)===0?(0).toFixed(d):s.replace("-","−");
+}
+const pretty=(n,d=3)=>fixed(+n.toFixed(d),d).replace(/\.?0+$/,"");
+const marker=(x,y,label,size=12,fill=palette.soft,anchor="middle")=>
+  '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'" dominant-baseline="central">'+label+'</text>';
+const rule=(x,y,u,v,ink=palette.line,width=1,style="")=>
+  '<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+ink+'" stroke-width="'+width+'" fill="none" '+style+'/>';
+const trace=(rows,ink,width=2,style="")=>
+  '<path d="M'+rows.map(([x,y])=>x.toFixed(4)+' '+y.toFixed(4)).join("L")+'" stroke="'+ink+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" fill="none" '+style+'/>';
+const dot=(x,y,r,ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+ink+'" stroke="'+palette.sheet+'" stroke-width="1.6"/>';
+function chart(id,lo,hi,yLow,yHigh,yticks,xticks,left=34){
+  const svg=el(id),width=svg.clientWidth,height=svg.clientHeight;
+  const right=width-21,top=14,bottom=height-24;
+  const X=x=>left+(x-lo)/(hi-lo)*(right-left);
+  const Y=y=>bottom-(y-yLow)/(yHigh-yLow)*(bottom-top);
+  const parts=[];
+  svg.setAttribute('viewBox',"0 0 "+width+" "+height);
+  for(const [x,name] of xticks){
+    parts.push(rule(X(x),top,X(x),bottom),marker(X(x),bottom+14,name));
+  }
+  for(const [y,name] of yticks){
+    parts.push(rule(left,Y(y),right,Y(y)),marker(left-6,Y(y),name,12,palette.soft,"end"));
+  }
+  const end=()=>{svg.innerHTML=parts.join("")+'<g id="cursor-'+id+'"></g>';};
+  return views[id]={svg,X,Y,parts,end,left,right,top,bottom,lo,hi};
+}
+function drawCharts(){
+  const p=route;
+  const dash='stroke-dasharray="5 4"';
+  const full=chart('whole',-halfPi,halfPi,1,52,[[4,4],[9,9],[29,29],[49,49]],
+    [[-halfPi,"0"],[-halfPi/2,"π/4"],[0,"π/2"],[halfPi/2,"3π/4"],[halfPi,"π"]]);
+  const X=full.X,Y=full.Y;
+  full.parts.push('<rect x="'+X(-p.h)+'" y="'+full.top+'" width="'+(X(p.h)-X(-p.h))+'" height="'+(full.bottom-full.top)+'" fill="#eda06f" opacity=".32"/>');
+  const followCurve=(sign,start,end)=>{
+    return Array.from({length:201},(_,j)=>{
+      const x=start+(end-start)*j/200;
+      return [X(x),Y(follow(sign,x).H[5])];
+    });
+  };
+  full.parts.push(trace(followCurve(-1,-halfPi,-p.h),"#7d8c99",1.8,dash),
+    trace(followCurve(1,p.h,halfPi),"#7d8c99",1.8,dash),
+    trace(followCurve(1,-halfPi,-p.h),palette.teal,2.8),
+    trace(followCurve(-1,p.h,halfPi),palette.teal,2.8),
+    trace(windowRows.map(row=>[X(row.offset),Y(row.H[5])]),palette.rust,3));
+  for(const x of [-halfPi,halfPi]){
+    full.parts.push(dot(X(x),Y(49),4,palette.teal),dot(X(x),Y(9),3.7,palette.soft));
+  }
+  full.end();
+  const percent=[[0,"0"],[.25,"25%"],[.5,"50%"],[.75,"75%"],[1,"100%"]];
+  const delta=20*Math.sin(p.h),upper=9+delta+20*Math.sin(p.h)**2;
+  const lower=Math.min(8.25,9-delta+20*Math.sin(p.h)**2);
+  const a=chart("zoom",0,1,lower-.12,upper+.12,[[lower,fixed(lower,2)],[9,9]],percent,42);
+  if(upper-9>.43) a.parts.push(rule(a.left,a.Y(upper),a.right,a.Y(upper)),marker(a.left-6,a.Y(upper),fixed(upper,2),12,palette.soft,"end"));
+  for(const sign of [1,-1]){
+    a.parts.push(trace(windowRows.map((row,j)=>[a.X(j/500),a.Y(follow(sign,row.offset).H[5])]),
+        sign===1?palette.teal:palette.blue,1.8,dash));
+  }
+  a.parts.push(trace(windowRows.map((row,j)=>[a.X(j/500),a.Y(row.H[5])]),palette.rust,2.5));
+  for(const t of [0,.5,1])a.parts.push(dot(a.X(t),a.Y(windowRows[500*t].H[5]),4,palette.rust));
+  a.end();
+  const gap=1-minimumSpeed/p.V;
+  const dec=Math.max(1,Math.ceil(-Math.log10(100*gap))+1);
+  const ticks=[0,.5,1].map(x=>[1-x*gap,x===0?"100%":fixed(100*(1-x*gap),dec)+"%"]);
+  const speed=chart("speed",0,1,1-1.1*gap,1+.1*gap,ticks,percent,48+7*dec);
+  speed.parts.push(rule(speed.left,speed.Y(1),speed.right,speed.Y(1),palette.rust,1.7,dash),
+       trace(windowRows.map((row,j)=>[speed.X(j/500),speed.Y(row.speed/p.V)]),palette.teal,2.3));
+  speed.end();
+}
+function point(id,x,y,fill){
+  const v=views[id];
+  el("cursor-"+id).innerHTML=x===null?"":rule(v.X(x),v.top,v.X(x),v.bottom,palette.ink,1.2,'stroke-dasharray="3 3"')+
+    dot(v.X(x),v.Y(y),5.1,fill);
+}
+function position(){
+  const p=route;
+  const inside=Math.abs(offset)<=p.h;
+  const boundary=Math.abs(offset)===p.h;
+  const borrowing=Math.abs(offset)<p.h;
+  const sign=offset<0?1:-1;
+  const row=inside?arcAtOffset(p,offset):follow(sign,offset);
+  const progress=Math.max(0,Math.min(1,(offset/p.h+1)/2));
+  const checkpoints=[-halfPi,-p.h,0,p.h,halfPi];
+  jumps.forEach((b,i)=>b.setAttribute("aria-pressed",String(checkpoints[i]===offset)));
+  el("clock").value=Math.round(fullSteps*(offset/Math.PI+.5));
+  el("inside").value=Math.round(closeSteps*progress);
+  put("clockValue",fixed(offset+halfPi,7)+" rad");
+  put("progress",inside?pretty(100*progress,2)+"%":"窗外");
+  put("position",offset===-halfPi?"原配对 H₊":offset===halfPi?"已回到 H₊(0)":boundary?
+    (sign>0?"入窗端点":"出窗端点"):borrowing?"换组中，u = "+fixed(row.u,4):sign>0?"跟随 H₊":"跟随 H₋");
+  put("rank",borrowing?"秩 3 · 借用中":"秩 2");
+  el("rank").classList.toggle('third',borrowing);
+  point("whole",offset,row.H[5],borrowing?palette.rust:palette.teal);
+  point("zoom",inside?progress:null,row.H[5],palette.rust);
+  point("speed",inside?progress:null,row.speed/p.V,palette.teal);
+  put("diag",fixed(row.H[5],5));
+  put("cross",fixed(row.H[3],5));
+  el("matrix").innerHTML=row.H.map((x,i)=>'<span class="'+(i===5?"test":i===3||i===12?"check":"")+'">'+fixed(x,2)+'</span>').join("");
+  put("status",offset===0?"半圈时 H₊ 和 H₋ 的这格都是 9，但 H₀₃ 分别为 −4 和 4。此刻走在两者之间。":
+    offset===halfPi?"H₁₁ 从 49 回到 49，整张矩阵也回到了起点。若一直跟随 H₊，这一格会是 9。":
+    offset===-halfPi?"从 H₊ 起步。试试“半圈”，再跳到“回位”，比较 H₁₁ 和 H₀₃ 两项。":
+    boundary?"端点本身是秩二。矩阵在这里连续接上，进入和离开窗口的速度不必相同。":
+    inside?"修正调整矩阵中的若干项，不改变它沿多项式轨迹给出的读数。矩阵显示至小数点后两位。":
+    "现在不在借用段。拖动窗内滑杆或单击放大图，可直接进入窗口。");
+  put("speedNow",(boundary?"窗内侧 ":!inside?"窗外 ":"当前 ")+fixed(row.speed,3)+" / "+p.V.toLocaleString("en-US"));
+  put("sample","红虚线为速度上限，纵轴已放大。窗内采样的速度在限速的 "+fixed(100*minimumSpeed/p.V,5)+"% 至 "+fixed(100*peakSpeed/p.V,5)+"% 之间。");
+}
+function setProgress(value){offset=(2*value-1)*route.h;position();}
+function changeSpeed(){
+  const keep=route&&Math.abs(offset)<=route.h?offset/route.h:null;
+  const V=Math.round(10**(+el("rate").value/100));
+  route=timing(V);
+  if(keep!==null)offset=keep*route.h;
+  rates.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+el("rate").value)));
+  put("bound",V.toLocaleString("en-US"));
+  const p=route;
+  windowRows=Array.from({length:501},(_,j)=>arcAtOffset(p,(j/250-1)*p.h));
+  peakSpeed=Math.max(...windowRows.map(row=>row.speed));
+  minimumSpeed=Math.min(...windowRows.map(row=>row.speed));
+  // Independent product of the two moving quadratic factors, including t^2-1.
+  error=0;
+  for(const {H,s,c} of windowRows){
+    const x=[5+4*s,-2*c,1],y=[5-4*s,2*c,1], target=Array(7).fill(0);
+    x.forEach((a,i)=>y.forEach((b,j)=>{target[i+j]-=a*b;target[i+j+2]+=a*b;}));
+    H.forEach((h,i)=>{target[(i%4)+Math.floor(i/4)]-=h;});
+    error=Math.max(error,...target.map(Math.abs));
+  }
+  put("width",fixed(p.width,V<10000?8:10)+" rad");
+  put("share",fixed(100*p.width/Math.PI,6)+"%");
+  put("product",fixed(p.width*V,6));
+  put("peak",fixed(peakSpeed,3));
+  put("scale","横向放大 "+(Math.PI/p.width).toLocaleString("en-US",{maximumFractionDigits:1})+" 倍");
+  put("accuracy","在当前限速下，抽查窗口内 501 个点，把浮点矩阵按反对角线求和，和直接相乘的目标系数比较，最大绝对偏差约为 "+(error?error.toExponential(2):"0")+"。");
+  const ratio=timing(100).width/p.width;
+  put("message",V===100?"从限速 100 开始，试着把速度上限提高十倍。":
+    "相比限速 100，速度预算放大 "+pretty(V/100,2)+" 倍，这条路线的借用时间约缩至原来的 1/"+pretty(ratio,2)+"。");
+  drawCharts();
+  position();
+}
+el("rate").addEventListener('input',changeSpeed);
+rates.forEach(b=>b.addEventListener('click',()=>{el("rate").value=b.dataset.v;changeSpeed();}));
+jumps.forEach((b,j)=>b.addEventListener("click",()=>{
+  offset=[-halfPi,-route.h,0,route.h,halfPi][j];position();
+}));
+el("clock").addEventListener("input",()=>{
+  offset=(2*+el("clock").value/fullSteps-1)*halfPi;position();
+});
+el("inside").addEventListener("input",()=>setProgress(+el("inside").value/closeSteps));
+for(const id of ["whole","zoom","speed"]){
+  const svg=el(id);
+  function choose(e){
+    const v=views[id],x=e.clientX-svg.getBoundingClientRect().left;
+    const t=Math.max(0,Math.min(1,(x-v.left)/(v.right-v.left)));
+    if(id==="whole"){offset=(2*t-1)*halfPi;position();}
+    else setProgress(t);
+  }
+  svg.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    svg.setPointerCapture(e.pointerId);choose(e);
+  });
+  svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))choose(e);});
+}
+window.addEventListener("resize",()=>{drawCharts();position();});
+changeSpeed();
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>距离能一分不差地保住吗？ · 转弯图实验</title>
+<style>
+:root{--paper:#f5f4ed;--sheet:#fffef9;--ink:#143639;--muted:#4b6466;--rule:#c4d0c8;--teal:#00675a;--mint:#dbf0e6;--blue:#304c8d;--red:#b32626;--warm:#fde4d9;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:15px 23px 28px}
+h1,h2,p,figure{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(26px,4.2vw,43px);margin:15px 0 4px}
+h1 span{color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+header,footer,.bar,.actions,.controls,.line,nav,.modes{display:flex;align-items:center;justify-content:space-between;gap:7px 10px;flex-wrap:wrap}
+.actions,nav,.modes{justify-content:flex-start}
+header,footer,.fine,figcaption,.tip{font-size:13px;color:var(--muted)}
+header{padding-bottom:8px;border-bottom:1px solid var(--ink);letter-spacing:.05em}
+header a{text-decoration:none}
+button,select,textarea{font:inherit;color:inherit;font-size:14px;background:var(--sheet);border:1px solid #a9bcb5;border-radius:5px;padding:6px 10px;line-height:1.4}
+button,select{min-height:36px;cursor:pointer}
+button:hover:enabled,select:hover{border-color:var(--teal);background:#e5f1ea}
+:focus-visible{outline:3px solid #ca722c;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed=true],button.primary,button.primary:hover:enabled,button[aria-pressed=true]:hover{color:white;border-color:var(--teal);background:var(--teal)}
+button.primary:hover:enabled{background:#124a43}
+.controls{margin:14px 0 11px}
+.actions{gap:6px}
+label{font-size:14px}
+.bar{padding:14px 18px;background:#14383b;color:white;border-radius:10px;gap:5px 16px}
+#verdict{font:700 clamp(21px,3vw,26px)/1.35 var(--serif);color:#a8f3cf}
+.bar.fail #verdict{color:#ffbca3}
+.bar.break #verdict{color:#ffdc98}
+#reason{font-size:14px;flex:1 1 260px}
+#approx{font-size:13px;white-space:nowrap;border:1px solid #70918c;padding:5px 9px;border-radius:5px}
+#locate{background:none;border:none;padding:0;margin-left:6px;color:#ffd7ba;min-height:0;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:13px 0}
+.sheet{min-width:0;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+figure{display:flex;flex-direction:column}
+.plate{position:relative;width:100%;max-width:465px;margin:auto;aspect-ratio:420/268}
+.plate svg{width:100%;height:100%;display:block}
+.plate .point{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;width:clamp(31px,3.5vw,40px);height:auto;aspect-ratio:1;min-height:0;padding:0;background:var(--sheet);color:#486062;border:2px solid #95a8a5;font:700 18px/1 var(--mono)}
+.plate .point.near{background:var(--mint);color:var(--teal);border-color:var(--teal)}
+.plate .point.focus,.plate .point.focus:hover{color:white;background:var(--ink);border-color:var(--ink)}
+.plate button.point.bad{box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--red)}
+.plate button.point.picked{outline:4px solid #e39939;outline-offset:2px}
+.plate button.point:hover{background:#def1ff;border-color:var(--blue);color:var(--ink)}
+.plate .point.side1{border-radius:20%;color:var(--blue);border-color:var(--blue);background:#e3eafa}
+.plate .point.cycle{color:white;background:var(--red);border-color:var(--red)}
+.plate .blank{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted)}
+.modes{gap:4px}
+.modes button,#undo{font-size:13px;min-height:32px;padding:4px 8px}
+figure .line{min-height:34px}
+figcaption{padding-top:9px;border-top:1px solid var(--rule)}
+.message{font-size:15px;line-height:1.5;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+#focusNote{font-weight:500;font-size:14px}
+#local{font-size:14px;font-weight:600;line-height:1.4;padding:4px 9px;background:var(--mint);color:var(--teal);border-radius:5px}
+#local.no{background:var(--warm);color:var(--red)}
+#proof.no,#problem{color:var(--red)}
+#compare{overflow-wrap:anywhere}
+#quick{padding:3px 7px;min-height:29px;font-size:13px}
+#editHint{margin-top:4px}
+#matrix{overflow-x:auto;margin:9px 0}
+table{width:100%;border-spacing:3px;font:600 15px/1.25 var(--mono);text-align:center;white-space:nowrap}
+th{font-weight:600;color:var(--muted)}
+td{padding:0;border-radius:4px;background:#f0f2ec}
+td button,td span{display:block;background:none;width:100%;border:1px solid transparent;font:inherit;border-radius:4px;padding:5px 2px;min-height:30px}
+td.linked{background:var(--mint);color:var(--teal)}
+td.diag{color:#879795;background:none}
+td button:hover:enabled{border-color:var(--ink);background:#ffefd3}
+td button:focus-visible{outline-offset:-2px}
+th.current{background:var(--ink);border-radius:4px;color:white}
+td.infinite{background:#f6e9df;color:#a13b20}
+.rule p{font-size:15px;margin-top:9px}
+.rule strong{color:var(--teal)}
+.rule .tip{font-size:13px;border-top:1px solid var(--rule);padding-top:11px;margin-top:12px}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{font-size:16px;cursor:pointer;font-weight:600}
+details p{font-size:14px;margin:8px 0}
+textarea{font:15px/1.45 var(--mono);width:100%;padding:10px;display:block;margin:9px 0;min-height:144px;max-height:480px;resize:vertical;white-space:pre}
+#feedback{color:var(--teal)}
+footer{padding-top:12px;border-top:1px solid var(--rule)}
+@media(max-width:910px){
+ main{padding:12px 16px 21px}
+ .sheet{padding:11px 12px}
+ .controls .actions{gap:5px}
+ button,select{padding:5px 7px}
+ .bar{padding:12px}
+ th,td{font-size:14px}
+}
+@media(max-width:760px){
+ main{max-width:600px;padding:10px 13px 22px}
+ body{font-size:15px}
+ .grid{grid-template-columns:1fr;margin:10px 0;gap:10px}
+ .bar{display:grid;grid-template-columns:1fr auto;gap:5px 6px}
+ #approx{font-size:12px;padding:3px 5px}
+ #reason{grid-row:2;grid-column:1/-1}
+ .controls{gap:7px;margin:10px 0}
+ .controls .actions{flex:1 1 100%}
+ .controls button{flex:1;white-space:nowrap}
+ .plate{max-width:387px}
+ .plate .point{font-size:16px;width:35px}
+}
+@media(max-width:470px){
+ main{padding-inline:10px}
+ h1{font-size:25px}
+ h2{font-size:18px}
+ header{font-size:12px;letter-spacing:0}
+ .controls .actions:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .controls .actions:nth-child(2){display:grid;grid-template-columns:auto 1fr 1fr}
+ .controls button{padding:5px 3px;font-size:13px}
+ .plate .point{width:31px}
+ .sheet{padding:10px}
+ .message{font-size:14px}
+ .rule p{font-size:14px}
+ td,th{font-size:13px}
+ table{border-spacing:2px}
+}
+@media(max-width:350px){
+ body{font-size:14px}
+ main{padding-inline:7px}
+ h1{font-size:22px}
+ h2{font-size:16px}
+ .controls .actions:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modes button,#undo{font-size:12px;padding:3px 6px}
+ .plate .point{font-size:14px;width:26px}
+ .sheet{padding:8px}
+ .bar{display:block}
+ #approx{display:inline-block;margin-top:5px}
+ td span,td button{padding-inline:1px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 沿曲线降秩</a><span>有限度量　/　转弯图实验</span></header>
+<h1>距离能<span>一分不差</span>地保住吗？</h1>
+<p>把各点换成秩二矩阵，要求它们和沿途所有矩阵都表示同一个单根、变号的实二元式。行程中允许升到秩三，最短行程能否恰好等于原来的距离？</p>
+<div class="controls">
+  <div class="actions" id="presets" aria-label="例图">
+    <button data-preset="wheel">五边形＋中心</button>
+    <button data-preset="star">三叶星</button>
+    <button data-preset="square">方形</button>
+    <button data-preset="path">路径</button>
+    <button data-preset="complete">完全图</button>
+    <button data-preset="fraction">分数例</button>
+  </div>
+  <div class="actions">
+    <label id="sizeLabel">点数 <select id="size" aria-label="无权图点数"></select></label>
+    <button id="restore" hidden>返回无权图</button>
+    <button id="undo" disabled>撤销</button>
+    <button id="more">输入距离表</button>
+  </div>
+</div>
+<div class="bar" id="result" role="status">
+  <div id="verdict"></div>
+  <div id="reason"><span id="summary"></span><button id="locate">查看奇环</button></div>
+  <div id="approx"></div>
+</div>
+<div class="grid">
+  <figure class="sheet">
+    <div class="line">
+      <h2 id="sourceTitle">原图</h2>
+      <div class="modes">
+        <button id="inspect">选中心</button><button id="edit">加删边</button>
+        <button id="omit" hidden>删去当前中心</button>
+      </div>
+    </div>
+    <div id="source" class="plate" role="group" aria-label="点选顶点"></div>
+    <figcaption>
+      <div class="line"><span id="focusNote"></span><button id="quick" hidden></button></div>
+      <div id="editHint" aria-live="polite"></div>
+    </figcaption>
+  </figure>
+  <figure class="sheet">
+    <div class="line"><h2 id="turnTitle"></h2><span id="local"></span></div>
+    <div id="turn" class="plate" role="img"></div>
+    <figcaption>
+      <div id="proof" class="message"></div>
+      <div id="compare"></div>
+    </figcaption>
+  </figure>
+</div>
+<div class="grid">
+  <section class="sheet">
+    <div class="line"><h2 id="tableTitle">最短距离表</h2><span id="tableHint" class="fine"></span></div>
+    <div id="matrix"></div>
+    <p class="fine" id="tableKey"></p>
+  </section>
+  <section class="sheet rule">
+    <h2>为什么只看转弯？</h2>
+    <p id="criterion"></p>
+    <p>一条最短路穿过秩二点，紧挨着它的两段秩三路径必须分属两类：一段有两个正特征值，另一段有两个负特征值。所以每个转弯的两端都得异色，奇环会让分色自相矛盾。</p>
+    <p>反过来，<strong>各中心都能分别二染色就足够</strong>。不同中心的颜色不必统一。每张有限距离表都能做到任意小的相对误差，但不能因此推断可以精确实现。</p>
+    <p class="tip">内距按未加权单项式基的 Frobenius 弧长算，不是矩阵间直线距离。这里只判定是否存在精确实现，不求多项式的实系数。</p>
+  </section>
+</div>
+<details id="advanced">
+  <summary>进阶 · 输入有理距离表</summary>
+  <p>每行一个点，用空格或逗号分隔，支持整数、分数和有限小数。须为 3–9 阶对称矩阵，对角为 0，其他项为正，并满足三角不等式。用大整数通分，等号不设浮点容差。</p>
+  <div class="actions">
+    <button id="copy">填入当前表</button><button id="fill">五环分数例</button><button id="shrink">分数例 · 2 改成 1.99</button>
+  </div>
+  <textarea id="distance" rows="6" spellcheck="false" aria-label="有理距离矩阵" wrap="off"></textarea>
+  <div class="actions">
+    <button id="apply" class="primary">判定这张表</button><button id="back">回到图上</button><span id="feedback" role="status"></span>
+  </div>
+  <p id="problem" role="alert"></p>
+  <p class="fine">分数例中，中心到外点都为 1。外圈依次相邻的点相距 2，其余相距 3/2。可试着删去任意一点，或把所有 2 改小一点，再比较结果。</p>
+</details>
+<footer><nav><a href="metric.md">精确判据与构造</a><a href="cone.md">穿点定理</a></nav><span>离线实验 · 图距与有理距离</span></footer>
+<noscript>请启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const range=n=>Array.from({length:n},(_,i)=>i);
+const square=(n,fn)=>range(n).map(i=>range(n).map(j=>fn(i,j)));
+function unweighted(edges){
+  const n=edges.length;
+  const d=square(n,(i,j)=>i===j?0n:edges[i][j]?1n:null);
+  for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    if(d[i][k]===null||d[k][j]===null)continue;
+    const via=d[i][k]+d[k][j];
+    if(d[i][j]===null||d[i][j]>via)d[i][j]=via;
+  }
+  return {d,scale:1n,weighted:false};
+}
+function gcd(a,b){
+  while(b){const r=a%b;a=b;b=r;}
+  return a;
+}
+function parseTable(text){
+  const rows=text.trim().split(/[\r\n;；]+/).map(row=>row.trim().split(/[\s,，]+/));
+  const n=rows.length;
+  if(n<3||n>9||rows.some(r=>r.length!==n))throw Error("请填入 3 至 9 行，每行的项数须等于行数。");
+  let scale=1n;
+  const raw=rows.map((row,i)=>row.map((x,j)=>{
+    const at="第 "+(i+1)+" 行第 "+(j+1)+" 列";
+    if(x.length>48||!/^(?:\d+(?:\/\d+|\.\d+)?|\.\d+)$/.test(x))throw Error(at+"：请输入非负数，每项最多 48 个字符。");
+    const parts=x.split("/");
+    const a=BigInt(parts[0].replace(".",""));
+    const b=parts[1]?BigInt(parts[1]):x.includes(".")?10n**BigInt(x.split(".")[1].length):1n;
+    if(!b)throw Error(at+"：分母不能是 0。");
+    if((i===j)!==(a===0n))throw Error(at+"：对角为 0，其余项须为正。");
+    scale=scale/gcd(scale,b)*b;
+    return [a,b];
+  }));
+  const d=raw.map(row=>row.map(([a,b])=>a*(scale/b)));
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+    if(d[i][j]!==d[j][i])throw Error("第 "+(i+1)+"、"+(j+1)+" 点间的距离前后不一致。");
+  }
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++)for(let k=0;k<n;k++){
+    if(d[i][j]>d[i][k]+d[k][j])throw Error("三角不等式不成立："+(j+1)+" 到 "+(i+1)+" 的距离超过经 "+(k+1)+" 的两段之和。");
+  }
+  return {d,scale,weighted:true};
+}
+function fraction(x,scale){
+  if(x===null)return "∞";
+  const g=gcd(x,scale);
+  return x/g+(g===scale?"":"/"+(scale/g));
+}
+function twoColor(vertices,edges){
+  const color=[],parent=[];
+  for(const root of vertices){
+    if(color[root]!==undefined)continue;
+    color[root]=0;
+    const queue=[root];
+    for(let p=0;p<queue.length;p++){
+      const u=queue[p];
+      for(const v of vertices){
+        if(!edges[u][v])continue;
+        if(color[v]===undefined){
+          color[v]=1-color[u];parent[v]=u;queue.push(v);
+        }else if(color[u]===color[v]){
+          // The two search paths first meet at a common ancestor.
+          const left=[],right=[];
+          for(let x=u;x!==undefined;x=parent[x])left.push(x);
+          let x=v;
+          while(!left.includes(x)){right.push(x);x=parent[x];}
+          return {color,cycle:left.slice(0,left.indexOf(x)+1).concat(right.reverse())};
+        }
+      }
+    }
+  }
+  return {color,cycle:[]};
+}
+function analyze(d){
+  const ids=range(d.length);
+  const through=(i,j,k)=>d[i][j]!==null&&d[j][k]!==null&&d[i][k]===d[i][j]+d[j][k];
+  const edges=square(ids.length,(i,k)=>i!==k&&d[i][k]!==null&&!ids.some(j=>j!==i&&j!==k&&through(i,j,k)));
+  const turns=ids.map(j=>{
+    const vertices=ids.filter(i=>edges[i][j]);
+    const local=square(ids.length,(i,k)=>i!==k&&edges[i][j]&&edges[j][k]&&through(i,j,k));
+    return {vertices,edges:local,...twoColor(vertices,local)};
+  });
+  const failures=ids.filter(i=>turns[i].cycle.length);
+  const connected=d.every(row=>!row.includes(null));
+  return {edges,turns,failures,connected,exact:connected&&!failures.length};
+}
+function fractionExample(peak="2"){
+  return square(6,(i,j)=>{
+    if(i===j)return "0";
+    if(!i||!j)return "1";
+    return [1,4].includes(Math.abs(i-j))?peak:"3/2";
+  }).map(row=>row.join(" ")).join("\n");
+}
+function preset(name,n=6){
+  if(name==="fraction")return {...parseTable(fractionExample()),name,hub:true};
+  n=({star:4,wheel:6,square:4})[name]||n;
+  const edges=square(n,(i,j)=>{
+    if(i===j)return false;
+    const sep=Math.abs(i-j);
+    if(name==="path")return sep===1;
+    if(name==="square")return sep===1||sep===3;
+    if(name==="star")return !i||!j;
+    if(name==="wheel")return !i||!j||sep===1||sep===4;
+    return true;
+  });
+  return {...unweighted(edges),name,hub:name==="star"||name==="wheel"};
+}
+
+const $=id=>document.getElementById(id);
+const put=(id,value)=>{$(id).textContent=value;};
+const plus=i=>i+1;
+const list=ids=>ids.length?ids.map(plus).join("、"):"无";
+const settings=[];
+let data,view,center=0,editing=false,picked=-1,lastGraph,shortcut=null;
+const display=n=>fraction(n,data.scale);
+function choose(newData,which){
+  if(data)settings.push({data,center,lastGraph});
+  if(settings.length>100)settings.shift();
+  if(!newData.weighted)lastGraph=newData;
+  data=newData;view=analyze(data.d);
+  center=which??view.failures[0]??(data.name==="path"?1:0);
+  editing=false;picked=-1;render();
+}
+function selectCenter(i){
+  center=i;editing=false;picked=-1;render();
+}
+function changeEdge(i,j){
+  const edges=view.edges.map(r=>r.slice()),mode=editing;
+  edges[i][j]=edges[j][i]=!edges[i][j];
+  const name=data.hub&&data.d.length===6?"wheel":data.hub&&data.d.length===4?"star":"";
+  const next={...unweighted(edges),hub:data.hub};
+  if(name&&String(preset(name).d)===String(next.d))next.name=name;
+  choose(next,center);
+  if(mode){editing=true;render();}
+}
+function pointClick(i){
+  if(!editing)selectCenter(i);
+  else if(picked<0||picked===i){picked=picked===i?-1:i;drawSource();}
+  else changeEdge(picked,i);
+}
+function layout(order,hub){
+  const nodes=[],ring=order.slice();
+  if(hub)nodes[ring.shift()]=[210,134];
+  const n=ring.length;
+  ring.forEach((k,j)=>{
+    const a=2*Math.PI*j/n-(n===2?0:n===4?Math.PI/4:Math.PI/2);
+    nodes[k]=n===1?[210,134]:[210+Math.cos(a)*(n===2?117:163),134+Math.sin(a)*(n===4?128:101)];
+  });
+  return nodes;
+}
+function lines(coords,edges,cycle=[],focus=-1){
+  let normal="",bright="";
+  edges.forEach((row,i)=>row.forEach((yes,j)=>{
+    if(!yes||i>=j)return;
+    const a=cycle.indexOf(i),b=cycle.indexOf(j);
+    const red=a>=0&&b>=0&&[1,cycle.length-1].includes(Math.abs(a-b));
+    const near=focus===i||focus===j;
+    const color=red?"#b32626":near?"#007965":"#99aaa7";
+    const width=red?4:near?3:2;
+    const edge='<path d="M'+coords[i].join(" ")+' L'+coords[j].join(" ")+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+    if(red||near)bright+=edge;else normal+=edge;
+  }));
+  return '<svg viewBox="0 0 420 268" aria-hidden="true">'+normal+bright+'</svg>';
+}
+function place(node,xy){
+  node.style.left=xy[0]*100/420+"%";node.style.top=xy[1]*100/268+"%";
+}
+function drawSource(){
+  const box=$("source"),ids=range(data.d.length),coords=layout(ids,data.hub);
+  const art=lines(coords,view.edges,[],center);
+  if(box.childElementCount!==ids.length+1){
+    box.innerHTML=art;
+    ids.forEach(i=>{
+      const button=document.createElement("button");
+      button.textContent=i+1;button.dataset.vertex=i;
+      button.onclick=()=>pointClick(i);
+      box.append(button);
+    });
+  }else box.firstElementChild.outerHTML=art;
+  ids.forEach(i=>{
+    const button=box.children[i+1];
+    place(button,coords[i]);
+    const bad=view.failures.includes(i);
+    button.className="point"+(i===center?" focus":view.edges[center][i]?" near":"")+(bad?" bad":"")+(i===picked?" picked":"");
+    button.setAttribute("aria-label","顶点 "+(i+1)+(i===center?"，当前中心":"")+(bad?"，有奇环":""));
+    button.setAttribute("aria-pressed",String(editing?i===picked:i===center));
+  });
+  const near=view.turns[center].vertices;
+  put("sourceTitle",data.weighted?"不可拆边图":"原图 · 边长 1");
+  $("inspect").setAttribute("aria-pressed",String(!editing));
+  $("edit").setAttribute("aria-pressed",String(editing));
+  $("edit").hidden=data.weighted;
+  $("omit").hidden=!data.weighted;
+  $("omit").disabled=data.d.length<=3;
+  put("focusNote","中心 "+(center+1)+"　邻居："+list(near));
+  const hint=editing?(picked<0?"依次点两个顶点，有边就删、无边就加。":"已选 "+(picked+1)+"，再点另一点切换这条边，点原点取消。"):
+    data.weighted?"点顶点换中心。删点只取子表，余点按原顺序重新编号。":
+    "点顶点换中心。红圈表示该点的转弯图有奇环。";
+  put("editHint",hint);
+  shortcut=data.hub&&!data.weighted&&!editing&&center===0?[1,ids.length===4?2:3]:null;
+  $("quick").hidden=!shortcut;
+  if(shortcut)put("quick",(view.edges[shortcut[0]][shortcut[1]]?"试删 ":"试加 ")+shortcut.map(plus).join("–"));
+}
+function drawTurn(){
+  const turn=view.turns[center],{edges,vertices,color,cycle}=turn;
+  const box=$("turn"),bad=cycle.length>0;
+  const order=cycle.concat(vertices.filter(i=>!cycle.includes(i)));
+  const coords=layout(order,false);
+  box.innerHTML=lines(coords,edges,cycle);
+  if(!vertices.length)box.innerHTML+='<div class="blank">这个点没有邻居</div>';
+  vertices.forEach(i=>{
+    const node=document.createElement("span");
+    node.className="point "+(bad?(cycle.includes(i)?"cycle":""):color[i]?"side1":"near");
+    place(node,coords[i]);node.textContent=i+1;box.append(node);
+  });
+  put("turnTitle","中心 "+(center+1)+" 的转弯图");
+  put("local",bad?"不能二染色":"可二染色");
+  $("local").classList.toggle("no",bad);
+  $("proof").classList.toggle("no",bad);
+  const side=c=>list(vertices.filter(i=>color[i]===c));
+  const message=bad?cycle.length+" 边奇环："+cycle.concat(cycle[0]).map(plus).join(" → "):"甲侧："+side(0)+"　乙侧："+side(1);
+  put("proof",message);box.setAttribute("aria-label",message);
+  const d=data.d;
+  let u=cycle[0],v=cycle[1];
+  if(!bad){
+    u=vertices.find(i=>vertices.some(k=>edges[i][k]))??vertices[0];
+    v=vertices.find(i=>edges[u][i])??vertices[1];
+  }
+  const text=vertices.length<2?"邻居不足两个，没有需要分到两侧的转弯。":
+    (u+1)+" 到 "+(v+1)+"："+display(d[u][v])+(edges[u][v]?" = ":" < ")+
+    display(d[u][center])+" + "+display(d[center][v])+(edges[u][v]?"，经中心也是最短路，连边。":"，经中心绕远了，不连边。");
+  put("compare",text);
+}
+function drawMatrix(){
+  const {d,weighted}=data,ids=range(d.length);
+  const heading=i=>'<th class="'+(center===i?"current":"")+'">'+(i+1)+'</th>';
+  const cell=(i,j)=>{
+    const number=display(d[i][j]);
+    const kind=i===j?"diag":view.edges[i][j]?"linked":d[i][j]===null?"infinite":"";
+    const value=weighted||i===j?"<span>"+number+"</span>":
+      '<button data-pair="'+i+','+j+'" aria-label="'+(i+1)+' 到 '+(j+1)+' 距离 '+number+'，点击'+(view.edges[i][j]?"删边":"加边")+'">'+number+'</button>';
+    return '<td class="'+kind+'">'+value+'</td>';
+  };
+  $("matrix").innerHTML='<table aria-label="距离表"><thead><tr><th></th>'+ids.map(heading).join("")+'</tr></thead><tbody>'+
+    ids.map(i=>"<tr>"+heading(i)+ids.map(j=>cell(i,j)).join("")+"</tr>").join("")+"</tbody></table>";
+  put("tableTitle",weighted?"有理距离表":"最短距离表");
+  put("tableHint",weighted?"大整数精确比较":"点非对角格即可加删边");
+  put("tableKey",weighted?"绿色格是不可拆边，按表中的距离计长。其余距离都能拆成若干不可拆边之和。":
+    "绿色格表示原图有边。∞ 表示两点之间不通。新增顶点起初孤立，点格子就能把它接上。");
+}
+function render(){
+  const {connected,exact,failures}=view;
+  const n=data.d.length;
+  for(const b of $("presets").children)b.setAttribute("aria-pressed",String(b.dataset.preset===data.name));
+  $("undo").disabled=!settings.length;
+  $("restore").hidden=!data.weighted;$("sizeLabel").hidden=data.weighted;
+  $("size").value=n;
+  $("result").className="bar"+(!connected?" break":exact?"":" fail");
+  put("verdict",!connected?"不是有限度量":exact?"可以精确实现":"不能精确实现");
+  put("summary",!connected?"图不连通。有些点对的距离为 ∞，先把它们接起来。":
+    exact?n+" 个中心的转弯图都能二染色。":"中心 "+list(failures)+" 的转弯图含奇环。任一处失败就足以排除等距。");
+  put("approx",connected?"任意精度近似：可以":"有限度量判据不适用");
+  $("locate").hidden=!connected||exact||failures.includes(center);
+  put("criterion",data.weighted?
+    "先删掉距离能经第三点等长拆开的边。对每个中心，只看剩下的邻居；两邻居间的距离等于经中心两段之和时，在转弯图中连边。":
+    "只看中心的邻居。两个邻居原来不相邻，距离就恰好是 2，经中心走也是最短路。转弯图只连这样的点对。对连通图，这项判据就是看它是不是拟线图（quasi-line graph）。");
+  drawSource();drawTurn();drawMatrix();
+  $("copy").disabled=!connected;
+  put("feedback","");
+}
+$("presets").onclick=event=>{
+  const name=event.target.dataset.preset;
+  if(name)choose(preset(name,data.d.length));
+};
+$("undo").onclick=()=>{
+  ({data,center,lastGraph}=settings.pop());
+  view=analyze(data.d);picked=-1;editing=false;render();
+};
+$("locate").onclick=()=>selectCenter(view.failures[0]);
+$("inspect").onclick=()=>selectCenter(center);
+$("edit").onclick=()=>{editing=!editing;picked=-1;drawSource();};
+$("quick").onclick=()=>changeEdge(...shortcut);
+$("restore").onclick=()=>choose(lastGraph);
+$("omit").onclick=()=>{
+  const drop=(_,i)=>i!==center;
+  choose({weighted:true,scale:data.scale,d:data.d.filter(drop).map(r=>r.filter(drop))});
+};
+$("size").innerHTML=range(7).map(i=>"<option>"+(i+3)+"</option>").join("");
+$("size").onchange=()=>{
+  const n=Number($("size").value);
+  const edges=square(n,(i,j)=>!!view.edges[i]?.[j]);
+  choose(unweighted(edges),Math.min(center,n-1));
+};
+$("matrix").onclick=event=>{
+  const button=event.target.closest("button");
+  if(!button)return;
+  const key=button.dataset.pair;
+  changeEdge(...key.split(",").map(Number));
+  $("matrix").querySelector('[data-pair="'+key+'"]').focus({preventScroll:true});
+};
+function fill(text){
+  $("distance").value=text;
+  put("problem","");put("feedback","");
+}
+$("distance").oninput=()=>{put("problem","");put("feedback","");};
+$("copy").onclick=()=>fill(data.d.map(row=>row.map(display).join(" ")).join("\n"));
+$("fill").onclick=()=>fill(fractionExample());
+$("shrink").onclick=()=>fill(fractionExample("1.99"));
+$("more").onclick=()=>{
+  $("advanced").open=true;
+  $("advanced").scrollIntoView({block:"start"});
+  $("distance").focus({preventScroll:true});
+};
+$("back").onclick=()=>$("presets").scrollIntoView({block:"start"});
+$("apply").onclick=()=>{
+  let parsed;
+  try{parsed=parseTable($("distance").value);}
+  catch(error){put("problem",error.message+" 图仍保留上一次结果。");put("feedback","");return;}
+  put("problem","");
+  choose(parsed);
+  put("feedback",$("verdict").textContent);
+  $("back").click();
+};
+fill(fractionExample());
+choose(preset("wheel"));
+</script>
+</body>
+</html>

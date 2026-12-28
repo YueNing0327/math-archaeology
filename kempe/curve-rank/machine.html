@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器怎样认出 ABA？ · 秩二读数实验</title>
+<style>
+:root{--paper:#f5f4ed;--sheet:#fffef9;--ink:#143639;--soft:#4a6365;--rule:#c4d1ca;--green:#006458;--mint:#e2f1e9;--orange:#a2401b;--warm:#ffe9cd;--mono:Consolas,"Courier New",monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:15px 22px 30px}
+h1,h2,p,figure,dl,dd{margin:0}
+h1,h2{font:700 20px/1.4 var(--serif)}
+h1{font-size:clamp(28px,4vw,44px);margin:14px 0 4px}
+h1 span{color:var(--green);letter-spacing:.045em}
+a{color:var(--green);text-underline-offset:4px}
+header,footer,nav,.row,.controls,.keys,.info,.prices{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:7px 12px}
+header,footer,.hint,figcaption,.info{color:var(--soft);font-size:13px}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px;letter-spacing:.065em}
+header a{text-decoration:none}
+footer{margin-top:8px;border-top:1px solid var(--rule);padding-top:13px}
+button,input,select{font:inherit;color:inherit;border:1px solid #a7bbb3;border-radius:5px;min-height:36px;background:var(--sheet);padding:5px 10px;font-size:14px;line-height:1.4}
+button,select{cursor:pointer}
+button:hover:enabled,select:hover{background:#e5f2eb;border-color:var(--green)}
+:focus-visible{outline:3px solid #d28233;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.controls{margin:15px 0 11px}
+.keys{gap:6px}
+.keys:first-child{flex:1;min-width:min(100%,345px);flex-wrap:nowrap}
+.keys label{white-space:nowrap;font-size:14px;font-weight:600}
+#word{flex:1;min-width:0;font:600 18px var(--mono);letter-spacing:.12em;height:38px}
+#play{min-width:81px;background:var(--green);border-color:var(--green);color:white}
+#play:hover:enabled{background:#114c44}
+#problem{font-size:14px;color:var(--orange)}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;min-width:0;padding:15px 17px}
+.tape{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 15px;align-items:center;padding-block:11px}
+#steps{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:5px;margin:-5px}
+#steps button{flex:1 0 53px;max-width:112px;padding:3px 5px;line-height:1.3;color:var(--soft);background:#f6f6f0;border:1px solid transparent}
+#steps button b{display:block;font:700 18px/1.2 var(--mono)}
+#steps button small{font-size:13px}
+#steps button.past{color:var(--green);background:var(--mint)}
+#steps button[aria-current=step]{background:var(--ink);color:#fff}
+#steps button:hover{border-color:var(--green)}
+.status{min-width:202px;text-align:right;font-size:13px}
+#lamp{font-weight:700;color:var(--soft);font-size:15px}
+#lamp::before{content:"";display:inline-block;width:11px;height:11px;border:1px solid currentColor;border-radius:50%;margin-right:6px}
+#lamp.on{color:var(--orange)}
+#lamp.on::before{border-color:#ac5c18;background:#ffb347;box-shadow:0 0 0 4px #ffedca}
+#count{margin-right:12px}
+#seen{display:block;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0}
+figure,.wave{display:flex;flex-direction:column}
+#mode{color:var(--green);font-weight:600;font-size:14px}
+#mode.preview{color:var(--orange)}
+.network{position:relative;aspect-ratio:460/218;width:100%;max-width:486px;margin:auto;flex:none}
+.network svg{width:100%;height:100%;display:block}
+#arcs button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-height:0;width:34px;height:34px;padding:0;font:700 18px/1 var(--mono);background:var(--sheet);border:1px solid #aac3bc;color:var(--green)}
+#arcs button[data-key$=B]{color:var(--orange);border-color:#dcb291}
+#arcs button[aria-pressed=true],#arcs button:hover{background:var(--green);border-color:var(--green);color:white}
+#arcs button[data-key$=B][aria-pressed=true],#arcs button[data-key$=B]:hover{background:var(--orange);border-color:var(--orange);color:white}
+#arcs button[aria-pressed=true]{box-shadow:0 0 0 3px #dce9df}
+#arcs button[data-key$=B][aria-pressed=true]{box-shadow:0 0 0 3px #fae6cf}
+#path{font-weight:650;font-size:16px}
+.pathline{border-top:1px solid var(--rule);padding:8px 0 4px;min-height:47px}
+#resume{padding:3px 9px;min-height:32px;font-size:13px}
+.wave{color:#fffef9;background:#14383b;border-color:#14383b}
+.wave .hint{color:#c6ded8}
+.wave h2{color:white}
+#signal{font:700 17px var(--mono);color:#adf2cd}
+#signal.b{color:#ffc995}
+#peak{display:block;width:100%;margin:auto}
+#stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:8px}
+#stations button{font:600 18px var(--mono);padding:4px 0;border:1px solid #658783;color:white;background:#204a4b;margin:0 2px}
+#stations sub{font-size:.72em}
+#stations button:hover{border-color:white}
+#stations button[aria-pressed=true]{background:#bbefd4;color:#0e3734;border-color:#bbefd4}
+#sample{font-size:14px;color:#ceebdc}
+#empty{flex:1;display:grid;place-content:center;text-align:center;padding:22px 0;gap:6px}
+#empty b{font:34px var(--mono);color:#a2ddc1}
+.wavenote{margin-top:6px;padding-top:8px;border-top:1px solid #466967}
+.prices{gap:4px 12px}
+.prices b{font:600 15px var(--mono);color:var(--green)}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 8px;background:#f0f3ed;border-radius:6px;padding:9px 0;text-align:center}
+dl div+div{border-left:1px solid var(--rule)}
+dt{font-size:14px;color:var(--soft)}
+dd{font:700 clamp(20px,2.4vw,26px)/1.3 var(--mono);margin-top:2px}
+#bound{color:var(--green)}
+#wrong{color:var(--orange)}
+.explain{font-size:14px}
+details{margin-top:13px;border-top:1px solid var(--rule);padding:11px 0 4px}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin:8px 0 2px}
+details .keys{justify-content:flex-start;font-size:14px}
+#inverse{font-weight:600;color:var(--green)}
+@media(max-width:860px){
+  main{padding:12px 15px 22px;max-width:675px}
+  .controls{display:grid;grid-template-columns:minmax(0,1fr)}
+  .keys:first-child{min-width:0}
+  .controls .keys:last-child button{flex:1}
+  .grid{grid-template-columns:1fr}
+  .sheet{padding:13px 14px}
+  .tape{grid-template-columns:minmax(0,1fr);gap:12px}
+  .status{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;text-align:left;min-width:0}
+  #seen{margin-left:auto}
+  #steps button{max-width:none}
+  dl dt{font-size:13px}
+}
+@media(max-width:530px){
+  main{padding:10px 11px 20px}
+  header{letter-spacing:0}
+  body{font-size:15px}
+  h2{font-size:18px}
+  .sheet{padding:11px}
+  .controls{margin:11px 0 9px}
+  .grid{gap:10px;margin:10px 0}
+  button,select{padding:5px 7px}
+  .keys{gap:5px}
+  #word{font-size:16px;letter-spacing:.06em;padding:5px 6px}
+  #steps{gap:4px}
+  #steps button{flex-basis:44px;padding:3px 2px}
+  #steps button b{font-size:17px}
+  #steps button small{font-size:12px}
+  #play{min-width:70px}
+  #arcs button{width:30px;height:30px;font-size:16px}
+  #path{font-size:14px}
+  .pathline{gap:5px}
+  #sample{font-size:13px}
+  #signal{font-size:16px}
+  #stations button{margin:0 1px;font-size:16px}
+  dl{grid-template-columns:repeat(2,1fr);gap:12px 0}
+  dl div:nth-child(3){border:0}
+}
+@media(max-width:355px){
+  body{font-size:14px}
+  header{font-size:12px}
+  main{padding-inline:8px}
+  .sheet{padding:9px}
+  .controls button,.controls label{font-size:13px;padding-inline:4px}
+  #play{min-width:62px}
+  .controls .keys:last-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #steps button{flex-basis:38px}
+  #arcs button{width:26px;height:26px;font-size:15px}
+  #stations button{font-size:14px}
+  #seen{font-size:12px;margin-left:0}
+  .status{gap:2px 9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 沿曲线降秩</a><span>固定多项式　/　有限状态机</span></header>
+<h1>机器怎样认出 <span>ABA</span>？</h1>
+<p>读到连续的 ABA，灯就亮起，之后再也不会熄灭。每个字母只给一串高度，不告诉机器该去哪。它怎么知道下一站？</p>
+<div class="controls">
+  <div class="keys">
+    <label for="word">输入词</label>
+    <input id="word" type="text" value="BAABA" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="输入 A、B 组成的词，留空表示空词" placeholder="空词 ε" aria-describedby="problem">
+    <button id="example">还原 BAABA</button><button id="clear">清空</button>
+  </div>
+  <div class="keys">
+    <button id="start">词首</button><button id="prev">上一步</button>
+    <button id="play">回放</button><button id="next">下一步</button><button id="end">词尾</button>
+  </div>
+</div>
+<p id="problem" role="alert" hidden></p>
+<section class="sheet tape" id="tape" aria-label="前缀轨迹">
+  <div id="steps" role="group" aria-label="点选前缀，上排字母，下排是读到该字母后的状态"></div>
+  <div class="status" aria-live="polite">
+    <span id="count"></span><span id="lamp"></span><span id="seen"></span>
+  </div>
+</section>
+<div class="grid">
+  <figure class="sheet">
+    <div class="row"><h2>状态图</h2><span id="mode"></span></div>
+    <div class="network">
+      <svg viewBox="0 0 460 218" aria-hidden="true" id="graph"></svg>
+      <div id="arcs" role="group" aria-label="逐条试走八种转移"></div>
+    </div>
+    <div class="row pathline"><output id="path"></output><button id="resume" hidden>回到原词</button></div>
+    <figcaption>点图上的 A 或 B 单独试走，不改输入。未亮时，状态记住词尾还匹配 ABA 开头的最长部分。</figcaption>
+  </figure>
+  <section class="sheet wave" aria-label="一轮的信号与通道">
+    <div class="row"><h2>秩二时刻的读数</h2><output id="signal"></output></div>
+    <div id="empty"><b>0</b><span>现在停在起点 T₀，还没读字母。</span><span class="hint">点图上的任一字母，看它对应的信号。</span></div>
+    <svg viewBox="0 0 444 174" id="peak" role="img" aria-label="信号"></svg>
+    <div id="stations" role="group" aria-label="示例路线的六个端口，点击查看编号和累计高差"></div>
+    <output id="sample"></output>
+    <p class="hint wavenote">上面是要求的高度，下面是能走通的一条路。点端口查编号。连线只示次序，不表示实际轨迹或用时。</p>
+  </section>
+</div>
+<section class="sheet">
+  <div class="prices"><h2>这一轮的长度预算</h2><b id="formula"></b></div>
+  <dl>
+    <div><dt>名义高差和</dt><dd id="base"></dd></div>
+    <div><dt>有合法走法</dt><dd id="bound"></dd></div>
+    <div><dt>本轮预算</dt><dd id="cap"></dd></div>
+    <div><dt>若走错终态</dt><dd id="wrong"></dd></div>
+  </dl>
+  <p class="explain">只要求六个读数按序出现。中途可以额外访问秩二点，<strong>不限五个窗口</strong>。按统一单位计算 Frobenius 弧长，示例路线的五座桥每座最多比高差多花 0.01，合计不超过名义值加 0.05。预算只多给 1，走错终态至少多花 2。</p>
+  <p class="hint">这里演示整系数实例的逐轮预算。若改成整词只比较总长度，需要另外的条件，见<a href="state-machine.md">正文</a>。</p>
+</section>
+<details>
+  <summary>把信号倒放，还能确定来处吗？</summary>
+  <p>从指定终态出发，按相反次序检查高度。矩阵路线可以原价倒走，所以在同样的预算内，所有可能的落点恰好是正向的前驱。</p>
+  <div class="keys">
+    <label>正向字母 <select id="backLetter"><option>A</option><option>B</option></select></label>
+    <label>正向终态 <select id="backState"><option value="0">空</option><option value="1" selected>A</option><option value="2">AB</option><option value="3">已点亮</option></select></label>
+  </div>
+  <p id="inverse" aria-live="polite"></p>
+</details>
+<footer><nav><a href="state-machine.md">状态机证明</a><a href="ports.md">端口构造</a><a href="machine-aba.json">整系数实例 JSON</a></nav><span>离线实验 · 逐轮预算</span></footer>
+<noscript>请启用 JavaScript；本页无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const table={A:[1,1,3,3],B:[0,2,0,3]};
+const stateNames=["空","A","AB","已点亮"];
+const stateLabel=s=>"T"+"₀₁₂₃"[s];
+function trace(word){
+  const states=[0];
+  for(const c of word)states.push(table[c][states[states.length-1]]);
+  return states;
+}
+function round(s,c){
+  const a=c==="A"?1:2,t=table[c][s],key=s+c;
+  const first=5+4*(2*s+a-1);
+  const values=[0,a,-a,3,-3,0],sums=[0];
+  for(let i=1;i<6;i++)sums.push(sums[i-1]+Math.abs(values[i]-values[i-1]));
+  const ids=[s+1,first,first+1,first+2,first+3,t+1];
+  return {s,c,t,a,key,values,sums,ids,base:4*(a+3)};
+}
+const $=id=>document.getElementById(id);
+const set=(id,v)=>{$(id).textContent=v;};
+let word="",states=[0],pos=0,trial=null,active=null,probe=1,timer=null;
+const signed=n=>n<0?"−"+(-n):n>0?"+"+n:"0";
+const dark="#143639",green="#006458",rust="#a2401b";
+const centers=[47,169,291,413];
+// Paths are directed in the order in which the signal is read.
+const loop=(x,d)=>"M"+(x-20)+" "+(109-d*26)+" C"+(x-66)+" "+(109-d*103)+" "+(x+66)+" "+(109-d*103)+" "+(x+20)+" "+(109-d*29);
+const link=x=>"M"+(x+33)+" 109 h51";
+const arcs=[
+  ["0A",108,78,link(47)], ["0B",47,24,loop(47,1)],
+  ["1A",169,24,loop(169,1)], ["1B",230,78,link(169)],
+  ["2A",352,78,link(291)], ["2B",169,190,"M274 138 C232 207 106 207 66 141"],
+  ["3A",413,24,loop(413,1)], ["3B",413,194,loop(413,-1)]
+];
+function buildArcs(){
+  for(const [key,x,y] of arcs){
+    const s=+key[0],c=key[1],target=table[c][s];
+    const button=document.createElement("button");
+    button.dataset.key=key;
+    button.style.left=(100*x/460)+"%";button.style.top=(100*y/218)+"%";
+    button.textContent=c;
+    button.title=stateNames[s]+" 读 "+c+" → "+stateNames[target];
+    button.setAttribute("aria-label","试走："+button.title);
+    button.onclick=()=>{stop();trial=round(s,c);show();};
+    $("arcs").append(button);
+  }
+}
+function drawGraph(){
+  const s=active?active.s:0,t=active?active.t:0;
+  const accent=active&&active.c==="B"?rust:green;
+  const marker=(name,color)=>'<marker id="'+name+'" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="'+color+'"/></marker>';
+  let svg="<defs>"+marker("plain","#738f89")+marker("current",accent)+"</defs>";
+  arcs.forEach(([key,x,y,d],i)=>{
+    const chosen=!!active&&active.key===key;
+    $("arcs").children[i].setAttribute("aria-pressed",String(chosen));
+    svg+='<path d="'+d+'" stroke="'+(chosen?accent:"#829c96")+'" stroke-width="'+(chosen?4:2)+'" marker-end="url(#'+(chosen?"current":"plain")+')" fill="none"/>';
+  });
+  centers.forEach((x,i)=>{
+    const here=i===t,on=here&&t===3,before=!!active&&i===s;
+    const color=on?"#f8c164":here?dark:"#fffef9",ink=here&&!on?"white":dark;
+    if(before)svg+='<circle cx="'+x+'" cy="109" r="36" fill="none" stroke="'+accent+'" stroke-width="2" stroke-dasharray="4 4"/>';
+    svg+='<circle cx="'+x+'" cy="109" r="31" fill="'+color+'" stroke="'+(on?rust:dark)+'" stroke-width="2"/>';
+    svg+='<text x="'+x+'" y="107" text-anchor="middle" font-size="'+(i===3?16:20)+'" font-weight="700" fill="'+ink+'">'+stateNames[i]+'</text>';
+    svg+='<text x="'+x+'" y="128" text-anchor="middle" font-size="17" fill="'+ink+'">'+stateLabel(i)+'</text>';
+  });
+  $("graph").innerHTML=svg;
+  set("mode",trial?"单步试走":active?"第 "+pos+" 轮":"起始状态");
+  $("mode").classList.toggle("preview",!!trial);
+  $("resume").hidden=!trial;
+  set("path",active?stateLabel(s)+" "+stateNames[s]+"　读 "+active.c+" → "+stateLabel(t)+" "+stateNames[t]:"从 T₀（空）开始");
+}
+function signal(){
+  for(const id of ["peak","stations","sample"])$(id).toggleAttribute("hidden",!active);
+  $("empty").hidden=!!active;
+  $("signal").classList.toggle("b",active?.c==="B");
+  if(!active){
+    for(const id of ["signal","sample","formula","stations","peak"])set(id,"");
+    for(const id of ["base","bound","cap","wrong"])set(id,"—");
+    return;
+  }
+  const {a,c,key,s,t,sums,values,ids,base}=active;
+  set("signal",c+" · a = "+a);
+  const at=i=>37+74*i,y=v=>87-v*16;
+  const color=c==="A"?"#aaf1cc":"#ffc894";
+  let svg='<path d="M0 39H444 M0 135H444" stroke="#395958" stroke-dasharray="4 5"/><path d="M0 87H444" stroke="#678682"/>';
+  svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+values.map((v,j)=>at(j)+","+y(v)).join(" ")+'"/>';
+  values.forEach((v,j)=>{
+    const cx=at(j),cy=y(v),chosen=j===probe;
+    svg+='<path d="M'+cx+' '+cy+' V174" stroke="#71958d" stroke-dasharray="3 5"/>';
+    if(chosen)svg+='<circle cx="'+cx+'" cy="'+cy+'" r="10" fill="none" stroke="white" stroke-width="2"/>';
+    svg+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+color+'"/>';
+    svg+='<text x="'+cx+'" y="'+(cy+(v<0?25:-14))+'" fill="white" text-anchor="middle" font-family="Consolas,monospace" font-size="19" stroke="#14383b" stroke-width="4" paint-order="stroke">'+signed(v)+'</text>';
+  });
+  $("peak").innerHTML=svg;
+  $("peak").setAttribute("aria-label","信号 "+c+"："+values.join("、"));
+  const names=["T"+s,"X"+key,"Y"+key,"Z"+key,"W"+key,"T"+t];
+  names.forEach((name,j)=>{
+    const b=$("stations").children[j]||document.createElement("button");
+    b.innerHTML=name[0]+"<sub>"+name.slice(1)+"</sub>";
+    b.setAttribute("aria-pressed",String(j===probe));
+    b.setAttribute("aria-label",name+"，高度 "+values[j]+"，端口号 "+ids[j]);
+    if(!b.parentNode){b.onclick=()=>{stop();probe=j;signal();};$("stations").append(b);}
+  });
+  set("sample","第 "+(probe+1)+" 个读数："+signed(values[probe])+"　端口 "+ids[probe]+"　累计高差 "+sums[probe]);
+  set("formula","4 × ("+a+" + 3) = "+base);
+  set("base",base);set("bound","≤ "+(base+.05).toFixed(2));set("cap",base+1);set("wrong","≥ "+(base+2));
+}
+function buildTape(){
+  const strip=$("steps");
+  strip.replaceChildren();
+  states.forEach((s,i)=>{
+    const b=document.createElement("button");
+    b.innerHTML="<b>"+(i?word[i-1]:"ε")+"</b><small>"+stateNames[s]+"</small>";
+    b.setAttribute("aria-label",(i?"第 "+i+" 字 "+word[i-1]:"空词")+"，读后为 "+stateNames[s]);
+    b.onclick=()=>go(i);
+    strip.append(b);
+  });
+}
+function show(){
+  active=trial||(pos?round(states[pos-1],word[pos-1]):null);
+  const strip=$("steps"),hit=states.indexOf(3),lit=states[pos]===3;
+  Array.from(strip.children).forEach((b,i)=>{
+    b.classList.toggle("past",i<pos);
+    b.setAttribute("aria-current",i===pos?"step":"false");
+  });
+  const item=strip.children[pos].getBoundingClientRect(),view=strip.getBoundingClientRect();
+  if(item.right>view.right-2)strip.scrollLeft+=item.right-view.right+4;
+  if(item.left<view.left+2)strip.scrollLeft-=view.left-item.left+4;
+  set("count","已读 "+pos+" / "+word.length);
+  set("lamp",lit?"已点亮":"未点亮");$("lamp").classList.toggle("on",lit);
+  set("seen",lit?"首次命中：第 "+(hit-2)+"–"+hit+" 字":!word?"空词，没有转移":!pos?"尚未读取":"还没有读到 ABA");
+  $("start").disabled=$("prev").disabled=!pos&&!trial;
+  $("next").disabled=$("end").disabled=pos===word.length&&!trial;
+  $("play").disabled=!word.length;
+  set("play",timer?"暂停":pos===word.length?"回放":"播放");
+  drawGraph();signal();
+}
+function stop(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;
+  set("play",pos===word.length?"回放":"播放");
+}
+function go(index){
+  stop();trial=null;pos=Math.max(0,Math.min(index,word.length));show();
+}
+function read(){
+  stop();
+  const value=$("word").value.toUpperCase().replace(/\s+/g,"");
+  const issue=/[^AB]/.test(value)?"请只输入 A、B，可用空格分隔。":"";
+  const problem=issue||(value.length>100?"演示最多显示 100 个字母，请缩短输入。":"");
+  set("problem",problem?problem+" 下方保留上一次有效输入。":"");$("problem").hidden=!problem;
+  $("word").setAttribute("aria-invalid",String(!!problem));
+  if(problem)return;
+  word=value;states=trace(word);buildTape();go(word.length);
+}
+$("word").oninput=read;
+$("word").onkeydown=e=>{if(e.key==="Enter")read();};
+$("example").onclick=()=>{$("word").value="BAABA";read();};
+$("clear").onclick=()=>{$("word").value="";read();$("word").focus();};
+$("start").onclick=()=>go(0);
+$("end").onclick=()=>go(word.length);
+$("prev").onclick=()=>go(pos-1);
+$("next").onclick=()=>go(pos+1);
+$("resume").onclick=()=>go(pos);
+$("play").onclick=()=>{
+  if(timer!==null){stop();return;}
+  trial=null;
+  if(pos===word.length)pos=0;
+  timer=setInterval(()=>{
+    pos++;
+    if(pos===word.length)stop();
+    show();
+  },950);
+  show();
+};
+function reverse(){
+  const c=$("backLetter").value,t=+$("backState").value;
+  const from=table[c].flatMap((q,s)=>q===t?[stateLabel(s)+"（"+stateNames[s]+"）"]:[]);
+  const values=round(0,c).values.reverse().map(signed);
+  set("inverse","倒放 "+values.join(" → ")+"。"+(from.length?"可能的来处："+from.join("、")+"。":"没有这样的正向转移。"));
+}
+$("backLetter").onchange=$("backState").onchange=reverse;
+buildArcs();read();reverse();
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分开都不用记，合起来为什么要记？ · 两张相交的环面</title>
+<style>
+:root {
+  --paper:#f6f4ed; --panel:#fffef9; --ink:#153545; --soft:#47616b; --teal:#006859;
+  --clay:#a23c17; --rule:#c8d3cd; --pale:#e5f0eb; --gold:#faeadb;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif)
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.62 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1050px,94%); margin:0 auto; padding:16px 0 26px }
+header,footer,.line,nav,.buttons,.legend,.presets,.selector,.phase { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 11px }
+header { padding-bottom:8px; border-bottom:1px solid var(--ink); font-size:13px; letter-spacing:.08em }
+h1,h2,p,figure { margin:0 }
+h1,h2 { font:bold 20px/1.42 var(--serif) }
+h1 { font-size:clamp(25px,3.6vw,39px); margin:12px 0 4px }
+h1 span { display:inline-block }
+header span,.soft,.hint,footer { color:var(--soft) }
+.hint,footer,.presets,.legend,.selector,.buttons { font-size:14px }
+var,.math { font:1.12em var(--math) }
+var { font-style:italic }
+a { color:var(--teal); text-underline-offset:3px }
+button,input { font:inherit; color:inherit }
+button { padding:4px 11px; min-height:35px; border-radius:5px; border:1px solid #9cb4ae; cursor:pointer; background:var(--panel) }
+button:enabled:hover { border-color:var(--teal); background:#edf4ee }
+button[aria-pressed=true],button[aria-pressed=true]:enabled:hover { background:var(--ink); border-color:var(--ink); color:white }
+button:disabled { opacity:.42; cursor:default }
+button.action { border-color:var(--teal); color:white; background:var(--teal) }
+button.action:enabled:hover { background:#095047 }
+:focus-visible { outline:3px solid #dc7c35; outline-offset:3px }
+input[type=range] { margin:0; width:100%; height:31px; accent-color:var(--clay); cursor:pointer }
+.presets { margin:12px 0 10px; justify-content:flex-start; gap:5px }
+.presets label { margin-right:6px }
+#restart { margin-left:auto }
+.band { display:grid; grid-template-columns:1.3fr 1fr 1fr 1.25fr; background:var(--panel); border:1px solid #b8c7bf; border-radius:8px; overflow:hidden }
+.band>div { padding:10px 16px; display:flex; flex-direction:column; justify-content:center }
+.band>div+div { border-left:1px solid var(--rule) }
+.band strong { font:bold 23px var(--math) }
+.band span { font-size:14px; color:var(--soft) }
+.band .result { color:var(--teal); background:var(--pale) }
+.deck { display:grid; grid-template-columns:minmax(0,1.38fr) minmax(0,1fr); gap:12px; margin:12px 0 }
+.card { padding:13px 16px; border:1px solid #b8c7bf; border-radius:8px; background:var(--panel); min-width:0; display:flex; flex-direction:column }
+.line .hint { font-weight:600 }
+.status { color:var(--clay) }
+.ready { color:var(--teal) }
+.selector { margin-top:8px; display:grid; gap:6px; grid-template-columns:1fr 1fr }
+.selector button { line-height:1.45 }
+.selector button:enabled[aria-pressed=false] { border-color:#398a78; color:var(--teal) }
+svg { display:block; width:100%; user-select:none; font:16px system-ui,"Microsoft YaHei",sans-serif }
+#pair { height:237px; margin:8px auto 2px }
+#real { height:251px; margin:auto }
+.legend { justify-content:center; font-size:13px; gap:5px 13px; color:var(--soft); margin:0 0 5px }
+.legend i { display:inline-block; margin-right:5px; width:10px; height:10px; border-radius:50% }
+.chosen { border:2px solid var(--teal); background:var(--pale) }
+.taken { border:1.5px dashed var(--clay) }
+.travelling { background:var(--clay) }
+.standing { background:#918e82 }
+.buttons { display:grid; grid-template-columns:1fr 1fr 1.35fr; gap:6px }
+.phase { display:grid; grid-template-columns:minmax(0,1fr) 56px; gap:6px; font-size:14px; text-align:right }
+output { font-weight:650 }
+#distance { color:var(--clay) }
+#turns { accent-color:var(--teal) }
+#realCount { color:var(--teal) }
+#labels { font-size:15px; color:var(--teal); font-weight:600; margin:8px 0 0 }
+#exp,.description { color:var(--soft); font-size:14px }
+.realMotion .description { margin-top:8px }
+.realMotion figure { display:flex; flex-direction:column; justify-content:center; flex:1 }
+#code { color:var(--teal); font-size:15px; font-weight:600; margin:8px 0 0 }
+#scheme { font-size:14px; color:var(--soft) }
+.finding { border-left:3px solid var(--clay); padding:1px 0 1px 12px; margin:10px 0 15px }
+.finding p { color:var(--soft); font-size:15px; margin-top:2px }
+details { padding:10px 0; border-top:1px solid var(--rule) }
+summary { font-weight:650; cursor:pointer }
+details p { margin-top:7px }
+footer { padding-top:11px; border-top:1px solid var(--rule) }
+nav { justify-content:flex-start }
+@media(max-width:900px){
+  .card { padding:11px }
+  .band>div { padding:9px 11px }
+  .band strong { font-size:20px }
+  .band span { font-size:13px }
+  h2 { font-size:18px }
+  .deck { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px }
+  button { padding-inline:7px }
+  #pair { height:auto }
+  .legend { gap:4px 8px }
+  #real { height:232px }
+  .buttons { grid-template-columns:.9fr 1fr 1.25fr }
+  .buttons button { padding-inline:3px }
+}
+@media(max-width:730px){
+  main { font-size:15px; padding-top:10px }
+  header { font-size:12px; letter-spacing:.02em }
+  .presets label { width:100% }
+  .presets { margin-top:8px; font-size:13px }
+  .presets button { padding:4px 7px; flex:1; white-space:nowrap }
+  .deck { grid-template-columns:minmax(0,1fr); gap:10px; margin:10px 0 }
+  #pair { max-height:270px }
+  .band { grid-template-columns:1fr 1fr }
+  .band>div { padding:8px 11px }
+  .band>div:nth-child(3) { border-left:0 }
+  .band>div:nth-child(n+3) { border-top:1px solid var(--rule) }
+  .band strong { font-size:20px }
+  #real { height:230px }
+  .finding p { font-size:14px }
+  button { min-height:37px }
+  footer,.hint { font-size:13px }
+}
+@media(max-width:485px){
+  .presets { display:grid; grid-template-columns:repeat(3,1fr); gap:5px }
+  .presets label { grid-column:1/-1 }
+  #restart { margin:0 }
+  .band>div { padding:6px 10px }
+  #pair { margin-top:6px }
+  #real { height:215px }
+  .selector,.buttons { gap:5px }
+  .selector button { padding:3px 5px; font-size:13px }
+  .legend { gap:4px 9px; font-size:12px }
+  .card { padding:10px }
+  h1 { font-size:clamp(23px,6.3vw,29px) }
+  .line { gap:3px 5px }
+  .band span { font-size:12px }
+}
+@media(max-width:360px){
+  h1 { font-size:22px }
+  h2 { font-size:17px }
+  .band strong { font-size:18px }
+  .selector button { padding-inline:2px }
+  .band>div { padding-inline:6px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　沿曲线降秩</strong><span>两张相交的环面</span></header>
+<h1><span>分开都不用记，</span><span>合起来为什么要记？</span></h1>
+<p>同一台机器，矩阵秩最多为三。左片允许左轮和实根转，右片允许右轮和实根转。两片单独都有不记历史的方案；但要在交界处连续地换片，一种状态就不够了。</p>
+<section class="presets" aria-label="选择根型">
+  <label>根型 <var>(r, s)</var></label>
+  <button data-pair="2,3">(2, 3)</button>
+  <button data-pair="4,5">(4, 5)</button>
+  <button data-pair="4,9" aria-pressed="true">(4, 9)</button>
+  <button data-pair="6,7">(6, 7)</button>
+  <button data-pair="8,11">(8, 11)</button>
+  <button id="restart">全部复位</button>
+</section>
+<section class="band" aria-label="最少状态数">
+  <div><strong id="degree"></strong><span id="rootCount"></span></div>
+  <div><strong>左片　1 种</strong><span id="leftMark"></span></div>
+  <div><strong>右片　1 种</strong><span id="rightMark"></span></div>
+  <div class="result"><strong id="joint"></strong><span id="cost"></span></div>
+</section>
+<div class="deck">
+  <section class="card">
+    <div class="line"><h2>非实根：一次只转一轮</h2><span id="switch" class="hint"></span></div>
+    <div class="selector" role="group" aria-label="切换运动片">
+      <button id="left">左片</button><button id="right">右片</button>
+    </div>
+    <figure>
+      <svg id="pair" viewBox="0 0 540 276" role="img"></svg>
+      <figcaption class="legend">
+        <span><i class="travelling"></i>随轮走</span><span><i class="chosen"></i>本片选中</span>
+        <span id="historyKey" hidden><i class="taken"></i>上片选过</span>
+        <span><i class="standing"></i>固定未选</span>
+      </figcaption>
+    </figure>
+    <div class="phase">
+      <input type="range" id="spin" min="0" max="100" value="0" aria-label="当前非实轮的转动比例">
+      <output for="spin" id="distance"></output>
+    </div>
+    <div class="buttons">
+      <button id="base">回到格首</button><button id="half">转到半格</button><button class="action" id="full">转满一格 →</button>
+    </div>
+    <p id="labels"></p>
+    <p id="exp"></p>
+  </section>
+  <section class="card realMotion">
+    <div class="line"><h2>两片共用：实根轮转</h2><span class="hint" id="q"></span></div>
+    <p class="description">圆上实根等距，正负弧交替。沿顺时针挪两格，实根集合复原，选中的正弧向前一格。</p>
+    <figure>
+      <svg id="real" viewBox="0 0 330 272" role="img"></svg>
+      <figcaption class="legend"><span><i class="chosen"></i>原选位置</span><span><i class="travelling"></i>随动标记</span></figcaption>
+    </figure>
+    <div class="phase">
+      <input type="range" id="turns" min="0" max="400" value="0" aria-label="实根绕行圈数">
+      <output for="turns" id="realCount"></output>
+    </div>
+    <div class="buttons">
+      <button id="zero">回到起点</button><button id="prev">退一圈</button><button class="action" id="next">走一圈 →</button>
+    </div>
+    <p id="code"></p>
+    <p id="scheme"></p>
+  </section>
+</div>
+<div class="finding" aria-live="polite">
+  <strong id="lesson"></strong>
+  <p id="instruction"></p>
+</div>
+<details>
+  <summary>两片怎样拼在一起？</summary>
+  <p>输入是实际的实二元齐次式，根都不相撞。<var>2r</var> 是实根数，<var>s</var> 是非实共轭对数。只显示上半平面的 <var>s</var> 个非实根，下半平面的根始终跟着共轭运动。</p>
+  <p>两条圆以 −1 + 2i 和 1 + 2i 为圆心，半径都是 1。原位时两轮在 2i 共享一个根，不是有两个根重合。左片转动时，切点的根跟着左轮走，右侧除切点外的点都静止；右片反之。每轮逆时针转过一个顶点间距，根集合恰好复原。两个顶点时，用一条直径表示。</p>
+  <p>一片有两种独立的周期运动：实根轮转和当前非实轮转动。两个圆参数合起来就是环面。非实根回到原位时，实根可以停在任何角度，所以两片共用一整条实根轮转圆。切换不重置实根，也不会让两轮同时动。</p>
+</details>
+<details>
+  <summary>为什么合起来的代价不是 1 + 1？</summary>
+  <p id="numbers"></p>
+  <p>每片单独看，都能预先指定足够多的静止非实根，用它们安排一套连续的秩三方案。两片相交时，上片选定的根换片就会动。这个观察只能说明原来的简单标法不能直接照搬，不能排除更聪明的办法。<a href="tori.md">完整证明</a>处理所有满足要求的连续方案。</p>
+  <p>统一方案改为标记正弧。令 <var>q</var> 为整除 <var>r</var> 的最大二次幂。把正弧按位置从 0 编号，每 <var>q</var> 条选一条。一圈换一组，正好有 <var>q</var> 组。图中二进制数仅是当前这套方案的状态编号；它不是上半平面根的置换周期。</p>
+</details>
+<details>
+  <summary>图上的数字算不算机器的记忆？</summary>
+  <p>圆点内的数字只为看清谁走到了谁的位置。实际输入不带根的编号。每片的选法也只看静止的位置，不必知道这些数字先前是什么。上片留下的虚线圈只是实验中的对照记号。</p>
+  <p>这里展示的是根的运动和标记，不是直接计算矩阵。最少状态数按有限无分支覆盖计数：一套规则须能连续、可逆地沿所有允许的路径运行，不预先指定路线。并不是说每条闭路都必须重复同样多次。</p>
+</details>
+<footer><nav><a href="tori.md">两片拼接证明</a><a href="memory.html">回到记忆实验</a><a href="marked.md">标记非实根</a></nav><span>离线实验 · 手动调节</span></footer>
+<noscript>本页需启用 JavaScript，不用联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,s)=>{ el(id).textContent=s; };
+const colors={dark:"#153545",soft:"#506873",teal:"#006859",rust:"#a23c17",paper:"#fffef9",dim:"#7b8b8c"};
+const tau=2*Math.PI;
+const presets=Array.from(document.querySelectorAll("[data-pair]"));
+const circle=(x,y,r,fill,stroke="none",width=0,extra="")=>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+const text=(x,y,message,size,fill=colors.dark,style="")=>
+  '<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" dominant-baseline="central" text-anchor="middle" '+style+'>'+message+'</text>';
+const line=(a,b,stroke,w,extra="")=>
+  '<path d="M'+a+' L'+b+'" fill="none" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>';
+const at=(cx,cy,r,theta)=>[cx+r*Math.cos(theta),cy-r*Math.sin(theta)];
+function wheelData(r,s){
+  const b=(s-r+1)/2,m=s-b,n=b+1,q=r&-r;
+  const left=Array.from({length:m},(_,j)=>j);
+  const right=[0,...Array.from({length:n-1},(_,j)=>m+j)];
+  return {r,s,b,m,n,q,loops:[left,right],bits:Math.log2(q)};
+}
+let maze,side,slots,previous,phase,lap;
+const names=["左","右"];
+const animations={spin:0,turns:0};
+const ready=()=>phase===0||phase===100;
+const fixedGroup=()=>maze.loops[1-side].slice(1,1+maze.b).map(x=>slots[x]);
+const movingGroup=()=>maze.loops[side].map(x=>slots[x]);
+function permutation(list,cycle){
+  const out=list.slice();
+  cycle.forEach((from,k)=>{out[cycle[(k+1)%cycle.length]]=list[from];});
+  return out;
+}
+function drawWheel(){
+  const {m,n,b,loops}=maze;
+  const active=movingGroup(), here=fixedGroup();
+  const parts=[],points=[], R=117, y=138;
+  const textHalo='style="paint-order:stroke;stroke:#fffef9;stroke-width:8px;stroke-linejoin:round"';
+  for(let wheel=0;wheel<2;wheel++){
+    const moving=wheel===side,loop=loops[wheel],size=loop.length;
+    const center=270+(wheel===0?-R:R);
+    const location=j=>at(center,y,R,(wheel===0?0:Math.PI)+tau*(j+(moving?phase/100:0))/size);
+    parts.push(circle(center,y,R,"none",moving?"#c89174":"#bbc6bf",1.8,moving?"":'stroke-dasharray="5 4"'));
+    const poly=loop.map((_,j)=>location(j));
+    if(moving){
+      for(let j=0;j<(size===2?1:size);j++){
+        parts.push(line(poly[j],poly[(j+1)%size],"#d69e81",2.2));
+      }
+      const start=at(center,y,76,0.76),end=at(center,y,76,2.30);
+      parts.push('<path d="M'+start+' A76 76 0 0 0 '+end+'" stroke="'+colors.rust+'" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>');
+    }
+    parts.push(text(center,y-9,names[wheel]+"轮",21,moving?colors.rust:colors.soft,textHalo+' font-weight="700"'));
+    parts.push(text(center,y+18,moving?size+" 根随动":(size-1)+" 根固定",17,colors.soft,textHalo));
+    loop.forEach((slot,j)=>{
+      if(!moving&&j===0)return; // The shared vertex belongs only to the moving wheel.
+      const id=slots[slot], chosen=here.includes(id), kept=previous.includes(id);
+      const [x,y0]=location(j);
+      const fill=moving?colors.rust:chosen?"#e4f3eb":"#f5f4ef";
+      const edge=moving?colors.rust:chosen?colors.teal:"#9caaa9";
+      let glyph=kept?circle(x,y0,19,"none",colors.rust,2,'stroke-dasharray="4 3"'):"";
+      glyph+=circle(x,y0,14.4,fill,edge,chosen?3:1.5);
+      glyph+=text(x,y0+0.2,id,17,moving?"#fff":chosen?colors.teal:colors.soft,'font-weight="650"');
+      points.push('<g data-id="'+id+'" data-role="'+(moving?'moving':chosen?'mark':'fixed')+'">'+glyph+'</g>');
+    });
+  }
+  if(!ready())parts.push(circle(270,y,4.2,colors.paper,"#819999",1.7));
+  el("pair").innerHTML='<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="'+colors.rust+'"/></marker></defs>'+parts.join("")+points.join("");
+  el("pair").setAttribute("aria-label",names[side]+"轮转动 "+phase+"%，固定标记 "+here.join("、")+"，轮换次序 "+active.join("、"));
+  el("historyKey").hidden=previous.length===0;
+  put("distance",phase+"%");
+  put("labels","本片固定标记："+here.join("、"));
+  put("exp","一格的置换为 ("+active.join(" ")+")。"+(phase===0?"每个编号去下一个编号的位置。":phase===100?"根集合已还原，但编号轮换了一格。":"根尚未回到原位，不能换片。"));
+  put("switch",ready()?"根在原位 · 可换片":"转动中 · 暂不能换片");
+  el("switch").className="hint "+(ready()?"ready":"status");
+  for(let k=0;k<2;k++){
+    const button=el(k===0?"left":"right");
+    button.setAttribute("aria-pressed",String(k===side));
+    button.disabled=!ready()&&side!==k;
+  }
+  el("base").disabled=phase===0;
+  el("half").disabled=phase===50;
+  put("full",phase===100?"再转一格 →":"转满一格 →");
+  if(previous.length){
+    put("lesson","上片选过的 "+b+" 个根，这一片全在转动的轮上。");
+    put("instruction","虚线圈跟着编号走，绿色圈是本片另选的固定位置。两套局部标记不是同一套统一规则。试着单独转动实根：即使切到另一片，也要保留正弧上的状态。");
+  }else{
+    put("lesson",ready()?(phase===100?"已经完成一圈非实根运动。试试换到"+names[1-side]+"片。":"先转半格，再转满一格，看看什么时候能换片。"):"还差 "+(100-phase)+"%，现在不能直接换片。");
+    put("instruction","两个轮只在非实根集合复原时相接。此时实根不必回到起点。圆点内数字是追踪标签，不是输入的一部分。");
+  }
+}
+
+function drawReal(){
+  const {r,q,bits}=maze;
+  const u=lap/100,integral=lap%100===0, group=u%q;
+  const x=165,y=136,R=99,position=(t,len)=>at(x,y,len,Math.PI/2-t*tau/r);
+  const arc=(from,to,color,extra="")=>'<path d="M'+position(from,R)+' A'+R+' '+R+' 0 0 1 '+position(to,R)+'" stroke="'+color+'" fill="none" '+extra+'/>';
+  const around=[circle(x,y,78,"#f4f4ed")],movable=[];
+  for(let k=0;k<r;k++){
+    const selected=k%q===0;
+    const start=k-.25,stop=k+.25;
+    movable.push(arc(stop,k+.75,"#a9bbb9",'stroke-width="3" stroke-dasharray="4 3"'));
+    movable.push(arc(start,stop,selected?colors.rust:colors.teal,'stroke-width="7"'));
+    for(const pos of [start,stop])movable.push(circle(...position(pos,R),4.5,colors.dark,colors.paper,1.3));
+    if(selected){
+      movable.push(circle(...position(k,R),6.6,colors.rust,colors.paper,2));
+      around.push(circle(...position(k,112),4,colors.paper,colors.teal,1.8));
+    }
+    around.push(text(...position(k,126),k,15,colors.soft,'font-weight="600"'));
+  }
+  around.push('<g transform="rotate('+(360*u/r)+' '+x+' '+y+')">'+movable.join("")+'</g>');
+  around.push(text(x,y-37,integral?(lap===0?"起始标记":lap===q*100?"标记复位":"读数复原"):"实根移动中",16,colors.soft));
+  if(integral){
+    const code=group.toString(2).padStart(bits,"0");
+    Array.from(code).forEach((bit,j)=>{
+      const cx=x+(j-(bits-1)/2)*32,color=bit==="1"?colors.teal:colors.paper;
+      around.push('<rect x="'+(cx-13)+'" y="119" width="26" height="34" fill="'+color+'" rx="4" stroke="#82a79c"/>');
+      around.push(text(cx,y,bit,21,bit==="1"?"white":colors.dark,'font-weight="650"'));
+    });
+  }else around.push(text(x,y,u.toFixed(2)+" 圈",22,colors.teal,'font-weight="650"'));
+  around.push(text(x,y+37,integral?"状态 "+group:"尚未满圈",16,colors.dark));
+  el("real").innerHTML=around.join("");
+  const selectedAt=[];
+  if(integral) for(let i=group;i<r;i+=q)selectedAt.push(i);
+  put("realCount",String(u)+" 圈");
+  put("code",integral?"选中位置："+selectedAt.join("、"):"记号随正弧移动，编号固定在起点位置");
+  el("real").setAttribute("aria-label","走过 "+u+" 圈。"+el("code").textContent);
+  el("prev").disabled=el("zero").disabled=!lap;
+  el("next").disabled=lap===q*100;
+}
+function setNumber(key,num){
+  if(key==="spin"){phase=num;drawWheel();}
+  else {lap=num;drawReal();}
+  el(key).value=num;
+}
+function stop(key){
+  cancelAnimationFrame(animations[key]);
+  animations[key]=0;
+}
+function slide(key,goal){
+  stop(key);
+  const start=key==="spin"?phase:lap;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||start===goal){
+    setNumber(key,goal);return;
+  }
+  const beginning=performance.now();
+  function advance(now){
+    const t=Math.max(0,Math.min(1,(now-beginning)/460));
+    setNumber(key,Math.round(start+(goal-start)*t*t*(3-2*t)));
+    animations[key]=t<1?requestAnimationFrame(advance):0;
+  }
+  animations[key]=requestAnimationFrame(advance);
+}
+function commit(){
+  if(phase===100) slots=permutation(slots,maze.loops[side]);
+}
+function changeSide(target){
+  if(side===target||!ready())return;
+  stop("spin");
+  previous=fixedGroup();
+  commit();
+  side=target;
+  setNumber("spin",0);
+}
+function reset(r,s){
+  stop("spin");stop("turns");
+  maze=wheelData(r,s);
+  const {m,n,b,q,bits}=maze;
+  side=0;
+  slots=Array.from({length:s},(_,j)=>j);
+  previous=[];
+  presets.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.pair===r+","+s)));
+  put("degree",2*(r+s)+" 次式");
+  put("rootCount",2*r+" 实根 · "+s+" 非实对");
+  put("leftMark","从 "+(n-1)+" 个固定根选 "+b+" 个");
+  put("rightMark","从 "+(m-1)+" 个固定根选 "+b+" 个");
+  put("joint","合用　"+q+" 种");
+  put("cost","最少 "+bits+" 位状态编号");
+  put("left","左片 · 左轮 "+m+" 根动");
+  put("right","右片 · 右轮 "+n+" 根动");
+  put("q","r = "+r+"，q = "+q);
+  put("scheme","从 0 开始，每 "+q+" 条正弧选一条，共 "+(r/q)+" 条。走 "+q+" 圈，整组选法才第一次复位。");
+  put("numbers","这里 r = "+r+"，s = "+s+"。需要标记 b = (s − r + 1) / 2 = "+b+" 对非实根。左轮 m = s − b = "+m+" 根，右轮 n = b + 1 = "+n+" 根，两轮共用一个根，故 m + n − 1 = "+s+"。");
+  el("turns").max=q*100;
+  setNumber("spin",0);
+  setNumber("turns",0);
+}
+presets.forEach(b=>b.addEventListener("click",()=>reset(...b.dataset.pair.split(",").map(Number))));
+el("restart").addEventListener("click",()=>reset(maze.r,maze.s));
+el("left").addEventListener("click",()=>changeSide(0));
+el("right").addEventListener("click",()=>changeSide(1));
+el("base").addEventListener("click",()=>slide("spin",0));
+el("half").addEventListener("click",()=>slide("spin",50));
+el("full").addEventListener("click",()=>{
+  if(phase===100){commit();setNumber("spin",0);}
+  slide("spin",100);
+});
+el("zero").addEventListener("click",()=>slide("turns",0));
+el("prev").addEventListener("click",()=>slide("turns",Math.max(0,Math.ceil(lap/100-1)*100)));
+el("next").addEventListener("click",()=>slide("turns",Math.min(maze.q*100,Math.floor(lap/100+1)*100)));
+for(const key of ["spin","turns"]){
+  el(key).addEventListener("input",()=>{stop(key);setNumber(key,Number(el(key).value));});
+}
+reset(4,9);
+</script>
+</body>
+</html>

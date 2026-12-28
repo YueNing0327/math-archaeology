@@ -1,6 +1,6 @@
 # 读数走完一圈，矩阵为什么没有回来？
 
-[拖动实验证明中的六个根](loop.html) · [分根型的连续秩分类](chambers.md) · [回到 Kempe 的回态问题](../return-law.md) · [根碰撞实验](switch.html) · [连续选择](continuous.md) · [复算](returns.py)
+[拖动实验证明中的六个根](loop.html) · [分根型的连续秩分类](chambers.md) · [回到 Kempe 的回态问题](../return-law.md) · [根碰撞实验](switch.html) · [连续选择](continuous.md) · [复算](returns.py) · [加一秩后还要记几种状态](memory.md) · [同一条路的周期](period.md)
 
 上次沿连杆追的是输入归位以后，杆件还保留多少种不同的状态。这次把杆换成负责计算一条曲线的秩二矩阵。**即使所有根始终互不相碰，目标多项式完全回到起点，矩阵也可能回不来。** 而且就算允许事先选择最省事的初始矩阵，所有闭路合起来仍能产生指数多种回态。
 

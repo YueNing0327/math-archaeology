@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只换一次，为什么反而更贵？ · 相邻扫过实验</title>
+<style>
+:root {
+  --paper:#f7f5ed; --sheet:#fffef8; --ink:#142f3e; --quiet:#445e68; --rule:#c6d2ca;
+  --teal:#00685a; --mint:#e2efe7; --red:#b33d26; --blue:#2c5896; --rust:#984219;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif; --math:Georgia,"Times New Roman",var(--serif)
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1040px,94%); margin:auto; padding:15px 0 26px }
+header,footer,nav,.row,.size,.examples,.controls,.motion,.legend,.tabs,.edit { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; justify-content:space-between }
+header { border-bottom:1px solid var(--ink); font-size:13px; letter-spacing:.08em; padding-bottom:8px }
+header span,.hint,footer,.legend { color:var(--quiet) }
+.hint,.legend,footer,.edit,.size,.motion { font-size:14px }
+h1,h2,p { margin:0 }
+h1,h2 { font:bold 19px/1.4 var(--serif) }
+h1 { font-size:clamp(25px,3.8vw,41px); margin:14px 0 5px }
+h1 span { display:inline-block }
+.math,var { font:1.12em var(--math) }
+var { font-style:italic }
+sub,sup { line-height:0; font-size:.75em }
+button,input { font:inherit; color:inherit }
+button { background:var(--sheet); border:1px solid #a1b6b1; border-radius:5px; min-height:35px; padding:4px 10px; font-size:14px; cursor:pointer; line-height:1.45 }
+button:enabled:hover { border-color:var(--teal); background:#eaf3ec }
+button[aria-pressed=true],button[aria-pressed=true]:enabled:hover { color:white; background:var(--ink); border-color:var(--ink) }
+button:disabled { cursor:default; opacity:.55 }
+button.primary { color:white; background:var(--teal); border-color:var(--teal) }
+button.primary:enabled:hover { background:#005048 }
+:focus-visible { outline:3px solid #d57616; outline-offset:3px }
+a { color:var(--teal); text-underline-offset:3px }
+.red { color:var(--red) }
+.blue { color:var(--blue) }
+.green { color:var(--teal) }
+.controls { margin:13px 0 9px }
+.tabs,.examples,.size { gap:5px }
+.tabs button { width:38px }
+.size b { margin-right:4px }
+.editor,.board { padding:13px 18px; background:var(--sheet); border-radius:9px; border:1px solid #b8c7bf }
+.edit { margin:0 0 5px; font-weight:600 }
+#degree { font-weight:500; color:var(--quiet) }
+#choose { display:flex; align-items:center; justify-content:center; gap:8px; margin:8px 0 }
+#choose button { display:grid; place-items:center; padding:2px; width:44px; height:44px; position:relative }
+#choose button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:1px; background:#f2e8d6 }
+#choose button.picked { border-color:var(--ink) }
+.chip { display:inline-grid; place-items:center; color:white; font-weight:650; width:32px; height:32px; font-size:14px; vertical-align:middle; line-height:1 }
+.chip.r { border-radius:50%; background:var(--red) }
+.chip.b { border-radius:5px; background:var(--blue) }
+.fixed { display:inline-flex; align-items:center; gap:4px }
+.fixed .chip { width:22px; height:22px; font-size:12px }
+.editNote { display:flex; flex-wrap:wrap; gap:2px 12px; align-items:center; justify-content:center; font-size:14px; color:var(--quiet) }
+.editNote strong { color:var(--teal) }
+.board { margin-top:11px }
+.score { display:grid; grid-template-columns:1.3fr repeat(3,1fr); border-bottom:1px solid var(--rule); padding-bottom:11px; gap:5px 0; text-align:center }
+.score>div { display:flex; align-items:baseline; gap:5px 10px; justify-content:center; flex-wrap:wrap; padding:0 10px }
+.score>div+div { border-left:1px solid var(--rule) }
+.score span { color:var(--quiet); font-size:14px }
+.score output { font:700 25px/1.35 var(--math) }
+.score #paid { color:var(--teal) }
+.score #remain { color:var(--rust) }
+.headline { margin-top:9px; font-size:15px; display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px }
+.tag { display:inline-block; background:var(--mint); color:var(--teal); border-radius:4px; padding:2px 8px; font-weight:650; white-space:nowrap }
+.tag.cross { background:#fae6d6; color:var(--rust) }
+#route { display:block; width:100%; font-family:system-ui,"Microsoft YaHei",sans-serif; height:191px; user-select:none }
+.motion { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:9px }
+input[type=range] { min-width:0; width:100%; accent-color:var(--teal); height:30px; margin:0; cursor:pointer }
+#stage { color:var(--teal); font-weight:650; text-align:right }
+.steps { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:2px }
+.cut { border-top:1px solid var(--rule); margin-top:13px; padding-top:10px }
+#bills { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:6px; margin:9px 0 7px }
+#bills button { display:grid; padding:3px 2px; place-items:center; color:var(--quiet); background:#f0f2ec; border:1px solid transparent; border-radius:5px; line-height:1.2; min-height:53px }
+#bills button.due { background:#fae8d7; color:var(--rust) }
+#bills button.paid { background:var(--mint); color:var(--teal) }
+#bills button:hover { border-color:var(--teal) }
+#bills button[aria-current=step] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink) }
+#bills small { font-size:12px }
+#bills strong { font:700 20px/1.3 var(--math) }
+.legend { justify-content:flex-start; gap:5px 13px; font-size:13px }
+.legend i { display:inline-block; vertical-align:0; height:11px; width:11px; border-radius:2px; margin-right:4px; border:1px solid #bac9c0 }
+.bill { color:var(--ink); font-size:15px; padding:9px 11px; border-radius:5px; background:#f4f4ee }
+.note { border-left:3px solid var(--rust); padding-left:12px; margin:13px 0 }
+.note p { color:var(--quiet); font-size:15px; margin-top:3px }
+details { border-top:1px solid var(--rule); padding:10px 0 }
+summary { cursor:pointer; font-weight:650 }
+details p { margin:8px 0 0 }
+footer { padding-top:11px; border-top:1px solid var(--rule) }
+nav { justify-content:flex-start; gap:6px 15px }
+@media(max-width:860px){
+  .editor,.board { padding:11px 13px }
+  .score>div { gap:1px 7px; padding:0 6px }
+  #choose { gap:5px }
+  .size b { margin-right:1px }
+  .tabs button { width:34px }
+  .controls button { padding:4px 7px }
+  .steps button { padding-inline:4px }
+  #bills { gap:5px }
+}
+@media(max-width:800px) {
+  main { padding-top:10px; font-size:15px }
+  header { font-size:12px; letter-spacing:.02em }
+  h1 { margin-top:9px }
+  h2 { font-size:17px }
+  .headline,.bill,.note p { font-size:14px }
+  .legend,.hint,.motion,.editNote,.edit,footer { font-size:13px }
+  .controls { display:grid; grid-template-columns:1fr; margin:10px 0 8px }
+  .tabs,.examples { flex:1 }
+  .tabs button,.examples button { flex:1 }
+  #choose { display:grid; grid-template-columns:repeat(var(--pickcols), minmax(0,1fr)); justify-items:center }
+  #choose button { width:100%; height:39px }
+  #choose .chip { width:28px; height:28px }
+  .score>div { display:block; padding:0 1px }
+  .score span,.score output { display:block }
+  .score span { font-size:13px }
+  .score output { font-size:22px }
+  .score { grid-template-columns:1.3fr repeat(3,1fr); padding-bottom:7px }
+  .steps { grid-template-columns:1fr 1.4fr 1fr }
+  .steps button { min-height:37px }
+  #finish { grid-column:span 2 }
+  #bills { grid-template-columns:repeat(var(--smallcols),minmax(0,1fr)) }
+}
+@media(max-width:455px){
+  .size,.tabs,.examples { gap:4px }
+  .size { font-size:13px }
+  .tabs button { min-width:0; width:0; padding:3px }
+  .board,.editor { padding:9px 10px }
+  .edit { gap:3px 5px }
+  .editNote { gap:4px 10px }
+  .score span { font-size:12px }
+  .score output { font-size:20px }
+  .controls button,.steps button { font-size:13px }
+  #choose { gap:4px }
+  #choose button { height:37px; min-width:0; padding:0 }
+  #choose .chip { width:26px; height:26px; font-size:12px }
+  #bills { gap:4px }
+  #bills button { min-height:47px; min-width:0 }
+  #bills small { font-size:11px }
+  #bills strong { font-size:17px }
+  .legend { gap:4px 9px; font-size:12px }
+  .fixed .chip { width:19px; height:19px; font-size:11px }
+}
+@media(max-width:350px) {
+  h1 { font-size:22px }
+  .tabs button { font-size:12px }
+  #choose .chip { width:23px; height:23px }
+  .score { grid-template-columns:1.22fr repeat(3,1fr) }
+  .score output { font-size:18px }
+  .bill,.note p,.headline { font-size:13px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　沿曲线降秩</strong><span>起始分组也能选</span></header>
+<h1><span>只换一次，</span><span>为什么反而更贵？</span></h1>
+<p>把 <var>2N</var> 对非实根排成一行，红蓝各占一半。按顺序让相邻两对靠近，但不碰撞。只有这一刻，在它们之间换色才便宜。最后整行向右轮转一格。起点可以自己挑，能不能靠改色省下一次交换？</p>
+
+<section class="controls" aria-label="选择规模和起始染色">
+  <div class="size"><b>每色对数 <var>N</var></b>
+    <div class="tabs" role="group" aria-label="每色的非实根对数">
+      <button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
+      <button data-n="5">5</button><button data-n="6">6</button><button data-n="7">7</button><button data-n="8">8</button>
+    </div>
+  </div>
+  <div class="examples" role="group" aria-label="重排颜色">
+    <button id="alternate">红蓝相间</button>
+    <button id="blocks">红蓝分块</button>
+    <button id="shuffle">随机排列</button>
+  </div>
+</section>
+
+<section class="editor">
+  <div class="edit">
+    <span>起始染色　<span id="degree"></span></span>
+    <span class="fixed">另有两个固定实根 <b class="chip r">−1</b> <b class="chip b">+1</b></span>
+  </div>
+  <div id="choose" role="group" aria-label="点选一红一蓝交换初始颜色"></div>
+  <div class="editNote"><strong id="tip">点一红一蓝交换，改色后从头扫。</strong><span>编号属于根对，不属于颜色。</span></div>
+</section>
+
+<div class="board">
+  <div class="score" aria-live="polite">
+    <div><span>已扫相邻边</span><output id="swept"></output></div>
+    <div><span>起始欠账</span><output id="total"></output></div>
+    <div><span>已付交换</span><output id="paid"></output></div>
+    <div><span>还须交换</span><output id="remain"></output></div>
+  </div>
+  <div class="headline"><strong id="badge" class="tag"></strong><span id="explain"></span></div>
+  <svg id="route" role="img" aria-label="相邻根对依次靠近并交换颜色，最后整体右轮转"></svg>
+  <div class="motion">
+    <label for="progress">回放</label>
+    <input id="progress" type="range" min="0" max="16" value="1" step="1">
+    <output id="stage" for="progress"></output>
+  </div>
+  <div class="steps">
+    <button id="back">上一步</button>
+    <button class="primary" id="next">下一步</button>
+    <button id="reset">回到起点</button>
+    <button id="finish">扫完相邻边</button>
+    <button id="roll">右移归位</button>
+  </div>
+  <section class="cut">
+    <div class="row">
+      <h2>每一刀，都欠几次？</h2>
+      <div class="legend">
+        <span><i style="background:#fae8d7"></i>待换</span>
+        <span><i style="background:#e2efe7"></i>已换</span>
+        <span><i style="background:#f0f2ec"></i>不用换</span>
+      </div>
+    </div>
+    <p class="hint">第 <var>i</var> 刀把前 <var>i</var> 个位置截出来。下方保留初始欠账，点一刀就跳到这一对靠近的时刻。</p>
+    <div id="bills" role="group" aria-label="各前缀的初始欠账"></div>
+    <div id="debt" class="bill"></div>
+  </section>
+</div>
+<div class="note">
+  <strong id="result"></strong>
+  <p id="reason"></p>
+</div>
+<details>
+  <summary>为什么起始颜色随便换，账单总数都不变？</summary>
+  <p>记红为 1、蓝为 0，起始串是 <span class="math">x₁, x₂, …, xₛ</span>，其中 <span class="math">s = 2N</span>。末尾的右轮转是目标自己在走，不收借秩费。要让颜色回到初始位置，就必须预先排成 <span class="math">x₂, …, xₛ, x₁</span>。</p>
+  <p>第 <var>i</var> 刀前，起始串与预排目标相差的红色个数是 <span class="math">x₁ − xᵢ₊₁</span>，取绝对值便得这刀的欠账。别处的相邻交换都改变不了这刀前的红色总数。恰有 <var>N</var> 个位置与第一枚异色，所以有 <var>N</var> 刀各欠一次。</p>
+  <p>从左往右扫，处理第 <var>i</var> 刀时照原样保留未扫的后段，眼前的两色恰为 <span class="math">x₁</span> 与 <span class="math">xᵢ₊₁</span>。异色就交换，同色就略过。处理完，前 <var>i</var> 位已排好，第 <var>i</var> + 1 位仍是最初的首色。每条欠账恰付一次。</p>
+  <p><strong>也能反过来玩：</strong>任选 <var>N</var> 刀，把每一刀右边紧挨的那枚染成蓝色，其他全染红。首色必为红，所以恰在你选的那些刀上付费。</p>
+</details>
+<details>
+  <summary>一次就能回去，为什么还要打开多个窗口？</summary>
+  <p>窗口指矩阵临时达到秩三的一个连续时段。一次长距离换组可以直接接通原分组和预排目标，所以单看窗口数只要一次；但它不可能仅交换某两个相邻颜色就完成，因为那至多能还一刀的欠账。</p>
+  <p>本例把各对根的靠近时刻分开，近处的相邻换组可以很便宜，非局部换组则有距离代价。由<a href="free.md">正文中的构造与证明</a>，当靠近距离足够小、速度上限足够高时，秩三总占用时间最短的方案恰用 <var>N</var> 个窗口。<strong>图中不计算实际时间，不假定每次交换一样贵。</strong></p>
+</details>
+<details>
+  <summary>圆点、方块和根的运动有什么关系？</summary>
+  <p>每个圆点或方块都代表一对非实共轭根，红圆和蓝方分别属于两个实因子。两个实根始终固定，令 −1 属红、+1 属蓝，避免把两组整体改名误算成新状态。每个因子都恰有 <var>2N</var> + 1 次。</p>
+  <p>扫过时只有颜色改变，根对的编号不互换；最后右移时颜色跟着根对走，末位绕到首位。回到原样的是不带编号的读数和分组，不是每个编号的位置。图是离散事件示意，不按复平面真实坐标或矩阵速度作图。</p>
+</details>
+<footer><nav><a href="free.md">自由起点的证明</a><a href="speed.md">限速主定理</a><a href="detour.md">指定起点的对照</a></nav><span>离线实验 · 前缀欠账</span></footer>
+<noscript>本页需启用 JavaScript，无需联网。</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=value;};
+const colors={ink:"#142f3e",soft:"#4b656f",teal:"#006859",red:"#b33d26",blue:"#2c5896",rust:"#984219",paper:"#fffef8"};
+const nameOf=c=>c?"红":"蓝";
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+function ledger(xs,step){
+  const s=xs.length,last=2*(s-1),done=Math.min(Math.floor(step/2),s-1);
+  const target=xs.slice(1).concat(xs[0]),debt=[];
+  const items=xs.map((c,j)=>({id:j+1,c}));
+  let paid=0;
+  for(let j=1;j<s;j++){
+    debt.push(Math.abs(xs[0]-xs[j]));
+    if(j<=done && items[j-1].c!==items[j].c){
+      const old=items[j-1].c;
+      items[j-1].c=items[j].c;
+      items[j].c=old;
+      paid++;
+    }
+  }
+  const whole=step===2*s, rolling=step===2*s-1;
+  if(whole)items.unshift(items.pop());
+  const i=step>0&&step<=last?Math.ceil(step/2):0;
+  return {s,last,step,done,i,near:i>0&&step%2===1,rolling,whole,items,debt,paid,target};
+}
+let initial=[1,0,0,1,1,0,1,0],stage=1,picked=-1,state;
+const tabs=[...document.querySelectorAll("button[data-n]")];
+
+function paintEditor(){
+  const n=initial.length/2;
+  tabs.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===n)));
+  put("degree",(4*n+2)+" 次式 · 红蓝各 "+n+" 对");
+  if(el("choose").children.length!==initial.length){
+    el("choose").innerHTML=initial.map((_,k)=>'<button data-id="'+k+'"></button>').join("");
+    el("choose").style.setProperty("--pickcols",String(n<=4?2*n:n));
+    el("bills").style.setProperty("--cols",2*n-1);
+    el("bills").style.setProperty("--smallcols",String(n<=4?2*n-1:n));
+    el("bills").innerHTML=initial.slice(1).map((_,k)=>'<button data-cut="'+(k+1)+'"></button>').join("");
+  }
+  Array.from(el("choose").children).forEach((b,j)=>{
+    b.setAttribute("aria-pressed",String(j===picked));
+    b.setAttribute("aria-label","第 "+(j+1)+" 对，"+nameOf(initial[j])+"色");
+    b.innerHTML='<span class="chip '+(initial[j]?"r":"b")+'">'+(j+1)+'</span>';
+  });
+  put("tip",picked===-1?"点一红一蓝交换，改色后从头扫。":"已选 "+(picked+1)+" 号。再点一个"+nameOf(1-initial[picked])+"色，或点原号取消。");
+}
+function paintBill(){
+  const {s,done,i,near,debt,paid,target}=state;
+  const n=s/2;
+  put("swept",done+" / "+(s-1));put("total",sum(debt));put("paid",paid);put("remain",sum(debt)-paid);
+  Array.from(el("bills").children).forEach((button,j)=>{
+    const k=j+1,word=debt[j]?(done>=k?"已换":"待换"):"同色";
+    button.className=debt[j]?(done>=k?"paid":"due"):"skip";
+    button.setAttribute("aria-label","第 "+k+" 刀，初始欠账 "+debt[j]+"，"+word+"。点按查看。");
+    button.setAttribute("aria-current",i===k?"step":"false");
+    button.innerHTML='<small>刀 '+k+'</small><strong>'+debt[j]+'</strong>';
+  });
+  if(i){
+    const a=sum(initial.slice(0,i)),b=sum(target.slice(0,i));
+    put("debt","第 "+i+" 刀：前 "+i+" 位里，起点有 "+a+" 个红色，预排目标有 "+b+
+      " 个。欠账 |"+a+" − "+b+"| = |"+initial[0]+" − "+initial[i]+"| = "+debt[i-1]+
+      "。"+(debt[i-1]?(near?"这次要交换。":"这笔已还清。"):"本来就平账。"));
+  }else{
+    const owed=debt.map((x,j)=>x?j+1:0).filter(Boolean);
+    put("debt","首色是"+nameOf(initial[0])+"。第 "+owed.join("、")+" 刀原来各欠一次，合计 "+n+" 次，和红蓝怎样排列无关。");
+  }
+  put("result","一次也能回来，但不能只用一次便宜的相邻交换。");
+  put("reason","起点随便选，始终有 "+n+" 笔欠账。一笔相邻交换只能还其中一笔。若想用一个窗口把所有欠账一次还清，就要离开这些便宜的局部换组。");
+}
+
+const line=(a,b,u,v,stroke,width=1,extra='')=>
+  '<path d="M'+a+' '+b+' L'+u+' '+v+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+const text=(x,y,t,size,fill=colors.soft,anchor="middle",extra="")=>
+  '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'" dominant-baseline="central" '+extra+'>'+t+'</text>';
+const shape=(x,y,r,c,extra="")=>{
+  const fill=c?colors.red:colors.blue;
+  return c?'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>':
+       '<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="'+Math.max(1,.28*r)+'" fill="'+fill+'" '+extra+'/>';
+};
+function draw(){
+  const {s,last,done,i,near,rolling,whole,items,target}=state;
+  const svg=el("route"),width=svg.clientWidth,height=191;
+  const pitch=Math.min(88,(width-4)/s),center=width/2,begin=center-s*pitch/2;
+  const pos=j=>begin+(j+.5)*pitch,cut=begin+i*pitch;
+  const r=Math.min(22,pitch*.36), y=79, base=158, small=Math.min(14,r*.8);
+  const colorsNeeded=stage>last?initial:target;
+  const nearGap=Math.min(.74*pitch,2*r+9);
+  const mini=width<440,labelSize=mini?12:14;
+  const title=whole?"当前 · 颜色已归位，编号随根对走":rolling?"当前 · 末位绕回首位，颜色不再变":"当前 · 数字表示根对编号";
+  const parts=[text(2,16,title,labelSize,colors.ink,"start",'font-weight="600"')];
+  if(i){
+    const x0=pos(i-1)-pitch*.45;
+    parts.push('<rect x="'+x0+'" y="32" width="'+1.9*pitch+'" height="78" rx="6" fill="'+(near?"#faebd9":"#e3f1ea")+'"/>');
+  }
+  if(!rolling){
+    for(let j=0;j<s;j++){
+      if(stage<=last&&j<done){
+        parts.push(line(pos(j),y+r+2,pos(j),base-small-3,"#94b5a9",1.2,'stroke-dasharray="3 3"'));
+      }
+    }
+    if(i){
+      parts.push(line(cut,35,cut,108,colors.rust,1.3,'stroke-dasharray="4 3"'));
+      parts.push(line(cut,base-small-7,cut,base+small+9,colors.rust,1.4,'stroke-dasharray="4 3"'));
+    }
+  }else{
+    const right=pos(s-1),left=pos(0);
+    parts.push('<path d="M'+right+' '+y+' Q'+right+' 41 '+center+' 41 Q'+left+' 41 '+left+' '+y+'" stroke="'+colors.teal+'" stroke-width="1.8" fill="none"/>');
+    parts.push('<path d="M'+(left-4)+' '+(y-6)+' l4 7 4 -7Z" fill="'+colors.teal+'"/>');
+    for(let j=0;j<s-1;j++){
+      const end=pos(j+1);
+      parts.push(line(pos(j),y,end,y,"#98b5aa",1.6),'<path d="M'+(end-5)+' '+(y-3)+' l6 3 -6 3Z" fill="'+colors.teal+'"/>');
+    }
+  }
+  for(let j=0;j<s;j++){
+    const focus=near&&(j===i-1||j===i);
+    const cx=focus?cut+(j===i-1?-.5:.5)*nearGap:
+      rolling?(j===s-1?center:pos(j)+pitch/2):pos(j);
+    const cy=rolling&&j===s-1?41:y;
+    const radius=focus?Math.min(r,nearGap*.41):rolling?Math.min(r,15):r;
+    const item=items[j];
+    parts.push(shape(cx,cy,radius,item.c));
+    if(radius>=10.4){
+      parts.push(text(cx,cy+.3,item.id,Math.min(16,radius+1),"#fff","middle",'font-weight="600"'));
+    }else{
+      const above=rolling&&j===s-1;
+      const smallY=above?cy:cy+(rolling?18:-radius-11);
+      if(above){
+        parts.push(text(cx+radius+10,cy,item.id,10,colors.ink,"middle",'style="paint-order:stroke;stroke:#fffef8;stroke-width:3"'));
+      }else{
+        parts.push(text(focus?pos(j):cx,smallY,item.id,Math.min(12,pitch*.65),colors.ink));
+      }
+    }
+    parts.push(shape(pos(j),base,small,colorsNeeded[j],'opacity=".86"'));
+  }
+  parts.push('<rect x="0" y="114" width="'+width+'" height="21" fill="'+colors.paper+'"/>');
+  parts.push(text(2,124,stage>last?"原目标 · 按最初的位置核对颜色":"预排目标 · 在整体右移之前要排成这样",
+    labelSize,colors.ink,"start",'font-weight="600"'));
+  if(!rolling){
+    const matched=whole?s:done;
+    if(matched>0){
+      parts.push(line(begin+.08*pitch,181,begin+(matched-.08)*pitch,181,colors.teal,3,'stroke-linecap="round"'));
+    }
+  }
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  svg.setAttribute("aria-label",title+"。当前颜色 "+items.map(o=>nameOf(o.c)).join("")+"；目标 "+colorsNeeded.map(nameOf).join("")+"。");
+  svg.innerHTML=parts.join("");
+}
+
+function display(next){
+  const s=initial.length;
+  stage=Math.max(0,Math.min(2*s,next));
+  state=ledger(initial,stage);
+  const {i,near,last,paid,rolling,whole,debt}=state;
+  let badge,summary;
+  if(whole){
+    badge="一圈复位";
+    summary="所有位置的颜色都回到起点。末位的 "+s+" 号来到首位，共付 "+paid+" 次。";
+  }else if(rolling){
+    badge="向右轮转";
+    summary="每个根对带着颜色前进一格，末位绕回首位。这一步不换组。";
+  }else if(!stage){
+    badge="起点";
+    summary="把首色"+nameOf(initial[0])+"从左往右传。每次只动一条边，颜色不同才付费。";
+  }else if(near){
+    badge="第 "+i+" 刀 · 靠近";
+    summary=i+"、"+(i+1)+" 号靠近，"+(debt[i-1]?"一红一蓝，下一步交换颜色。":"颜色相同，不必交换。");
+  }else{
+    badge="第 "+i+" 刀 · "+(debt[i-1]?"已交换":"略过");
+    summary=stage===last?"预排目标已完成，下一步让整行向右移一格。":
+      "前 "+i+" 位已经排好，"+(i+1)+" 号接着传首色"+nameOf(initial[0])+"。";
+  }
+  el("badge").classList.toggle("cross",near&&debt[i-1]===1);
+  put("badge",badge);put("explain",summary);
+  el("progress").max=2*s;el("progress").value=stage;
+  el("progress").setAttribute("aria-valuetext",badge);
+  put("stage",stage+" / "+2*s);
+  el("back").disabled=!stage;el("reset").disabled=!stage;
+  el("finish").disabled=stage===last;el("roll").disabled=whole;
+  put("next",whole?"重新开始":rolling?"回到原位":stage===last?"整体右移":near?
+     debt[i-1]?"交换 · 付 1 次":"略过 · 不付费":"下一对靠近");
+  paintEditor();paintBill();draw();
+}
+function setInitial(values){
+  initial=values;
+  picked=-1;
+  display(0);
+}
+function alternating(n){return Array.from({length:2*n},(_,j)=>1-j%2);}
+function shuffled(n){
+  const out=alternating(n);
+  for(let j=out.length-1;j>0;j--){
+    const k=Math.floor(Math.random()*(j+1));
+    [out[j],out[k]]=[out[k],out[j]];
+  }
+  if(out.join("")===initial.join(""))out.unshift(out.pop());
+  return out;
+}
+function gotoStage(step){picked=-1;display(step);}
+tabs.forEach(b=>b.addEventListener("click",()=>setInitial(alternating(+b.dataset.n))));
+el("blocks").addEventListener("click",()=>setInitial(initial.map((_,j)=>Number(2*j<initial.length))));
+el("alternate").addEventListener("click",()=>setInitial(alternating(initial.length/2)));
+el("shuffle").addEventListener("click",()=>setInitial(shuffled(initial.length/2)));
+el("choose").addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-id]");
+  if(!b)return;
+  const j=+b.dataset.id;
+  if(j===picked)picked=-1;
+  else if(picked<0||initial[picked]===initial[j])picked=j;
+  else {
+    const copy=initial.slice();
+    [copy[j],copy[picked]]=[copy[picked],copy[j]];
+    setInitial(copy);return;
+  }
+  paintEditor();
+});
+el("bills").addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-cut]");
+  if(b)gotoStage(2*(+b.dataset.cut)-1);
+});
+el("progress").addEventListener("input",()=>gotoStage(Number(el("progress").value)));
+el("reset").addEventListener("click",()=>gotoStage(0));
+el("back").addEventListener("click",()=>gotoStage(stage-1));
+el("next").addEventListener("click",()=>gotoStage(state.whole?0:stage+1));
+el("finish").addEventListener("click",()=>gotoStage(state.last));
+el("roll").addEventListener("click",()=>gotoStage(2*initial.length));
+window.addEventListener("resize",draw);
+display(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加一秩，能少记几种状态？ · 回态与记忆</title>
+<style>
+:root {
+  --ink:#163443; --quiet:#475e66; --paper:#f6f4ec; --sheet:#fffef8;
+  --rule:#c8d2cc; --teal:#006b5d; --rust:#a03f19; --fade:#e4f0e8;
+  --serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  --math:Georgia,"Times New Roman",var(--serif);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.62 system-ui,"Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1030px,94%); margin:0 auto; padding:16px 0 28px }
+h1,h2,p,figure { margin:0 }
+h1 { font:bold clamp(26px,3.8vw,41px)/1.4 var(--serif); margin:14px 0 5px }
+h1 span { display:inline-block }
+h2 { font:bold 19px/1.45 var(--serif) }
+sup,sub { line-height:0; font-size:.72em }
+var,.math { font-family:var(--math); font-size:1.13em }
+header,footer,nav,.line,.samples,.legend,.steps,.adjust { display:flex; gap:7px 12px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+header { font-size:13px; letter-spacing:.085em; border-bottom:1px solid var(--ink); padding-bottom:7px }
+header span,.soft,.hint,footer { color:var(--quiet) }
+.hint,footer { font-size:14px }
+a { color:var(--teal); text-underline-offset:3px }
+button,input { font:inherit; color:inherit }
+button { border:1px solid #9cb2ae; background:var(--sheet); font-size:14px; padding:5px 11px; min-height:36px; border-radius:5px; cursor:pointer }
+button:enabled:hover { border-color:var(--teal); background:#ebf3eb }
+button[aria-pressed=true],button.primary { color:white; background:var(--ink); border-color:var(--ink) }
+button[aria-pressed=true]:enabled:hover,button.primary:enabled:hover { color:white; background:var(--teal) }
+button:disabled { opacity:.43; cursor:default }
+:focus-visible { outline:3px solid #d77b30; outline-offset:3px }
+input[type=range] { min-width:0; width:100%; margin:0; height:32px; accent-color:var(--teal); cursor:pointer }
+input:disabled { cursor:default }
+.samples { justify-content:flex-start; gap:6px; margin:13px 0 10px }
+.samples b { font-size:14px; margin-right:5px }
+.controls { display:grid; grid-template-columns:1fr 1fr auto; gap:24px; margin-bottom:12px; align-items:center }
+.control { min-width:0 }
+.control label { font-size:14px }
+.control output { color:var(--teal); font-weight:bold }
+.adjust { display:grid; grid-template-columns:33px minmax(0,1fr) 33px; gap:7px }
+.adjust button { min-height:31px; line-height:1; font-size:19px; padding:3px }
+.degree { text-align:right; font-size:15px; line-height:1.4; padding-left:20px; border-left:1px solid var(--rule); min-width:172px }
+.degree strong { font:700 23px/1.4 var(--math) }
+.board { background:var(--sheet); border:1px solid #b8c9c2; border-radius:9px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) }
+.board>section { padding:15px 20px; min-width:0 }
+#dialBox { border-right:1px solid var(--rule) }
+#turnText { color:var(--rust); font-size:14px; font-weight:650 }
+#dial { display:block; width:100%; height:316px; margin:4px 0 0; overflow:visible; font-family:system-ui,"Microsoft YaHei",sans-serif }
+#dial .amount { font:bold 34px var(--math) }
+#dial .bit { font:700 21px/1 ui-monospace,Consolas,monospace }
+.legend { justify-content:center; font-size:13px; gap:5px 13px; color:var(--quiet) }
+.legend i { display:inline-block; box-sizing:content-box; width:8px; height:8px; margin-right:5px; vertical-align:1px }
+.arc { border-top:5px solid var(--teal); height:0!important; width:14px!important; vertical-align:3px!important }
+.pip { background:var(--ink); border-radius:50% }
+.home { border:1.5px solid var(--rust); border-radius:50% }
+.selected { background:var(--rust); transform:rotate(45deg); margin-left:2px }
+[hidden] { display:none!important }
+.steps { display:grid; grid-template-columns:auto 1fr auto; gap:6px; margin:10px 0 0 }
+.steps button { padding-inline:7px; white-space:nowrap }
+.scrub { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; font-size:13px; color:var(--quiet); margin-top:5px }
+#phase { accent-color:var(--rust) }
+#position { display:block; text-align:center; font-size:14px; font-weight:600; min-height:1.62em; color:var(--rust) }
+#compare { display:flex; flex-direction:column; gap:9px }
+#compare table { table-layout:fixed }
+table { border-collapse:collapse; width:100%; text-align:right; font-variant-numeric:tabular-nums }
+th,td { padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:middle }
+th { font-size:13px; font-weight:500; color:var(--quiet) }
+td:first-child,th:first-child { text-align:left }
+#compare th:first-child { width:72px }
+#compare th:last-child { width:76px }
+#compare td { font-size:15px; font-weight:600 }
+#compare td:nth-child(2) { font:700 25px/1.35 var(--math); overflow-wrap:anywhere }
+#compare td.medium { font-size:19px }
+#compare td.long { font:600 15px/1.6 system-ui,sans-serif }
+#compare tbody tr:nth-child(2) { background:var(--fade); color:var(--teal) }
+#compare h2 small { font:normal 13px/1.4 system-ui,sans-serif; color:var(--quiet) }
+.call { border-left:3px solid var(--rust); padding-left:10px; margin:4px 0 }
+.call strong { display:block; font-size:17px; margin-bottom:4px }
+#how,#meaning { font-size:15px; color:var(--quiet) }
+#factor { display:block; font:700 22px/1.38 var(--math); margin-bottom:4px; color:var(--rust) }
+.explain { border-top:1px solid var(--rule); padding-top:9px; margin-top:auto }
+.info { margin:12px 0; font-size:15px; color:var(--quiet) }
+.info strong { color:var(--ink) }
+details { border-top:1px solid var(--rule); padding:11px 0 }
+summary { font-weight:650; cursor:pointer }
+details p { margin-top:7px }
+#minimum { color:var(--teal); font-weight:600; overflow-wrap:anywhere }
+.scroller { overflow-x:auto; max-height:320px; margin-top:10px }
+#options { background:var(--sheet); font-size:14px; line-height:1.4 }
+#options td { white-space:nowrap }
+#options thead { position:sticky; top:0; background:var(--ink) }
+#options th { color:white; white-space:nowrap }
+#options tr.best { color:var(--teal); font-weight:bold; background:var(--fade) }
+footer { border-top:1px solid var(--rule); padding-top:11px; margin-top:4px }
+nav { justify-content:flex-start }
+@media (max-width:870px) {
+  .board>section { padding:12px 13px }
+  #compare { gap:7px }
+  #dial { height:293px }
+  .degree { min-width:145px; padding-left:10px }
+  .controls { gap:14px }
+}
+@media (max-width:730px) {
+  main { padding-top:9px; font-size:15px }
+  h1 { margin-top:12px }
+  header { font-size:12px; letter-spacing:.03em }
+  h2 { font-size:18px }
+  .controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 15px }
+  .degree { grid-column:1/-1; min-width:0; border:none; padding:0; text-align:left }
+  .degree strong { font-size:19px; margin-right:9px }
+  .degree p { display:inline }
+  .board { display:flex; flex-direction:column }
+  #dialBox { border:none; border-top:1px solid var(--rule) }
+  #compare { order:-1 }
+  #compare td { padding-block:4px }
+  #compare td:nth-child(2) { font-size:21px }
+  #compare td.medium { font-size:17px }
+  #compare td.long { font-size:13px }
+  #dial { height:285px }
+  .call { margin:0 }
+  .samples { margin-top:10px; gap:5px }
+  .samples button { padding-inline:9px; flex:1 }
+  .samples b { display:none }
+  .explain { padding-top:6px }
+  .hint,.legend,#position,footer { font-size:13px }
+  #meaning,#how,.info { font-size:14px }
+  #factor { font-size:20px }
+  .call strong { font-size:16px }
+  .adjust { grid-template-columns:30px minmax(0,1fr) 30px; gap:5px }
+  .adjust button { min-height:34px }
+  .steps button { min-height:40px }
+}
+@media (max-width:445px) {
+  .control label { font-size:13px }
+  .control .line { gap:0 3px }
+  .control output { font-size:14px }
+  .samples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .samples button { padding-inline:3px; font-size:13px }
+  #compare th:first-child { width:62px }
+  #compare th:last-child { width:55px }
+  #compare th,#compare td { padding-inline:4px }
+  #compare th { font-size:12px }
+  .board>section { padding:10px 11px }
+  #dial { height:auto; max-height:290px }
+  header span { font-size:11px }
+  h1 { font-size:clamp(21px,6.4vw,26px) }
+  .controls { gap:6px 12px }
+  .legend { gap:4px 8px }
+  .line { gap:4px }
+  nav { gap:5px 12px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>数学考古　／　沿曲线降秩</strong><span>计算与记忆</span></header>
+<h1><span>加一秩，</span><span>能少记几种状态？</span></h1>
+<p>让多项式的根连续移动，始终不相撞。读数回到原值时，负责计算的矩阵未必复原。把允许的秩提高一档，能省下多少记忆？</p>
+
+<section class="samples" aria-label="典型根型">
+  <b>换个例子</b>
+  <button data-r="4" data-s="5">四状态　(4, 5)</button>
+  <button data-r="6" data-s="7">两状态　(6, 7)</button>
+  <button data-r="1" data-s="10">免记忆　(1, 10)</button>
+  <button data-r="12" data-s="13">隔四取一　(12, 13)</button>
+</section>
+<section class="controls" aria-label="调整根型">
+  <div class="control">
+    <div class="line"><label for="r">实根数的一半 <var>r</var></label><output id="real" for="r"></output></div>
+    <div class="adjust">
+      <button data-key="r" data-delta="-1" aria-label="减少两个实根">−</button>
+      <input id="r" type="range" min="0" max="32" value="4">
+      <button data-key="r" data-delta="1" aria-label="增加两个实根">+</button>
+    </div>
+  </div>
+  <div class="control">
+    <div class="line"><label for="s">非实共轭对数 <var>s</var></label><output id="nonreal" for="s"></output></div>
+    <div class="adjust">
+      <button data-key="s" data-delta="-1" aria-label="减少一对非实根">−</button>
+      <input id="s" type="range" min="0" max="96" value="5">
+      <button data-key="s" data-delta="1" aria-label="增加一对非实根">+</button>
+    </div>
+  </div>
+  <div class="degree"><strong id="degree"></strong><p class="hint" id="counts"></p></div>
+</section>
+
+<div class="board">
+  <section id="dialBox">
+    <div class="line"><h2>秩三方案怎么走</h2><span id="turnText"></span></div>
+    <figure>
+      <svg id="dial" viewBox="0 0 364 342" role="img"></svg>
+      <figcaption class="legend">
+        <span id="rootKey"><i class="pip"></i>实根</span>
+        <span id="arcKey"><i class="arc"></i>正弧</span>
+        <span id="homeKey"><i class="home"></i>原选位置</span>
+        <span id="nowKey"><i class="selected"></i>随动记号</span>
+      </figcaption>
+    </figure>
+    <div class="scrub">
+      <span>起点</span><input id="phase" type="range" min="0" max="400" value="100" aria-label="拖动实根，从起点走到方案第一次复位"><span id="endText"></span>
+    </div>
+    <div class="steps">
+      <button id="back">退一圈</button><button class="primary" id="next">走一圈 →</button><button id="reset">回到起点</button>
+    </div>
+    <output id="position" for="phase"></output>
+  </section>
+  <section id="compare">
+    <h2>三种预算 <small>同一根型，允许任意闭路</small></h2>
+    <table aria-label="最少内部状态与二进制编号位数">
+      <thead><tr><th>秩上限</th><th>最少状态数</th><th>位数</th></tr></thead>
+      <tbody>
+        <tr><td>秩 2</td><td id="m2"></td><td id="b2"></td></tr>
+        <tr><td>秩 3</td><td id="m3"></td><td id="b3"></td></tr>
+        <tr><td>秩 4</td><td>1</td><td>0 位</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">位数只算给这些状态做二进制编号的最低成本。只有 1 种状态，就不用另记历史。</p>
+    <div class="call" aria-live="polite">
+      <strong id="saving"></strong>
+      <p id="meaning"></p>
+    </div>
+    <div class="explain">
+      <span id="factor"></span>
+      <p id="how"></p>
+    </div>
+  </section>
+</div>
+<p class="info"><strong>一条路的周期，不等于所有路的状态数。</strong> 圆图演示一套秩三方案，不是说每条闭路都必须走这么多圈。调节 <var>r</var>、<var>s</var> 会换一道题，回到新的起点。</p>
+
+<details>
+  <summary>改变规则，状态数还一样吗？</summary>
+  <p><strong>条件一：允许非实根互相碰撞，实根仍是单根。</strong> <span id="collision"></span> 这里仍要求方案在整个允许区域上连续，不能在碰撞处临时分支。<a href="zero-lines.md">看碰撞时的证明</a></p>
+  <p><strong>条件二：根仍互不相撞，但让实根独自轮转时不改变状态。</strong> <span id="marked"></span> <a href="marked.md">看标记非实根的方案</a></p>
+  <p class="hint">两项分别与主表比较，不同时施加。</p>
+</details>
+<details>
+  <summary>秩二那一栏怎么算？</summary>
+  <p>实根存在时，把次数为 2<var>d</var> 的式子分成两个实 <var>d</var> 次因子，其中 <var>d</var> = <var>r</var> + <var>s</var>。一组若拿 <var>i</var> 个实根、<var>j</var> 对非实根，就有 <var>i</var> + 2<var>j</var> = <var>d</var>。</p>
+  <p>实根每次轮转两格，最短周期为 <var>r</var> / gcd(<var>r</var>, <var>i</var>)。非实根可任意交换，共有 C(<var>s</var>, <var>j</var>) 种选择。两数相乘，在所有分法里取最小。互补两行在这里合并显示，不把结果再除以二。</p>
+  <p id="minimum"></p>
+  <div class="scroller">
+    <table id="options" aria-label="秩二分组候选值">
+      <thead><tr><th>实根 i</th><th>非实对 j</th><th>实根周期</th><th>非实分法</th><th>状态数</th></tr></thead>
+      <tbody id="choices"></tbody>
+    </table>
+  </div>
+</details>
+<details>
+  <summary>秩三为什么只看最大的二幂因子？</summary>
+  <p>先看需要记忆的区域：<var>r</var> 是正偶数，<var>s</var> 是大于 <var>r</var> 的奇数。把 <var>r</var> 写成二幂 <var>q</var> 乘一个奇数。正弧从 0 开始编号，每隔 <var>q</var> 条选一条，选中的弧数就是奇数。</p>
+  <p>在选中正弧的中点各取一个实根，余下次数补入无实根的二次因子，得到一个 <var>d</var> 次式 <var>Q</var>。这里 <var>d</var> 为奇数，正好需要奇数个一次因子。<var>Q</var> 在负弧和端点没有零点，所以给原式 <var>f</var> 加上足够大的 <var>CQ</var>²，便能使它处处非负。</p>
+  <p>非负式可以连续表示成两个平方之和，再减去一个平方，矩阵秩至多三。只须记住哪一组弧被选中，共 <var>q</var> 种。即使允许别的连续方案也无法少记，这个下界要用到非实根彼此绕行，不能只靠观察圆图证明。</p>
+</details>
+<details>
+  <summary>这里的“一圈”和“状态”分别是什么？</summary>
+  <p>输入是实二元齐次式本身，不是只看零点或把整体变号忽略。实射影直线画成一个圆，正负弧交替。图中实根等距，非实根固定。沿顺时针挪过两个实根间距时，正负弧回到原位，整个式子也复原。这称为一圈，并非每个实根都转过 360°。</p>
+  <p>一套方案要在这个根型内的每条路径上连续运行，随路更新的内部状态取有限覆盖中的一层。表中数的是所需的最少层数，不是某个时刻可写下的全部不同矩阵。矩阵本身的实数存储、有效位数和运算成本另计。</p>
+</details>
+<footer>
+  <nav><a href="memory.md">状态数证明</a><a href="returns.md">秩二计数</a><a href="chambers.md">连续选择</a><a href="loop.html">一圈换支实验</a></nav>
+  <span>离线实验 · 整数计数</span>
+</footer>
+<noscript>需要支持 BigInt 的现代浏览器并开启 JavaScript。无需联网。</noscript>
+</main>
+<script>
+"use strict";
+// Integer state counts. Keep combinatorial quantities out of floating point.
+function gcd(a,b){
+  while(b){ [a,b]=[b,a%b]; }
+  return a;
+}
+function bits(n){ return n===1n?0:(n-1n).toString(2).length; }
+function stateCounts(r,s){
+  if(!Number.isSafeInteger(r)||!Number.isSafeInteger(s)||r<0||s<0||r+s===0)
+    throw new RangeError("Require r,s >= 0 and r+s > 0");
+  const d=r+s, hard=r>0&&r%2===0&&s>r&&s%2===1;
+  let q=1;
+  if(hard) while(r%(2*q)===0) q*=2;
+  const rows=[];
+  let m2=null,choices=1n;
+  // Choose the representative with fewer nonreal pairs; complementary
+  // choices have gcd(r,i)=gcd(r,2r-i), and the same binomial coefficient.
+  if(r>0) for(let j=0;2*j<=s;j++){
+    const i=d-2*j;
+    if(i>=0&&i<=2*r){
+      const period=r/gcd(r,i);
+      const cost=BigInt(period)*choices;
+      rows.push({i,j,period,choices,cost});
+      if(m2===null||cost<m2) m2=cost;
+    }
+    choices=choices*BigInt(s-j)/BigInt(j+1);
+  }
+  if(r===0) m2=1n;
+  return {r,s,d,hard,q,rows,m2,b2:bits(m2),b3:bits(BigInt(q))};
+}
+
+const el=id=>document.getElementById(id);
+let state, pending=null, timer=0;
+const presets=Array.from(document.querySelectorAll(".samples button"));
+const controls=Array.from(document.querySelectorAll("button[data-key]"));
+const put=(id,value)=>{el(id).textContent=value;};
+const timebar=el("phase");
+function describe(){
+  const {r,s,d,hard,q,m2,b2,b3,rows}=state;
+  put("real",r);
+  put("nonreal",s);
+  put("degree",2*d+" 次式");
+  put("counts",2*r+" 个实根，"+s+" 对非实根");
+  put("m2",m2.toString());
+  el("m2").className=m2.toString().length>15?"long":m2.toString().length>9?"medium":"";
+  put("b2",b2+" 位");
+  put("m3",q);
+  put("b3",b3+" 位");
+  put("saving",b2===b3?"秩二已经不必记住历史。":"秩二换秩三，少记 "+(b2-b3)+" 位。");
+  let formula,how,meaning;
+  if(hard){
+    const odd=r/q;
+    meaning="r 是正偶数，s 是大于 r 的奇数。秩三仍要区分 "+q+" 种状态，秩四才不必记录历史。";
+    formula="r = "+r+" = 2<sup>"+b3+"</sup> × "+odd+"，q = "+q;
+    how="沿 "+r+" 条正弧每 "+q+" 条选一条，共选 "+odd+" 条。每圈实根移两格，记号挪到下一条正弧。圈内用 "+b3+" 位记录位置编号除以 "+q+" 的余数。走完 "+q+" 圈，记号第一次复位。";
+  } else if(!r){
+    meaning="没有实根，非零读数的符号不变。选择上半平面的全部根，组成复因子，用它的实部、虚部就能连续表示。";
+    formula="r = 0";
+    how="图中以恒正读数为例。没有实根可轮转，所以关闭走圈操作；非实根互换不改变所取的整组因子。";
+  } else if(!s||s===r){
+    meaning=!s?"全部根都在实轴上。取隔一个实根就选一个的配对，轮转两格后仍是同一组。":"实根数和非实根数相等。所有实根放进一组，所有非实根放进另一组，正好平分。";
+    formula=!s?"s = 0":"s = r = "+r;
+    how="秩三允许沿用秩二的方案。圆上的编号固定在起点位置，一圈后正负弧和分组同时复原。";
+  } else {
+    meaning="秩二不能给所有闭路同一张起始矩阵。多用一个方向后，矩阵只需根据当前输入选择，不必记录历史。";
+    formula="d = r + s = "+d;
+    how=d%2===0?
+      "d 是偶数，可用在实圆上不为零的平方项调平，不必选中特殊正弧。图中只演示实根轮转。":
+      r%2===1?
+      "r 和 d 都是奇数，可以把全部 "+r+" 条正弧的中点一起用上。记号跟着实根移动，一圈后整组复原。":
+      "这里 s 小于 r，实根足够多。秩三能在同一读数下把相邻分组连续接起来。圆图只演示实根轮转，不画插值矩阵。";
+  }
+  el("factor").innerHTML=formula;
+  put("meaning",meaning);
+  put("how",how);
+  const collide=r===0?1:s<=r?r/gcd(r,s):null;
+  put("collision",(collide===null?"秩二在任何有限无分支覆盖上都做不到。":"秩二最少 "+collide+" 种状态。")+
+    "秩三仍需 "+q+" 种，秩四仍需 1 种。");
+  if(hard){
+    const marked=(s-r+1)/2, n=rows.find(row=>row.j===marked).choices;
+    put("marked","秩三改为从 "+s+" 对中标出 "+marked+" 对，最少 "+n+" 种状态（"+bits(n)+" 位），高于主表的 "+q+" 种。");
+  }else{
+    put("marked","秩三原本就能不用额外记忆，仍只需 1 种状态。");
+  }
+  el("options").hidden=!r;
+  put("minimum",!r?"无实根时另论，最少 1 种状态。":"取最小值 "+m2+"。下表绿色行均能达到。");
+  el("choices").innerHTML=rows.map(o=>'<tr'+(o.cost===m2?' class="best"':'')+'>'+
+    [o.i,o.j,o.period,o.choices,o.cost].map(n=>'<td>'+n+'</td>').join("")+'</tr>').join("");
+  presets.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.r===r&&+b.dataset.s===s)));
+  controls.forEach(b=>{
+    const target=el(b.dataset.key),candidate=+target.value+Number(b.dataset.delta);
+    b.disabled=candidate<+target.min||candidate>+target.max;
+  });
+  timebar.disabled=!r;
+  timebar.max=100*q;
+  put("endText",r?q+" 圈":"无实根");
+  el("rootKey").hidden=!r;
+  el("nowKey").hidden=el("homeKey").hidden=!showMarks();
+}
+function showMarks(){
+  const {r,s,d,hard}=state;
+  return hard || (s>0&&s!==r&&r%2===1&&d%2===1);
+}
+
+const tau=2*Math.PI;
+const ink="#163443",teal="#006b5d",rust="#a03f19",soft="#506972",paper="#fffef8";
+const point=(a,r)=>[182+r*Math.sin(a),171-r*Math.cos(a)].map(x=>x.toFixed(3));
+function dot(a,r,size,fill,edge="none",stroke=1){
+  const [x,y]=point(a,r);
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="'+stroke+'"/>';
+}
+function path(a,b,r,style){
+  return '<path d="M'+point(a,r)+' A'+r+' '+r+' 0 0 1 '+point(b,r)+'" '+style+' fill="none"/>';
+}
+function label(x,y,value,size,color=ink,extra=""){
+  return '<text x="'+x+'" y="'+y+'" dominant-baseline="central" text-anchor="middle" font-size="'+size+'" fill="'+color+'" '+extra+'>'+value+'</text>';
+}
+function buildRing(){
+  const {r,q}=state, marks=showMarks(), parts=[], wheel=[], scale=[];
+  const rad=120;
+  parts.push('<circle cx="182" cy="171" r="94" fill="#f5f5ed"/>');
+  if(!r){
+    parts.push('<circle cx="182" cy="171" r="'+rad+'" fill="none" stroke="'+teal+'" stroke-width="8"/>');
+  } else {
+    const unit=tau/r,half=unit/4;
+    for(let j=0;j<r;j++){
+      const a=unit*j,chosen=marks&&j%q===0;
+      wheel.push(path(a+half,a+3*half,rad,'stroke="#9baead" stroke-width="3" stroke-dasharray="3.8 3"'));
+      wheel.push(path(a-half,a+half,rad,'stroke="'+(chosen?rust:teal)+'" stroke-width="7"'));
+      wheel.push(dot(a-half,rad,r>20?3.2:4.3,ink,paper,1.4),dot(a+half,rad,r>20?3.2:4.3,ink,paper,1.4));
+      if(chosen){
+        wheel.push('<rect x="177.9" y="46.9" width="8.2" height="8.2" fill="'+rust+'" stroke="'+paper+'" stroke-width="1.65" transform="rotate('+(a*360/tau)+' 182 171) rotate(45 182 51)"/>');
+        scale.push(dot(a,135,4.2,paper,rust,1.6));
+      }
+      const [x,y]=point(a,155);
+      scale.push(label(x,y,j,r>24?13:15,chosen?rust:soft,'font-weight="650"'));
+    }
+    parts.push('<g id="wheel">'+wheel.join("")+'</g>',scale.join(""));
+  }
+  el("dial").innerHTML=parts.join("")+'<g id="inside"></g>';
+}
+function memoryBits(value,width){
+  const symbols=value.toString(2).padStart(width,"0").split("");
+  return symbols.map((symbol,i)=>{
+    const x=182+(i-(width-1)/2)*31;
+    const fill=symbol==="1"?rust:paper;
+    const stroke=symbol==="1"?rust:"#93aaa1";
+    return '<rect x="'+(x-13)+'" y="154" width="26" height="34" rx="4" fill="'+fill+'" stroke="'+stroke+'"/>'+
+      label(x,171,symbol,20,symbol==="1"?paper:ink,'class="bit"');
+  }).join("");
+}
+function displayPhase(value){
+  const {r,q,hard}=state,turn=value/100,stopped=value%100===0;
+  const end=100*q;
+  const shown=stopped?String(turn):turn.toFixed(2);
+  timebar.value=value;
+  timebar.setAttribute("aria-valuetext",r?shown+" 圈，共 "+q+" 圈":"无实根可轮转");
+  if(r) el("wheel").setAttribute("transform","rotate("+(turn*360/r)+" 182 171)");
+  const headline=!r?"无实根":!stopped?"根在移动":turn===0?"初始位置":"读数已归位";
+  const center=hard&&stopped?memoryBits(turn%q,state.b3):
+          label(182,171,stopped?"0 位":shown+" 圈",32,teal,'class="amount"');
+  const footer=!r?"无需选弧":!stopped?"本圈尚未完成":!hard?"无需另记历史":
+    turn===q?"状态 0 · 已复位":turn===0?"状态 0 · 起始":"状态 "+(turn%q)+" · 未复位";
+  el("inside").innerHTML=[
+    label(182,127,headline,16,soft),center,label(182,215,footer,15,ink)
+  ].join("");
+  put("turnText",r?"已走 "+shown+" 圈":"无实根");
+  let position;
+  if(!r) position="实射影圆上没有零点";
+  else if(!stopped) position="每一圈从一条正弧走到下一条正弧";
+  else if(hard){
+    const indices=[];
+    for(let j=turn%q;j<r;j+=q) indices.push(j);
+    position="当前选中位置："+indices.join("、");
+  } else position=showMarks()?"正弧全部选中，整组选法不变":"正弧编号固定在起点位置";
+  put("position",position);
+  el("dial").setAttribute("aria-label",r?"顺时针走过 "+shown+" 圈，"+footer+"。"+position:"无实根，恒正读数示意");
+  const destination=pending===null?value:pending;
+  el("back").disabled=!r||destination===0;
+  el("next").disabled=!r||destination===end;
+  el("reset").disabled=!r||(!destination&&!value);
+}
+function stop(){
+  cancelAnimationFrame(timer);
+  pending=null;
+}
+function changeRoots(reset=true){
+  stop();
+  const r=+el("r").value,s=+el("s").value;
+  el("r").min=s===0?1:0;
+  el("s").min=r===0?1:0;
+  state=stateCounts(r,s);
+  describe();
+  buildRing();
+  displayPhase(reset?0:100);
+}
+function advance(direction){
+  const start=+timebar.value,current=pending===null?start:pending;
+  const goal=direction>0?Math.floor(current/100+1)*100:Math.ceil(current/100-1)*100;
+  stop();
+  if(!state.r||goal<0||goal>+timebar.max) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    displayPhase(goal);
+    return;
+  }
+  pending=goal;
+  const began=performance.now();
+  function step(now){
+    const t=Math.min(1,Math.max(0,(now-began)/440));
+    if(t>=1) pending=null;
+    displayPhase(Math.round(start+(goal-start)*t*t*(3-2*t)));
+    if(t<1) timer=requestAnimationFrame(step);
+  }
+  timer=requestAnimationFrame(step);
+}
+el("r").addEventListener("input",()=>changeRoots());
+el("s").addEventListener("input",()=>changeRoots());
+presets.forEach(b=>b.addEventListener("click",()=>{
+  el("r").value=b.dataset.r;
+  el("s").value=b.dataset.s;
+  changeRoots();
+}));
+controls.forEach(b=>b.addEventListener("click",()=>{
+  const input=el(b.dataset.key);
+  input.value=+input.value+Number(b.dataset.delta);
+  changeRoots();
+}));
+timebar.addEventListener("input",()=>{stop();displayPhase(+timebar.value);});
+el("next").addEventListener("click",()=>advance(1));
+el("back").addEventListener("click",()=>advance(-1));
+el("reset").addEventListener("click",()=>{stop();displayPhase(0);});
+changeRoots(false);
+</script>
+</body>
+</html>

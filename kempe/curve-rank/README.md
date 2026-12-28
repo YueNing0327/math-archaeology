@@ -2,6 +2,18 @@
 
 [一圈归位，两圈复原](loop.html) · [先试四个根的碰撞](switch.html) · [连续选择的主定理](continuous.md) · [一帧和两帧之间](signals.md) · [回到 Kempe](../README.md)
 
+**[继续：秩与记忆怎样兑换？](memory.md)**　[调根数算最少状态](memory.html) · [两张实验台，各自不需要记忆，一起用却需要](tori.html)
+
+**[给矩阵限速：抹掉一圈记忆要多久？](speed.md)**　[在原六次式上调节速度](speed.html) · [一次就能回来，为何反而要分成很多次？](free.html)
+
+**把目标停住，最短路还是要反复换组。**　[一个中转位怎样逼出任意多次换组](relay.md) · [两矩阵只差百万分之六，实际至少走直线距离的 816 倍](pinch.md)
+
+**[两次能到，最短路却要 100 次](counter.html)**　[三十次整系数实例](register.md) · [碰撞簇的精确上限](capacity.md) · [二进制进位的长度证书](counter.md)
+
+**[从计数器到任意有限状态机](state-machine.md)**　[喂一串字母，看分岔和汇合](machine.html) · [双向通道如何选出方向](ports.md)
+
+**[哪些距离表能精确装进同一张多项式？](metric.md)**　[自己画图，找出阻碍](metric.html) · [为什么最短路过秩二点必须换惯性](cone.md)
+
 **同一张抛物线上，有些四次读数可以用三张不同的秩二矩阵算出来。** 当两个实根相撞，再变成共轭复根，碰撞后却只剩一张。如果起初选的不是这一张，读数一直平滑，负责计算的矩阵却不得不跳变。
 
 [打开实验](switch.html)，先选一组配对，再选一对相邻的根相撞。九种组合中三种接得上，六种接不上。试着换一个初始配对：总有某条路线会逼它跳变。
@@ -42,6 +54,26 @@ $$
 - [二秩最少回态数](returns.md)：当 $r=1,d$ 为奇数，跟随全部闭路恰有 $\binom{d-1}{(d-1)/2}$ 种可能终态。$d=11$ 时是 252 种，不是说某一条闭路需要走 252 圈。
 - [多加一秩就能抹去记忆吗？](chambers.md) 上述 252 种状态可以用三秩全部消掉。但当 $r>0$ 为偶数、$s>r$ 为奇数时，三秩仍然不够。最小的例子是四个实根、三对非实根的十次式。证明把正负特征方向记成一张图，再看两种可以交换顺序的运动在树上能否同时实现。
 
+### 如果允许系统记住来路
+
+[有限覆盖上的状态数定理](memory.md)给出完整的二、三、四秩对照。例：有 4 个实根和 9 对非实根的二十二次式，二秩最省要 252 种状态，三秩降到 2，四秩降到 1。三秩那一位必须能区分实根的轮转。如果禁止纯实轮转改变状态，最优值会从 2 变成 **126**，不只是多用一位。
+
+| 换一种问法 | 入口 |
+|---|---|
+| 什么才算记对了？状态很多能弥补记错吗？ | [状态刚性](rigidity.md) · [改用非实点作标记](marked.md) |
+| 22 次式恰有两个实根时，9、30、252 分别在数什么？ | [谁先挑路，谁先装机器](period.md) |
+| 路线已经给定，只在短时间内多用一秩够不够？ | [最少升秩窗口与六次式的一圈复位](fiber.md) |
+| 如果给矩阵限速，哪一刻换组最划算？ | [起点处的最短曲线](sextic-distance.md) · [整圈估价](turn.md) · [不停钟的执行方案](moving.md) |
+| 目标在动时，顺着换与逆着换代价一样吗？ | [高速下的第二项](second-order.md) · [有限速度的四次式](clock.md) |
+| 最少次数与最短总时间能相差多远？ | [指定初值的六次式](detour.md) · [任意初值与指定时机](free.md) |
+| 多对根同时靠近，最短路还要绕吗？ | [把碰撞附近的距离算成一张有限图](cluster.md) |
+| 目标静止时，直线距离能预报真实行程吗？ | [两窗可达，最短路却要任意多窗](relay.md) · [任意次数的幂次损失](pinch.md) |
+| 固定多项式次数，最短路能被迫换多少次？ | [指数增长和模型内精确上界](capacity.md) · [不同窗口预算的价格](register.md) |
+| 不告诉矩阵终点，只给一串输入，能不能让它读对？ | [有外部读数检查的状态机](state-machine.md) · [整数实例](machine-aba.json) |
+| 能把任意地点间的距离写进矩阵吗？ | [精确判据、任意精度构造和次数下界](metric.md) · [三叶星反例](star.json) |
+| 为什么把两个各自能做的实验放到一起，会变得做不到？ | [双环面和系数容差](tori.md) |
+| 为什么只记录零直线，绕数会差一倍？ | [Vassiliev 作者稿的一个细节](zero-lines.md) |
+
 ## 3　什么时候还可以压，什么时候必然失效？
 
 | 改动 | 结论 |
@@ -67,6 +99,26 @@ $$
 ~~~sh
 python -B kempe/curve-rank/select_rank.py
 python -B kempe/curve-rank/returns.py
+python -B kempe/curve-rank/memory.py
+python -B kempe/curve-rank/period.py
+python -B kempe/curve-rank/fiber.py
+python -B kempe/curve-rank/sextic_distance.py
+python -B kempe/curve-rank/turn_bounds.py
+python -B kempe/curve-rank/turn_floor.py
+python -B kempe/curve-rank/moving.py
+python -B kempe/curve-rank/second_order.py
+python -B kempe/curve-rank/clock.py
+python -B kempe/curve-rank/detour.py
+python -B kempe/curve-rank/free.py
+python -B kempe/curve-rank/cluster.py
+python -B kempe/curve-rank/relay.py
+python -B kempe/curve-rank/counter.py
+python -B kempe/curve-rank/register.py
+python -B kempe/curve-rank/ports.py
+python -B kempe/curve-rank/state_machine.py
+python -B kempe/curve-rank/metric.py
+python -B kempe/curve-rank/pinch.py
+python -B kempe/curve-rank/tori.py
 python -B kempe/curve-rank/quartic.py
 python -B kempe/curve-rank/drift.py
 python -B kempe/curve-rank/gaps.py
@@ -77,4 +129,4 @@ python -B kempe/curve-rank/signals.py
 
 这是研究手稿。乘积空间的最小维数、非负二元式的分解、乘法映射的拓扑度和预装字典的最大秩背景都有前人结果，各篇在使用处列出。这里独立推导的是选择规则的代价、容差、缺项及热演化等具体问题，未作排他性优先权判断。脚本核对有限例子和代数恒等式，不能替代全称证明。
 
-还值得追的是**让切换付出代价**：允许矩阵偶尔跳变，但每次只能改一个读头，能否用比全局连续方案更少的通道，同时限制整段运动的总跳变量？[这条线最初的回态问题](../return-law.md)只数不同终态，不计切换代价。
+[最初的回态问题](../return-law.md)只数不同终态，不计沿途代价。现在能分清能不能回、至少换几次、限速后最少占用多久。还有个空缺：[六次式的整圈估价](turn.md)把最佳时刻压到了半圈附近，但最佳点是否正好在半圈？ 还有一个独立问题：在全实单根、系数归一的 $2d$ 次式上，[指数 $1/(d-1)$ 的内外距离比较](pinch.md)能否做到？

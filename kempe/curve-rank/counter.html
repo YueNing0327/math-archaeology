@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两次能到，最短路却要几次？ · 静止目标实验</title>
+<style>
+:root{--paper:#f5f4ed;--ivory:#fffef9;--ink:#122f36;--quiet:#4b6266;--edge:#c7d1ca;--green:#006559;--orange:#ac441a;--mono:ui-monospace,Consolas,monospace;--serif:"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:18px 26px 32px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:700 22px/1.35 var(--serif)}
+h1{font-size:clamp(28px,4vw,46px);margin:18px 0 10px;letter-spacing:-.025em}
+h1 span{color:var(--green);white-space:nowrap}
+h2{font-size:19px}
+a{color:var(--green);text-underline-offset:4px}
+header,footer,.row,nav,.adjust,.stepper{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:9px;letter-spacing:.06em}
+header,footer,small,.quiet{color:var(--quiet);font-size:13px}
+header a{text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=number]{background:var(--ivory);border-radius:5px;border:1px solid #aabdb6;min-height:37px;font-size:14px;padding:5px 10px}
+button,select{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--green);background:#e2f4ed}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #dc9151;outline-offset:3px}
+button[aria-pressed=true],#play{background:var(--green);border-color:var(--green);color:white}
+#play:hover{background:#114a44}
+#direct[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+select{max-width:100%}
+.adjust{padding:18px 0 14px}
+.adjust label{font-size:14px}
+#target{width:112px}
+.buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.experiment{display:grid;grid-template-columns:1.1fr 1fr;gap:15px;align-items:stretch}
+.panel,figure{border:1px solid var(--edge);border-radius:10px;background:var(--ivory)}
+.panel{display:flex;flex-direction:column;min-width:0}
+.console{background:#14383b;color:#fffef9;padding:17px 20px;border-radius:9px 9px 0 0;--accent:#a3efcb}
+.console.off{--accent:#ffbf8d}
+.console small{color:#c3d6d2}
+.sum{display:flex;gap:5px 14px;align-items:center;flex-wrap:wrap;padding-bottom:11px;border-bottom:1px solid #476565}
+#total{font:bold clamp(19px,2.4vw,24px) var(--mono);color:var(--accent);letter-spacing:-.04em}
+#change{color:var(--accent);font-size:13px;font-weight:bold;margin-left:auto}
+.reg{display:grid;align-items:center;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:9px 0}
+.reg b{font:600 21px var(--mono);display:block;line-height:1.3}
+.bits{display:grid;gap:4px;grid-template-columns:repeat(var(--count),minmax(0,1fr));max-width:100%}
+.bit{border:1px solid #658180;background:#214549;color:#b7ccca;border-radius:4px;display:grid;place-items:center;font:600 20px var(--mono);height:36px}
+.bit.on{background:#d0e7db;color:#133637;border-color:#d0e7db}
+.bit.diff{box-shadow:0 0 0 2px #f7b569 inset;border-color:#f7b569}
+.bit.on.diff{background:#ffdcac}
+.reg.mid{padding:4px 0}
+.mid .bit{width:39px}
+.mid .buttons{gap:12px}
+.many{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.many .bit{height:28px;font-size:16px}
+.controls{padding:15px 19px 17px}
+.stepper{font-size:14px}
+#now{font:600 18px var(--mono)}
+input[type=range]{accent-color:var(--green);width:100%;margin:14px 0 17px;cursor:pointer;display:block}
+.explain{margin-top:13px;border-top:1px solid var(--edge);padding-top:12px;font-size:15px}
+#what{color:var(--green);font-weight:700}
+#what.off{color:var(--orange)}
+figure{padding:16px 17px 13px;min-width:0;display:flex;flex-direction:column}
+#chart{width:100%;display:block;margin:auto;max-height:344px;overflow:visible}
+figcaption{font-size:13px;color:var(--quiet)}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13px;margin-top:10px}
+.key span:before{content:"";display:inline-block;vertical-align:middle;border-top:3px solid var(--green);width:22px;margin-right:7px}
+.key span:nth-child(2):before{border-top:3px dashed var(--orange)}
+.proof{display:grid;grid-template-columns:auto 1fr;gap:16px 30px;margin:18px 0;padding:18px 21px;border-top:2px solid var(--ink);background:var(--ivory)}
+.big{color:var(--green);font:bold 30px var(--serif);line-height:1.4}
+.budget{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;padding:0 20px 14px;align-items:center}
+.budget output{font-weight:bold;color:var(--green)}
+.budget input[type=range]{margin:12px 0 0}
+.budget b{font:600 20px var(--mono);color:var(--ink)}
+@media(max-width:700px){.budget{grid-template-columns:1fr;padding:0 12px 10px}}
+.proof p{font-size:15px}
+footer{margin-top:15px;border-top:1px solid var(--edge);padding-top:14px}
+@media(max-width:850px){.experiment{grid-template-columns:1fr}main{padding:13px 17px 25px;max-width:680px}#chart{max-height:330px}}
+@media(max-width:520px){main{padding:12px}.console,.controls,figure{padding:13px}.proof{grid-template-columns:1fr;gap:6px;padding:13px}body{font-size:15px}.adjust,.row,.stepper{gap:9px}.buttons{gap:5px}button,select,input[type=number]{padding:5px 8px}.reg{grid-template-columns:minmax(58px,auto) minmax(0,1fr)}.reg b{font-size:17px}.bits{gap:2px}.bit{font-size:16px;height:30px}.mid .buttons{gap:6px}.mid .bit{width:30px}.sum{gap:6px}#change{margin:0}.many .bit{font-size:14px}header{letter-spacing:0}h1{font-size:29px}.adjust label{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between}#size{min-width:0;max-width:78%}.big{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="README.md">← 沿曲线降秩</a><span>静止目标实验　/　进位链</span></header>
+<h1>两次能到，最短路却要<span id="headline"> 100 次</span></h1>
+<p>多项式始终不动。只改变计算它的矩阵，每次从秩二升到秩三、再回到秩二，就算一次换组。</p>
+<div class="adjust">
+  <label>构造 <select id="size" aria-label="选择次数和位数">
+  <option value="2,2">14 次式 · 两侧各 2 位</option>
+  <option value="3,2">16 次式 · 左 3 右 2 位</option>
+  <option value="4,4">22 次式 · 两侧各 4 位</option>
+  <option value="6,6" selected>30 次式 · 两侧各 6 位</option>
+  <option value="10,10">46 次式 · 两侧各 10 位</option>
+  <option value="20,20">86 次式 · 两侧各 20 位</option>
+  </select></label>
+  <label>终点站 <input type="number" min="3" max="126" id="target" value="100" step="1"> <span class="quiet" id="max"></span></label>
+  <div class="buttons" role="group" aria-label="路线">
+    <button id="optimal" aria-pressed="true">沿最短路</button><button id="direct" aria-pressed="false">只用两次</button>
+  </div>
+</div>
+<div class="experiment">
+<section class="panel" aria-label="当前分组">
+  <div class="console" id="console">
+    <div class="sum"><strong id="total"></strong><span id="change"></span></div>
+    <div class="reg"><div><small>左侧 x</small><b id="x"></b></div><div class="bits" id="left"></div></div>
+    <div class="reg mid"><div><small>中转 b</small><b id="b"></b></div><div class="buttons"><div class="bit" id="carrier"></div><small id="role"></small></div></div>
+    <div class="reg"><div><small>右侧 y</small><b id="y"></b></div><div class="bits" id="right"></div></div>
+    <small>橙框标出本步翻动的位。每行按二进制从高位往低位读。</small>
+  </div>
+  <div class="controls">
+    <div class="stepper"><span>已换组　<strong id="now"></strong></span><button id="carry">跳到大进位</button></div>
+    <input id="step" type="range" aria-label="换组进度" min="0" max="100" value="0">
+    <div class="row">
+      <div class="buttons"><button id="prev" aria-label="上一步">−1</button><button id="play">播放</button><button id="next" aria-label="下一步">+1</button></div>
+      <div class="buttons"><button id="start">起点</button><button id="finish">终点</button></div>
+    </div>
+    <div class="explain" aria-live="polite"><div id="what"></div><p id="why"></p></div>
+  </div>
+</section>
+<figure>
+  <div class="row"><h2>允许的换组顺序</h2><span class="quiet">横轴 x，纵轴 y</span></div>
+  <div class="key"><span>保持总量</span><span>两次直达</span></div>
+  <svg id="chart" viewBox="0 0 440 343" role="img" aria-label="阶梯状逐站路线和两次直达路线"></svg>
+  <figcaption>一个点代表一张秩二矩阵。每步只能改一侧，中转位可随两侧中的任一侧翻转。图上横纵坐标是分组编号，线段不是矩阵行程。</figcaption>
+</figure>
+</div>
+<section class="proof">
+  <div><small>同一对端点，少换一次的代价</small><div class="big">超过 1,000 倍</div></div>
+  <p>本页选用显式构造中的倍率参数 <i>J</i> = 1,000。最短路长度不超过两端直线距离的 1.001 倍。若少换哪怕一次，就得让一张中途的秩二矩阵偏离原来的根和，实际行程超过最短路的 1,000 倍。这里显示的是证明给出的界，不是从图上量的比值。</p>
+</section>
+<section class="budget">
+  <div><label for="budget">最多开 <output id="allowed" for="budget"></output> 个窗口</label>
+    <input id="budget" type="range" min="2" max="100" value="99" aria-label="允许的窗口数">
+    <small>试着每次只加 1。连续两档的下界有时完全一样。</small></div>
+  <div><div class="quiet">这份预算下，最短行程的下界</div>
+    <b id="floor"></b><br>
+    <small>上界再加 0.00025。按<a href="register.md">证明 §6</a> 的统一单位计，零下界不表示零行程。此处不改变上方路线。</small></div>
+</section>
+<footer>
+  <nav><a href="register.md">显式目标和证明</a><a href="capacity.md">最多能逼出几次？</a><a href="counter.md">碰撞簇的进位</a></nav>
+  <button id="export">导出目标和两端矩阵 ↓</button>
+</footer>
+<p class="quiet">导出为离线 JSON，整数用十进制字符串保存，公共缩放保留为幂。切换路线不会改变导出的目标和两端矩阵。</p>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+let p=6, q=6, end=100, n=0, direct=false, timer;
+const maxStep=()=>2*(2**q-1)+(p>q?1:0);
+const point=i=>[Math.ceil(i/2),2**q-1-Math.floor(i/2),1-(i%2)];
+const corner=()=>[point(end)[0],point(0)[1],0];
+const at=i=>!direct?point(i):i===1?corner():point(i?end:0);
+const limit=()=>direct?2:end;
+function row(id,value,last,width){
+  const box=$(id), digits=value.toString(2).padStart(width,"0"), old=last.toString(2).padStart(width,"0");
+  box.style.setProperty("--count",width);
+  box.classList.toggle("many",width>10);
+  box.innerHTML=Array.from(digits,(d,i)=>'<span title="位权 '+(2**(width-i-1))+'" class="bit'+(d==="1"?" on":"")+(old[i]!==d?" diff":"")+'">'+d+'</span>').join("");
+}
+function plot(){
+  const a=point(0), b=point(end), mid=corner(), t=at(n);
+  const left=67, right=394, top=45, bottom=290;
+  const X=v=>left+(right-left)*v[0]/b[0], Y=v=>top+(bottom-top)*(a[1]-v[1])/(a[1]-b[1]);
+  const coords=v=>X(v)+","+Y(v);
+  let svg='<g font-family="system-ui,sans-serif" font-size="14" fill="#526b70">';
+  const divisions=Math.min(6,b[0],a[1]-b[1]);
+  const grid=(x1,y1,x2,y2)=>'<path stroke="#d9dfd9" fill="none" d="M'+x1+' '+y1+'L'+x2+' '+y2+'"/>';
+  for(let i=0;i<=divisions;i++){
+    const x=Math.round(b[0]*i/divisions),y=a[1]-Math.round((a[1]-b[1])*i/divisions);
+    const xx=X([x]),yy=Y([0,y]);
+    svg+=grid(xx,top,xx,bottom)+grid(left,yy,right,yy);
+    if(q<=10||!(i%2)||i===divisions){
+      svg+='<text text-anchor="middle" x="'+xx+'" y="313">'+x+'</text>';
+      svg+='<text text-anchor="end" x="59" y="'+(yy+5)+'">'+y+'</text>';
+    }
+  }
+  const line=(path,col,w,dash=false)=>'<polyline points="'+path+'" fill="none" stroke="'+col+'" stroke-linejoin="round" stroke-width="'+w+'"'+(dash?' stroke-dasharray="7 5"':'')+'/>';
+  function stairs(to){
+    if(to>1024)return coords(a)+" "+coords(point(to));
+    return Array.from({length:to+1},(_,i)=>coords(point(i))).join(" ");
+  }
+  const via=[a,mid,b].map(coords);
+  svg+=line(via.join(" "),direct?"#c9704a":"#d9997d",2.8,true);
+  svg+=line(stairs(end),"#81c6b1",3.3);
+  if(end<=32)for(let i=0;i<=end;i++)svg+='<circle cx="'+X(point(i))+'" cy="'+Y(point(i))+'" r="3.4" fill="#006559"/>';
+  if(n)svg+=direct?line(via.slice(0,n+1).join(" "),"#ad431a",4,true):line(stairs(n),"#006559",4);
+  svg+='<g font-weight="600"><text x="'+left+'" y="27" fill="#006559">起点</text><text x="'+right+'" y="27" text-anchor="end" fill="#a5431a">总量　+'+fmt(mid[0]-1)+'</text><text x="'+(right-40)+'" y="283" text-anchor="end" fill="#006559">终点</text></g>';
+  const tint=direct?"#ac441a":"#006559";
+  svg+='<circle cx="'+X(t)+'" cy="'+Y(t)+'" r="12" fill="'+tint+'" opacity=".17"/><circle cx="'+X(t)+'" cy="'+Y(t)+'" r="7" fill="'+tint+'" stroke="white" stroke-width="2"/>';
+  if(end>1024)svg+='<text x="223" y="339" font-size="12" text-anchor="middle">台阶太密，按首尾连线显示</text>';
+  $("chart").innerHTML=svg+'</g>';
+}
+function render(){
+  const [x,y,b]=at(n), [ox,oy,ob]=at(Math.max(0,n-1));
+  const diff=x+y+b-2**q;
+  if(+$("budget").max!==end){
+    $("budget").max=end;
+    $("budget").value=end-1;
+  }
+  renderBudget();
+  $("total").textContent=x+" + "+b+" + "+y+" = "+fmt(x+b+y);
+  $("x").textContent=x; $("y").textContent=y; $("b").textContent=b;
+  row("left",x,ox,p);row("right",y,oy,q);
+  $("carrier").className="bit"+(b?" on":"")+(ob!==b?" diff":"");
+  $("carrier").textContent=b;
+  $("role").textContent=!n?"起点持有一个单位":b===ob?"中转位未翻转":b?"中转位取回一个单位":"中转位交出一个单位";
+  $("change").textContent=diff?"偏离原层 +"+fmt(diff):"总量不变";
+  $("console").classList.toggle("off",diff!==0);
+  $("now").textContent=fmt(n)+" / "+fmt(limit());
+  $("headline").textContent=" "+fmt(end)+" 次";
+  $("max").textContent="上限 "+fmt(maxStep());
+  $("step").max=limit();$("step").value=n;
+  $("prev").disabled=$("start").disabled=!n;
+  $("next").disabled=$("finish").disabled=n===limit();
+  $("carry").disabled=direct;
+  $("play").textContent=timer?"暂停":n===limit()?"重播":"播放";
+  $("optimal").setAttribute("aria-pressed",!direct);
+  $("direct").setAttribute("aria-pressed",direct);
+  $("what").classList.toggle("off",direct);
+  let title,why;
+  if(direct){
+    title=["同样的起点","第一步：直接把左侧改到终值","第二步：右侧也到终值"][n];
+    why=["仅用两步可以到达，但第一步就得离开原来的根和层。","左侧增加了 "+fmt(x)+"，中转位只能抵消 1。根和一变，就有一个矩阵元必须走很远。","两条路到达同一张终点矩阵。付出的额外行程发生在中间，看终点看不出来。"][n];
+  }else{
+    title=n===0?"从第 0 站开始":n===end?"到达第 "+fmt(end)+" 站":n%2?"左侧 +1，中转位 −1":"右侧 −1，中转位 +1";
+    const changes=(x^ox).toString(2).split("1").length+(y^oy).toString(2).split("1").length-2;
+    why=n===0?"中转位只能存一个单位。一步只能改一侧，又要让总量不变，第一步就只能给左边加一。":n===end?"所有中间站都是必经之地。切到“只用两次”，看看另一条路经过哪里。":"这次同时翻动了 "+changes+" 个实位和一个中转位。无论进位有多长，都只占一个秩三窗口。";
+  }
+  $("what").textContent=title;$("why").textContent=why;
+  plot();
+}
+function renderBudget(){
+  const count=+$("budget").value, u=Math.ceil((end-count)/2);
+  $("allowed").textContent=fmt(count);
+  $("floor").textContent=u?(u===1?"√6":fmt(u)+" × √6")+" ≈ "+(u*Math.sqrt(6)).toFixed(5):"0";
+}
+$("budget").oninput=renderBudget;
+function pause(){clearInterval(timer);timer=null}
+function seek(value){pause();n=Math.min(limit(),Math.max(0,value));render()}
+$("prev").onclick=()=>seek(n-1);
+$("next").onclick=()=>seek(n+1);
+$("start").onclick=()=>seek(0);
+$("finish").onclick=()=>seek(limit());
+$("carry").onclick=()=>seek(2**Math.floor(Math.log2(end+1))-1);
+$("step").oninput=e=>seek(+e.target.value);
+$("optimal").onclick=()=>{direct=false;seek(0)};
+$("direct").onclick=()=>{direct=true;seek(1)};
+$("play").onclick=()=>{
+  if(timer){pause();render();return}
+  if(n===limit())n=0;
+  timer=setInterval(()=>{n++;if(n===limit())pause();render()},direct?1100:limit()>50?290:700);
+  render();
+};
+$("size").onchange=()=>{
+  [p,q]=$("size").value.split(",").map(Number);
+  $("target").max=maxStep();
+  $("target").value=end=p===6?100:maxStep();
+  direct=false;seek(0);
+};
+$("target").onchange=()=>{
+  $("target").value=end=Math.max(3,Math.min(maxStep(),Math.round(+$("target").value)||3));
+  direct=false;seek(0);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();render()}});
+function coefficients(){
+  const d=p+q+3,B=2n**BigInt(p)+2n**BigInt(q),pairs=[];
+  for(let i=0;i<p+q;i++){
+    const pos=1n+(i<p?-B:B)*2n**BigInt(i);
+    pairs.push([pos,pos+2n**BigInt(i<p?i:i-p)]);
+  }
+  const quadratic=[[2n,-2n,1n],[13n,-12n,4n]];
+  function mul(a,b){
+    const c=Array(a.length+b.length-1).fill(0n);
+    a.forEach((x,i)=>b.forEach((y,j)=>{c[i+j]+=x*y}));
+    return c;
+  }
+  function matrix(i){
+    const [x,y,b]=point(i);
+    let P=mul([-1n,1n],quadratic[1-b]),Q=quadratic[b];
+    for(let j=0;j<pairs.length;j++){
+      const bit=(j<p?(x>>j):(y>>(j-p)))&1;
+      P=mul(P,[-pairs[j][1-bit],1n]);
+      Q=mul(Q,[-pairs[j][bit],1n]);
+    }
+    const a=mul(P,Q).map(String);
+    Q=Q.concat(0n);
+    return {a,W:P.map((v,i)=>Q.map((w,j)=>String(v*w+P[j]*Q[i])))};
+  }
+  const first=matrix(0),last=matrix(end);
+  if(first.a.join()!==last.a.join())throw new Error("目标式检查失败");
+  return {degree:2*d,chain_length:maxStep(),windows:end,start:point(0),end:point(end),
+    minimum_penalty_factor:1000,H:(4000*maxStep())+" * "+(32n*B*2n**BigInt(p+q))+" ** "+(11*d),
+    target_rule:"F(t) = sum(a[i]*H**i*t**(2*d-i))",a:first.a,
+    matrix_rule:"For array W: matrix[d-i,d-j] = W[i][j]*H**(i+j)/2",
+    W_start:first.W,W_end:last.W};
+}
+$("export").onclick=()=>{
+  const data=coefficients(),link=document.createElement("a");
+  const src=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  link.href=src;link.download="register-"+data.degree+"-"+end+".json";
+  link.click();setTimeout(()=>URL.revokeObjectURL(src),10000);
+};
+render();
+</script>
+</body>
+</html>
