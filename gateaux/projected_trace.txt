@@ -1,0 +1,2 @@
+128 intervals; depth 1 h 7339/10000000
+Inverse trace square root (scaled x1000 vectors), floor x1e6: 2053165

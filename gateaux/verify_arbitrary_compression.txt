@@ -1,0 +1,8 @@
+MATCH equality_rigidity
+MATCH sparse_witness
+MATCH rational_allocation
+MATCH adaptive_allocation
+Repeated witnesses: 300 distinct prices: 38
+Labels remapped: initial positive discrepancy, final exact mass; bags: 122
+Exact cost check <= F + 3M/L: passed; <= F: True
+24->12 replay and independent cycle polynomial: four bags, E Q = p, 5/48 < 60035379205/562915954992

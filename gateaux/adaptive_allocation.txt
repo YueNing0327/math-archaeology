@@ -1,0 +1,17 @@
+Two triangles bags 3 pricing calls after seed 0
+  F = 1 loss = 1
+Regular 5->4 bags 5 pricing calls after seed 0
+  F = 1/20 loss = 1/20
+Regular 8->3 bags 8 pricing calls after seed 0
+  F = 5/24 loss = 5/24
+Unit axes 4->2 bags 4 pricing calls after seed 3
+  F = 309/1424 loss = 25/128
+Weighted axes 6->3 bags 3 pricing calls after seed 15
+  F = 245/696 loss = 1/3
+Tie 5->3: default cost 1, tie-aware cost 59834513/71900055
+Tie 5->3 bags 5 pricing calls after seed 11
+  F = 1 loss = 3506005/3642624
+Cycle 6->3: bags 5 pricing calls after seed 6
+  F = 37/96 loss < F: True loss x 1e9 floor: 375000000
+Cycle 12->6: bags 12 pricing calls after seed 26
+  F = 13351/64552 loss < F: True loss x 1e9 floor: 204402515

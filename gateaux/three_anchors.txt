@@ -1,0 +1,3 @@
+Remove 0,63,128; two free in [0,128], third in [62,64].
+Boxes 1971058 low 8124 depth 19 failed 0
+Bound C7 - z <= 0.000998 per unit mass.

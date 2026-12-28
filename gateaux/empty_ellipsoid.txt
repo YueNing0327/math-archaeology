@@ -1,0 +1,4 @@
+Coefficient lower bound, floor x1e9: 28136439
+Right side lower bound, floor x1e9: 1007318148
+Contradiction margin, floor x1e9: 1318148
+Nine-site maximizing z excluded (scaled): 2 to 449/200

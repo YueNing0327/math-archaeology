@@ -1,0 +1,10 @@
+Eigenvalue 1 > 13837/25000 inertia 0
+Eigenvalue 2 > 719/100 inertia 1
+Eigenvalue 3 > 106373/5000 inertia 2
+Eigenvalue 4 > 23359/250 inertia 3
+Eigenvalue 5 > 411 inertia 4
+Eigenvalue 6 > 1857 inertia 5
+Eigenvalue 7 > 65000 inertia 6
+Eigenvalue 8 > 2125000 inertia 7
+Linear two-stage lower bound x 1e6, rounded down to 1e-8: 553061602
+Two-stage root > .0023517; direct root <= .00234306.

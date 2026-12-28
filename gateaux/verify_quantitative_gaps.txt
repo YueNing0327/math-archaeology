@@ -1,0 +1,15 @@
+Matched: minor_pairs
+Matched: strict_variance
+Matched: quantitative_rigidity
+Matched: one_sided_price
+Matched: residual_price
+Matched: projected_trace
+Matched: empty_ellipsoid
+Matched: double_energy
+Matched: projection_regression
+Matched: verify_sleeves
+Matched: eight_site_variance
+Matched: mass_angles
+Matched: small_projection
+Replay: 7 new files and 6 earlier files.
+The maximizing-weight test does not prove the global 0.001 target.

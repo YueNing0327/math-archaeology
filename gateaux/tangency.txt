@@ -1,0 +1,4 @@
+Mean zero; covariance: 7/5, 2, 5 (x6).
+Contacts by type: [1, 14, 21] ; unbiased contact mixture, cost = 1.
+s_7(H) > 1; trace = 159/500 > 2/7; paid = 87/100
+Double deletion fails by 13/100

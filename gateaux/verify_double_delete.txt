@@ -1,0 +1,12 @@
+Matched: three_anchors
+Matched: double_energy
+Matched: fixed_two_step_limit
+Matched: two_point_spectrum
+Matched: tangency
+Matched: mass_angles
+Matched: small_projection
+Matched: oriented_spline
+Matched: energy_budget
+Matched: replace_anchor
+New certificates: 5 selected earlier checks: 5
+Global square root bound: 0.00234306. The 0.001 gap remains open.

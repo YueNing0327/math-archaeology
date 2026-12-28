@@ -1,0 +1,7 @@
+5-cycle F: 2/7 pairs: 1226/4315 all 32 tilts: 994/3575
+Nine anchors, upper Gram. Ceilings times 1e15:
+F 3881536182
+one bag (pairs) 3868793251
+one bag (512 tilts) 3538747158
+V (pairs) 3881535900
+V (512 tilts) 3881313776

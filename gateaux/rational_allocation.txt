@@ -1,0 +1,32 @@
+Two triangles, 6 to 3
+  F: 1 attained average square: 1 bags: 3
+  V=F: True optimality verified: True
+  initial columns: 26 initial LP: 1 new columns: 0 pivots: 7
+  1/3 : 0 1/4 1/4 1/2 0 0
+  1/3 : 1/4 0 1/4 0 1/2 0
+  1/3 : 1/4 1/4 0 0 0 1/2
+  nearest triple checks: 20
+Unequal masses, 4 to 2
+  F: 309/1424 attained average square: 25/128 bags: 4
+  V=F: False optimality verified: True
+  initial columns: 4 initial LP: 89/128 new columns: 4 pivots: 4
+  1/8 : 0 1/2 0 1/2
+  3/8 : 0 1/2 1/2 0
+  3/8 : 1/2 0 1/2 0
+  1/8 : 0 0 1/2 1/2
+  minimum with two bags: 1599/7040
+Same input, preloaded feet
+  F: 309/1424 attained average square: 2453/11664 bags: 4
+  V=F: False optimality verified: False
+  initial columns: 10 initial LP: 2453/11664 new columns: 0 pivots: 6
+  433/3645 : 3/8 0 5/8 0
+  2/729 : 15/32 17/32 0 0
+  446/729 : 0 13/32 19/32 0
+  4/15 : 17/32 0 0 15/32
+Duplicate label and unused label
+  F: 0 attained average square: 0 bags: 2
+  V=F: True optimality verified: True
+  initial columns: 2 initial LP: 0 new columns: 0 pivots: 0
+  1/2 : 2/3 1/3 0 0
+  1/2 : 0 1/3 2/3 0
+All checks passed.

@@ -62,6 +62,11 @@ g(x)=\varphi(x)+\frac{\varphi(2x)}{2!}+\frac{\varphi(3x)}{3!}+\cdots .
 | 能把相邻同号位置直接合并吗？ | [第十三轮：真峰与九段](local-peak-and-nine-runs.md) · [镜像拆分反例](skew_splitting.md) · [任意分裂下的局部峰](weak_peak.md) · [定向消元](oriented_spline.md) |
 | 如何把整段上界压到 0.001050？ | [第十四轮：内三角形](inner-triangle-bound.md) · [九点相消](inner_triangle.md) · [八点角度](mass_angles.md) · [内切半径](inradius.md) |
 | 不知道箭头朝向，能否先分好组？ | [第十五轮：无偏压缩](unbiased-compression.md) · [无偏删点](unbiased_deletion.md) · [硬保读数](moment_preserving.md) · [方向代价](energy_budget.md) · [双删空球](empty_ball.md) · [任换两个锚](replace_two_anchors.md) |
+| 一次删两种，能否比连删两次便宜？ | [第十六轮：直接双删与三锚](direct-double-delete.md) · [协方差界](covariance_bound.md) · [方向证书](directional_certificate.md) · [三个活动位置](three_anchors.md) |
+| 原料种数不限，每袋只留 k 种，要付多少均方代价？ | [第十七轮：一般删点界](arbitrary-compression.md) · [证明](lorentz_descent.md) · [取等分类](equality_rigidity.md) · [连续分布](continuous_measures.md) · [有理配方](rational_allocation.md) |
+| 不能取等，究竟能省多少？ | [第十八轮：从严格号到余量](quantitative-gaps.md) · [加托曲线](strict_variance.md) · [二阶表](minor_pairs.md) · [单侧方向法](one_sided_price.md) |
+
+**极值配重的限制。** 对固定有限清单，若最大真差超过 0.001，则每份使它最大的配重，其合成向量长度都小于 0.001990。这个数是对潜在反例的限制，不是新的全段漏差上界。[投影差与真差的区别](one_sided_price.md)
 
 ## 原始材料
 
@@ -105,7 +110,15 @@ python -I -B -OO -X utf8 gateaux/energy_budget.py
 python -I -B -OO -X utf8 gateaux/verify_compression.py
 ~~~
 
-第五至十五轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
+第十六至十八轮：[直接双删复算](verify_double_delete.py) · [一般界与配方](verify_arbitrary_compression.py) · [定量缺口](verify_quantitative_gaps.py)。在仓库根目录运行（第一项另需 PowerShell 7 和同目录的 [C# 文件](three_anchors.cs)）：
+
+~~~sh
+python -I -B -OO -X utf8 gateaux/verify_double_delete.py
+python -I -B -OO -X utf8 gateaux/verify_arbitrary_compression.py
+python -I -B -OO -X utf8 gateaux/verify_quantitative_gaps.py
+~~~
+
+第五至十八轮的其他逐项命令在各篇末尾，按文中说明进入 `gateaux` 目录运行。[第十轮全段复算](verify_global_gap.py)与[第十一轮全段复算](verify_axis_bound.py)分别运行七个和八个子检查，并比对随附输出。[五根方案](five-roots.md)与候选搜索另需 NumPy，不参与上述全段上界的验证。[六段候选生成](propose_six_runs.py)会重写候选表，复核时请直接运行 [verify_six_runs.py](verify_six_runs.py)。
 
 - [矩与积分](verify_moments.py)：对照 64 个正阶矩、连续混合的积分余项及插值积。
 - [短窗检验](verify_filter.py) · [有理数证书输出](verify_filter.txt)：同时保留绝对值估计失效和通过的参数。
