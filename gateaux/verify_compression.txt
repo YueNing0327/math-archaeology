@@ -1,0 +1,13 @@
+Matched: replace_two_anchors
+Matched: moment_preserving
+Matched: energy_budget
+Matched: unbiased_deletion
+Matched: empty_ball
+Matched: cap_bounds
+Matched: replace_anchor
+Matched: projection_regression
+Matched: small_projection
+Matched: oriented_spline
+Matched: mass_angles
+Local checks: 6 selected earlier checks: 5
+For the prior global bound use the separate round 14 runner.

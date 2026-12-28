@@ -1,0 +1,4 @@
+Two-template lower verified: 74192340043 x 10^-14
+Vertices evaluated: 3414 max depth 24
+Terminal triangles, full and short: 5385 97
+Split-cost envelope interval: 74192340043 74192340044 x 10^-14

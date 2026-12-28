@@ -1,0 +1,4 @@
+Templates 198 controls 147882 maximum 0.001049986123 template 18 remaining 15
+Refined cases 240
+Templates 18 controls 28364 maximum 0.001049915678 template 13 remaining 0
+Nine points, WUz=0: C7 <= 0.001050000000 times mass.

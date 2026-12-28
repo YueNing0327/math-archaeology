@@ -1,0 +1,21 @@
+Same-sign separation > 697/50000000 ; opposite > 0.00004311
+Degree 1 exclusions (span x 12800): 56 279
+Degree 2 exclusions (span x 12800): 322 935
+Degree 3 exclusions (span x 12800): 883 1965
+Degree 4 exclusions (span x 12800): 1568 2973
+Degree 5 exclusions (span x 12800): 2250 3835
+Degree 6 exclusions (span x 12800): 2868 0
+control norm x1e9 91189 eps x1e9 91573 span lower x1e6 {124: 986328, 120: 971374, 112: 934649, 104: 884408, 100: 853530, 94: 800449}
+Triple boxes 30752 failed 0
+control norm x1e9 91131 eps x1e9 91515 span lower x1e6 {124: 984364, 120: 967613, 112: 927040, 104: 872334, 100: 838983, 94: 781826}
+Triple boxes 8748 failed 0
+Span > 96 boxes 197 max depth 13
+Span > 101 boxes 177 max depth 13
+Span > 104 boxes 169 max depth 13
+Span > 109 boxes 211 max depth 15
+Span > 112 boxes 165 max depth 15
+Span > 117 boxes 297 max depth 17
+Span > 120 boxes 627 max depth 19
+Span > 124 boxes 3161 max depth 27
+Span > 126 boxes 229 max depth 15
+Long eight-point P inequality <= 99968833 x 1e-11

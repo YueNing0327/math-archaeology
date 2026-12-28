@@ -1,0 +1,14 @@
+Derivative 2 <= 3.1176361121
+Derivative 1 <= 1.0664009524
+Hessian diagonal margin > 6899038 x 1e-6
+Left endpoint d log(delta): [-3.30980752338592, -3.30696122109987]
+Right endpoint d log(delta): [3.04456210884170, 3.04714513448974]
+Partial t of tR-b: [525.34908137040965, 525.52404324392291]
+Envelope curvature lower certificate: [0.0000536041330, 0.0000536042735]
+Interior sorting gain > 5505078704 x 1e-12
+Smallest positive group entry > 3310558753 x 1e-12
+Sum of position-derivative bounds for tR-b < 10.
+Site and t radii about the rational centre: 1e-11.
+Contains reference sites and the stationary sites.
+Uniform -Hessian of optimized log gap on six inner coordinates > 6 I.
+Optimized gap > 0.00079 throughout; gap drop coefficient >= 0.00237.

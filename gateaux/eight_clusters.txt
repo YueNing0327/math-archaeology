@@ -1,0 +1,13 @@
+Derivative 2 <= 3.1176361121
+Derivative 1 <= 1.0664009524
+Original window centres in 1e-12: (1000000000000, 1090999700146, 1255134455346, 1408468626780, 1573820897062, 1746967381239, 1913422418180, 2000000000000)
+Radius before clipping: 23/5000
+Alternating single-sign windows
+Separation lower bound: [0.00106479938295, 0.00106479938296]
+Largest orthogonal remainder upper bound: [0.00008944299827, 0.00008944299828]
+One deletion plus length correction: [0.00099942291771, 0.00099942291772]
+Two-point windows 1/2/3/4, cases [56, 420, 560, 70] total 1106
+Largest upper at occupancy (1, 1, 1, 1, 1, 1, 2, 0)
+Seven-term mixture norm upper bound: [0.00048404759263, 0.00048404759264]
+Three in one window: norm upper bound: [0.00003385600000, 0.00003385600000]
+All-data upper bound on the union: [0.00099942291771, 0.00099942291772]

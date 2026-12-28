@@ -1,0 +1,9 @@
+D <= 110 width 111 windows 18 F8 >= 2460 at a = 0
+D <= 114 width 115 windows 14 F8 >= 2152 at a = 2
+D <= 116 width 117 windows 12 F8 >= 2018 at a = 3
+D <= 118 width 119 windows 10 F8 >= 1896 at a = 3
+D <= 120 width 121 windows 8 F8 >= 1784 at a = 3
+D <= 122 width 123 windows 6 F8 >= 1681 at a = 5
+D <= 124 width 125 windows 4 F8 >= 1588 at a = 3
+D <= 125 width 126 windows 3 F8 >= 1545 at a = 2
+Verified all 75 continuous eight-dimensional windows.

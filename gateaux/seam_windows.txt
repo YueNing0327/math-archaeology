@@ -1,0 +1,7 @@
+W residual <= 0.000616467059
+Width 96 starts 0 through 32 maps 296 controls 113664
+Mixed residual <= 0.000979441356 at window 9 105
+Width 97 starts 12 through 31 maps 183 controls 71004
+Mixed residual <= 0.000985674498 at window 12 109
+Difference 96, 78 cells + isolated endpoint: 64 maps, residual <= 0.000891237860
+Projected charge bounds (96 / extra 97 / isolated): 0.000980, 0.000986, 0.000926.

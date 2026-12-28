@@ -1,0 +1,3 @@
+Long W-null cases 362576 templates 164
+Controls 121163 maximum 0.001059692493 template 13
+Nine points, WUz=0: C7 <= 0.001060000000 times mass.

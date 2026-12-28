@@ -1,0 +1,29 @@
+Endpoint pairs: 7760 short, 496 long. Nine-site band boxes: 6235
+Matched: four_bands
+Matched: single_outlier
+Matched: weighted_angles
+Matched: short_mixture
+Matched: verify_anchors
+Matched: verify_sleeves
+Matched: spectral
+Matched: spectral_faces
+Matched: insertion
+Matched: mixed_projections
+Matched: verify_two_windows
+Matched: oriented_spline
+Matched: small_projection
+Matched: seam_bounds
+Matched: eight_sites_rank_nine
+Matched: seam_windows
+Matched: local_projections
+Matched: retest_obstructions
+Matched: projection_regression
+Matched: stationary_peak
+Matched: stationary_neighborhood
+Matched: weak_peak
+Matched: verify_contacts
+Matched: merge_obstruction
+Matched: null_merge
+Matched: skew_splitting
+Supporting certificates: 11 round 13: 15
+All matched. The nine-site nonzero-projection problem remains open.

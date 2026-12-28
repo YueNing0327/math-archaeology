@@ -1,0 +1,8 @@
+P length 0 /10^6 bound 0.000774210868 case (0, 121, 1, 0) template 21
+P length 10 /10^6 bound 0.000808310872 case (0, 121, 1, 0) template 21
+P length 20 /10^6 bound 0.000918611010 case (1, 121, 1, 0) template 44
+P length 21 /10^6 bound 0.000933176039 case (1, 121, 1, 0) template 21
+P length 22 /10^6 bound 0.000949556781 case (1, 127, 1, 1) template 33
+P length 23 /10^6 bound 0.000972735294 case (30, 127, 1, 1) template 43
+P length 24 /10^6 bound 0.001008793983 case (30, 127, 1, 1) template 43
+Long cases 1984 templates 50

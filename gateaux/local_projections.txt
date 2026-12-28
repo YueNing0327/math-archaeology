@@ -1,0 +1,4 @@
+Width 90 rank 6 windows 39 subspaces 115 controls 41400 upper 0.000785945305 start 9
+Width 68 rank 5 windows 61 subspaces 61 controls 16592 upper 0.000781202742 start 21
+C7(z)^2 <= ||Uz||^2 + (0.000790 * mass)^2.
+If ||Uz|| <= 0.000255*mass+0.000037, C7(z) <= 0.000840*mass+0.000160.

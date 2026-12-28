@@ -1,0 +1,32 @@
+Spectral interface: 12 bins; sleeve heights verified.
+Tightened F8 [[0, 24], [51, 128]] >= 1527
+Tightened F8 [[0, 2], [18, 128]] >= 1527
+Tightened F8 [[0, 110], [126, 128]] >= 1527
+control norm x1e9 91189 eps x1e9 91573 span lower x1e6 {124: 986328, 120: 971374, 112: 934649, 104: 884408, 100: 853530, 94: 800449}
+Triple boxes 35712 failed 0
+Span 96 to 100 boxes 75 depth 10
+Span 100 to 104 boxes 97 depth 12
+Span 104 to 110 boxes 63 depth 9
+Span 110 to 114 boxes 177 depth 16
+Span 114 to 116 boxes 103 depth 12
+Span 116 to 118 boxes 117 depth 13
+Span 118 to 120 boxes 117 depth 12
+Span 120 to 122 boxes 125 depth 14
+Span 122 to 124 boxes 203 depth 16
+Span 124 to 125 boxes 207 depth 14
+Span 125 to 126 boxes 261 depth 16
+Span 126 to 128 boxes 281 depth 16
+Total 1826 boxes. Eight-point W difference <= 1050 x 1e-6
+Span 95 to 100 boxes 9 depth 3
+Span 100 to 104 boxes 13 depth 5
+Span 104 to 110 boxes 13 depth 5
+Span 110 to 114 boxes 13 depth 5
+Span 114 to 116 boxes 13 depth 5
+Span 116 to 118 boxes 17 depth 7
+Span 118 to 120 boxes 23 depth 7
+Span 120 to 122 boxes 23 depth 7
+Span 122 to 124 boxes 39 depth 8
+Span 124 to 125 boxes 53 depth 10
+Span 125 to 126 boxes 61 depth 11
+Span 126 to 128 boxes 313 depth 17
+Total 590 boxes. Eight-point P difference <= 984 x 1e-6

@@ -1,0 +1,30 @@
+Common W, eight-site aperture and nine-site coverage: 362576 long cases
+Matched: refined_triangle
+Matched: mass_angles
+Matched: indefinite_gram
+Matched: verify_dense_windows
+Matched: refined_spectra
+Matched: asymmetric_sleeves
+Matched: inradius
+Matched: eight_site_variance
+Matched: weighted_angles
+Matched: short_mixture
+Matched: single_outlier
+Matched: verify_anchors
+Matched: verify_sleeves
+Matched: spectral
+Matched: spectral_faces
+Matched: eight_sites_rank_nine
+Matched: projection_regression
+Matched: seam_windows
+Matched: verify_two_windows
+Matched: oriented_spline
+Matched: quadratic_clustering
+Matched: narrow_band
+Matched: nine_columns
+Matched: replace_anchor
+Matched: tangent_screen
+Matched: inverse_sum
+Matched: inner_triangle
+Verified archives: 14 new and 13 prior.
+Strong W charge and global bound: Delta_7 <= 0.001050.

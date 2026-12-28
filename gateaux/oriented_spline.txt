@@ -1,0 +1,15 @@
+Short support radius 0.000785945305
+Positive edge minors 1161
+All supports: norm coefficients 0.000249494805 0.000035791481
+10 templates; remaining 489
+20 templates; remaining 288
+30 templates; remaining 231
+40 templates; remaining 204
+50 templates; remaining 56
+60 templates; remaining 12
+70 templates; remaining 0
+Templates 72 cases 2964
+Local and transfer maxima 0.000814653486 0.000161336553
+Worst ratio 0.977797289134 at (35, 125, 0, 1) template 47
+Maximum norm coefficient 48.897866547790
+With short spans: C7 <= .000986 times mass + 49 times projected norm, <=9 runs.

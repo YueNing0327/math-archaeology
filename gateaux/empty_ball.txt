@@ -1,0 +1,15 @@
+Processed 32 signs; visited 14569 states
+Processed 64 signs; visited 27850 states
+Processed 96 signs; visited 42115 states
+Processed 128 signs; visited 55195 states
+Processed 160 signs; visited 65725 states
+Processed 192 signs; visited 76079 states
+Processed 224 signs; visited 88256 states
+Processed 256 signs; visited 101231 states
+Cycles per sign 34716 admitted seeds 7761 states 101231
+Min face (5174260988685, 5174260988693, 6314733461290, 64, 1)
+Alternating (5400581200832, 5400581200840, 6776161361674, 170, 6)
+Min interior (5416549980859, 5416549980867, 5870032830032, 197, 6)
+Min interior-face 173030274216
+Root variance between 0.0019326431 0.0019326432
+Sufficient length x1e9 1367555

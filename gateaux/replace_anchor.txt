@@ -1,0 +1,10 @@
+Replace t = 0 : 247 intervals, depth 4 upper x 1e12 = 992932299
+Replace t = 8 : 874 intervals, depth 9 upper x 1e12 = 992996716
+Replace t = 24 : 548 intervals, depth 7 upper x 1e12 = 992996965
+Replace t = 43 : 314 intervals, depth 3 upper x 1e12 = 992904614
+Replace t = 63 : 309 intervals, depth 3 upper x 1e12 = 992481739
+Replace t = 84 : 314 intervals, depth 3 upper x 1e12 = 992976108
+Replace t = 103 : 433 intervals, depth 6 upper x 1e12 = 992994543
+Replace t = 120 : 326 intervals, depth 3 upper x 1e12 = 992964457
+Replace t = 128 : 256 intervals, depth 4 upper x 1e12 = 992834132
+Total certified intervals = 3621

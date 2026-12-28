@@ -1,0 +1,37 @@
+Remove   0,  8  boxes 527544 low 715 depth 16 failed 0
+Remove   0, 24  boxes 337810 low 1985 depth 15 failed 0
+Remove   0, 43  boxes 166382 low 235 depth 13 failed 0
+Remove   0, 63  boxes 169385 low 250 depth 13 failed 0
+Remove   0, 84  boxes 124685 low 320 depth 13 failed 0
+Remove   0,103  boxes 90957 low 442 depth 13 failed 0
+Remove   0,120  boxes 99016 low 1214 depth 15 failed 0
+Remove   0,128  boxes 89569 low 1387 depth 13 failed 0
+Remove   8, 24  boxes 628824 low 397 depth 17 failed 0
+Remove   8, 43  boxes 232179 low 170 depth 16 failed 0
+Remove   8, 63  boxes 185679 low 143 depth 15 failed 0
+Remove   8, 84  boxes 143928 low 249 depth 13 failed 0
+Remove   8,103  boxes 112377 low 317 depth 13 failed 0
+Remove   8,120  boxes 120831 low 842 depth 15 failed 0
+Remove   8,128  boxes 101617 low 1009 depth 13 failed 0
+Remove  24, 43  boxes 1152177 low 148 depth 16 failed 0
+Remove  24, 63  boxes 305849 low 123 depth 13 failed 0
+Remove  24, 84  boxes 209621 low 179 depth 11 failed 0
+Remove  24,103  boxes 150652 low 195 depth 11 failed 0
+Remove  24,120  boxes 159425 low 363 depth 15 failed 0
+Remove  24,128  boxes 130263 low 602 depth 13 failed 0
+Remove  43, 63  boxes 708508 low 148 depth 13 failed 0
+Remove  43, 84  boxes 316340 low 157 depth 13 failed 0
+Remove  43,103  boxes 232827 low 196 depth 13 failed 0
+Remove  43,120  boxes 296624 low 314 depth 15 failed 0
+Remove  43,128  boxes 310085 low 568 depth 13 failed 0
+Remove  63, 84  boxes 1066234 low 240 depth 14 failed 0
+Remove  63,103  boxes 379870 low 228 depth 14 failed 0
+Remove  63,120  boxes 398602 low 549 depth 15 failed 0
+Remove  63,128  boxes 380845 low 783 depth 13 failed 0
+Remove  84,103  boxes 1167975 low 265 depth 15 failed 0
+Remove  84,120  boxes 445360 low 1091 depth 17 failed 0
+Remove  84,128  boxes 348773 low 1605 depth 15 failed 0
+Remove 103,120  boxes 833683 low 4335 depth 19 failed 0
+Remove 103,128  boxes 590500 low 12693 depth 17 failed 0
+Remove 120,128  boxes 575045 low 570 depth 17 failed 0
+All 36 pairs: C7 - z <= 0.000998 per unit mass.

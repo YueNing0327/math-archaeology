@@ -1,0 +1,8 @@
+G(x,y)/G(x,x), 4096 closed cell pairs <= 1.030454678694
+Sufficient quadratic coefficient <= 584.928864604000
+Eight clusters, radius 33/400000 upper <= 0.000999997593
+Fixed 8 centres, 17 weights, upper <= 0.000999362789
+Centres: 767509643/730957500 59/50 13/10 143/100 157/100 17/10 91/50 39/20
+Weighted penalty <= 0.000003344361
+For these masses and any signs: normalized true loss <= 0.000999360297
+Certified at .001: True

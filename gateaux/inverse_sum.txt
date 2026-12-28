@@ -1,0 +1,5 @@
+rank 8 window 0 128 depth 2 bound >= 952
+rank 8 window 0 127 depth 4 bound >= 979
+rank 8 window 1 128 depth 2 bound >= 978
+R alone, any eight positions >= 952
+R alone, eight positions with D <= 126 >= 978

@@ -1,0 +1,5 @@
+Derivative 2 <= 3.1176361121
+Derivative 1 <= 1.0664009524
+Rank-nine obstruction at an optimum: 23 < z < 2437.739 in units of 1e-6.
+Pair separations in x: like signs > .000100; unlike signs > .00004313.
+Actual obstruction with <=9 runs: z > .00000695.

@@ -1,0 +1,22 @@
+rank 8 window 0 505 denominator 4 depth 2 bound >= 1536
+rank 8 window 1 506 denominator 4 depth 2 bound >= 1535
+rank 8 window 2 507 denominator 4 depth 2 bound >= 1535
+rank 8 window 3 508 denominator 4 depth 2 bound >= 1535
+rank 8 window 4 509 denominator 4 depth 2 bound >= 1534
+rank 8 window 5 510 denominator 4 depth 2 bound >= 1534
+rank 8 window 6 511 denominator 4 depth 2 bound >= 1534
+rank 8 window 7 512 denominator 4 depth 2 bound >= 1533
+rank 8 window 0 245 denominator 2 depth 1 bound >= 1709
+rank 8 window 1 246 denominator 2 depth 1 bound >= 1708
+rank 8 window 2 247 denominator 2 depth 1 bound >= 1707
+rank 8 window 3 248 denominator 2 depth 1 bound >= 1707
+rank 8 window 4 249 denominator 2 depth 1 bound >= 1706
+rank 8 window 5 250 denominator 2 depth 1 bound >= 1706
+rank 8 window 6 251 denominator 2 depth 1 bound >= 1705
+rank 8 window 7 252 denominator 2 depth 1 bound >= 1705
+rank 8 window 8 253 denominator 2 depth 1 bound >= 1705
+rank 8 window 9 254 denominator 2 depth 1 bound >= 1705
+rank 8 window 10 255 denominator 2 depth 1 bound >= 1704
+rank 8 window 11 256 denominator 2 depth 1 bound >= 1704
+D <= 122 windows 12 F8 >= 1704
+D <= 126 windows 8 F8 >= 1533

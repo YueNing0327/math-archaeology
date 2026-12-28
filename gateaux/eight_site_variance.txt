@@ -1,0 +1,17 @@
+control norm x1e9 91131 eps x1e9 91515 span lower x1e6 {124: 984364, 120: 967613, 112: 927040, 104: 872334, 100: 838983, 94: 781826}
+Triple boxes 432 failed 0
+[4,128] depth 0 lower >= 470.040
+[0,124] depth 0 lower >= 470.040
+[0,24] + [51,128] depth 0 lower >= 470.040
+Moment 0 0 verified
+Moment -8 1 verified
+Moment -6 1 verified
+Moment -4 1 verified
+Moment -2 1 verified
+Moment 0 1 verified
+Moment 2 1 verified
+Moment 4 1 verified
+Moment 6 1 verified
+Moment 8 1 verified
+All 1681 scalar boxes passed; max depth 22
+Eight-site squared difference <= 1/470^2

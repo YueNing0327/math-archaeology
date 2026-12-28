@@ -1,0 +1,20 @@
+Trace 7 [[31, 128]] >= 1130
+Trace 7 [[0, 96]] >= 1130
+Trace 8 [[0, 35], [66, 128]] >= 1640
+Trace 8 [[0, 24], [51, 128]] >= 1515
+Trace 8 [[0, 2], [18, 128]] >= 1515
+Trace 8 [[0, 110], [126, 128]] >= 1515
+control norm x1e9 91189 eps x1e9 91573 span lower x1e6 {124: 986328, 120: 971374, 112: 934649, 104: 884408, 100: 853530, 94: 800449}
+Triple boxes 30752 failed 0
+control norm x1e9 91131 eps x1e9 91515 span lower x1e6 {124: 984364, 120: 967613, 112: 927040, 104: 872334, 100: 838983, 94: 781826}
+Triple boxes 8748 failed 0
+Span > 96 boxes 197 max depth 13
+Span > 101 boxes 177 max depth 13
+Span > 104 boxes 169 max depth 13
+Span > 109 boxes 211 max depth 15
+Span > 112 boxes 165 max depth 15
+Span > 117 boxes 293 max depth 17
+Span > 120 boxes 621 max depth 19
+Span > 124 boxes 1587 max depth 23
+Span > 126 boxes 229 max depth 15
+Long eight-point P inequality <= 1000 x 1e-6

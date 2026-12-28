@@ -1,0 +1,6 @@
+Seam template 8 start 0 to 5 bound 0.000808967121
+Seam template 4 start 6 to 9 bound 0.000914171979
+Seam template 2 start 10 to 11 bound 0.000893397728
+Long cases 1984 at intercept .000986, h slope <= .75, W slope <= 21.483956647923
+Projected obstruction: nine independent columns; 23 < minimum norm <= z < 3163.
+Any true obstruction with <=9 runs: z > 3.85, r > .794. Length unit: 1e-6.

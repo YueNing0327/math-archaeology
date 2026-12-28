@@ -1,0 +1,7 @@
+Interval 0 128 penalty x1e6 120 raw 0.000607461408 corrected 0.000608414450
+Interval 0 114 penalty x1e6 180000 raw 0.000567431362 corrected 0.000568624366
+Interval 4 118 penalty x1e6 180000 raw 0.000447607599 corrected 0.000449079423
+Interval 8 122 penalty x1e6 180000 raw 0.000419556580 corrected 0.000421116571
+Interval 12 126 penalty x1e6 180000 raw 0.000502442629 corrected 0.000503770416
+Interval 14 128 penalty x1e6 180000 raw 0.000563822040 corrected 0.000565021718
+All six indefinite Gram bounds verified; W length <= .002.
