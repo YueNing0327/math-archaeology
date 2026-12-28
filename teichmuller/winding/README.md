@@ -91,6 +91,14 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **深度增长有多快：** [每三阶的锯齿规律](ring-slope.md) · [线性纪录](ring-slope-record.md) · [五坐标算法](ring-slope-more.md) · [全空间上界](ring-slope-upper.md) · [任意深度的精确例子](ring-slope-family.md)
 
+**四列纪录下界达到三分之一：** [主要结论](ring-tooth.md) · [三个短窗口](ring-tooth-window.md) · [第二支无穷子列](ring-tooth-flow.md) · [第二支终步](ring-tooth-last.md) · [分层的精确深度](ring-tooth-upper.md)
+
+**三分之一上界：** [总览与未决项](ring-ceiling-guide.md) · [平衡双间隙的精确极限](ring-ceiling-cone.md) · [高阶偏离](ring-ceiling-jets.md) · [全空间的对数改进](ring-ceiling-lie.md) · [符号首点判据](ring-ceiling-action.md)
+
+**从两条线到三条线：** [总览](ring-bridge.md) · [换坐标](ring-bridge-action.md) · [权 18 首次缺口](ring-bridge-rank.md) · [李矩阵](ring-bridge-poles.md) · [原始四列](ring-bridge-airy.md) · [三线无穷族](ring-bridge-three.md) · [射影上界](ring-bridge-block.md)
+
+**如何把有限证书延伸到无穷：** [固定四次输入的逐项下界](ring-tooth-tangent.md) · [有限极点法](ring-tooth-poles.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。
