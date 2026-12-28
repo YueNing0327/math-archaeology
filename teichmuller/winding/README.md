@@ -65,6 +65,10 @@ $`f`$ 在 $`\Omega`$ 内无零点，允许任意非零常数倍，不要求连�
 
 **几何乘除：** [五洞无偏置乘法](multiplier.md) · [同板四种运算](arithmetic.md) · [五洞计算器](multiplier.html) · [旋转卫星与整数除法](satellite-product.md) · [双转角与三洞逻辑门](rotor.md) · [角度复算](verify_rotor.py)
 
+**一次优化里的级联：** [两路与门再汇合](cascade.md) · [交互实验](cascade.html) · [任意有限深度与布尔函数](cascade-depth.md) · [五洞先加后乘及干预](sum-product.md) · [洞壁端口与分叉](ports.md) · [七洞先与后异或](seven-logic.md)
+
+**撤掉刻度以后：** [从整数到读数](intrinsic.md) · [一圈与两圈交互实验](ring.html) · [三洞比较器](comparator.md) · [等距环换型](ring.md) · [同号边短证](ring-defects.md) · [渐近比例](ring-density.md) · [共线分组](line-selection.md) · [两圈与公约数](beat.md) · [两把尺子的极限](recoding.md)
+
 ## 1. 为什么是半圈？
 
 在单环 $`1\lt|z|\lt e^\ell`$ 上用单值无零点全纯函数拟合 $`|z|^\alpha`$，$`\log|f|`$ 的圆周均值对 $`\log|z|`$ 是斜率为整数 $`n`$ 的仿射函数。用共轭周期或对圆周均值求导即可。故最小一致对数误差为 $`\ell\,\mathrm{dist}(\alpha,\mathbb Z)/2`$，适当缩放 $`z^n`$ 取等。

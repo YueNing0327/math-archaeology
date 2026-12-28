@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绕数级联 · 一次布局，读出两级</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f3ec;--ink:#172e34;--muted:#506267;--line:#ccd2ce;--s:#116a72;--a:#b74d2e;--m:#675493;--pane:#fffef9;--soft:#e9eee9}
+@media(prefers-color-scheme:dark){:root{--paper:#142125;--pane:#1d2d31;--ink:#ebf3ef;--muted:#b0c2c6;--line:#405456;--s:#71d9d5;--a:#ff9977;--m:#bfa1ff;--soft:#2a4045}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,46px)}
+small,p.dim,footer,.muted{color:var(--muted);font-size:14px}small{letter-spacing:.1em}
+h1{font:600 clamp(27px,4.2vw,42px)/1.4 SimSun,serif;margin:5px 0}h2{font-size:18px;margin:0}p{margin:0}
+header{margin:0 0 20px}small,a{color:var(--s)}a{text-underline-offset:4px}
+section{background:var(--pane);border:1px solid var(--line);border-radius:15px;padding:clamp(13px,3vw,24px);margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+button,input{font:inherit;accent-color:var(--s);cursor:pointer}button{background:none;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:14px;padding:5px 12px}
+button:hover,button:focus-visible{border-color:var(--s);color:var(--s)}input{width:100%;margin:6px 0}
+
+
+button[aria-pressed=true]{background:var(--s);color:var(--pane);border-color:var(--s)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+button:hover{border-color:var(--s)}
+.tabs{display:flex;gap:7px;margin-top:16px;flex-wrap:wrap}
+.tabs button{font-size:16px;padding:7px 15px;font-weight:600}
+main{max-width:990px}label{font-weight:550}
+.deck{position:relative;display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:12%;margin:20px 0;align-items:center;background:var(--soft);border-radius:12px;padding:20px 5%;isolation:isolate}
+.wires{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.wires path{stroke:var(--line);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.wires .lit{stroke:var(--s)}
+.toggle,.mid{display:grid;gap:12px}
+.toggle button:not([aria-pressed=true]){background:var(--pane)}.toggle button{font:600 17px/1.5 system-ui;letter-spacing:.07em;min-width:0;padding:7px 1px}
+.mid{gap:20px}
+.gate{background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:12px 3px;text-align:center}
+.gate .label{font-size:15px}.gate strong{display:block;font:600 36px/1.15 Georgia,serif}
+.gate.lit{border:1px solid var(--s);color:var(--s);box-shadow:inset 0 -3px 0 var(--s)}
+#gz.lit,.accent{color:var(--a)}#gz.lit{border-color:var(--a);box-shadow:inset 0 -3px 0 var(--a)}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.ev{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.rule{border-left:3px solid var(--a);padding:4px 0 4px 12px;margin:17px 0 8px}
+#score{font-size:clamp(14px,2.4vw,20px);font-weight:650}
+.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.pair div{background:var(--soft);border-radius:8px;padding:9px;text-align:center}
+.pair b{display:block;color:var(--s);font-size:18px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--s);font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;text-align:center}
+th,td{padding:7px 3px;border-bottom:1px solid var(--line)}
+.measures{margin-top:17px;border-top:1px solid var(--line);padding-top:12px}
+.result{font-size:14px;font-weight:600;color:var(--s)}
+
+.slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:16px 0}
+.slides b{font-size:23px;color:var(--s)}
+.readings{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;margin:10px 0}
+.readings div{background:var(--soft);text-align:center;border-radius:10px;padding:12px 5px}
+.readings strong{font:600 46px/1.15 Georgia,serif;display:block;color:var(--s)}
+.readings div:last-child strong{color:var(--a)}
+#clamp{background:var(--soft);padding:13px;border-radius:9px;margin-top:12px}
+#clamp p{margin:6px auto}footer{margin-bottom:16px}
+@media(max-width:620px){.deck{padding:12px 3%;grid-template-columns:1fr 1.35fr 1fr;gap:10%}
+.toggle button:not([aria-pressed=true]){background:var(--pane)}.toggle button{font-size:14px}.gate .label{font-size:13px}.gate strong{font-size:30px}.pair{grid-template-columns:1fr 1fr}
+.slides{gap:11px}.slides b{font-size:19px}.slides label{font-size:14px}.readings{gap:5px}.readings strong{font-size:36px}
+.tabs button{padding:6px 9px;font-size:14px}.presets button{font-size:13px;padding:5px 8px}.ev{font-size:14px}
+#score{font-size:14px}.readings span,.slides label{font-size:13px}th,td{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>半圈的代价　 /　 几何级联</small>
+<h1>只摆一次，能算到第几步？</h1>
+<p>改变外部输入的位置，看同一次最优化如何确定中间绕数和最终绕数。图里画的是依赖关系，不是圆洞的真实比例。</p>
+<div class="tabs" role="group" aria-label="选择实验">
+<button id="logicTab" aria-pressed="true">十三洞 · 两路汇合</button>
+<button id="calcTab" aria-pressed="false">五洞 · 先加后乘</button>
+</div>
+</header>
+<div id="logic">
+<section>
+<div class="row"><h2>试试只改一个输入</h2><span class="muted">点左边的 0 或 1 切换</span></div>
+<div class="deck">
+<svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path id="wa" d="M18 16 H28 V30 H40"/><path id="wb" d="M18 39 H28 V30 H40"/>
+<path id="wc" d="M18 61 H28 V70 H40"/><path id="wd" d="M18 84 H28 V70 H40"/>
+<path id="wx" d="M58 30 H72 V45 H90"/><path id="wy" d="M58 70 H72 V55 H90"/>
+</svg>
+<div class="toggle" id="toggle"></div>
+<div class="mid">
+<div id="gx" class="gate"><span class="label">X · 与门</span><strong>1</strong></div>
+<div id="gy" class="gate"><span class="label">Y · 与门</span><strong>0</strong></div>
+</div>
+<div id="gz" class="gate"><span class="label">Z · 或门</span><strong>1</strong></div>
+</div>
+<div class="presets"><button data-bits="1100">1100</button><button data-bits="1010">1010</button><button data-bits="0011">0011</button><button data-bits="1111">1111</button></div>
+<p class="muted">对比 1100 和 1010：同样有两个 1，结果不同。</p>
+<div class="rule" aria-live="polite"><p class="ev" id="score"></p><p id="verdict"></p></div>
+</section>
+<section>
+<h2>为什么末级只读两只中间洞？</h2>
+<p>每个输入各控制两个小圆，一前一后。翻转一位时，一只在对数刻度上加 1，另一只减 1。中间洞在两者之间，能读到变化；末级看见的每对刻度总和却始终不变。</p>
+<div class="pair" id="pairs"></div>
+<p class="muted">这是树势中的精确相消。真实调和场仍有微小影响，证明另外控制了这部分，保证它不足以改变读数。</p>
+<details><summary>查看三只探针的精确比较</summary>
+<table><thead><tr><th>探针</th><th>信号</th><th>阈值</th><th>相差</th><th>绕数</th></tr></thead><tbody id="values"></tbody></table>
+<p class="muted">正差读 1，负差读 0。以基准洞绕数为 0 定向。页面从几何刻度按顺序复算，不用布尔公式直接填答案。</p></details>
+<div class="row measures"><button id="logicTest">复核 16 种输入</button><span id="logicResult" class="result" role="status"></span></div>
+</section>
+</div>
+<div id="calc" hidden>
+<section>
+<div class="row"><h2>三只输入洞，两个同时可见的结果</h2><button id="example">回到 3、5、7</button></div>
+<div class="slides" id="slides"></div>
+<div class="readings" aria-live="polite">
+<div><span>闭路读数 · 去偏置</span><strong id="partial"></strong></div><b id="times"></b>
+<div><span>输出洞 · 原绕数</span><strong id="answer"></strong></div></div>
+<p id="loop" class="ev"></p>
+<p class="muted">闭路包住第三个输入洞和输出洞。两个读数来自同一个解，不需把和算出来再动第三洞。此页按基准绕数为 1 定向。</p>
+<div class="row measures"><button id="arithTest">复核 1,000 种输入</button><span class="result" id="arithResult" role="status"></span></div>
+</section>
+<section>
+<h2>如果只硬改中间读数呢？</h2>
+<p>试验：固定输入 3、5、7，不动任何洞，但另加一个约束，强制中间闭路从 8 改读 9。后级会像输入 4、5、7 时那样给 63 吗？</p>
+<button style="margin-top:12px" id="experiment" aria-expanded="false">看两种 9 的区别</button>
+<div id="clamp" hidden><p id="normal"></p><p id="natural"></p><p id="forced"></p>
+<p>五洞板后级还使用前段传来的连续势。硬改闭路的整数破坏了两者的配合，所以不能把它当作任意写入的寄存器。这与十三洞板的成对抵消不同。</p></div>
+</section>
+</div>
+<footer>
+<p>这里复算的是证明中的有理数门槛，不是用屏幕像素近似解极细缝中的偏微分方程。</p>
+<a href="cascade.md">十三洞证明</a> · <a href="cascade-depth.md">继续接下去</a> · <a href="sum-product.md">五洞与干预实验</a> · <a href="ports.md">从洞壁接出副本</a>
+</footer></main><script>
+"use strict";
+const el=id=>document.getElementById(id);
+const select=logic=>{
+  el("logic").hidden=!logic;el("calc").hidden=logic;
+  el("logicTab").setAttribute("aria-pressed",String(logic));
+  el("calcTab").setAttribute("aria-pressed",String(!logic));
+};
+el("logicTab").onclick=()=>select(true);el("calcTab").onclick=()=>select(false);
+const names="abcd";
+const positions=([a,b,c,d])=>[1+a,3+b,5,8-a,10-b,11+c,13+d,15,18-c,20-d,128];
+const thresholds={2:-1161/4,7:-10985/4,10:-60684};
+function scan(w){
+  let mass=0, moment=0;
+  const probes=[];
+  for(let i=0;i<w.length;i++){
+    let p=-64.5;
+    if(i in thresholds){
+      const S=mass*w[i]-moment,T=thresholds[i],bit=Number(S>T);
+      probes.push({S,T,bit});
+      p=bit-.5;
+    }
+    mass+=p;moment+=p*w[i];
+  }
+  return probes;
+}
+let bits=[1,1,0,0];
+const toggles=Array.from(names,(letter,i)=>{
+  const b=document.createElement("button");
+  b.onclick=()=>{bits[i]=1-bits[i];updateLogic()};
+  b.setAttribute("aria-label","输入 "+letter);
+  el("toggle").append(b);
+  return b;
+});
+function updateLogic(){
+  const w=positions(bits), data=scan(w);
+  toggles.forEach((b,i)=>{
+    b.setAttribute("aria-pressed",bits[i]?"true":"false");
+    b.textContent=names[i]+"  "+bits[i];
+    el("w"+names[i]).classList.toggle("lit",!!bits[i])
+  });
+  document.querySelectorAll("[data-bits]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bits===bits.join(""))));
+  data.forEach(({bit},i)=>{
+    const letter="xyz"[i], g=el("g"+letter);
+    g.querySelector("strong").textContent=bit;
+    g.classList.toggle("lit",!!bit);
+    if(i<2)el("w"+letter).classList.toggle("lit",!!bit);
+  });
+  const [x,y,z]=data;
+  el("score").textContent="123 × "+x.bit+" + 113 × "+y.bit+" − 64 = "+(z.S-z.T);
+  el("verdict").textContent=z.bit?"超过零，输出洞 Z 绕 1 圈。":"低于零，输出洞 Z 绕数为 0。";
+  el("pairs").innerHTML=[0,1,5,6].map((p,i)=>"<div>输入 "+names[i]+"<b>"+w[p]+" + "+w[p+3]+" = "+(w[p]+w[p+3])+"</b></div>").join("");
+  el("values").innerHTML=data.map(({S,T,bit},i)=>"<tr><th>"+"XYZ"[i]+"</th><td>"+S+"</td><td>"+T+"</td><td>"+(S-T)+"</td><td>"+bit+"</td></tr>").join("");
+}
+document.querySelectorAll("[data-bits]").forEach(b=>b.onclick=()=>{bits=Array.from(b.dataset.bits,Number);updateLogic()});
+el("logicTest").onclick=()=>{
+  let passed=0;
+  for(let i=0;i<16;i++){
+    const input=Array.from(i.toString(2).padStart(4,"0"),Number);
+    const [a,b,c,d]=input, [x,y,z]=scan(positions(input));
+    if(x.bit===a*b && y.bit===c*d && z.bit===(x.bit|y.bit) && z.S-z.T===123*x.bit+113*y.bit-64)passed++;
+  }
+  el("logicResult").textContent=passed+" / 16 组，三只读数洞与末级判据相符";
+};
+updateLogic();
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a<0n?-a:a}
+class Rational{
+  constructor(n,d=1n){
+    if(n instanceof Rational)return n;
+    n=BigInt(n);d=BigInt(d);if(d<=0n)throw Error("invalid denominator");
+    const g=gcd(n,d);this.n=n/g;this.d=d/g;
+  }
+  add(b){b=Q(b);return Q(this.n*b.d+this.d*b.n,this.d*b.d)}
+  sub(b){return this.add(Q(b).mul(-1))}
+  mul(b){b=Q(b);return Q(this.n*b.n,this.d*b.d)}
+  div(b){b=Q(b);return Q(this.n*b.d,this.d*b.n)}
+  approx(){return Number(this.n)/Number(this.d)}
+  floor(){if(this.n<0n)throw Error("negative threshold");return this.n/this.d}
+}
+const Q=(a,b)=>new Rational(a,b), half=Q(1,2), H=Q(10);
+
+const QQ=H.mul(H).mul(1024).add(half), P=H.mul(H).mul(8192).mul(QQ);
+const quarter=Q(1,4), A=quarter.sub(Q(1,1280)), e=Q(1,16).div(P);
+const c=Q(1,10240).div(P),beta=Q(1,80);
+const z=QQ.mul(A).sub(Q(1,16)).div(P.mul(P)), a=c.add(z), w=half.sub(e).sub(A).div(QQ.add(half));
+const first=m=>quarter.sub(e).sub(a.mul(m)).div(P.sub(QQ).sub(m));
+const second=n=>QQ.mul(A).div(P).sub(a.mul(n)).div(QQ.sub(n));
+const third=k=>c.div(beta.add(k));
+function solveFive(v1,v2,v3,intervene=false){
+  const I=Q(quarter.div(v1).add(half).floor()).sub(half);
+  const node2=I.mul(v1.sub(v2)).sub(quarter);
+  const cap=half.add(node2).div(w.add(v2));
+  const S=I.add(cap.add(half).floor()).sub(half).sub(intervene?1:0);
+  const node3=node2.add(S.mul(v2.sub(z).sub(v3)));
+  const fixed=S.floor();
+  if(S.d!==1n)throw Error("nonintegral branch");
+  const answer=node3.mul(-1).div(v3).add(half).floor()-fixed;
+  return {loop:1n-fixed,partial:P.floor()-fixed,answer};
+}
+const evaluate=(m,n,k,lock=false)=>solveFive(first(m),second(n),third(k),lock);
+const indices=["m","n","k"], initial=[3,5,7];
+el("slides").innerHTML=indices.map((v,i)=>'<div><div class="row"><label for="'+v+'">输入 '+v+'</label><b id="v'+v+'"></b></div><input type="range" min="0" max="9" step="1" id="'+v+'" value="'+initial[i]+'"></div>').join("");
+function updateCalc(){
+  const input=indices.map(v=>{el("v"+v).textContent=el(v).value;return Number(el(v).value)});
+  const result=evaluate(...input);
+  el("partial").textContent=result.partial;
+  el("answer").textContent=result.answer;
+  el("times").textContent="× "+input[2]+" →";
+  el("loop").textContent="闭路绕数 "+result.loop+" + 固定偏置 "+(P.floor()-1n)+" = "+result.partial;
+}
+indices.forEach(v=>el(v).oninput=updateCalc);
+el("example").onclick=()=>{indices.forEach((v,i)=>el(v).value=initial[i]);updateCalc()};
+el("arithTest").onclick=()=>{
+  let count=0;
+  for(let m=0;m<10;m++)for(let n=0;n<10;n++)for(let k=0;k<10;k++){
+    const {partial,answer}=evaluate(m,n,k);
+    if(partial===BigInt(m+n)&&answer===BigInt((m+n)*k))count++;
+  }
+  el("arithResult").textContent=count+" / 1000 组，闭路与输出均相符";
+};
+el("experiment").onclick=()=>{
+  const show=el("clamp").hidden;
+  el("experiment").setAttribute("aria-expanded",String(show));
+  el("clamp").hidden=!show;
+  el("experiment").textContent=show?"收起对照":"看两种 9 的区别";
+  const line=r=>"中间读 "+r.partial+"，最终读 "+r.answer+"。";
+  el("normal").textContent="正常位置（3、5、7）："+line(evaluate(3,5,7));
+  el("natural").textContent="改第一个输入（4、5、7）："+line(evaluate(4,5,7));
+  el("forced").textContent="位置不动，只强制中间加 1："+line(evaluate(3,5,7,true));
+};
+updateCalc();
+</script>
+</body>
+</html>
