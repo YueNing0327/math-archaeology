@@ -1,0 +1,25 @@
+{
+  "commit": "f6a71f16f0bab7e2fb9b14af044f50450665b81e",
+  "files": {
+    "sources/Wave.lean": {
+      "upstream": "lean/Conjectures/Erdos/Ms14FourShiftTentFourierAndGeneralFejerOptimum.lean",
+      "blob": "7a800e7045d0a805d4e1ef1a07d16aaf79a276ec"
+    },
+    "sources/Fejer.lean": {
+      "upstream": "lean/Conjectures/Goldbach/ZparFejerKernelNonnegAndTail.lean",
+      "blob": "0ff6e8d87188fa055eac877eb4f4c74eb3e7dd4f"
+    },
+    "dilate_lean/Conjectures/MolsTen/DeltaEncodingTelescopingIdentity.lean": {
+      "upstream": "lean/Conjectures/MolsTen/DeltaEncodingTelescopingIdentity.lean",
+      "blob": "05f156c6807207216d0eb873de57e19bf214b45e"
+    },
+    "eighth/lean/entropy/Conjectures/MolsTen/GibbsRelativeEntropyNonnegative.lean": {
+      "upstream": "lean/Conjectures/MolsTen/GibbsRelativeEntropyNonnegative.lean",
+      "blob": "2a40d569ae33b90f6be219d00aca592928e7a984"
+    },
+    "rigid_lean/lean/Conjectures/Millennium/ExponentialChebyshevRigidity.lean": {
+      "upstream": "lean/Conjectures/Millennium/ExponentialChebyshevRigidity.lean",
+      "blob": "3e457b17c092f40b5eb98bfe2d9f03d877745a99"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "states": 3,
+  "letters": [
+    "A"
+  ],
+  "rho": "4/5",
+  "epsilon": "3/25000000",
+  "measured": null,
+  "peak_steps": [
+    9,
+    10
+  ],
+  "sharp_linear_coefficient": [
+    "39200528669292110990980754776139697/5192296858534827628530496329220096",
+    "156802114677168443963923019104558797/20769187434139310514121985316880384"
+  ],
+  "certified_all_times_upper": "470406344031505331891769057313676391/519229685853482762853049632922009600000000",
+  "display_upper": 9.05969664e-07,
+  "trivial_cap_applied_to_display": false,
+  "policy": "Euclidean operator norm after group lift to microstates"
+}

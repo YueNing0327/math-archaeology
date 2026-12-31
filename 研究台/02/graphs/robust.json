@@ -1,0 +1,14 @@
+{
+  "gln_sources": {
+    "round27/flip/flip.py": "84370200b8a1b91ca6fe5fd80bef37618347230221c43e15925237881ff43273",
+    "round27/transport/transport.py": "c424ef5085c2d247536a9b1214b3cdcea186e64c756a9bc9d886fbe2e494ee65"
+  },
+  "checks": {
+    "masks": 197904,
+    "unit": 42,
+    "weighted": 336,
+    "M221": 48,
+    "decoder": 3296,
+    "impossible": 7
+  }
+}

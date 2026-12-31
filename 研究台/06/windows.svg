@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="448" viewBox="0 0 940 448" role="img" aria-labelledby="ttl desc">
+<title id="ttl">两个窗口中的零系数如何分布</title>
+<desc id="desc">每列同余模七。第一组缺一和四，分散在两列；第二组缺九和十六，都在同一列。</desc>
+<rect width="940" height="448" rx="17" fill="#efefe7"/>
+<path stroke="#c6cfc6" d="M470 30V418"/>
+<text x="31" y="45" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="start" font-size="25" font-weight="700">缺项分在两列</text>
+<text x="438" y="45" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="end" font-size="23" font-weight="400">t = 2</text>
+<text x="57" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 0</text>
+<rect x="31" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="57" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="31" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="57" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">7</text>
+<rect x="31" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="57" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">14</text>
+<rect x="31" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="57" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">21</text>
+<text x="57" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="116" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 1</text>
+<rect x="90" y="96" width="52" height="42" rx="6" fill="#ad4527"/>
+<text x="116" y="125" fill="#ffffff" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="700">1</text>
+<rect x="90" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="116" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">8</text>
+<rect x="90" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="116" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">15</text>
+<rect x="90" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="116" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">22</text>
+<text x="116" y="321" fill="#a13a22" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">3</text>
+<text x="175" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 2</text>
+<rect x="149" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="175" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">2</text>
+<rect x="149" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="175" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">9</text>
+<rect x="149" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="175" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">16</text>
+<rect x="149" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="175" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">23</text>
+<text x="175" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="234" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 3</text>
+<rect x="208" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="234" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">3</text>
+<rect x="208" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="234" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">10</text>
+<rect x="208" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="234" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">17</text>
+<rect x="208" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="234" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">24</text>
+<text x="234" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="293" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 4</text>
+<rect x="267" y="96" width="52" height="42" rx="6" fill="#ad4527"/>
+<text x="293" y="125" fill="#ffffff" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="700">4</text>
+<rect x="267" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="293" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">11</text>
+<rect x="267" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="293" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">18</text>
+<rect x="267" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="293" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">25</text>
+<text x="293" y="321" fill="#a13a22" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">3</text>
+<text x="352" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 5</text>
+<rect x="326" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="352" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">5</text>
+<rect x="326" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="352" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">12</text>
+<rect x="326" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="352" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">19</text>
+<rect x="326" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="352" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">26</text>
+<text x="352" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="411" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 6</text>
+<rect x="385" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="411" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">6</text>
+<rect x="385" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="411" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">13</text>
+<rect x="385" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="411" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">20</text>
+<rect x="385" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="411" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">27</text>
+<text x="411" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<path stroke="#c6cfc6" d="M31 341h406"/>
+<text x="31" y="382" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="start" font-size="19" font-weight="400">一维阈值</text>
+<text x="436" y="382" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="end" font-size="24" font-weight="600">18 · 18 · 18</text>
+<text x="31" y="421" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="start" font-size="19" font-weight="400">秩二最少项数</text>
+<text x="436" y="421" fill="#a13a22" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="end" font-size="33" font-weight="700">402</text>
+<text x="501" y="45" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="start" font-size="25" font-weight="700">缺项落在同一列</text>
+<text x="908" y="45" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="end" font-size="23" font-weight="400">t = 12</text>
+<text x="527" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 0</text>
+<rect x="501" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="527" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<rect x="501" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="527" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">7</text>
+<rect x="501" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="527" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">14</text>
+<rect x="501" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="527" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">21</text>
+<text x="527" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="586" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 1</text>
+<rect x="560" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="586" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">1</text>
+<rect x="560" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="586" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">8</text>
+<rect x="560" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="586" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">15</text>
+<rect x="560" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="586" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">22</text>
+<text x="586" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="645" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 2</text>
+<rect x="619" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="645" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">2</text>
+<rect x="619" y="145" width="52" height="42" rx="6" fill="#ad4527"/>
+<text x="645" y="174" fill="#ffffff" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="700">9</text>
+<rect x="619" y="194" width="52" height="42" rx="6" fill="#ad4527"/>
+<text x="645" y="223" fill="#ffffff" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="700">16</text>
+<rect x="619" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="645" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">23</text>
+<text x="645" y="321" fill="#a13a22" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">2</text>
+<text x="704" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 3</text>
+<rect x="678" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="704" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">3</text>
+<rect x="678" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="704" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">10</text>
+<rect x="678" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="704" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">17</text>
+<rect x="678" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="704" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">24</text>
+<text x="704" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="763" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 4</text>
+<rect x="737" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="763" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">4</text>
+<rect x="737" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="763" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">11</text>
+<rect x="737" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="763" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">18</text>
+<rect x="737" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="763" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">25</text>
+<text x="763" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="822" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 5</text>
+<rect x="796" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="822" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">5</text>
+<rect x="796" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="822" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">12</text>
+<rect x="796" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="822" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">19</text>
+<rect x="796" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="822" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">26</text>
+<text x="822" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<text x="881" y="83" fill="#506760" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="17" font-weight="400">余 6</text>
+<rect x="855" y="96" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="881" y="125" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">6</text>
+<rect x="855" y="145" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="881" y="174" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">13</text>
+<rect x="855" y="194" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="881" y="223" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">20</text>
+<rect x="855" y="243" width="52" height="42" rx="6" fill="#ffffff"/>
+<text x="881" y="272" fill="#4a5b52" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="22" font-weight="400">27</text>
+<text x="881" y="321" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="middle" font-size="24" font-weight="700">4</text>
+<path stroke="#c6cfc6" d="M501 341h406"/>
+<text x="501" y="382" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="start" font-size="19" font-weight="400">一维阈值</text>
+<text x="906" y="382" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="end" font-size="24" font-weight="600">18 · 18 · 18</text>
+<text x="501" y="421" fill="#17483f" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="start" font-size="19" font-weight="400">秩二最少项数</text>
+<text x="906" y="421" fill="#a13a22" font-family="Segoe UI, Microsoft YaHei, sans-serif" text-anchor="end" font-size="33" font-weight="700">400</text>
+</svg>

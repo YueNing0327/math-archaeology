@@ -1,0 +1,53 @@
+{
+  "widths": [
+    {
+      "width": 1366,
+      "groups": [
+        6,
+        5,
+        9,
+        9,
+        0,
+        57
+      ],
+      "malformed": 5,
+      "csv": true
+    },
+    {
+      "width": 375,
+      "groups": [
+        6,
+        5,
+        9,
+        9,
+        0,
+        57
+      ],
+      "malformed": 5,
+      "csv": true
+    },
+    {
+      "width": 320,
+      "groups": [
+        6,
+        5,
+        9,
+        9,
+        0,
+        57
+      ],
+      "malformed": 5,
+      "csv": true
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "seeds": 1411,
+  "full": {
+    "all": 3199739,
+    "yes": 447430,
+    "first": 512666,
+    "later": 106515,
+    "not_divisible": 2133128
+  }
+}

@@ -1,0 +1,577 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sha256": {
+    "Prefix": "80a43a873b85abb32e2c8eb61f0cf343d397417698d63892e542dc0d1f397cb8",
+    "Four": "07f596a725e23e195a4ed3c47f5a4febfe07807fa475d51042a4bb20b06877a7",
+    "Uniform": "a087db141e910ce6cfdb1aab78c8bff7048c52b55eae5608599031e652bd8a82",
+    "FourAudit": "9dac4cd5d958e23d37fabf1ffaaa853c3f3fef7dc8a3c347b7a607ad2f583fc2",
+    "Word": "7487ab748ba734dd6eee8030fcc63dbcac9d0e6a26ad54163d3559113da72400",
+    "Split": "e3ed5da219a5462338724c612fce258f824bb328c48cf8ac0c69232af1f6521d",
+    "Switch": "65db71e1f27a118a683c2a3dc19c1ae53f19c6ee8029184267b365fd3f161624",
+    "Profile": "5861e41a5c449f05a59cdf5931753986f2837a0a30c767f26c5dcbb8bbdf49f3",
+    "Hidden": "1ec2e85e313656d634316fe8546c9a633b79bbefa87f775b60d426a6cf752d34",
+    "DiscreteDegree": "9f9efb8337945d8ac28306a11fcc50af34610aa8449a46c7a2766d3bdb797787",
+    "Tickets": "f289608c2bdeacc75455347ef07445602784562c36b46d1897a37bf9a7270ac3",
+    "Blocks": "648dcc7d00e8859aa23b85d2d3d54e5f228186dd45cad61c94b3da475516fe3e",
+    "Protocol": "bafb8ba0092647e34cb047b13434e81ddd7e9ce7dc2aa35118eb5819fad32281"
+  },
+  "declarations": 47,
+  "counts": {
+    "Prefix": 15,
+    "Uniform": 15,
+    "Four": 17
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "FourExtra.peel",
+      "FourExtra.sync"
+    ],
+    [
+      "FourExtra.short",
+      "FourExtra.thin_performance"
+    ],
+    [
+      "FourExtra.short",
+      "WordProbe.Hidden.detect"
+    ],
+    [
+      "FourExtra.short",
+      "WordProbe.Hidden.profile_bound"
+    ],
+    [
+      "FourExtra.short",
+      "WordProbe.costs"
+    ],
+    [
+      "FourExtra.skew_split",
+      "WordProbe.Affine.skew"
+    ],
+    [
+      "FourExtra.skew_split",
+      "WordProbe.AtMost.minor"
+    ],
+    [
+      "FourExtra.sync",
+      "WordProbe.along"
+    ],
+    [
+      "FourExtra.sync",
+      "WordProbe.together"
+    ],
+    [
+      "FourExtra.thin_performance",
+      "FourExtra.peel"
+    ],
+    [
+      "FourExtra.thin_performance",
+      "FourExtra.skew_split"
+    ],
+    [
+      "FourExtra.thin_performance",
+      "FourExtra.triangular"
+    ],
+    [
+      "FourExtra.thin_performance",
+      "WordProbe.AtMost.cross"
+    ],
+    [
+      "FourExtra.triangular",
+      "FourExtra.sync"
+    ],
+    [
+      "FourExtra.triangular",
+      "WordProbe.AtMost.cross"
+    ],
+    [
+      "FourExtra.uniform",
+      "FourExtra.short"
+    ],
+    [
+      "FourExtra.uniform",
+      "GridProbe.LinearSlots.pure"
+    ],
+    [
+      "FourExtra.uniform",
+      "GridProbe.affine"
+    ],
+    [
+      "FourExtra.uniform",
+      "GridProbe.replace_blocks"
+    ]
+  ],
+  "kernel": {
+    "Prefix": [
+      "replaying Prefix"
+    ],
+    "Four": [
+      "replaying Four"
+    ],
+    "Uniform": [
+      "replaying Uniform"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "lean",
+      "exit": 0
+    },
+    {
+      "stage": "mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "compile Word",
+      "exit": 0
+    },
+    {
+      "stage": "compile Split",
+      "exit": 0
+    },
+    {
+      "stage": "compile Switch",
+      "exit": 0
+    },
+    {
+      "stage": "compile Profile",
+      "exit": 0
+    },
+    {
+      "stage": "compile Hidden",
+      "exit": 0
+    },
+    {
+      "stage": "compile DiscreteDegree",
+      "exit": 0
+    },
+    {
+      "stage": "compile Tickets",
+      "exit": 0
+    },
+    {
+      "stage": "compile Blocks",
+      "exit": 0
+    },
+    {
+      "stage": "compile Protocol",
+      "exit": 0
+    },
+    {
+      "stage": "compile Prefix",
+      "exit": 0
+    },
+    {
+      "stage": "compile Four",
+      "exit": 0
+    },
+    {
+      "stage": "compile Uniform",
+      "exit": 0
+    },
+    {
+      "stage": "audit",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Prefix",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Four",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Uniform",
+      "exit": 0
+    }
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.Goal",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.Step",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.Thin",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.Thin.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.Window4",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_5",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_6",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_7",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.peel._proof_1_8",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short._proof_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short._proof_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short._proof_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.short._proof_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.skew_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.sync",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_10",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_11",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_12",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_13",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_14",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_15",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_16",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_5",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_6",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_7",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_8",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Four",
+      "FourExtra.thin_performance._proof_1_9",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Prefix",
+      "FourExtra.triangular",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform._proof_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform._proof_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "FourExtra.uniform._proof_1_6",
+      "propext,Quot.sound"
+    ],
+    [
+      "TOTAL",
+      "47"
+    ],
+    [
+      "USED",
+      "FourExtra.sync",
+      "WordProbe.along"
+    ],
+    [
+      "USED",
+      "FourExtra.sync",
+      "WordProbe.together"
+    ],
+    [
+      "USED",
+      "FourExtra.triangular",
+      "FourExtra.sync"
+    ],
+    [
+      "USED",
+      "FourExtra.triangular",
+      "WordProbe.AtMost.cross"
+    ],
+    [
+      "USED",
+      "FourExtra.skew_split",
+      "WordProbe.AtMost.minor"
+    ],
+    [
+      "USED",
+      "FourExtra.skew_split",
+      "WordProbe.Affine.skew"
+    ],
+    [
+      "USED",
+      "FourExtra.peel",
+      "FourExtra.sync"
+    ],
+    [
+      "USED",
+      "FourExtra.thin_performance",
+      "FourExtra.triangular"
+    ],
+    [
+      "USED",
+      "FourExtra.thin_performance",
+      "FourExtra.peel"
+    ],
+    [
+      "USED",
+      "FourExtra.thin_performance",
+      "FourExtra.skew_split"
+    ],
+    [
+      "USED",
+      "FourExtra.thin_performance",
+      "WordProbe.AtMost.cross"
+    ],
+    [
+      "USED",
+      "FourExtra.short",
+      "FourExtra.thin_performance"
+    ],
+    [
+      "USED",
+      "FourExtra.short",
+      "WordProbe.costs"
+    ],
+    [
+      "USED",
+      "FourExtra.short",
+      "WordProbe.Hidden.profile_bound"
+    ],
+    [
+      "USED",
+      "FourExtra.short",
+      "WordProbe.Hidden.detect"
+    ],
+    [
+      "USED",
+      "FourExtra.uniform",
+      "FourExtra.short"
+    ],
+    [
+      "USED",
+      "FourExtra.uniform",
+      "GridProbe.replace_blocks"
+    ],
+    [
+      "USED",
+      "FourExtra.uniform",
+      "GridProbe.affine"
+    ],
+    [
+      "USED",
+      "FourExtra.uniform",
+      "GridProbe.LinearSlots.pure"
+    ]
+  ]
+}

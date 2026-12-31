@@ -1,0 +1,5 @@
+{
+  "alphabet":"AB",
+  "coefficients":{"AAA":4,"AAB":-2,"ABA":-8,"ABB":4,"BAA":-2,"BAB":1,"BBA":4,"BBB":-2},
+  "tickets":3
+}

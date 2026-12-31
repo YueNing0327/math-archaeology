@@ -1,0 +1,75 @@
+{
+  "status": "inconsistent",
+  "limit": 3,
+  "visible": 1,
+  "cap": 1,
+  "costs": {
+    "A": 1
+  },
+  "hidden_rank": 2,
+  "reach": 2,
+  "observe": 2,
+  "universal_prefix": 3,
+  "certificate": {
+    "left": [
+      {
+        "word": "A",
+        "index": 0,
+        "cost": 1
+      },
+      {
+        "word": "AA",
+        "index": 0,
+        "cost": 2
+      }
+    ],
+    "right": [
+      {
+        "word": "A",
+        "index": 0,
+        "cost": 1
+      },
+      {
+        "word": "AA",
+        "index": 0,
+        "cost": 2
+      }
+    ],
+    "left_levels": [
+      {
+        "cost": 1,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 2,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 2,
+        "candidates": 1
+      }
+    ],
+    "right_levels": [
+      {
+        "cost": 1,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 2,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 2,
+        "candidates": 1
+      }
+    ]
+  }
+}

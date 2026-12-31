@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "quick": false,
+  "cases": {
+    "binary_order_1": 8,
+    "binary_order_2": 80,
+    "binary_order_3": 6560,
+    "binary_order_4_first_positive": 17056,
+    "orders_letters_cuts": 113,
+    "budget_thresholds": 4088,
+    "pointwise_price_cases": 1800,
+    "cap_to_tensor_roundtrips": 72,
+    "rational_sparse": 504,
+    "determinant_products": 115,
+    "examples": 2,
+    "invalid_rejections": 11,
+    "fixed_ticket_grids": 350
+  }
+}

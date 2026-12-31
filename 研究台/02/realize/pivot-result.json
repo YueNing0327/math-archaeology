@@ -1,0 +1,39 @@
+{
+  "assumed_hidden_rank": 1,
+  "pivots": [
+    {
+      "left": [
+        "A",
+        0
+      ],
+      "left_cost": 1,
+      "suffix": [
+        "B",
+        0
+      ],
+      "right_cost": 4,
+      "coefficients": [
+        "1"
+      ],
+      "diagonal": "1/4"
+    }
+  ],
+  "probes": [
+    {
+      "cost": 8,
+      "word": "BB",
+      "row": 0,
+      "column": 0,
+      "pivot": 0,
+      "diagonal": "1/4"
+    },
+    {
+      "cost": 9,
+      "word": "ABB",
+      "row": 0,
+      "column": 0,
+      "pivot": 0,
+      "diagonal": "1/4"
+    }
+  ]
+}

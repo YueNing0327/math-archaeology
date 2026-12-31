@@ -1,0 +1,231 @@
+{
+  "four_small": {
+    "order": 4,
+    "step": 1,
+    "row_types": 14,
+    "input_bits": 8,
+    "rows": 256,
+    "checked_projection_cells": 2304,
+    "largest_cell": 45,
+    "mass": 1336,
+    "hits": [
+      897,
+      1067
+    ],
+    "gap": "85/668",
+    "excess": 24,
+    "power_sums": [
+      1336,
+      9392,
+      210604,
+      7334288
+    ],
+    "next_power_B_minus_A": -3841200,
+    "entropy_prime_exponents": [
+      [
+        2,
+        884
+      ],
+      [
+        3,
+        642
+      ],
+      [
+        5,
+        75
+      ],
+      [
+        7,
+        84
+      ],
+      [
+        11,
+        44
+      ],
+      [
+        17,
+        34
+      ]
+    ],
+    "direct_product_checked": true
+  },
+  "four_wide_gap": {
+    "order": 4,
+    "step": 2,
+    "row_types": 16,
+    "input_bits": 8,
+    "rows": 256,
+    "checked_projection_cells": 2304,
+    "largest_cell": 72,
+    "mass": 2180,
+    "hits": [
+      1492,
+      1784
+    ],
+    "gap": "73/545",
+    "excess": 156,
+    "power_sums": [
+      2180,
+      24692,
+      873128,
+      48148508
+    ],
+    "next_power_B_minus_A": -49723200,
+    "entropy_prime_exponents": [
+      [
+        2,
+        2204
+      ],
+      [
+        3,
+        852
+      ],
+      [
+        5,
+        680
+      ],
+      [
+        7,
+        84
+      ],
+      [
+        11,
+        22
+      ],
+      [
+        13,
+        104
+      ]
+    ],
+    "direct_product_checked": true
+  },
+  "four_ten_types": {
+    "order": 4,
+    "step": 2,
+    "row_types": 10,
+    "input_bits": 9,
+    "rows": 512,
+    "checked_projection_cells": 5120,
+    "largest_cell": 50,
+    "mass": 4040,
+    "hits": [
+      2686,
+      3202
+    ],
+    "gap": "129/1010",
+    "excess": 88,
+    "power_sums": [
+      4040,
+      28144,
+      406112,
+      11501968
+    ],
+    "next_power_B_minus_A": -14659200,
+    "entropy_prime_exponents": [
+      [
+        2,
+        6028
+      ],
+      [
+        3,
+        1446
+      ],
+      [
+        5,
+        630
+      ]
+    ],
+    "direct_product_checked": true
+  },
+  "five": {
+    "order": 5,
+    "step": 1,
+    "row_types": 22,
+    "input_bits": 10,
+    "rows": 1024,
+    "checked_projection_cells": 11264,
+    "largest_cell": 99,
+    "mass": 5264,
+    "hits": [
+      3580,
+      4251
+    ],
+    "gap": "671/5264",
+    "excess": 104,
+    "power_sums": [
+      5264,
+      59640,
+      3269696,
+      253163616,
+      21067238024
+    ],
+    "next_power_B_minus_A": 4597012080,
+    "entropy_prime_exponents": [
+      [
+        2,
+        3876
+      ],
+      [
+        3,
+        2706
+      ],
+      [
+        5,
+        495
+      ],
+      [
+        7,
+        378
+      ],
+      [
+        11,
+        154
+      ]
+    ],
+    "direct_product_checked": true
+  },
+  "six": {
+    "order": 6,
+    "step": 1,
+    "row_types": 21,
+    "input_bits": 15,
+    "rows": 32768,
+    "checked_projection_cells": 524288,
+    "largest_cell": 126,
+    "mass": 158524,
+    "hits": [
+      103611,
+      123596
+    ],
+    "gap": "19985/158524",
+    "excess": 1356,
+    "power_sums": [
+      158524,
+      1065104,
+      37504900,
+      2442111248,
+      182974281244,
+      14867098950344
+    ],
+    "next_power_B_minus_A": -3548007217440,
+    "entropy_prime_exponents": [
+      [
+        2,
+        112412
+      ],
+      [
+        3,
+        70689
+      ],
+      [
+        5,
+        15230
+      ],
+      [
+        7,
+        8687
+      ]
+    ],
+    "direct_product_checked": true
+  }
+}

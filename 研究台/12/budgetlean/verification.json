@@ -1,0 +1,482 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "upstream": "f6a71f16f0bab7e2fb9b14af044f50450665b81e",
+  "originals": {
+    "Conjectures.InfoInequalities.Submodular": {
+      "path": "lean/Conjectures/InfoInequalities/Submodular.lean",
+      "git_blob": "918f53771ecba4f3b59e840d9db0fb9a9d0c3283",
+      "sha256": "c94027d7b437183f5cedfdf8aac59ed7eee3395df5b33e5b3b8d0d819da92507"
+    },
+    "Conjectures.CenterManuscripts.ComponentClassification": {
+      "path": "lean/Conjectures/CenterManuscripts/ComponentClassification.lean",
+      "git_blob": "1f54737e829668ad2cad867cd469573086195a7b",
+      "sha256": "4b6db71504286833346f96c13b45963f0afee25ecfc92a2e0b59a8c58bb23a42"
+    }
+  },
+  "sha256": {
+    "Conjectures.InfoInequalities.Submodular": "c94027d7b437183f5cedfdf8aac59ed7eee3395df5b33e5b3b8d0d819da92507",
+    "Conjectures.CenterManuscripts.ComponentClassification": "4b6db71504286833346f96c13b45963f0afee25ecfc92a2e0b59a8c58bb23a42",
+    "MonotoneBudget": "d2acd2a740c0f5c6a323a428779fb490e307fa58fd27e033cb6bf4813c84d88a",
+    "BudgetModels": "10c689305e4a15c5ee18d4bbaabb16c2a519a316ad315f2897adec4b45dc4b07",
+    "Check": "a9ad1d29668898829fb29a6d4f6740131c9580e45bed327cbe09d30feb81513b"
+  },
+  "counts": {
+    "Conjectures.CenterManuscripts.ComponentClassification": 5,
+    "Conjectures.InfoInequalities.Submodular": 15,
+    "MonotoneBudget": 8,
+    "BudgetModels": 9
+  },
+  "declarations": 37,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "SignedBudget.telescope",
+      "SignedBudget.split"
+    ],
+    [
+      "SignedBudget.telescope",
+      "SignedBudget.decreasing"
+    ],
+    [
+      "SignedBudget.column_budget",
+      "SignedBudget.telescope"
+    ],
+    [
+      "SignedBudget.column_budget",
+      "SignedBudget.decreasing"
+    ],
+    [
+      "SignedBudget.mass_antitone",
+      "EntropyFiber.mem"
+    ],
+    [
+      "SignedBudget.entropy_monotone",
+      "EntropyFiber.positive"
+    ],
+    [
+      "SignedBudget.entropy_monotone",
+      "SignedBudget.mass_antitone"
+    ],
+    [
+      "SignedBudget.entropy_budget",
+      "Conjectures.InfoInequalities.Submodular"
+    ],
+    [
+      "SignedBudget.entropy_budget",
+      "SignedBudget.entropy_monotone"
+    ],
+    [
+      "SignedBudget.entropy_budget",
+      "SignedBudget.column_budget"
+    ],
+    [
+      "SignedBudget.entropy_necessary",
+      "SignedBudget.entropy_budget"
+    ],
+    [
+      "SignedBudget.list_formula",
+      "Conjectures.CenterManuscripts.ComponentClassification"
+    ],
+    [
+      "SignedBudget.list_budget",
+      "SignedBudget.list_formula"
+    ],
+    [
+      "SignedBudget.list_budget",
+      "SignedBudget.column_budget"
+    ]
+  ],
+  "print_axioms": {
+    "Conjectures.InfoInequalities.Submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Conjectures.CenterManuscripts.ComponentClassification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.column_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.entropy_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.entropy_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.entropy_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignedBudget.list_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "Conjectures.InfoInequalities.Submodular": [
+      "replaying Conjectures.InfoInequalities.Submodular"
+    ],
+    "Conjectures.CenterManuscripts.ComponentClassification": [
+      "replaying Conjectures.CenterManuscripts.ComponentClassification"
+    ],
+    "MonotoneBudget": [
+      "replaying MonotoneBudget"
+    ],
+    "BudgetModels": [
+      "replaying BudgetModels"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "original Conjectures.InfoInequalities.Submodular",
+      "exit": 0
+    },
+    {
+      "stage": "original Conjectures.CenterManuscripts.ComponentClassification",
+      "exit": 0
+    },
+    {
+      "stage": "compile Conjectures.InfoInequalities.Submodular",
+      "exit": 0
+    },
+    {
+      "stage": "compile Conjectures.CenterManuscripts.ComponentClassification",
+      "exit": 0
+    },
+    {
+      "stage": "compile MonotoneBudget",
+      "exit": 0
+    },
+    {
+      "stage": "compile BudgetModels",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Conjectures.InfoInequalities.Submodular",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Conjectures.CenterManuscripts.ComponentClassification",
+      "exit": 0
+    },
+    {
+      "stage": "kernel MonotoneBudget",
+      "exit": 0
+    },
+    {
+      "stage": "kernel BudgetModels",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@SignedBudget.column_budget : ∀ {L : Type u_1} [inst : Lattice L] (H : L → ℝ),",
+    "  Monotone H →",
+    "    SignedBudget.Submodular H →",
+    "      ∀ (m : ℕ) (A : ℕ → L),",
+    "        (∀ i < m, A i ≤ A (i + 1)) →",
+    "          ∀ {Y Y' Z Z' : L},",
+    "            Y ≤ Y' →",
+    "              Z' ≤ Z →",
+    "                ∑ i ∈ Finset.range m, max (SignedBudget.mixed H A Y Y' Z Z' i) 0 ≤ H Z - H Z' ∧",
+    "                  ∑ i ∈ Finset.range m, max (-SignedBudget.mixed H A Y Y' Z Z' i) 0 ≤ H Y' - H Y",
+    "@SignedBudget.entropy_budget : ∀ {n k : ℕ} (p : EntropyFiber.Ω n k → ℝ),",
+    "  (∀ (x : EntropyFiber.Ω n k), 0 ≤ p x) →",
+    "    ∑ x, p x = 1 →",
+    "      ∀ (m : ℕ) (A : ℕ → Finset (Fin n)),",
+    "        (∀ i < m, A i ⊆ A (i + 1)) →",
+    "          ∀ {Y Y' Z Z' : Finset (Fin n)},",
+    "            Y ⊆ Y' →",
+    "              Z' ⊆ Z →",
+    "                ∑ i ∈ Finset.range m, max (SignedBudget.mixed (SignedBudget.entropy p) A Y Y' Z Z' i) 0 ≤",
+    "                    SignedBudget.entropy p Z - SignedBudget.entropy p Z' ∧",
+    "                  ∑ i ∈ Finset.range m, max (-SignedBudget.mixed (SignedBudget.entropy p) A Y Y' Z Z' i) 0 ≤",
+    "                    SignedBudget.entropy p Y' - SignedBudget.entropy p Y",
+    "@SignedBudget.entropy_necessary : ∀ {n k : ℕ} (p : EntropyFiber.Ω n k → ℝ),",
+    "  (∀ (x : EntropyFiber.Ω n k), 0 ≤ p x) →",
+    "    ∑ x, p x = 1 →",
+    "      ∀ (m : ℕ) (A : ℕ → Finset (Fin n)),",
+    "        (∀ i < m, A i ⊆ A (i + 1)) →",
+    "          ∀ {Y Y' Z Z' : Finset (Fin n)},",
+    "            Y ⊆ Y' →",
+    "              Z' ⊆ Z →",
+    "                ∀ {u v : ℝ},",
+    "                  SignedBudget.entropy p Z - SignedBudget.entropy p Z' ≤ u →",
+    "                    SignedBudget.entropy p Y' - SignedBudget.entropy p Y ≤ v →",
+    "                      ∑ i ∈ Finset.range m, max (SignedBudget.mixed (SignedBudget.entropy p) A Y Y' Z Z' i) 0 ≤ u ∧",
+    "                        ∑ i ∈ Finset.range m, max (-SignedBudget.mixed (SignedBudget.entropy p) A Y Y' Z Z' i) 0 ≤ v",
+    "SignedBudget.list_budget : ∀ (V : ℕ → Set (ℚ × ℚ)) (F : ℕ → Finset (ℚ × ℚ)),",
+    "  (∀ (i : ℕ), V i = ↑(F i)) →",
+    "    ∀ (m : ℕ) (A : ℕ → Finset ℕ),",
+    "      (∀ i < m, A i ⊆ A (i + 1)) →",
+    "        ∀ {Y Y' Z Z' : Finset ℕ},",
+    "          Y ⊆ Y' →",
+    "            Z' ⊆ Z →",
+    "              ∑ i ∈ Finset.range m, max (SignedBudget.mixed (SignedBudget.unionCount V) A Y Y' Z Z' i) 0 ≤",
+    "                  SignedBudget.unionCount V Z - SignedBudget.unionCount V Z' ∧",
+    "                ∑ i ∈ Finset.range m, max (-SignedBudget.mixed (SignedBudget.unionCount V) A Y Y' Z Z' i) 0 ≤",
+    "                  SignedBudget.unionCount V Y' - SignedBudget.unionCount V Y"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "Conjectures.CenterManuscripts.ComponentClassification",
+      "Conjectures.CenterManuscripts.ComponentClassification",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.CenterManuscripts.ComponentClassification",
+      "Conjectures.CenterManuscripts.ComponentClassification._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.CenterManuscripts.ComponentClassification",
+      "Conjectures.CenterManuscripts.ComponentClassification._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.CenterManuscripts.ComponentClassification",
+      "Conjectures.CenterManuscripts.ComponentClassification._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.CenterManuscripts.ComponentClassification",
+      "Conjectures.CenterManuscripts.ComponentClassification._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "Conjectures.InfoInequalities.Submodular",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.allRows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.cell",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.cell.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.flip",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.flip._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.localBound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.mass.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.normalize",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.term",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Conjectures.InfoInequalities.Submodular",
+      "EntropyFiber.Ω",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.Submodular",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.column_budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.decreasing",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.entropy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.entropy_budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.entropy_monotone",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.entropy_necessary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.gain.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.list_budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.list_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.mass_antitone",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.mixed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MonotoneBudget",
+      "SignedBudget.telescope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.unionCount",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BudgetModels",
+      "SignedBudget.unionCount.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ]
+}

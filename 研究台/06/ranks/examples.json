@@ -1,0 +1,76 @@
+[
+  {
+    "cut": [
+      1,
+      1
+    ],
+    "cut_rank": 4,
+    "weight": 22,
+    "row_weights": [
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      4
+    ]
+  },
+  {
+    "cut": [
+      1,
+      1
+    ],
+    "cut_rank": 2,
+    "weight": 14,
+    "row_weights": [
+      2,
+      0,
+      2,
+      0,
+      4,
+      2,
+      4
+    ]
+  },
+  {
+    "cut": [
+      1,
+      2
+    ],
+    "cut_rank": 4,
+    "weight": 40
+  },
+  {
+    "cut": [
+      2,
+      2
+    ],
+    "cut_rank": 9,
+    "weight": 144
+  },
+  {
+    "cut": [
+      2,
+      2
+    ],
+    "cut_rank": 9,
+    "weight": 160
+  },
+  {
+    "cut": [
+      2,
+      2
+    ],
+    "cut_rank": 10,
+    "weight": 184
+  },
+  {
+    "cut": [
+      2,
+      2
+    ],
+    "cut_rank": 4,
+    "weight": 196
+  }
+]

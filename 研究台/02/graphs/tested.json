@@ -1,0 +1,20 @@
+{
+  "two_rows": 4096,
+  "three_rows": {
+    "0": 246214,
+    "4": 15834,
+    "6": 96
+  },
+  "price_cases": {
+    "all_3x3": 980,
+    "strict_3x3": 324,
+    "explicit_4x4": 4,
+    "additive_tables": 46232
+  },
+  "regular": {
+    "integer_rounding": 1046,
+    "residue_blocks": 1094,
+    "independent_fixed": 15
+  },
+  "long": 18
+}

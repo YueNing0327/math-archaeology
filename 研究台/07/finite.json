@@ -1,0 +1,293 @@
+{
+  "total_pairs": 211463,
+  "checks": [
+    {
+      "n": 2,
+      "p": 3,
+      "pairs": 6,
+      "by_reason": {
+        "linear_or_less": 6
+      }
+    },
+    {
+      "n": 3,
+      "p": 5,
+      "pairs": 15,
+      "by_reason": {
+        "linear_or_less": 14,
+        "coprime_orders": 1
+      }
+    },
+    {
+      "n": 4,
+      "p": 7,
+      "pairs": 28,
+      "by_reason": {
+        "linear_or_less": 25,
+        "coprime_orders": 2,
+        "different_slopes": 1
+      }
+    },
+    {
+      "n": 5,
+      "p": 7,
+      "pairs": 28,
+      "by_reason": {
+        "linear_or_less": 22,
+        "coprime_orders": 5,
+        "different_slopes": 1
+      }
+    },
+    {
+      "n": 6,
+      "p": 11,
+      "pairs": 66,
+      "by_reason": {
+        "linear_or_less": 56,
+        "coprime_orders": 6,
+        "different_slopes": 4
+      }
+    },
+    {
+      "n": 7,
+      "p": 13,
+      "pairs": 91,
+      "by_reason": {
+        "linear_or_less": 76,
+        "coprime_orders": 11,
+        "different_slopes": 4
+      }
+    },
+    {
+      "n": 8,
+      "p": 11,
+      "pairs": 66,
+      "by_reason": {
+        "linear_or_less": 45,
+        "coprime_orders": 14,
+        "different_slopes": 7
+      }
+    },
+    {
+      "n": 9,
+      "p": 41,
+      "pairs": 861,
+      "by_reason": {
+        "linear_or_less": 833,
+        "coprime_orders": 18,
+        "different_slopes": 9,
+        "mixed_at_six": 1
+      }
+    },
+    {
+      "n": 10,
+      "p": 19,
+      "pairs": 190,
+      "by_reason": {
+        "linear_or_less": 154,
+        "coprime_orders": 22,
+        "different_slopes": 14
+      }
+    },
+    {
+      "n": 11,
+      "p": 61,
+      "pairs": 1891,
+      "by_reason": {
+        "linear_or_less": 1846,
+        "coprime_orders": 31,
+        "different_slopes": 14
+      }
+    },
+    {
+      "n": 12,
+      "p": 79,
+      "pairs": 3160,
+      "by_reason": {
+        "linear_or_less": 3105,
+        "coprime_orders": 34,
+        "different_slopes": 21
+      }
+    },
+    {
+      "n": 13,
+      "p": 67,
+      "pairs": 2278,
+      "by_reason": {
+        "linear_or_less": 2212,
+        "coprime_orders": 45,
+        "different_slopes": 21
+      }
+    },
+    {
+      "n": 14,
+      "p": 41,
+      "pairs": 861,
+      "by_reason": {
+        "linear_or_less": 783,
+        "coprime_orders": 50,
+        "different_slopes": 28
+      }
+    },
+    {
+      "n": 15,
+      "p": 31,
+      "pairs": 496,
+      "by_reason": {
+        "linear_or_less": 405,
+        "coprime_orders": 57,
+        "different_slopes": 34
+      }
+    },
+    {
+      "n": 16,
+      "p": 67,
+      "pairs": 2278,
+      "by_reason": {
+        "linear_or_less": 2173,
+        "coprime_orders": 64,
+        "different_slopes": 41
+      }
+    },
+    {
+      "n": 17,
+      "p": 137,
+      "pairs": 9453,
+      "by_reason": {
+        "linear_or_less": 9333,
+        "coprime_orders": 79,
+        "different_slopes": 41
+      }
+    },
+    {
+      "n": 18,
+      "p": 73,
+      "pairs": 2701,
+      "by_reason": {
+        "linear_or_less": 2565,
+        "coprime_orders": 84,
+        "different_slopes": 52
+      }
+    },
+    {
+      "n": 19,
+      "p": 151,
+      "pairs": 11476,
+      "by_reason": {
+        "linear_or_less": 11323,
+        "coprime_orders": 101,
+        "different_slopes": 52
+      }
+    },
+    {
+      "n": 20,
+      "p": 89,
+      "pairs": 4005,
+      "by_reason": {
+        "linear_or_less": 3834,
+        "coprime_orders": 108,
+        "different_slopes": 63
+      }
+    },
+    {
+      "n": 21,
+      "p": 167,
+      "pairs": 14028,
+      "by_reason": {
+        "linear_or_less": 13838,
+        "coprime_orders": 119,
+        "different_slopes": 71
+      }
+    },
+    {
+      "n": 22,
+      "p": 101,
+      "pairs": 5151,
+      "by_reason": {
+        "linear_or_less": 4941,
+        "coprime_orders": 128,
+        "different_slopes": 82
+      }
+    },
+    {
+      "n": 23,
+      "p": 71,
+      "pairs": 2556,
+      "by_reason": {
+        "linear_or_less": 2325,
+        "coprime_orders": 149,
+        "different_slopes": 82
+      }
+    },
+    {
+      "n": 24,
+      "p": 107,
+      "pairs": 5778,
+      "by_reason": {
+        "linear_or_less": 5525,
+        "coprime_orders": 156,
+        "different_slopes": 97
+      }
+    },
+    {
+      "n": 25,
+      "p": 167,
+      "pairs": 14028,
+      "by_reason": {
+        "linear_or_less": 13752,
+        "coprime_orders": 175,
+        "different_slopes": 101
+      }
+    },
+    {
+      "n": 26,
+      "p": 181,
+      "pairs": 16471,
+      "by_reason": {
+        "linear_or_less": 16171,
+        "coprime_orders": 186,
+        "different_slopes": 114
+      }
+    },
+    {
+      "n": 27,
+      "p": 263,
+      "pairs": 34716,
+      "by_reason": {
+        "linear_or_less": 34391,
+        "coprime_orders": 203,
+        "different_slopes": 122
+      }
+    },
+    {
+      "n": 28,
+      "p": 241,
+      "pairs": 29161,
+      "by_reason": {
+        "linear_or_less": 28810,
+        "coprime_orders": 214,
+        "different_slopes": 137
+      }
+    },
+    {
+      "n": 29,
+      "p": 181,
+      "pairs": 16471,
+      "by_reason": {
+        "linear_or_less": 16093,
+        "coprime_orders": 241,
+        "different_slopes": 137
+      }
+    },
+    {
+      "n": 30,
+      "p": 257,
+      "pairs": 33153,
+      "by_reason": {
+        "linear_or_less": 32747,
+        "coprime_orders": 248,
+        "different_slopes": 158
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "modules": {
+    "Conjectures.SteinerFourFiveTwentyOne.ArbitraryUniverseResidualCertificate": {
+      "sha256_lf": "eee82e8f7ebd6c37b8b01b38bb3341c900a3d0dbf829b1d471e26dd37d9aebf9",
+      "warnings": 3,
+      "audited": 11,
+      "replay": "replaying Conjectures.SteinerFourFiveTwentyOne.ArbitraryUniverseResidualCertificate"
+    },
+    "Conjectures.MolsTen.ErdosGallaiSubsetInequality": {
+      "sha256_lf": "92b0fdbc8a0b24ec68ce620792c430ef0ebe4ea15c992fa291f10ed4ed5bbecd",
+      "warnings": 0,
+      "audited": 5,
+      "replay": "replaying Conjectures.MolsTen.ErdosGallaiSubsetInequality"
+    },
+    "ResidualCut": {
+      "sha256_lf": "54c115fc757588d4fd33d34d9fbacbbd4d613e02c17fcbb743ed826339f31d43",
+      "warnings": 0,
+      "audited": 18,
+      "replay": "replaying ResidualCut"
+    }
+  },
+  "paths": {
+    "Conjectures.SteinerFourFiveTwentyOne.ArbitraryUniverseResidualCertificate": [
+      "ResidualCut.residual_cut",
+      "Conjectures.SteinerFourFiveTwentyOne.ArbitraryUniverseResidualCertificate"
+    ],
+    "ResidualCut.pair_cut": [
+      "ResidualCut.residual_cut",
+      "ResidualCut.pair_cut"
+    ],
+    "Conjectures.MolsTen.ErdosGallaiSubsetInequality": [
+      "ResidualCut.residual_cut",
+      "ResidualCut.shadow_cut",
+      "Conjectures.MolsTen.ErdosGallaiSubsetInequality"
+    ]
+  },
+  "passed": true
+}

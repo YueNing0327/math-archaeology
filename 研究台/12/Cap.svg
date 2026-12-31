@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="460" viewBox="0 0 944 460" role="img" aria-labelledby="title desc">
+<title id="title">一条柱，两种封口</title>
+<desc id="desc">每层用 21 个三角形把一圈化成下一圈的两倍。在末端填一面，放大率为十一乘二的 n 次方减十，所需整倍数为一；在起端填同样的一面，放大率为十一减十除以二的 n 次方，整倍数为二的 n 次方。</desc>
+<defs>
+<linearGradient id="fill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e6efe9"/><stop offset="1" stop-color="#dae6df"/></linearGradient>
+<g id="path">
+ <path d="M0 0L35 54H-35Z" fill="none" stroke="#236956" stroke-width="3" stroke-linejoin="round"/>
+ <g fill="#236956"><circle r="4.5"/><circle cx="35" cy="54" r="4.5"/><circle cx="-35" cy="54" r="4.5"/></g>
+</g>
+<g id="cap">
+ <path d="M0 0L35 54H-35Z" fill="#c66a3b" stroke="#a54724" stroke-width="3" stroke-linejoin="round"/>
+ <g fill="#963f22"><circle r="4.5"/><circle cx="35" cy="54" r="4.5"/><circle cx="-35" cy="54" r="4.5"/></g>
+</g>
+<g id="tube" stroke="#779f8e" stroke-width="1.6">
+ <path d="M0 0H135L170 54H35Z" fill="url(#fill)"/>
+ <path d="M0 0L102 54M35 54L68 0M68 0L170 54M102 54L135 0" fill="none"/>
+</g>
+</defs>
+<rect width="944" height="460" rx="14" fill="#f0f2eb"/>
+<g fill="#173c35" font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+<text x="32" y="43" font-size="24" font-weight="bold">只换一个三角面的封口位置</text>
+<text x="913" y="43" font-size="17" text-anchor="end" fill="#526b61">结构示意，非逐面展开</text>
+<path d="M32 66H912 M33 125H912 M32 251H912 M32 376H912" stroke="#c9d3ca"/>
+<g font-size="19" fill="#486459"><text x="33" y="104">封口位置</text><text x="309" y="104" text-anchor="middle">从首环到末环</text><text x="635" y="104" text-anchor="middle">误差放大率</text><text x="853" y="104" text-anchor="middle">最小整倍数</text></g>
+<text x="36" y="197" font-size="23" font-weight="bold">末端</text>
+<text x="36" y="321" font-size="23" font-weight="bold">起端</text>
+<g transform="translate(174 160)">
+ <use href="#tube"/><use href="#path"/><use href="#path" x="135"/>
+ <path d="M176 27H242" stroke="#5c897b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+ <use href="#cap" x="270"/>
+</g>
+<g transform="translate(174 284)">
+ <use href="#tube"/><use href="#cap"/><use href="#path" x="135"/>
+ <path d="M176 27H242" stroke="#5c897b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+ <use href="#path" x="270"/>
+</g>
+<g font-size="32" font-weight="bold" text-anchor="middle" font-family="Cambria, Georgia, serif">
+ <text x="635" y="199" fill="#a74b2c">11 · 2<tspan dy="-13" font-size="22" font-style="italic">n</tspan><tspan dy="13"> − 10</tspan></text>
+ <text x="853" y="199">1</text>
+ <text x="635" y="323">11 − 10 / 2<tspan dy="-13" font-size="22" font-style="italic">n</tspan></text>
+ <text x="853" y="323" fill="#a74b2c">2<tspan dy="-13" font-size="22" font-style="italic">n</tspan></text>
+</g>
+<text x="33" y="424" font-size="20">每过一层，一圈变成两圈。换到另一端封口，原来放大误差的倍数变成了整数门槛。</text>
+</g></svg>

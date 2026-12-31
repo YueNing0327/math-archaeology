@@ -1,0 +1,143 @@
+{
+  "status": "inconsistent",
+  "limit": 6,
+  "visible": 1,
+  "cap": 3,
+  "costs": {
+    "A": 1
+  },
+  "hidden_rank": 4,
+  "reach": 4,
+  "observe": 4,
+  "universal_prefix": 7,
+  "certificate": {
+    "left": [
+      {
+        "word": "A",
+        "index": 0,
+        "cost": 1
+      },
+      {
+        "word": "AA",
+        "index": 0,
+        "cost": 2
+      },
+      {
+        "word": "AAA",
+        "index": 0,
+        "cost": 3
+      },
+      {
+        "word": "AAAA",
+        "index": 0,
+        "cost": 4
+      }
+    ],
+    "right": [
+      {
+        "word": "A",
+        "index": 0,
+        "cost": 1
+      },
+      {
+        "word": "AA",
+        "index": 0,
+        "cost": 2
+      },
+      {
+        "word": "AAA",
+        "index": 0,
+        "cost": 3
+      },
+      {
+        "word": "AAAA",
+        "index": 0,
+        "cost": 4
+      }
+    ],
+    "left_levels": [
+      {
+        "cost": 1,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 2,
+        "row_rank": 2,
+        "old_rank": 1,
+        "gain": 1,
+        "total": 2,
+        "candidates": 1
+      },
+      {
+        "cost": 3,
+        "row_rank": 2,
+        "old_rank": 1,
+        "gain": 1,
+        "total": 3,
+        "candidates": 1
+      },
+      {
+        "cost": 4,
+        "row_rank": 2,
+        "old_rank": 1,
+        "gain": 1,
+        "total": 4,
+        "candidates": 1
+      },
+      {
+        "cost": 5,
+        "row_rank": 1,
+        "old_rank": 1,
+        "gain": 0,
+        "total": 4,
+        "candidates": 1
+      }
+    ],
+    "right_levels": [
+      {
+        "cost": 1,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 2,
+        "row_rank": 2,
+        "old_rank": 1,
+        "gain": 1,
+        "total": 2,
+        "candidates": 1
+      },
+      {
+        "cost": 3,
+        "row_rank": 2,
+        "old_rank": 1,
+        "gain": 1,
+        "total": 3,
+        "candidates": 1
+      },
+      {
+        "cost": 4,
+        "row_rank": 2,
+        "old_rank": 1,
+        "gain": 1,
+        "total": 4,
+        "candidates": 1
+      },
+      {
+        "cost": 5,
+        "row_rank": 1,
+        "old_rank": 1,
+        "gain": 0,
+        "total": 4,
+        "candidates": 1
+      }
+    ]
+  }
+}

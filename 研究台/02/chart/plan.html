@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>几次配对够用？｜平方零检测台</title>
+<style>
+:root{color-scheme:light;--ink:#183436;--teal:#00766c;--coral:#ab4720;--line:#d5ded7;--paper:#fafaf7}
+*{box-sizing:border-box}body{max-width:1030px;margin:auto;background:#f3f5ef;color:var(--ink);font:16px/1.66 system-ui,"Microsoft YaHei",sans-serif;padding:34px 18px 50px;overflow-wrap:anywhere}h1,h2,h3{line-height:1.35;margin:0 0 .63em}h1{font:700 clamp(28px,4vw,40px)/1.4 "Source Han Serif SC","SimSun",serif}h2{font-size:20px}p{margin:.5em 0 1em}a{color:var(--teal)}.eye{font-size:13px;letter-spacing:.06em;color:var(--coral)}.lead{max-width:740px}
+.card{border:1px solid var(--line);margin-top:18px;background:#fffefa;border-radius:15px;padding:20px;min-width:0}
+.nom{display:flex;flex-wrap:wrap;gap:10px}.controls,.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.controls{margin:18px 0}.controls label,select,input{min-width:0;max-width:100%}button,select,input{font:inherit;font-size:14px;line-height:1.4;border:1px solid #b6c8c4;background:white;color:var(--ink);padding:8px 12px;border-radius:7px}
+input,select{display:block;width:100%;margin-top:6px}button{cursor:pointer;color:var(--teal);font-weight:600}button:hover,button.active{color:white;background:var(--teal);border-color:var(--teal)}.stats{border-top:1px solid var(--line);padding-top:18px;margin-top:17px}.stats b{font:600 30px Georgia,serif;color:var(--teal);display:block}.stats small,.muted{font-size:14px;color:#52696a}.dual{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dual .card{margin-top:0}.dual{margin-top:18px}
+svg{display:block;max-width:380px;width:100%;margin:auto}.warn,.ok{border-radius:10px;padding:12px 15px;margin-bottom:15px}.warn{color:#843615;background:#fcf0dd}.ok{color:#006a61;background:#dff2e8}.grid{overflow:auto;max-height:340px}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{border-bottom:1px solid #e2e6de;padding:8px 9px}th{position:sticky;top:0;background:#f0f3ed}details{margin:10px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;font:16px/1.5 monospace;padding:12px;background:#edf4ee}label{font-size:14px}#summary{margin-top:16px}#sample{padding-top:10px}.key{font-size:14px;display:flex;justify-content:center;gap:15px;flex-wrap:wrap}.bad{color:var(--coral)}.good{color:var(--teal)}
+@media(max-width:725px){.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dual{grid-template-columns:1fr}.card{padding:15px}body{padding:20px 12px}.key{gap:8px}}
+</style></head>
+<body>
+<div class="eye">LIUXIV　×　函数域朗兰兹　/　有限配对</div><h1>几次配对能排除隐藏分歧？</h1>
+<p class="lead">已知每个二阶矩阵单独平方为零。要判断任意线性组合是否仍然平方为零，每次只看一对矩阵之和的平方的左上角，记下它是否非零。下面把这个问题变成测试图，找出最少需要多少条读数。</p>
+<div class="card">
+<div class="nom"><button data-case="clean">全非零锚点</button><button data-case="star">零锚反例</button><button data-case="many">允许丢失和翻错</button><button data-case="short">只省一次</button></div>
+<div class="controls">
+<label>矩阵数 n（2–12）<input type="number" id="n" min="2" max="12" value="8"></label>
+<label>最多零矩阵 z<input type="number" id="z" min="0" value="2"></label>
+<label>可丢失 b（0–20）<input type="number" id="b" min="0" max="20" value="1"></label>
+<label>可翻错 e（0–20）<input type="number" id="e" min="0" max="20" value="2"></label>
+</div>
+<label>实际采用的固定配对方案<select id="mode"><option value="best">最省方案 · 允许重复</option><option value="short">从最省方案中删一次</option><option value="star">以 0 号为中心的星形</option><option value="cycle">沿圆周一圈</option><option value="once">每对各读一次</option><option value="repeat">每对重复 b+2e+1 次</option></select></label>
+<p class="muted" id="problem" role="alert"></p>
+<div class="stats" id="stats"></div>
+</div>
+<div id="result" aria-live="polite">
+<div class="dual">
+<div class="card"><h2>最难分开的两组</h2><svg id="figure" viewBox="0 0 360 360" role="img" aria-label="最小割与零点"></svg>
+<div class="key"><span class="good">● X 组</span><span class="bad">● Y 组</span><span class="muted">● 零矩阵</span></div><p class="muted">红边跨组，虚线接到零矩阵。边越粗，读数次数越多。每个点按从 0 开始的编号标记。</p></div>
+<div class="card"><h2>能否万无一失？</h2><div id="summary"></div><p id="partition"></p>
+<div id="answer"></div><p class="muted" id="construction"></p></div>
+</div>
+<div class="card">
+<h2>配对清单</h2>
+<p class="muted">重复次数表示测量次数，不是置信度。导出的 JSON 可交给同目录的 plan.py audit 再查。</p>
+<div class="nom"><button id="download">导出方案 JSON</button></div>
+<div class="grid"><table><thead><tr><th>端点</th><th>次数</th><th>最坏情形</th><th>可抹去</th><th>报非零</th><th>报零</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">后三列只在存在反例时显示：两种真相能收到完全相同的报告。</p>
+</div>
+</div>
+<div class="card"><h2>这套读数在测什么？</h2>
+<p>只处理特征为 2 的域，矩阵都是 2×2；已经逐个查过 A²=0。不把“未测”或“传感器坏了”当作一个零矩阵。反例中的两个非零矩阵是：</p>
+<pre>X = [0  1]　　Y = [0  0]
+    [0  0]　　　　[1  0]</pre>
+<p>它们分别平方为零，但 (X+Y)² 是单位矩阵。若某些位置是零矩阵，与之相连的配对不再提供信息。剩余图里的每个非平凡割，必须至少有 b+2e+1 次跨割测试，否则没有任何判别器可以保真。</p>
+<p>本页只演算固定配对。先找出所有零矩阵后再自行选择锚点，会是另一个预算问题。若最多有 n−1 或 n 个零点，最坏模型只需考虑恰剩两个非零点的情形；不足两个时组合必通过。</p>
+<details><summary>算法与范围</summary><p>最少次数有闭式公式，本页同时显式生成方案、枚举实际测试图的所有最坏零点位置和两组划分。每条配对记录一个“零／非零”位，丢失的编号已知，错误位置未知。边的重复测试是不同的读数。纯浏览器计算，不上传输入。</p></details>
+</div>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),seq=n=>Array.from({length:n},(_,i)=>i);
+let doc;
+function count(n,z,b,e){
+ const d=b+2*e+1,s=n-1-z,q=Math.floor((d-1)/s),k=z+d-q*s;
+ return {d,q,k,cost:q===0&&k===1?n-1:Math.ceil(n*(q*(n-1)+k)/2)}
+}
+function make(n,z,b,e,mode){
+ const {d,q,k}=count(n,z,b,e),M=seq(n).map(()=>seq(n).map(()=>0));
+ function put(i,j,w=1){M[Math.min(i,j)][Math.max(i,j)]+=w}
+ function full(w){for(let i=0;i<n;i++)for(let j=0;j<i;j++)put(i,j,w)}
+ if(mode==='star')for(let j=1;j<n;j++)put(0,j);
+ else if(mode==='once'||mode==='repeat')full(mode==='once'?1:d);
+ else if(mode==='cycle'){for(let i=0;i<n;i++)put(i,(i+1)%n)}
+ else{
+   full(q);
+   if(k===1){
+     if(!q){for(let j=1;j<n;j++)put(0,j)}
+     else for(let i=0;i<n;i+=2)put(i,(i+1)%n)
+   }else{
+     for(let i=0;i<n;i++)for(let j=1;j<=Math.floor(k/2);j++)put(i,(i+j)%n);
+     if(k%2)for(let i=0;i<Math.ceil(n/2);i++)put(i,i+Math.floor(n/2))
+   }
+ }
+ const edges=[];
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(M[i][j])edges.push([i,j,M[i][j]]);
+ if(mode==='short'){edges[0][2]--;if(edges[0][2]===0)edges.shift()}
+ return edges
+}
+function worst(n,z,edges){
+ let min=Infinity,A,B;
+ const m=(1<<n)-1;
+ for(let x=1;x<=m;x++){
+   let w=x,c=0;while(w){w&=w-1;c++}
+   if(c!==n-z)continue;
+   const first=x&(-x);
+   for(let u=(x-1)&x;u;u=(u-1)&x){
+     if(!(u&first))continue;
+     const v=x^u;
+     let f=0;
+     for(let k=0;k<edges.length;k++){
+       const a=1<<edges[k][0],b=1<<edges[k][1];
+       if(((u&a)&&(v&b))||((u&b)&&(v&a)))f+=edges[k][2]
+     }
+     if(f<min){min=f;A=u;B=v}
+   }
+ }
+ return {min,A,B}
+}
+function run(){
+ const [n,z0,b,e]=['n','z','b','e'].map(k=>$(k).valueAsNumber);
+ $('z').max=n;
+ if(![n,z0,b,e].every(Number.isInteger)||n<2||n>12||z0<0||z0>n||Math.min(b,e)<0||Math.max(b,e)>20){
+  $('problem').textContent='请输入整数：矩阵数 2–12、零点 0 至 n，丢失与翻错各 0–20。';$('stats').hidden=true;$('stats').innerHTML='';$('result').hidden=true;doc=null;return;
+ }
+ const z=Math.min(z0,n-2),mode=$('mode').value,{d,q,k,cost}=count(n,z,b,e),edges=make(n,z,b,e,mode);
+ doc={n,zeros:z0,lost:b,flips:e,edges};
+ const total=edges.reduce((a,x)=>a+x[2],0);
+ const {min,A,B}=worst(n,z,edges),pass=min>=d;
+ $('problem').textContent='';$('stats').hidden=false;$('result').hidden=false;
+ $('stats').innerHTML=[[cost,'最省测试数'],[total,'当前测试数'],[min,'最薄割'],[d,'最低门槛']].map(([v,t])=>'<div><b>'+v+'</b><small>'+t+'</small></div>').join('');
+ const xy=seq(n).map(i=>[180+145*Math.sin(i*2*Math.PI/n),180-145*Math.cos(i*2*Math.PI/n)]),color=i=>(A>>i)&1?1:(B>>i)&1?2:0;
+ let lines='',table='',lost=b,fake=e;
+ for(const [i,j,w] of edges){
+   const [x,y]=xy[i],[u,v]=xy[j],off=!color(i)||!color(j),cross=!off&&color(i)!==color(j);
+   const [t,col]=off?['接零点','#c9cfcf']:cross?['跨割','#cb5a24']:['组内','#72a8a1'];
+   lines+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+(1+Math.log2(w)*1.6)+'"'+(off?' stroke-dasharray="4 5"':'')+'><title>'+i+'–'+j+'：'+w+' 次</title></line>';
+   let l=0,p=0;
+   if(!pass&&cross){l=Math.min(lost,w);lost-=l;p=Math.min(fake,w-l);fake-=p}
+   table+='<tr><td>'+i+'–'+j+'</td><td>'+w+'</td><td class="'+(cross?'bad':'')+'">'+t+'</td>'+(pass?'<td>—</td><td>—</td><td>—</td>':'<td>'+l+'</td><td>'+p+'</td><td>'+(w-l-p)+'</td>')+'</tr>'
+ }
+ $('rows').innerHTML=table;
+ $('figure').innerHTML=lines+xy.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+['#777f82','#00766c','#ab4720'][color(i)]+'" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" font-weight="600" text-anchor="middle" fill="white">'+i+'</text>').join('');
+ $('summary').innerHTML=pass?'<div class="ok"><b>够用。</b>最薄割 '+min+' ≥ '+d+'。</div>':'<div class="warn"><b>反例成立。</b>最薄割 '+min+' < '+d+'。</div>';
+ const list=c=>seq(n).filter(i=>color(i)===c).join(', ')||'无';
+ $('partition').textContent='零矩阵：'+list(0)+'。X 组：'+list(1)+'。Y 组：'+list(2)+'。';
+ $('answer').textContent=pass?'报告非零的次数不超过 '+e+' 则全通过。否则至少有一对无法相加。存在分歧时即使先丢 '+b+' 次、再把 '+e+' 个非零翻成零，也至少会报出 '+(min-b-e)+' 次非零。':'左图是一组冲突。把所有 Y 都改成 X 是另一组完全相容的数据。共同抹去 '+(b-lost)+' 条跨割读数，前一组翻错 '+(min-b+lost-e+fake)+' 次，后一组翻错 '+(e-fake)+' 次，就会得到完全相同的报告。';
+ $('construction').textContent='最省方案：'+(q?q+' 轮全配对，再加':'')+(k===1?(q?'最小边覆盖。':'一颗星。'):'环上每点向前连 '+Math.floor(k/2)+' 个位置'+(k%2?'，另加对径边。':'。'))+(q?'这个预算必须允许重复配对。':'无需重复配对。');
+}
+const cases={clean:[8,0,0,0,'best'],star:[5,1,0,0,'star'],many:[8,2,1,2,'best'],short:[8,2,1,2,'short']};
+function preset(k){
+ const t=cases[k];
+ ['n','z','b','e','mode'].forEach((id,j)=>$(id).value=t[j]);run()
+}
+document.querySelectorAll('[data-case]').forEach(x=>x.onclick=()=>preset(x.dataset.case));
+document.querySelectorAll('input,select').forEach(x=>x.oninput=run);
+$('download').onclick=()=>{if(!doc)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));a.href=url;a.download='chart-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+run();
+</script>
+</body></html>

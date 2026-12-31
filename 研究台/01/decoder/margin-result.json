@@ -1,0 +1,863 @@
+{
+  "width": 4,
+  "unique_rows": 63,
+  "k": 1,
+  "optimum": {
+    "score": 62,
+    "total": 63,
+    "accuracy": "62/63",
+    "table": {
+      "????": "0011",
+      "?1??": "0101",
+      "0???": "0110",
+      "???1": "1001",
+      "?0??": "1010",
+      "1???": "1100",
+      "??0?": "0001",
+      "??1?": "1110",
+      "???0": "0100"
+    },
+    "encoding": [
+      {
+        "row": "0011",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "0101",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "0110",
+        "weight": 1,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "1001",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "1010",
+        "weight": 1,
+        "key": "?0??",
+        "ok": true
+      },
+      {
+        "row": "1100",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "001?",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "00?1",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "010?",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "011?",
+        "weight": 1,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "01?0",
+        "weight": 1,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "01?1",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "0?01",
+        "weight": 1,
+        "key": "??0?",
+        "ok": true
+      },
+      {
+        "row": "0?10",
+        "weight": 1,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "0?11",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "100?",
+        "weight": 1,
+        "key": "????",
+        "ok": false
+      },
+      {
+        "row": "101?",
+        "weight": 1,
+        "key": "?0??",
+        "ok": true
+      },
+      {
+        "row": "10?0",
+        "weight": 1,
+        "key": "?0??",
+        "ok": true
+      },
+      {
+        "row": "10?1",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "110?",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "11?0",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "1?00",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "1?01",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "1?10",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "?001",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "?010",
+        "weight": 1,
+        "key": "?0??",
+        "ok": true
+      },
+      {
+        "row": "?011",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "?100",
+        "weight": 1,
+        "key": "???0",
+        "ok": true
+      },
+      {
+        "row": "?101",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "?110",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "00??",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "01??",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "0?0?",
+        "weight": 1,
+        "key": "??0?",
+        "ok": true
+      },
+      {
+        "row": "0?1?",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "0??0",
+        "weight": 1,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "0??1",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "10??",
+        "weight": 1,
+        "key": "?0??",
+        "ok": true
+      },
+      {
+        "row": "11??",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "1?0?",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "1?1?",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "1??0",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "1??1",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "?00?",
+        "weight": 1,
+        "key": "??0?",
+        "ok": true
+      },
+      {
+        "row": "?01?",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "?0?0",
+        "weight": 1,
+        "key": "?0??",
+        "ok": true
+      },
+      {
+        "row": "?0?1",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "?10?",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "?11?",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "?1?0",
+        "weight": 1,
+        "key": "???0",
+        "ok": true
+      },
+      {
+        "row": "?1?1",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "??00",
+        "weight": 1,
+        "key": "???0",
+        "ok": true
+      },
+      {
+        "row": "??01",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "??10",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "??11",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "0???",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "1???",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "?0??",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "?1??",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "??0?",
+        "weight": 1,
+        "key": "??0?",
+        "ok": true
+      },
+      {
+        "row": "??1?",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "???0",
+        "weight": 1,
+        "key": "???0",
+        "ok": true
+      },
+      {
+        "row": "???1",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "????",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      }
+    ]
+  },
+  "fixed_encoding": {
+    "known_bit_weight": 152,
+    "majority_bit_errors": 2,
+    "witness_bit_errors": 2,
+    "binary_conflicts": [
+      {
+        "key": "????",
+        "coordinate": 1,
+        "counts_01": [
+          8,
+          1
+        ]
+      },
+      {
+        "key": "????",
+        "coordinate": 3,
+        "counts_01": [
+          1,
+          8
+        ]
+      }
+    ]
+  },
+  "local_capacities": {
+    "????": 16,
+    "0???": 8,
+    "1???": 8,
+    "?0??": 8,
+    "?1??": 8,
+    "??0?": 8,
+    "??1?": 8,
+    "???0": 8,
+    "???1": 8
+  },
+  "local_capacity_sum": 80,
+  "keys": 9,
+  "options": 80,
+  "states": 9743,
+  "fractional": {
+    "feasible": true,
+    "minimum_load": "1",
+    "load_histogram": {
+      "1": 1,
+      "13/9": 12,
+      "19/18": 42,
+      "3/2": 8
+    },
+    "deficient": []
+  },
+  "minimum_perfect_k": 2,
+  "perfect": {
+    "score": 63,
+    "total": 63,
+    "accuracy": "1",
+    "table": {
+      "???1": "0011",
+      "0?0?": "0101",
+      "0?1?": "0110",
+      "1?0?": "1001",
+      "1?1?": "1010",
+      "?1??": "1100",
+      "??1?": "0010",
+      "0??0": "0110",
+      "0??1": "0111",
+      "1??0": "1000",
+      "1??1": "1001",
+      "?10?": "1101",
+      "?1?0": "1100",
+      "1???": "1000",
+      "?00?": "1001",
+      "?01?": "0010",
+      "?0?1": "0011",
+      "?11?": "0110",
+      "????": "0000",
+      "0???": "0100",
+      "?0?0": "1010",
+      "?1?1": "0101",
+      "??0?": "0001",
+      "?0??": "0000",
+      "???0": "0000"
+    },
+    "encoding": [
+      {
+        "row": "0011",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "0101",
+        "weight": 1,
+        "key": "0?0?",
+        "ok": true
+      },
+      {
+        "row": "0110",
+        "weight": 1,
+        "key": "0?1?",
+        "ok": true
+      },
+      {
+        "row": "1001",
+        "weight": 1,
+        "key": "1?0?",
+        "ok": true
+      },
+      {
+        "row": "1010",
+        "weight": 1,
+        "key": "1?1?",
+        "ok": true
+      },
+      {
+        "row": "1100",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "001?",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "00?1",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "010?",
+        "weight": 1,
+        "key": "0?0?",
+        "ok": true
+      },
+      {
+        "row": "011?",
+        "weight": 1,
+        "key": "0?1?",
+        "ok": true
+      },
+      {
+        "row": "01?0",
+        "weight": 1,
+        "key": "0??0",
+        "ok": true
+      },
+      {
+        "row": "01?1",
+        "weight": 1,
+        "key": "0??1",
+        "ok": true
+      },
+      {
+        "row": "0?01",
+        "weight": 1,
+        "key": "0?0?",
+        "ok": true
+      },
+      {
+        "row": "0?10",
+        "weight": 1,
+        "key": "0?1?",
+        "ok": true
+      },
+      {
+        "row": "0?11",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "100?",
+        "weight": 1,
+        "key": "1?0?",
+        "ok": true
+      },
+      {
+        "row": "101?",
+        "weight": 1,
+        "key": "1?1?",
+        "ok": true
+      },
+      {
+        "row": "10?0",
+        "weight": 1,
+        "key": "1??0",
+        "ok": true
+      },
+      {
+        "row": "10?1",
+        "weight": 1,
+        "key": "1??1",
+        "ok": true
+      },
+      {
+        "row": "110?",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "11?0",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "1?00",
+        "weight": 1,
+        "key": "1??0",
+        "ok": true
+      },
+      {
+        "row": "1?01",
+        "weight": 1,
+        "key": "1?0?",
+        "ok": true
+      },
+      {
+        "row": "1?10",
+        "weight": 1,
+        "key": "1?1?",
+        "ok": true
+      },
+      {
+        "row": "?001",
+        "weight": 1,
+        "key": "?00?",
+        "ok": true
+      },
+      {
+        "row": "?010",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "?011",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "?100",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "?101",
+        "weight": 1,
+        "key": "?10?",
+        "ok": true
+      },
+      {
+        "row": "?110",
+        "weight": 1,
+        "key": "?11?",
+        "ok": true
+      },
+      {
+        "row": "00??",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "01??",
+        "weight": 1,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "0?0?",
+        "weight": 1,
+        "key": "0?0?",
+        "ok": true
+      },
+      {
+        "row": "0?1?",
+        "weight": 1,
+        "key": "0?1?",
+        "ok": true
+      },
+      {
+        "row": "0??0",
+        "weight": 1,
+        "key": "0??0",
+        "ok": true
+      },
+      {
+        "row": "0??1",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "10??",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "11??",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "1?0?",
+        "weight": 1,
+        "key": "1?0?",
+        "ok": true
+      },
+      {
+        "row": "1?1?",
+        "weight": 1,
+        "key": "1?1?",
+        "ok": true
+      },
+      {
+        "row": "1??0",
+        "weight": 1,
+        "key": "1??0",
+        "ok": true
+      },
+      {
+        "row": "1??1",
+        "weight": 1,
+        "key": "1??1",
+        "ok": true
+      },
+      {
+        "row": "?00?",
+        "weight": 1,
+        "key": "?00?",
+        "ok": true
+      },
+      {
+        "row": "?01?",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "?0?0",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "?0?1",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "?10?",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "?11?",
+        "weight": 1,
+        "key": "?11?",
+        "ok": true
+      },
+      {
+        "row": "?1?0",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "?1?1",
+        "weight": 1,
+        "key": "?1?1",
+        "ok": true
+      },
+      {
+        "row": "??00",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "??01",
+        "weight": 1,
+        "key": "??0?",
+        "ok": true
+      },
+      {
+        "row": "??10",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "??11",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "0???",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "1???",
+        "weight": 1,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "?0??",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "?1??",
+        "weight": 1,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "??0?",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "??1?",
+        "weight": 1,
+        "key": "??1?",
+        "ok": true
+      },
+      {
+        "row": "???0",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "???1",
+        "weight": 1,
+        "key": "???1",
+        "ok": true
+      },
+      {
+        "row": "????",
+        "weight": 1,
+        "key": "????",
+        "ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "checked": {
+    "saved_examples": 6,
+    "binary_mode_systems_by_cost": 512,
+    "binary_complete_budget_cuts": 2304,
+    "independent_first_prices": 1204,
+    "all_system_pairs_by_cost": 65280,
+    "rejected_by_rank": 50,
+    "affine_families": 87,
+    "arbitrary_signed_prefixes": 105,
+    "spectral_witnesses": 100,
+    "pair_delay_witnesses": 63,
+    "random_signed_models": 55,
+    "signed_M245": 81,
+    "two_visible_M245": 1,
+    "resolved_legacy_gap": 1,
+    "malformed": 14
+  },
+  "legacy_source_sha256": "6f2ca71e389aa660a500001e0edfe5e0c1c4c5bb6ed3d22d2d8e3a1fb27da949"
+}

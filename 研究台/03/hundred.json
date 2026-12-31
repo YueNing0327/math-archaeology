@@ -1,0 +1,19 @@
+{
+  "seed_j": 2048,
+  "seed_row_types": 2422,
+  "d": 100,
+  "A": 65536,
+  "zero_multipliers": 98,
+  "exact_seed_entropy_and_square": true,
+  "binary_inputs": 7015,
+  "row_count": "2^7015",
+  "batch_repetitions": 114474,
+  "relative_max_cell": 3147038720,
+  "total_count_bits": 11774,
+  "accuracy_gap_interval": [
+    "160764828448054 / 10^15",
+    "160764828448055 / 10^15"
+  ],
+  "gap_strictly_above_0_1605": true,
+  "note": "The seed is checked by its cell blocks; higher powers by the exact dilation identity."
+}

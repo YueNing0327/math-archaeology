@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="338" viewBox="0 0 944 338" role="img" aria-labelledby="title desc">
+<title id="title">两种发货方案，行列报表完全相同</title>
+<desc id="desc">方案甲从 A 到 B，从 B 到 C，从 C 到 A；方案乙反向。每格货物为三分之一。任何同时交换两票的方案必经过一个禁格。</desc>
+<defs>
+ <g id="lattice" fill="#fffdfa" stroke="#c6d2cc" stroke-width="1.4">
+  <rect x="0" y="0" width="180" height="156" rx="5"/>
+  <path d="M0 52H180M0 104H180M60 0V156M120 0V156"/>
+  <g fill="#e1e4de" stroke="none"><path d="M1 1H59V51H1ZM61 53H119V103H61ZM121 105H179V155H121Z"/></g>
+  <path d="M22 18l16 16m0-16L22 34M82 70l16 16m0-16L82 86M142 122l16 16m0-16l-16 16" stroke="#75887f" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <g id="legend" font-family="Georgia,serif" fill="#34534c" font-size="21" text-anchor="middle">
+  <text x="30" y="-12">A</text><text x="90" y="-12">B</text><text x="150" y="-12">C</text>
+  <text x="-23" y="33">A</text><text x="-23" y="85">B</text><text x="-23" y="137">C</text>
+ </g>
+</defs>
+<rect width="944" height="338" rx="12" fill="#eef1ea"/>
+<g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" fill="#173f3a" font-size="22">
+<text x="66" y="42" fill="#126558" font-weight="bold">甲　顺行配对</text>
+<text x="352" y="42" fill="#ae4b2c" font-weight="bold">乙　逆行配对</text>
+<g transform="translate(66 96)">
+ <use href="#lattice"/><use href="#legend"/>
+ <g fill="#137566"><circle cx="90" cy="26" r="17"/><circle cx="150" cy="78" r="17"/><circle cx="30" cy="130" r="17"/></g>
+ <g fill="#ffffff" text-anchor="middle" font-family="Georgia" font-size="18"><text x="90" y="32">⅓</text><text x="150" y="84">⅓</text><text x="30" y="136">⅓</text></g>
+</g>
+<g transform="translate(352 96)">
+ <use href="#lattice"/><use href="#legend"/>
+ <g fill="#b45132"><circle cx="150" cy="26" r="17"/><circle cx="30" cy="78" r="17"/><circle cx="90" cy="130" r="17"/></g>
+ <g fill="#ffffff" text-anchor="middle" font-family="Georgia" font-size="18"><text x="150" y="32">⅓</text><text x="30" y="84">⅓</text><text x="90" y="136">⅓</text></g>
+</g>
+<text x="298" y="306" font-size="19" fill="#445b54" text-anchor="middle">行是出发地，列是目的地。叉号表示禁格。</text>
+<path d="M578 35V301" stroke="#bfcfc5"/>
+<text x="622" y="78" font-size="24" font-weight="bold">两份报表都说</text>
+<text x="622" y="125">各地发出总量的 1/3</text>
+<text x="622" y="160">各地收到总量的 1/3</text>
+<path d="M622 190H900" stroke="#bfcfc5"/>
+<text x="622" y="237" font-size="23" font-weight="bold" fill="#9b4026">但没有一次合法换票</text>
+<text x="622" y="276" font-size="19" fill="#445b54">任取两行两列，必含禁格。</text>
+</g></svg>

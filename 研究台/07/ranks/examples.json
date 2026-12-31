@@ -1,0 +1,51 @@
+{
+  "triangle": {
+    "rank": 3,
+    "weight": 34,
+    "rows": [
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6
+    ],
+    "unit_principal_minor": [
+      1,
+      3,
+      4
+    ]
+  },
+  "shared_edge": {
+    "rank": 3,
+    "weight": 38,
+    "rows": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6
+    ],
+    "unit_principal_minor": [
+      0,
+      2,
+      5
+    ]
+  },
+  "graph": {
+    "vertices": 23,
+    "edges": 39,
+    "squares": 21,
+    "six_edge_cores": 1,
+    "nine_edge_supports": 30,
+    "three_square_type": 24,
+    "four_square_type": 6
+  }
+}

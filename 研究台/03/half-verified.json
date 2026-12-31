@@ -1,0 +1,15 @@
+{
+  "input_bits": 49,
+  "blocks": 42,
+  "step": 48,
+  "max_cell": 304,
+  "total": 112315904212137696,
+  "hits": [
+    69800795978938692,
+    84805319651063952
+  ],
+  "gap": "178625281811015/1337094097763544",
+  "square_sum": 15094043155805567856,
+  "matched_log_coefficients": 18,
+  "matched_root_coefficients": 30
+}

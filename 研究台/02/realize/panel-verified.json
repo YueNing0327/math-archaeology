@@ -1,0 +1,13 @@
+{
+  "tests": {
+    "rejected": 4,
+    "matched_truncated_panels": 270,
+    "systems": 270,
+    "probes": 2477,
+    "charts_restored": 211,
+    "arbitrary_measurements": 211,
+    "affine_layer_words": 1504,
+    "constant_pivot_translations": 117,
+    "forced_cheaper_words": 1776
+  }
+}

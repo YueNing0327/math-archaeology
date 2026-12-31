@@ -1,0 +1,11 @@
+{
+  "h": "327/1250",
+  "through": 180,
+  "test_points": 46,
+  "moment_multiplier": "-63469001249/1000000000000",
+  "sum_abs_gamma_upper": "11",
+  "subtotal_upper_billionths": -3116077,
+  "tail_upper_billionths": 2746158,
+  "net_upper_billionths": -369920,
+  "strict_bound": "kappa > 3.07114984858"
+}

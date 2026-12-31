@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小盒子里答对，全域也能答对吗？</title>
+<style>
+:root{--primary:#09665e;--ink:#18373a;--line:#d3e1db;--terra:#a64121;--sub:#4c6467}
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:var(--ink);font:16px/1.67 system-ui,"Microsoft YaHei",sans-serif}main{margin:auto;max-width:1040px;padding:22px}h1{font:700 clamp(24px,4vw,38px)/1.35 "Songti SC",SimSun,serif;margin:.25em 0}p{margin:.6em 0}header span{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:.07em}a{color:var(--primary)}button,input{max-width:100%;min-width:0;color:var(--ink);font:inherit;padding:6px 12px;background:#fff;border:1px solid #aebfba;border-radius:6px}button{cursor:pointer;font-size:14px;font-weight:620}button:hover{border-color:#015849}button[aria-pressed=true]{background:var(--primary);color:white}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.panel{background:#fffefb;border:1px solid var(--line);padding:20px;border-radius:14px;margin-top:16px;min-width:0}h2{font-size:20px;margin:.2em 0 .55em}#intro{border-left:3px solid var(--primary);padding-left:12px}#chart{display:block;width:100%;height:auto}#chart text{font:15px system-ui;fill:var(--sub)}.graph{margin-top:15px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding:16px 0;border-block:1px solid var(--line)}.stats b{font:600 27px/1.35 Georgia,serif;display:block;color:var(--primary);overflow-wrap:anywhere}.stats small,small{font-size:14px;color:var(--sub)}.flex{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.flex>*{max-width:100%;min-width:0}label{display:flex;align-items:center;gap:10px}label input{width:118px}input[type=range]{accent-color:var(--primary);padding:0;flex:1;min-width:115px}.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}#x,#range,#check,pre{overflow-wrap:anywhere}#x{padding:12px 16px;border-radius:8px;background:#edf6f0}#range{font-weight:700;color:var(--terra)}.grid{overflow:auto}table{font-size:14px;border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid var(--line);padding:7px 9px}tr.focus{background:#e6f3ec}summary{cursor:pointer;color:var(--primary)}pre{font-size:13px;white-space:pre-wrap}.foot{font-size:14px;padding:20px 0}.invalid{color:var(--terra)}
+@media(max-width:680px){main{padding:14px}.panel{padding:13px}.cols{display:block}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:23px}.stats small{font-size:13px}#chart text{font-size:22px}input[type=range]{width:100%;flex:1 0 100%}#chart{min-height:115px}}
+</style>
+<main>
+<header><span>人工智能基础理论 × ReLU 极大值宽度</span>
+<h1>小盒子里答对，全域也能答对吗？</h1>
+<p>给一个两层隐藏网络，让它输出输入中最大的数。所有坐标都在 −R 到 R 之间时，最多会错多少？下面给出整段最坏误差，不是抽样拟合。</p></header>
+<div class="controls" id="switch"></div>
+<div id="intro"></div>
+<section class="panel">
+<div class="stats">
+<div><small>当前最坏绝对误差</small><b id="loss"></b></div>
+<div><small>全域最大误差</small><b id="global"></b></div>
+<div><small>最终增长斜率</small><b id="slope"></b></div>
+<div><small>去偏置误差上界</small><b id="cost"></b></div>
+</div>
+<div class="graph"><svg id="chart" viewBox="0 0 760 245" role="img" aria-label="最大误差随半径变化的折线"></svg></div>
+<div class="flex">
+<label>半径 R <input id="radius" value="102" autocomplete="off"></label>
+<input aria-label="移动半径" id="slider" type="range" min="0" max="1000" step="1">
+</div>
+<small>半径、容差可填写非负整数、小数或分数。图示取近似坐标，下方计算保留分数。</small>
+<div id="x" aria-live="polite"></div>
+</section>
+<div class="cols">
+<section class="panel">
+<h2>多大的盒子可以放心用？</h2>
+<label>容差 E <input id="tol" value="1" autocomplete="off"></label>
+<p id="range" aria-live="polite"></p>
+<p id="check"></p>
+<small>结果要求整盒每一点的绝对误差都不超过 E。曲线非递减，但斜率不保证单调。</small>
+</section>
+<section class="panel">
+<h2>每段误差 = 斜率 × R + 截距</h2>
+<div class="grid" id="pieces"></div>
+<small>同一公式也可能切成多段，因为达到最坏误差的输入变了。端点相接，任取一侧。</small>
+</section>
+</div>
+<section class="panel">
+<details><summary>看这份网络的参数和自己的试法</summary>
+<p>公式为 v · ReLU(U · ReLU(Wx + a) + b) + c。这里的层数不包括输入层、线性输出层。页面读取已由两种算法交叉核对的固定网络，不上传内容。</p>
+<pre id="params"></pre>
+<a id="download" download>保存输入 JSON</a>
+<pre>python -I -B radius.py my.json --radii 1 10 100 --tolerances 0 1 &gt; result.json
+python -I -B independent.py my.json result.json</pre>
+</details>
+</section>
+<div class="foot">有限分段覆盖不允许只测端点附近的少数网格点。工程工具支持小规模有理网络；一般定理不受这些试算规模限制。<br><a href="README.md">推导与复验说明</a>　<a href="verification.json">Lean 回执</a>　<a href="tested.json">独立验证</a></div>
+</main>
+<script type="application/json" id="seeds">{"base":{"input":{"inputs":2,"W":[[1,0],[0,1]],"a":[-1,2],"U":[[2,1],[-1,1],[4,-1]],"b":[0,"3/2",0],"v":[2,-2,1],"c":-2},"result":{"shape":[2,2,3],"bias_bound":"25","slope":"8","leading_witness":["1","1"],"global_error":null,"bounded":false,"exact":false,"lower_widths":[0,2],"obstruction":false,"stats":{"cells":11,"finite_rays":10,"directions":10,"ray_pairs":140,"segments":70,"work":1059},"curve":[{"start":"0","stop":"1","slope":"1","intercept":"5","x0":["0","0"],"x1":["1","1"],"sign":-1},{"start":"1","stop":"5/2","slope":"1","intercept":"5","x0":["1","0"],"x1":["0","1"],"sign":-1},{"start":"5/2","stop":null,"slope":"8","intercept":"-25/2","x0":["0","-9/2"],"x1":["1","1"],"sign":1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":64,"vertices":134,"segments":3}},"biased":{"input":{"inputs":2,"W":[[1,-1],[0,1],[0,-1]],"a":[-5,2,-2],"U":[[1,0,0],[0,1,0],[0,0,1]],"b":[0,0,0],"v":[1,1,-1],"c":0},"result":{"shape":[2,3,3],"bias_bound":"9","slope":"0","leading_witness":["1","1"],"global_error":"3","bounded":true,"exact":false,"lower_widths":[0,2],"obstruction":false,"stats":{"cells":6,"finite_rays":5,"directions":7,"ray_pairs":72,"segments":24,"work":886},"curve":[{"start":"0","stop":"2","slope":"0","intercept":"2","x0":["0","0"],"x1":["-1","-1"],"sign":1},{"start":"2","stop":"5/2","slope":"2","intercept":"-2","x0":["0","0"],"x1":["1","-1"],"sign":-1},{"start":"5/2","stop":"3","slope":"0","intercept":"3","x0":["5/2","-5/2"],"x1":["0","0"],"sign":-1},{"start":"3","stop":null,"slope":"0","intercept":"3","x0":["3","-2"],"x1":["0","0"],"sign":-1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":128,"vertices":448,"segments":4}},"cross":{"input":{"inputs":2,"W":[[3,-3],[0,-2]],"a":[3,-4],"U":[[-1,-1],[-2,2]],"b":[3,2],"v":[3,-1],"c":-2},"result":{"shape":[2,2,2],"bias_bound":"48","slope":"3","leading_witness":["-1","-1"],"global_error":null,"bounded":false,"exact":false,"lower_widths":[0,2],"obstruction":false,"stats":{"cells":12,"finite_rays":10,"directions":8,"ray_pairs":131,"segments":91,"work":625},"curve":[{"start":"0","stop":"1/4","slope":"1","intercept":"2","x0":["0","0"],"x1":["1","1"],"sign":-1},{"start":"1/4","stop":"1/3","slope":"17","intercept":"-2","x0":["0","0"],"x1":["-1","1"],"sign":1},{"start":"1/3","stop":"1/2","slope":"5","intercept":"2","x0":["0","0"],"x1":["-1","1"],"sign":1},{"start":"1/2","stop":"3","slope":"1","intercept":"4","x0":["0","1"],"x1":["-1","-1"],"sign":1},{"start":"3","stop":"14/3","slope":"0","intercept":"7","x0":["-3","-2"],"x1":["0","0"],"sign":1},{"start":"14/3","stop":null,"slope":"3","intercept":"-7","x0":["0","1"],"x1":["-1","-1"],"sign":-1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":32,"vertices":101,"segments":6}},"exact":{"input":{"inputs":2,"W":[[1,-1],[0,1],[0,-1]],"a":[0,0,0],"U":[[1,0,0],[0,1,0],[0,0,1]],"b":[0,0,0],"v":[1,1,-1],"c":0},"result":{"shape":[2,3,3],"bias_bound":"0","slope":"0","leading_witness":["1","1"],"global_error":"0","bounded":true,"exact":true,"lower_widths":[0,2],"obstruction":false,"stats":{"cells":4,"finite_rays":1,"directions":7,"ray_pairs":32,"segments":1,"work":454},"curve":[{"start":"0","stop":null,"slope":"0","intercept":"0","x0":["0","0"],"x1":["0","0"],"sign":1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":128,"vertices":896,"segments":1}},"knife":{"input":{"inputs":1,"W":[[1],[-1],[4],[4],[4]],"a":[0,0,-1,-2,-3],"U":[[1,0,0,0,0],[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1]],"b":[0,0,0,0,0],"v":[1,-1,1,-2,1],"c":0},"result":{"shape":[1,5,5],"bias_bound":"8","slope":"0","leading_witness":["1"],"global_error":"1","bounded":true,"exact":false,"lower_widths":[0,2],"obstruction":false,"stats":{"cells":5,"finite_rays":4,"directions":3,"ray_pairs":15,"segments":10,"work":351},"curve":[{"start":"0","stop":"1/4","slope":"0","intercept":"0","x0":["0"],"x1":["0"],"sign":1},{"start":"1/4","stop":"1/2","slope":"4","intercept":"-1","x0":["0"],"x1":["1"],"sign":1},{"start":"1/2","stop":null,"slope":"0","intercept":"1","x0":["1/2"],"x1":["0"],"sign":1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":1024,"vertices":468,"segments":3}},"late":{"input":{"inputs":2,"W":[[1,-1],[0,1],[0,-1],[1,0]],"a":[0,0,0,0],"U":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],"b":[0,0,0,-100],"v":[1,1,-1,1],"c":0},"result":{"shape":[2,4,4],"bias_bound":"100","slope":"1","leading_witness":["1","1"],"global_error":null,"bounded":false,"exact":false,"lower_widths":[0,2],"obstruction":false,"stats":{"cells":9,"finite_rays":4,"directions":9,"ray_pairs":75,"segments":5,"work":789},"curve":[{"start":"0","stop":"100","slope":"0","intercept":"0","x0":["0","0"],"x1":["0","0"],"sign":1},{"start":"100","stop":null,"slope":"1","intercept":"-100","x0":["0","0"],"x1":["1","1"],"sign":1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":512,"vertices":2438,"segments":2}},"weak":{"input":{"inputs":2,"W":[[1,0],[0,1]],"a":[0,0],"U":[[1,1]],"b":[0],"v":[1],"c":0},"result":{"shape":[2,2,1],"bias_bound":"0","slope":"1","leading_witness":["1","1"],"global_error":null,"bounded":false,"exact":false,"lower_widths":[0,2],"obstruction":true,"stats":{"cells":6,"finite_rays":1,"directions":9,"ray_pairs":44,"segments":3,"work":302},"curve":[{"start":"0","stop":null,"slope":"1","intercept":"0","x0":["0","0"],"x1":["1","1"],"sign":1}],"queries":[],"tolerances":[]},"check":{"checked":true,"patterns":16,"vertices":144,"segments":1}}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),seeds=JSON.parse($("seeds").textContent);
+const cases={
+ late:["延迟失效","这个网络在 R≤100 时每个输入都正确，到了 100 之外才开始线性出错。把 100 换成任意正数都能把失效点推后。",102,1,125],
+ knife:["整数全对","所有整数输入都正确，但在 1/4 到 3/4 之间藏着一座三角形误差峰。即使 R 再大，最坏误差也不会回落。","1/2",0,1],
+ biased:["有限饱和","实际输出是 max(x₁−3, x₂+2)。去偏置后确实等于 max，原网络却最多错 3，不是先验上界 9。","9/4","5/2",5],
+ cross:["六段切换","同一个网络，最坏误差的斜率依次为 1、17、5、1、0、3。在一段区域里误差不变，并不意味着以后都不变。","1/3",7,7],
+ base:["分数参数","第二层含 3/2。投影到图上的误差线可以有相同斜率却改用不同的最坏输入。",3,5,6],
+ weak:["宽度不足","第二隐藏层只有一个神经元，不足以在全域把误差控制在任何有限容差内。改变偏置也不行。",1,2,4],
+ exact:["全域正确","这个网络直接实现 max(x₁−x₂,0)+max(x₂,0)−max(−x₂,0)，恒等于两个输入的最大值。",2,0,5]
+};
+function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a}
+function frac(a,b=1n){if(!b)throw Error("denominator");const g=gcd(a,b)*(b<0n?-1n:1n);return [a/g,b/g]}
+function Q(x){
+ if(Array.isArray(x))return x;
+ const s=String(x).trim();if(s.length>30||!/^[-]?\d+(?:[.]\d+|\/\d+)?$/.test(s))throw Error("bad");
+ if(s.includes("."))return frac(BigInt(s.replace(".","")),10n**BigInt(s.split(".")[1].length));
+ const [a,b="1"]=s.split("/");return frac(BigInt(a),BigInt(b))
+}
+const add=(a,b)=>frac(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>frac(a[0]*b[0],a[1]*b[1]);
+const neg=a=>[-a[0],a[1]],val=a=>Number(a[0])/Number(a[1]),show=a=>a[1]===1n?String(a[0]):a.join("/");
+const gt=(a,b)=>a[0]*b[1]>a[1]*b[0],aff=(m,c,x)=>add(mul(Q(m),x),Q(c));
+const label=x=>Number.isInteger(x)?String(x):x.toPrecision(3);
+const ordered=x=>x.reduce((a,b)=>gt(a,b)?a:b);
+const rows=(v,next)=>v.map((z,i)=>next(z,i));
+let d,key,defaultEnd;
+function input(id){const x=Q($(id).value);if(x[0]<0n||gt(x,Q(1000000)))throw Error('range');return x}
+function piece(r){return d.curve.find(c=>c.stop===null||!gt(r,Q(c.stop)))}
+function error(r){let c=piece(r);return aff(c.slope,c.intercept,r)}
+function draw(r){
+ const stop=Math.max(defaultEnd,val(r)),w=Math.max(1,val(error(Q(String(stop))))),X=s=>66+666*s/stop,Y=s=>203-169*s/w;
+ let svg='',path='';
+ const line=(x,y,a,b,color)=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+color+'" fill="none"/>';
+ const text=(x,y,s,anchor="start")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+ for(let m of [0,.5,1])svg+=line(66,Y(w*m),732,Y(w*m),"#d9e0dd")+text(58,Y(w*m)+6,label(w*m),"end")+text(X(stop*m),233,label(stop*m),"middle");
+ svg+=line(66,28,66,203,"#a6b0ab")+text(66,20,"最大绝对误差")+text(728,20,"半径 R","end");
+ for(let p of d.curve){
+  let a=val(Q(p.start));if(a>stop)break;
+  let b=p.stop===null?stop:Math.min(stop,val(Q(p.stop)));
+  let l=v=>Y(val(Q(p.slope))*v+val(Q(p.intercept)));
+  path+='M'+X(a)+' '+l(a)+'L'+X(b)+' '+l(b);
+  if(a)svg+='<circle cx="'+X(a)+'" cy="'+l(a)+'" r="4" fill="#208374"/>';
+ }
+ let x=X(val(r)),y=Y(val(error(r)));
+ $("chart").innerHTML=svg+'<path d="'+path+'" stroke="#09665e" stroke-width="3" fill="none"/>'+line(x,204,x,y,"#a64121")+'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#a64121"/>';
+}
+function update(){
+ let r;
+ try{r=input("radius")}catch(e){$("loss").textContent="—";$("x").textContent="半径应介于 0 到 1000000；分母不能为零。";$("chart").innerHTML="";$("pieces").textContent="";$("check").textContent="";return}
+ const c=piece(r),x=rows(c.x0,(b,i)=>aff(c.x1[i],b,r)),target=ordered(x),y=add(target,mul(Q(c.sign),error(r)));
+ $("loss").textContent=show(error(r));
+ $("x").textContent="最坏输入 ("+x.map(show).join(", ")+")　应为 "+show(target)+"，实际为 "+show(y)+"。";
+ $("pieces").innerHTML="<table><tr><th>半径范围</th><th>斜率</th><th>截距</th></tr>"+d.curve.map(p=>'<tr class="'+(p===c?'focus':'')+'"><td>'+p.start+" – "+(p.stop??'∞')+"</td><td>"+p.slope+"</td><td>"+p.intercept+"</td></tr>").join("")+"</table>";
+ $("slider").value=Math.min(1000,Math.round(1000*val(r)/defaultEnd));draw(r);tolerance()
+}
+function tolerance(){
+ let e;
+ try{e=input("tol")}catch(err){$("range").textContent="容差应介于 0 到 1000000；分母不能为零。";$("check").textContent="";return}
+ let range="所有半径均通过";
+ if(gt(error(Q(0)),e))range="没有可用半径，原点就已超差";
+ else for(const p of d.curve){
+   if(!gt(Q(p.slope),Q(0)))continue;
+   if(p.stop===null||gt(aff(p.slope,p.intercept,Q(p.stop)),e)){
+     let [a,b]=Q(p.slope);
+     range="可用范围：0 ≤ R ≤ "+show(mul(add(e,neg(Q(p.intercept))),frac(b,a)));
+     break;
+   }
+ }
+ $("range").textContent=range;
+ try{$("check").textContent=gt(error(input("radius")),e)?"当前半径下超出容差。":"当前半径下整盒达标。"}catch(err){$("check").textContent=""}
+}
+function select(k){
+ key=k;d=seeds[k].result;defaultEnd=cases[k][4];
+ for(let b of $("switch").children)b.setAttribute("aria-pressed",b.dataset.key===k);
+ $("radius").value=cases[k][2];$("tol").value=cases[k][3];
+ $("intro").textContent=cases[k][1];$("global").textContent=d.global_error??"无界";$("cost").textContent=d.bias_bound;
+ $("slope").textContent=d.slope;$("params").textContent=JSON.stringify(seeds[k].input,null,2);$("download").href="examples/"+k+".json";
+ update()
+}
+for(const [k,c] of Object.entries(cases)){
+ let b=document.createElement("button");b.textContent=c[0];b.dataset.key=k;b.onclick=()=>select(k);$("switch").appendChild(b)
+}
+$("slider").oninput=()=>{$("radius").value=show(frac(BigInt($("slider").value)*BigInt(defaultEnd),1000n));update()};
+$("radius").oninput=update;$("tol").oninput=tolerance;
+select("late");
+</script></html>

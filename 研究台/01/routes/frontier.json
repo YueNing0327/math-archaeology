@@ -1,0 +1,2897 @@
+{
+  "imports": 708,
+  "mentions": 172,
+  "raw_both": 150,
+  "both": 164,
+  "labels": 27,
+  "sites": 16,
+  "endpoints": 216,
+  "consumers": 132,
+  "shared": [
+    "EmberEdisonNumberTheory.BuchstabK3SlabEnclosureGrh",
+    "Erdos.EpsModFiveTheta",
+    "Goldbach.DswLarge",
+    "Goldbach.DswSpecial",
+    "Goldbach.GrhProgressionError",
+    "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+    "Goldbach.OaiDec12B02Abc",
+    "Goldbach.OaiDec12B04GeneralizedRiemannHypothesis",
+    "Goldbach.OaiDec12B09FourExponentialsConjecture",
+    "Goldbach.OaiDec12B19Schanuel",
+    "Goldbach.RhSchoenfeldPsi",
+    "Goldbach.ZetaZeroCountExplicit",
+    "JoshiAbc.OpenaiEffectiveAbc",
+    "MathEncyclopedia.ArtinConstantNonpower",
+    "MathEncyclopedia.ArtinPositiveDensity",
+    "MathEncyclopedia.ArtinPowerEntangled",
+    "MathEncyclopedia.ArtinPowerPlain",
+    "MathEncyclopedia.CooksonHillsCosine",
+    "TriangleLogSaving.SM22",
+    "TriangleLogSaving.SN12",
+    "TwinPrimes.PrimeGap186Kloosterman2Correlation",
+    "TwinPrimes.PrimeGap186Kloosterman3Bound"
+  ],
+  "states": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    19,
+    38,
+    23,
+    48,
+    100,
+    200,
+    216,
+    232,
+    190,
+    380,
+    416,
+    832,
+    248,
+    88,
+    70,
+    25,
+    76,
+    79,
+    28
+  ],
+  "frontier": [
+    {
+      "pairs": 0,
+      "bytes": 0,
+      "files": [],
+      "paths": [],
+      "separate_bytes": 0
+    },
+    {
+      "pairs": 1,
+      "bytes": 667,
+      "files": [
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull"
+      ],
+      "paths": [
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ]
+      ],
+      "separate_bytes": 667
+    },
+    {
+      "pairs": 2,
+      "bytes": 1943,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ]
+      ],
+      "separate_bytes": 1943
+    },
+    {
+      "pairs": 3,
+      "bytes": 3622,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "MathEncyclopedia.TransLogPi"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 3622
+    },
+    {
+      "pairs": 4,
+      "bytes": 5489,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B19Schanuel",
+        "MathEncyclopedia.TransLogPi"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 5489
+    },
+    {
+      "pairs": 5,
+      "bytes": 7408,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B19Schanuel",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 7408
+    },
+    {
+      "pairs": 6,
+      "bytes": 9873,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B19Schanuel",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 9873
+    },
+    {
+      "pairs": 7,
+      "bytes": 12049,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 12939
+    },
+    {
+      "pairs": 8,
+      "bytes": 14514,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 16028
+    },
+    {
+      "pairs": 9,
+      "bytes": 18375,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 19889
+    },
+    {
+      "pairs": 10,
+      "bytes": 22191,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 23956
+    },
+    {
+      "pairs": 11,
+      "bytes": 26052,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 28050
+    },
+    {
+      "pairs": 12,
+      "bytes": 30119,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 33075
+    },
+    {
+      "pairs": 13,
+      "bytes": 34213,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ]
+      ],
+      "separate_bytes": 38104
+    },
+    {
+      "pairs": 14,
+      "bytes": 38526,
+      "files": [
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 43500
+    },
+    {
+      "pairs": 15,
+      "bytes": 42620,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 49018
+    },
+    {
+      "pairs": 16,
+      "bytes": 48016,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 54577
+    },
+    {
+      "pairs": 17,
+      "bytes": 53534,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 61214
+    },
+    {
+      "pairs": 18,
+      "bytes": 60171,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 68331
+    },
+    {
+      "pairs": 19,
+      "bytes": 68243,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 76403
+    },
+    {
+      "pairs": 20,
+      "bytes": 76868,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 85028
+    },
+    {
+      "pairs": 21,
+      "bytes": 86986,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.OaiDec12B19Schanuel",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+          "Goldbach.OaiDec12B19Schanuel"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 95146
+    },
+    {
+      "pairs": 22,
+      "bytes": 97752,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B02Abc",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "OddPerfect.RoughRamifiedSingletonCount",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → OddPerfect",
+          "OddPerfect.RoughRamifiedSingletonCount",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 106845
+    },
+    {
+      "pairs": 23,
+      "bytes": 109451,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B02Abc",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "OddPerfect.RoughRamifiedSingletonCount",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "TriangleLogSaving.SN7",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → OddPerfect",
+          "OddPerfect.RoughRamifiedSingletonCount",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "EmberEdisonNumberTheory → TriangleLogSaving",
+          "TriangleLogSaving.SN7",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 118745
+    },
+    {
+      "pairs": 24,
+      "bytes": 127998,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.Mertens1874ThreePrimeTheorems",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B02Abc",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "OddPerfect.RoughRamifiedSingletonCount",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "TriangleLogSaving.SM22",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → OddPerfect",
+          "OddPerfect.RoughRamifiedSingletonCount",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "Goldbach.Mertens1874ThreePrimeTheorems"
+        ],
+        [
+          "EmberEdisonNumberTheory → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 147105
+    },
+    {
+      "pairs": 25,
+      "bytes": 156606,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.Mertens1874ThreePrimeTheorems",
+        "Goldbach.OaiDec12A14AlgebraicindependentExpPi",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B02Abc",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.TransLogPi",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "OddPerfect.RoughRamifiedSingletonCount",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "QuadraticPrimes.LpfBaseline",
+        "TriangleLogSaving.SM22",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "QuadraticPrimes → Goldbach",
+          "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+          "QuadraticPrimes.LpfBaseline"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → OddPerfect",
+          "OddPerfect.RoughRamifiedSingletonCount",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.TransLogPi",
+          "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+        ],
+        [
+          "Goldbach → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "Goldbach.Mertens1874ThreePrimeTheorems"
+        ],
+        [
+          "EmberEdisonNumberTheory → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 175713
+    },
+    {
+      "pairs": 26,
+      "bytes": 193653,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.Mertens1874ThreePrimeTheorems",
+        "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B02Abc",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "MathEncyclopedia.ArtinPositiveDensity",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "OddPerfect.RoughRamifiedSingletonCount",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "QuadraticPrimes.FiSingleBaseArtinAssembly",
+        "QuadraticPrimes.LpfBaseline",
+        "TriangleLogSaving.SM22",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "QuadraticPrimes → Goldbach",
+          "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+          "QuadraticPrimes.LpfBaseline"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → OddPerfect",
+          "OddPerfect.RoughRamifiedSingletonCount",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.ArtinPositiveDensity",
+          "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh"
+        ],
+        [
+          "QuadraticPrimes → MathEncyclopedia",
+          "MathEncyclopedia.ArtinPositiveDensity",
+          "QuadraticPrimes.FiSingleBaseArtinAssembly"
+        ],
+        [
+          "Goldbach → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "Goldbach.Mertens1874ThreePrimeTheorems"
+        ],
+        [
+          "EmberEdisonNumberTheory → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 213136
+    },
+    {
+      "pairs": 27,
+      "bytes": 485766,
+      "files": [
+        "BenGreen.TwoSmooth",
+        "Bsd.ClosureHwDenNe",
+        "Bsd.ClosurePlaceCpNormLeOne",
+        "Bsd.EntireContinuationRational",
+        "CenterManuscripts.ChenRelativeRepresentation",
+        "CenterManuscripts.RankFromWeakBsd",
+        "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger",
+        "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch",
+        "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+        "EmberEdisonNumberTheory.OaiTotientMain",
+        "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+        "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences",
+        "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+        "Erdos.Oai14Beal",
+        "Erdos.P145",
+        "Erdos.P334",
+        "Erdos.TotientSeedAmplificationBoundedRatio",
+        "Goldbach.BealFull",
+        "Goldbach.BsdClosureHwQuad",
+        "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+        "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+        "Goldbach.GrhProgressionError",
+        "Goldbach.Legendre1798ThreeSquareTheorem",
+        "Goldbach.LinnikAdjacentBinaryExceptionCount",
+        "Goldbach.Mertens1874ThreePrimeTheorems",
+        "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh",
+        "Goldbach.OaiDec12B01AbcVariantsLtConstantMul",
+        "Goldbach.OaiDec12B02Abc",
+        "Goldbach.OaiDec12B09FourExponentialsConjecture",
+        "Goldbach.PortWangRefinedExcludedSemiprimeUpper",
+        "Goldbach.SiegelWalfisz1936PrimesInApLogPower",
+        "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+        "JoshiAbc.Endpoint",
+        "JoshiAbc.OpenaiEffectiveAbc",
+        "Legendre.RedThetaUniformWeightPrimeRigidity",
+        "MathEncyclopedia.ArtinPositiveDensity",
+        "MathEncyclopedia.TransPiSelf",
+        "Mathoverflow.SimultaneousIntegralPowers",
+        "OddPerfect.RoughRamifiedSingletonCount",
+        "Oeis.A160324Goal2",
+        "PlanarJacobian.InverseDescent",
+        "QuadraticPrimes.FiSingleBaseArtinAssembly",
+        "QuadraticPrimes.LpfBaseline",
+        "TriangleLogSaving.SM22",
+        "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+        "TwinPrimes.PrimeGap186Kloosterman3Bound"
+      ],
+      "paths": [
+        [
+          "Bsd → CenterManuscripts",
+          "CenterManuscripts.RankFromWeakBsd",
+          "Bsd.EntireContinuationRational"
+        ],
+        [
+          "Bsd → Goldbach",
+          "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+          "Bsd.ClosurePlaceCpNormLeOne"
+        ],
+        [
+          "EmberEdisonNumberTheory → Erdos",
+          "Erdos.TotientSeedAmplificationBoundedRatio",
+          "EmberEdisonNumberTheory.OaiTotientMain"
+        ],
+        [
+          "Erdos → BenGreen",
+          "BenGreen.TwoSmooth",
+          "Erdos.P334"
+        ],
+        [
+          "Goldbach → Bsd",
+          "Bsd.ClosureHwDenNe",
+          "Goldbach.BsdClosureHwQuad"
+        ],
+        [
+          "Goldbach → CenterManuscripts",
+          "CenterManuscripts.ChenRelativeRepresentation",
+          "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+        ],
+        [
+          "PlanarJacobian → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+          "PlanarJacobian.InverseDescent"
+        ],
+        [
+          "QuadraticPrimes → Goldbach",
+          "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+          "QuadraticPrimes.LpfBaseline"
+        ],
+        [
+          "EmberEdisonNumberTheory → Goldbach",
+          "Goldbach.LinnikAdjacentBinaryExceptionCount",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+        ],
+        [
+          "EmberEdisonNumberTheory → JoshiAbc",
+          "JoshiAbc.OpenaiEffectiveAbc",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+        ],
+        [
+          "JoshiAbc → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+          "JoshiAbc.OpenaiEffectiveAbc"
+        ],
+        [
+          "EmberEdisonNumberTheory → MathEncyclopedia",
+          "MathEncyclopedia.TransPiSelf",
+          "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+        ],
+        [
+          "Erdos → Goldbach",
+          "Goldbach.BealFull",
+          "Erdos.Oai14Beal"
+        ],
+        [
+          "Goldbach → JoshiAbc",
+          "JoshiAbc.Endpoint",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → Erdos",
+          "Erdos.P145",
+          "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+        ],
+        [
+          "Goldbach → OddPerfect",
+          "OddPerfect.RoughRamifiedSingletonCount",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+          "Goldbach.OaiDec12B02Abc"
+        ],
+        [
+          "Goldbach → Legendre",
+          "Legendre.RedThetaUniformWeightPrimeRigidity",
+          "Goldbach.GrhProgressionError"
+        ],
+        [
+          "Goldbach → Oeis",
+          "Oeis.A160324Goal2",
+          "Goldbach.Legendre1798ThreeSquareTheorem"
+        ],
+        [
+          "Goldbach → Mathoverflow",
+          "Mathoverflow.SimultaneousIntegralPowers",
+          "Goldbach.OaiDec12B09FourExponentialsConjecture"
+        ],
+        [
+          "Goldbach → MathEncyclopedia",
+          "MathEncyclopedia.ArtinPositiveDensity",
+          "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh"
+        ],
+        [
+          "QuadraticPrimes → MathEncyclopedia",
+          "MathEncyclopedia.ArtinPositiveDensity",
+          "QuadraticPrimes.FiSingleBaseArtinAssembly"
+        ],
+        [
+          "Goldbach → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "Goldbach.Mertens1874ThreePrimeTheorems"
+        ],
+        [
+          "EmberEdisonNumberTheory → TriangleLogSaving",
+          "TriangleLogSaving.SM22",
+          "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+        ],
+        [
+          "Goldbach → TwinPrimes",
+          "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+          "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+        ],
+        [
+          "TwinPrimes → Goldbach",
+          "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ],
+        [
+          "TwinPrimes → EmberEdisonNumberTheory",
+          "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+          "TwinPrimes.PrimeGap186Kloosterman3Bound"
+        ]
+      ],
+      "separate_bytes": 505249
+    }
+  ]
+}

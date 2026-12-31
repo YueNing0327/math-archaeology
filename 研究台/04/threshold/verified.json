@@ -1,0 +1,17 @@
+{
+  "N": 150,
+  "A": "9/14",
+  "J5": "7/200",
+  "intervals": {
+    "J": 2,
+    "Pprime+1": 4,
+    "7-Pprime": 4,
+    "Pprime": 1,
+    "P": 3,
+    "gap/roots": 3,
+    "P-(16-u)": 16
+  },
+  "margin": "1/1000000",
+  "lower_bound_strict": "13916/10000",
+  "upper_bound_inclusive": "9/2"
+}

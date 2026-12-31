@@ -1,0 +1,42 @@
+{
+  "reconciliation": {
+    "balanced": false,
+    "sent": 32249,
+    "received": 30328,
+    "matched": 30328,
+    "missing": 1921,
+    "extra": 0,
+    "loose": 1921,
+    "duplicate_ids": 0
+  },
+  "groups": 33243,
+  "text_count": 33276,
+  "duplicate_savings": 33,
+  "cross_directory_text_only": [
+    [
+      "Cuts.Refute4d9bf826390cb6dd87e83bbc",
+      "Goldbach.BeaumontCentralLocalPredictionRefute"
+    ],
+    [
+      "Cuts.Refutea0e325bfb2e403553ff5c2eb",
+      "Goldbach.MajorDilationOscillationRefute"
+    ],
+    [
+      "EmberEdisonNumberTheory.BuchstabK2FineHeadProfile16Fold47Real",
+      "EmberEdisonNumberTheory.BuchstabK2FineHeadProfile8Fold19Real",
+      "EmberEdisonNumberTheory.BuchstabK2FineHeadProfile8Fold47Real",
+      "QuadraticPrimes.LeventFixedAGrhProgression"
+    ],
+    [
+      "Erdos.P114",
+      "Goldbach.Huxley2003GaussCircleAndDirichletDivisor131over416",
+      "Goldbach.Iwaniec1972PrimesSumTwoSquaresPlusOne",
+      "Goldbach.Wooley1992WaringProblemGkLogLogBound"
+    ],
+    [
+      "Goldbach.PacketResonantLowPeaks",
+      "Goldbach.PacketWheelMinorLeakage",
+      "TwinPrimes.WheelMarginalCounterexample"
+    ]
+  ]
+}

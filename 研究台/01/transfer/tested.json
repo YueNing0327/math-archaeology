@@ -1,0 +1,87 @@
+{
+  "counts": {
+    "all_binary_2x3": 4096,
+    "linear": 3600,
+    "sum": 225,
+    "repeated_and_axes": 240,
+    "sharp": 1800,
+    "rejected": 8
+  },
+  "passed": true,
+  "example": {
+    "shape": [
+      4,
+      4
+    ],
+    "grid": [
+      3,
+      4
+    ],
+    "readouts": 2,
+    "monotone_floor": 5,
+    "optimum": 5,
+    "chosen": [
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "values": [
+          0,
+          0
+        ]
+      },
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "values": [
+          1,
+          -2
+        ]
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "values": [
+          2,
+          -4
+        ]
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "values": [
+          3,
+          -6
+        ]
+      },
+      {
+        "cell": [
+          3,
+          1
+        ],
+        "values": [
+          4,
+          -3
+        ]
+      }
+    ],
+    "cover": {
+      "first": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "second": [
+        0
+      ]
+    }
+  }
+}

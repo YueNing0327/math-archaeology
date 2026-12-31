@@ -1,0 +1,335 @@
+{
+  "limit": 6,
+  "visible": 1,
+  "cap": 1,
+  "costs": {
+    "A": 1,
+    "B": 4
+  },
+  "hidden_rank": 1,
+  "reach": 4,
+  "observe": 1,
+  "universal_prefix": 12,
+  "certificate": {
+    "left": [
+      {
+        "word": "A",
+        "index": 0,
+        "cost": 1
+      }
+    ],
+    "right": [
+      {
+        "word": "B",
+        "index": 0,
+        "cost": 4
+      }
+    ],
+    "left_levels": [
+      {
+        "cost": 1,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 2,
+        "row_rank": 1,
+        "old_rank": 1,
+        "gain": 0,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 4,
+        "row_rank": 0,
+        "old_rank": 0,
+        "gain": 0,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 5,
+        "row_rank": 0,
+        "old_rank": 0,
+        "gain": 0,
+        "total": 1,
+        "candidates": 1
+      }
+    ],
+    "right_levels": [
+      {
+        "cost": 1,
+        "row_rank": 0,
+        "old_rank": 0,
+        "gain": 0,
+        "total": 0,
+        "candidates": 1
+      },
+      {
+        "cost": 4,
+        "row_rank": 1,
+        "old_rank": 0,
+        "gain": 1,
+        "total": 1,
+        "candidates": 1
+      },
+      {
+        "cost": 5,
+        "row_rank": 1,
+        "old_rank": 1,
+        "gain": 0,
+        "total": 1,
+        "candidates": 1
+      }
+    ]
+  },
+  "status": "undetermined",
+  "min_prefix": null,
+  "minimum_model_threshold": 9,
+  "worst_case_prefix": 9,
+  "first_price_spectrum": {
+    "left": [
+      0,
+      1
+    ],
+    "right": [
+      0,
+      4
+    ],
+    "middle_lengths": [
+      1,
+      1
+    ],
+    "above": 6
+  },
+  "free_parameters": 2,
+  "directions": [
+    {
+      "mode": "B",
+      "row": 0,
+      "start": 1,
+      "direction": [
+        "1"
+      ]
+    },
+    {
+      "mode": "B",
+      "row": 1,
+      "start": 1,
+      "direction": [
+        "1"
+      ]
+    }
+  ],
+  "realization": {
+    "A": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/2"
+      ]
+    ],
+    "B": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1/4",
+        "0"
+      ]
+    ]
+  },
+  "next_difference": 8,
+  "next_opponent_hidden": 1,
+  "witness": {
+    "first_difference": 8,
+    "word": "BB",
+    "entry": [
+      0,
+      0
+    ],
+    "delta": "1",
+    "components": {
+      "left": 0,
+      "middle": "B",
+      "right": 4
+    },
+    "alternative_hidden": 1,
+    "predicted": [
+      [
+        "0"
+      ]
+    ],
+    "alternative_value": [
+      [
+        "1"
+      ]
+    ],
+    "alternative": {
+      "A": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "B": [
+        [
+          "0",
+          "4"
+        ],
+        [
+          "1/4",
+          "0"
+        ]
+      ]
+    }
+  },
+  "predictions": [
+    {
+      "word": "",
+      "all_returns": [
+        [
+          "1"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "AAB",
+      "all_returns": [
+        [
+          "1/8"
+        ]
+      ],
+      "first_returns": [
+        [
+          "1/8"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "3/8"
+        ]
+      ]
+    },
+    {
+      "word": "ABB",
+      "all_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "ABAB",
+      "all_returns": [
+        [
+          "1/16"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "1/8"
+        ]
+      ]
+    },
+    {
+      "word": "BA",
+      "all_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "BAAB",
+      "all_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "ABBB",
+      "all_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    }
+  ],
+  "guaranteed_by_prefix": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false
+  ]
+}

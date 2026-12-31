@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 474" width="940" height="474" role="img" aria-labelledby="t d">
+<title id="t">同样的单色总数与不同的红三角形方差</title>
+<desc id="d">十四队十三轮。任取六轮红色、七轮蓝色。两方案的红三角形均值均为十一分之二百八十，方差由一百二十一分之一百四十变为三百六十三分之一千九百六十，两者之比为三比十四。</desc>
+<rect width="940" height="474" rx="15" fill="#f1f0e9"/>
+<g font-family="Segoe UI, Microsoft YaHei,sans-serif" fill="#173e39">
+<text x="40" y="48" font-weight="600" font-size="24">十四支队伍　·　十三轮单循环</text>
+<text x="896" y="48" text-anchor="end" font-size="20" fill="#4d655f">任意六轮染红　其余七轮染蓝</text>
+<path d="M53 84h835" stroke="#bd482a" stroke-width="24" stroke-linecap="round"/>
+<path d="M444 84h444" stroke="#496e8b" stroke-width="24" stroke-linecap="butt"/>
+<circle cx="888" cy="84" r="12" fill="#496e8b"/>
+<path d="M107 71v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26m66-26v26" stroke="#f1f0e9" stroke-width="7"/>
+<rect x="440" y="72" width="10" height="24" fill="#496e8b"/>
+<rect x="40" y="128" width="859" height="103" fill="#fcfbf6" rx="8"/>
+<g fill="none" stroke-width="6" stroke-linejoin="round">
+<path d="M97 153 65 205H129Z" stroke="#bd482a"/>
+<path d="M222 153 190 205H254Z" stroke="#496e8b"/>
+</g>
+<text x="160" y="195" font-size="40" text-anchor="middle">+</text>
+<text x="282" y="195" font-size="39">=</text><text x="345" y="201" font-weight="600" font-size="63">70</text>
+<text x="485" y="170" font-weight="600" font-size="23">两份赛程，单色总数都不变</text>
+<text x="485" y="204" fill="#546962" font-size="20">红色三角形的均值也相同：280/11</text>
+<text x="40" y="283" font-size="24" font-weight="600">只看红色三角形，方差不同</text>
+<text x="895" y="285" text-anchor="end" style="font-size:32px;font-weight:600;fill:#aa4122">后者为前者的 14/3 倍</text>
+<g font-size="22">
+<text x="41" y="342">中点反射</text><text x="41" y="401">双层匹配</text>
+<rect x="181" y="322" width="114" height="24" fill="#527c72" rx="4"/>
+<rect x="181" y="381" width="532" height="24" fill="#b84b2b" rx="4"/>
+<text x="312" y="343" font-size="24" font-weight="600" fill="#24584b">140/121</text>
+<text x="730" y="402" font-size="24" font-weight="600" fill="#aa4122">1960/363</text>
+</g>
+<text x="40" y="449" fill="#5e716b" font-size="18">按等概率选取六轮计算。上方色条只表示轮数，不指定具体轮次。</text>
+</g></svg>

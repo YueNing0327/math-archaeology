@@ -1,0 +1,42 @@
+[
+  {
+    "j": 8,
+    "input_bits": 34,
+    "blocks": 15,
+    "mass_bits": 55,
+    "entropy_symbols": 12,
+    "all_cancelled": true,
+    "energy_equal": true,
+    "gap_approx": 0.11826031557519008
+  },
+  {
+    "j": 32,
+    "input_bits": 95,
+    "blocks": 42,
+    "mass_bits": 173,
+    "entropy_symbols": 40,
+    "all_cancelled": true,
+    "energy_equal": true,
+    "gap_approx": 0.1491274349962929
+  },
+  {
+    "j": 256,
+    "input_bits": 624,
+    "blocks": 325,
+    "mass_bits": 1222,
+    "entropy_symbols": 323,
+    "all_cancelled": true,
+    "energy_equal": true,
+    "gap_approx": 0.1593274402780626
+  },
+  {
+    "j": 2048,
+    "input_bits": 4794,
+    "blocks": 2422,
+    "mass_bits": 9553,
+    "entropy_symbols": 2420,
+    "all_cancelled": true,
+    "energy_equal": true,
+    "gap_approx": 0.16077226666562583
+  }
+]

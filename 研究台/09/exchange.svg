@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 424" width="940" height="424" role="img" aria-labelledby="heading desc">
+<title id="heading">第五阶的两种行分配</title>
+<desc id="desc">左图一份质量从 x3 到 x0，另一份从零到 x2。右图两份质量交换终点。每个位置的输入输出总量都不变。其他行不动。</desc>
+<rect width="940" height="424" rx="15" fill="#efefe7"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#163f37" text-anchor="middle">
+<text x="214" y="47" font-size="25" font-weight="600">交换前</text>
+<text x="726" y="47" font-size="25" font-weight="600">交换后</text>
+<g fill="#596b63" font-size="18">
+<text x="92" y="89">第一坐标</text><text x="337" y="89">第二坐标</text>
+<text x="603" y="89">第一坐标</text><text x="848" y="89">第二坐标</text>
+</g>
+<g stroke="#22624f" stroke-width="6" fill="none">
+<path d="M140 150H277"/><path d="M650 154L789 265"/>
+</g>
+<path fill="#22624f" d="M269 140 288 150 269 160ZM777 266 799 273 789 253Z"/>
+<path stroke="#efefe7" stroke-width="19" d="M650 274L787 165"/>
+<path stroke="#b14b27" stroke-width="6" fill="none" d="M140 278H277M650 274 789 163"/>
+<path fill="#b14b27" d="M269 268 288 278 269 288ZM777 162 799 155 789 175Z"/>
+<g fill="#fffef9" stroke="#93a69b" stroke-width="2">
+<rect x="47" y="116" width="92" height="68" rx="11"/><rect x="47" y="244" width="92" height="68" rx="11"/>
+<rect x="291" y="116" width="92" height="68" rx="11"/><rect x="291" y="244" width="92" height="68" rx="11"/>
+<rect x="557" y="116" width="92" height="68" rx="11"/><rect x="557" y="244" width="92" height="68" rx="11"/>
+<rect x="801" y="116" width="92" height="68" rx="11"/><rect x="801" y="244" width="92" height="68" rx="11"/>
+</g>
+<g font-size="34" font-family="Georgia, Cambria, serif">
+<text x="93" y="161">x₃</text><text x="337" y="161">x₀</text>
+<text x="93" y="290">0</text><text x="337" y="290">x₂</text>
+<text x="603" y="161">x₃</text><text x="847" y="161">x₀</text>
+<text x="603" y="290">0</text><text x="847" y="290">x₂</text>
+</g>
+<g font-size="20" fill="#5b6e63"><text x="470" y="182">任取一小份</text><text x="470" y="252">交换终点</text></g>
+<path d="M427 214H512M500 202 512 214 500 226" fill="none" stroke="#7d8e83" stroke-width="2.5"/>
+<path stroke="#c5cec5" d="M40 340H900"/>
+<text x="470" y="389" font-size="23">两行各取等量，配平条件和命中率差都不变</text>
+</g></svg>

@@ -1,0 +1,124 @@
+{
+  "cases": {
+    "examples": 7,
+    "ternary_1_1_1": 729,
+    "ternary_2_1_1": 2187,
+    "rational": 82
+  },
+  "total": 3005,
+  "coverage": {
+    "patterns": 24599,
+    "vertices": 78035,
+    "segments": 3957,
+    "dense_cross_checks": 802
+  },
+  "rejected_inputs": 10,
+  "rejected_tampering": 6,
+  "examples": {
+    "base": {
+      "checked": true,
+      "patterns": 64,
+      "vertices": 134,
+      "segments": 3,
+      "slope": "8",
+      "global_error": null,
+      "gates": [
+        "empty",
+        "empty",
+        "empty",
+        "1",
+        "425/16"
+      ]
+    },
+    "biased": {
+      "checked": true,
+      "patterns": 128,
+      "vertices": 448,
+      "segments": 4,
+      "slope": "0",
+      "global_error": "3",
+      "gates": [
+        "empty",
+        "empty",
+        "9/4",
+        "all",
+        "all"
+      ]
+    },
+    "cross": {
+      "checked": true,
+      "patterns": 32,
+      "vertices": 101,
+      "segments": 6,
+      "slope": "3",
+      "global_error": null,
+      "gates": [
+        "empty",
+        "empty",
+        "9/34",
+        "2",
+        "69"
+      ]
+    },
+    "exact": {
+      "checked": true,
+      "patterns": 128,
+      "vertices": 896,
+      "segments": 1,
+      "slope": "0",
+      "global_error": "0",
+      "gates": [
+        "all",
+        "all",
+        "all",
+        "all",
+        "all"
+      ]
+    },
+    "knife": {
+      "checked": true,
+      "patterns": 1024,
+      "vertices": 468,
+      "segments": 3,
+      "slope": "0",
+      "global_error": "1",
+      "gates": [
+        "1/4",
+        "all",
+        "all",
+        "all",
+        "all"
+      ]
+    },
+    "late": {
+      "checked": true,
+      "patterns": 512,
+      "vertices": 2438,
+      "segments": 2,
+      "slope": "1",
+      "global_error": null,
+      "gates": [
+        "100",
+        "101",
+        "205/2",
+        "106",
+        "300"
+      ]
+    },
+    "weak": {
+      "checked": true,
+      "patterns": 16,
+      "vertices": 144,
+      "segments": 1,
+      "slope": "1",
+      "global_error": null,
+      "gates": [
+        "0",
+        "1",
+        "5/2",
+        "6",
+        "200"
+      ]
+    }
+  }
+}

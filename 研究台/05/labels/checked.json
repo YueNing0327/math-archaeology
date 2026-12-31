@@ -1,0 +1,86 @@
+{
+  "matrices": [
+    {
+      "n": 4,
+      "p": 2,
+      "mu": 1,
+      "aut": 4,
+      "coefficient": -728,
+      "valuation": 3
+    },
+    {
+      "n": 6,
+      "p": 3,
+      "mu": 2,
+      "aut": 18,
+      "coefficient": -3655944,
+      "valuation": 2
+    },
+    {
+      "n": 6,
+      "p": 3,
+      "mu": 0,
+      "aut": 18,
+      "coefficient": 1315440,
+      "valuation": 4
+    },
+    {
+      "n": 9,
+      "p": 3,
+      "mu": 2,
+      "aut": 648,
+      "coefficient": -178417586777472,
+      "valuation": 4
+    }
+  ],
+  "decompositions": [
+    {
+      "p": 3,
+      "m": 2,
+      "vertices": 9,
+      "packets": 1,
+      "each": 4,
+      "edges": 36
+    },
+    {
+      "p": 5,
+      "m": 2,
+      "vertices": 25,
+      "packets": 2,
+      "each": 6,
+      "edges": 300
+    },
+    {
+      "p": 7,
+      "m": 2,
+      "vertices": 49,
+      "packets": 3,
+      "each": 8,
+      "edges": 1176
+    },
+    {
+      "p": 5,
+      "m": 3,
+      "vertices": 125,
+      "packets": 2,
+      "each": 31,
+      "edges": 7750
+    },
+    {
+      "p": 3,
+      "m": 4,
+      "vertices": 81,
+      "packets": 1,
+      "each": 40,
+      "edges": 3240
+    },
+    {
+      "p": 7,
+      "m": 3,
+      "vertices": 343,
+      "packets": 3,
+      "each": 57,
+      "edges": 58653
+    }
+  ]
+}

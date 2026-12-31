@@ -1,0 +1,51 @@
+{
+  "windows": [
+    {
+      "t": 2,
+      "missing": [
+        1,
+        4
+      ],
+      "counts": [
+        4,
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "thresholds": [
+        18,
+        18,
+        18
+      ],
+      "matchings": 35280,
+      "rank_two": 402
+    },
+    {
+      "t": 12,
+      "missing": [
+        9,
+        16
+      ],
+      "counts": [
+        4,
+        4,
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      "thresholds": [
+        18,
+        18,
+        18
+      ],
+      "matchings": 35280,
+      "rank_two": 400
+    }
+  ],
+  "mixed_cost": 129600
+}

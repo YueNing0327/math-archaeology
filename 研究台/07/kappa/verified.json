@@ -1,0 +1,13 @@
+{
+  "h": "3/10",
+  "K": 5,
+  "carrier": "1/4",
+  "U": 15,
+  "half_type_strict_upper": "2.868",
+  "compact_lower_subintervals": 5,
+  "compact_upper_subintervals": 2,
+  "compact_proxy_margin": "1/100",
+  "infinite_tail_positive_coefficients": 14,
+  "squared_ratio_upper_after_U": "13/16",
+  "conditions_verified": "prescribed seven data by construction; strict tail only"
+}

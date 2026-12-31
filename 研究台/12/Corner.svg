@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="952" height="485" viewBox="0 0 952 485" role="img" aria-labelledby="title desc">
+<title id="title">两笔用量分别在整数对数的哪一边</title>
+<desc id="desc">两笔费用跨过同一个整数对数时，只需付其中较大一份。都低时采取块内偏置；都高时增添第二层。</desc>
+<rect width="952" height="485" rx="14" fill="#f2f3ed"/>
+<g font-family="Microsoft YaHei, Noto Sans SC, sans-serif">
+<g transform="translate(92 47)">
+<path d="M0 0H180V180H0ZM180 180H360V360H180Z" fill="#d4e8de"/>
+<path d="M180 0H360V180H180Z" fill="#f2cfb7"/><path d="M0 180H180V360H0Z" fill="#dbdff0"/>
+<path d="M0 0H360V360H0Z" fill="none" stroke="#788e84"/>
+<path d="M-15 180H372 M180 -12V373" stroke="#2d5647" stroke-width="2"/>
+<path d="M0 -10V374H375 M-5 -2L0 -10L5 -2 M367 369L375 374L367 379" fill="none" stroke="#35584a" stroke-width="2"/>
+<g fill="#173e37" font-size="22" text-anchor="middle">
+<text x="90" y="83">不多付</text><text x="90" y="116" font-family="Georgia" font-style="italic">V = b</text>
+<text x="270" y="83" fill="#993d1f">两笔都高</text><text x="270" y="116" font-size="18">增加一层</text>
+<text x="90" y="263" fill="#3c4779">两笔都低</text><text x="90" y="296" font-size="18">在原层内偏置</text>
+<text x="270" y="263">不多付</text><text x="270" y="296" font-family="Georgia" font-style="italic">V = a</text>
+</g><circle cx="180" cy="180" r="6" fill="#134538"/>
+<g fill="#234f44" font-size="23" font-family="Georgia" font-style="italic">
+<text x="172" y="405">K</text><text x="-48" y="187">K</text><text x="-35" y="10">b</text><text x="382" y="385">a</text></g></g>
+<g fill="#1c423a">
+<text x="530" y="99" font-size="23" font-weight="bold">同一个临界点的两侧</text>
+<text x="530" y="146" font-size="20">横轴 a：读入的资料量</text>
+<text x="530" y="182" font-size="20">纵轴 b：移出的资料量</text>
+<path d="M530 210H904" stroke="#b7cabc"/>
+<text x="530" y="253" font-size="21">K = log k，k 至少为 2。</text>
+<text x="530" y="292" font-size="19">两条中心线上也不必多付。</text>
+<text x="530" y="337" font-size="19">正方形只表示充分小的邻域，</text>
+<text x="530" y="371" font-size="19">不表示公式能跨到下一个整数。</text>
+</g></g></svg>

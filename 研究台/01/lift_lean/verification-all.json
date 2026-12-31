@@ -1,0 +1,717 @@
+{
+  "ok": true,
+  "declarations": 538,
+  "new_declarations": 316,
+  "required_edges": 73,
+  "replays": 22,
+  "core": {
+    "ok": true,
+    "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "sha256": {
+      "Conjectures.SampleCompression.MaximumFeasibleTableSupport": "0562f153aba75109eee5da82576c100e06af218354037f2368f5a8b83cbee5a6",
+      "Obstruction": "1d28e7b5d120ec0e03e391239b7c4580839bb7f34390cfab6484a700dff84682",
+      "Fractional": "9c1e30d0258826fce49320450b37d469f35f157eabf2bb1e619aa54aba69ac4c",
+      "Sharp": "9d609c011907f9ac4bf45191cd2a7c9c418caab613a4562c09571e21b1dd2333",
+      "Lift": "d0a221a039f938625e29f38d1bfb9f5b9a61c27ba4cd7298efd1e3ff37b0c739",
+      "Menu": "480411b15e8cd7bba6ce5391df50f320d6205cf709ce80de8480ec63aef5852a",
+      "Transport": "333dac6987aa9b6ccd7e5bfab1ede0951901c999ffc611becfe469901f0cea5b",
+      "Dimension": "e6063a708e91e9cd94495f6919c946ec6a7add2ddedc15a381f0b1177ddef61f",
+      "Prices": "bf2bbaa6b0ab94f6f8a3baa3ac3143d87e0f2407deb8256fb3f7c87c33cba38f",
+      "Tower": "b0cb964b830c4d9a4ac611bd11e9e64c202ecb56faf31dd94066e141b50e9ed1",
+      "Balance": "cd3eab4267076379eb347ac2f61f2ab23f76d5699e2f80d4e43ad69514e9ead0",
+      "Refund": "6ef1b9ea63ccee03d1c314bc4184393fb4ad9bfa8485a4e076ac3c02177b2340",
+      "BalancedStep": "9fc1be7a25344600f178bbaebe08c84231b2738b8fa5b0e0c72421ea12a2ee28",
+      "SharedTower": "b666bc83472d23ccf741298127fe32c41b7d4fae1e5ab52ebe79ccd3b35d96ad",
+      "Tickets": "df9c2ee9b5fe58a99298c7c2e54afdb29e0a52d3c6955e07e978022046b35f9a",
+      "Twenty": "788b796a71255dd2fd09e94d4c1b41d0094bd0cd8fc565801778b71f78673343",
+      "Schedule": "33af18582a686ebb8e006eebe826d676d68a19ed37f11ac3bded62e746184a84",
+      "GameData": "76cdc0f1ffa8783e7ebe4ca04e7518a9c148d896aec915ffc81d496204aec4a3",
+      "GameBound": "8068969d2cb7b7d475e5f3d87e73633d42cc18c29a8ae35a9e95e065e6ee120d",
+      "Root": "27738e6fba9f11ec8a97a0a4a510272cfbca881dcbae7da9f640ec697d5cfafd",
+      "SharpGame": "0841d23d6bf0c927fdd297bf0c47ddcf738f1b506c097bba50b2d8d6cd57e73a",
+      "InspectTower": "0511c155d80c120d22e38b03157c174b11d8a8ea9351ab4bc636d7effc42a075",
+      "shared/nine.json": "11f71383d5f69e37ab54131f5aab587707a649e1b9bf6728ef1da0c150f1ca22",
+      "partition.py": "0f765de17bc5ad652924342f7ec64dafa48054b37618f446fd7a417ff2a69952",
+      "seed.py": "d8839b35a858d4152c6f6a5b0e08c01cf1ca8e4a2e53c322bbe5a2631847a5de"
+    },
+    "declarations": 517,
+    "new_declarations": 295,
+    "counts": {
+      "Conjectures.SampleCompression.MaximumFeasibleTableSupport": 12,
+      "SharpGame": 7,
+      "GameBound": 12,
+      "GameData": 17,
+      "Schedule": 14,
+      "Root": 14,
+      "Menu": 11,
+      "Lift": 65,
+      "Transport": 25,
+      "Tickets": 12,
+      "Prices": 6,
+      "Dimension": 5,
+      "SharedTower": 37,
+      "Tower": 11,
+      "Twenty": 24,
+      "Balance": 20,
+      "BalancedStep": 6,
+      "Refund": 9,
+      "Obstruction": 124,
+      "Sharp": 36,
+      "Fractional": 50
+    },
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "required_edges": [
+      [
+        "DeskLift.Cert.all_upper",
+        "DeskLift.Cert.base_bound"
+      ],
+      [
+        "DeskLift.Cert.all_upper",
+        "DeskLift.shared_upper"
+      ],
+      [
+        "DeskLift.Cert.base_bound",
+        "DeskLift.Cert.realizable"
+      ],
+      [
+        "DeskLift.Cert.base_bound",
+        "DeskLift.Cert.success_bound"
+      ],
+      [
+        "DeskLift.Cert.base_bound",
+        "DeskLift.Cert.totalCost"
+      ],
+      [
+        "DeskLift.Cert.miss_four",
+        "DeskLift.Cert.initial"
+      ],
+      [
+        "DeskLift.Cert.miss_four",
+        "DeskLift.Cert.root"
+      ],
+      [
+        "DeskLift.Cert.root",
+        "DeskLift.Cert.complete"
+      ],
+      [
+        "DeskLift.Cert.root",
+        "_private.Root.0.DeskLift.Cert.first"
+      ],
+      [
+        "DeskLift.Cert.sound",
+        "DeskLift.Cert.complete"
+      ],
+      [
+        "DeskLift.Cert.sound",
+        "DeskLift.Cert.fan_sound"
+      ],
+      [
+        "DeskLift.Cert.success_bound",
+        "DeskLift.Cert.miss_four"
+      ],
+      [
+        "DeskLift.Cert.value",
+        "DeskLift.Cert.all_upper"
+      ],
+      [
+        "DeskLift.Cert.value",
+        "DeskLift.Twenty.all_lower"
+      ],
+      [
+        "DeskLift.Spine.next",
+        "DeskLift.balanced_step"
+      ],
+      [
+        "DeskLift.Spine.next",
+        "DeskLift.carry_menu"
+      ],
+      [
+        "DeskLift.Spine.next",
+        "DeskLift.half_balanced"
+      ],
+      [
+        "DeskLift.Spine.next",
+        "DeskLift.restrict_comp"
+      ],
+      [
+        "DeskLift.Twenty.all_lower",
+        "DeskLift.Twenty.guarantee"
+      ],
+      [
+        "DeskLift.Twenty.all_lower",
+        "DeskLift.Twenty.portable"
+      ],
+      [
+        "DeskLift.Twenty.all_lower",
+        "DeskLift.shared_lower"
+      ],
+      [
+        "DeskLift.Twenty.guarantee",
+        "DeskLift.Twenty.nineteen"
+      ],
+      [
+        "DeskLift.all_dimensions",
+        "DeskLift.comp_two"
+      ],
+      [
+        "DeskLift.all_dimensions",
+        "DeskLift.fractional_min"
+      ],
+      [
+        "DeskLift.all_dimensions",
+        "DeskLift.min_width"
+      ],
+      [
+        "DeskLift.all_dimensions",
+        "DeskLift.stages"
+      ],
+      [
+        "DeskLift.all_dimensions",
+        "PI8AProofPI8Reduction.W"
+      ],
+      [
+        "DeskLift.balanced_menu",
+        "DeskLift.lower_charge"
+      ],
+      [
+        "DeskLift.balanced_menu",
+        "DeskLift.upper_charge"
+      ],
+      [
+        "DeskLift.balanced_step",
+        "DeskLift.balanced_anchor"
+      ],
+      [
+        "DeskLift.balanced_step",
+        "DeskLift.balanced_menu"
+      ],
+      [
+        "DeskLift.base",
+        "DeskLift.base_vc"
+      ],
+      [
+        "DeskLift.base",
+        "DeskLift.base_wins"
+      ],
+      [
+        "DeskLift.base",
+        "DeskSeparation.feasible"
+      ],
+      [
+        "DeskLift.base",
+        "DeskSeparation.fixed"
+      ],
+      [
+        "DeskLift.base",
+        "DeskSeparation.no_comp"
+      ],
+      [
+        "DeskLift.base_wins",
+        "DeskSeparation.patch_ok"
+      ],
+      [
+        "DeskLift.fractional_step",
+        "DeskLift.transport_fixed"
+      ],
+      [
+        "DeskLift.fractional_step",
+        "DeskLift.transport_menu"
+      ],
+      [
+        "DeskLift.lower_charge",
+        "DeskLift.pay_all"
+      ],
+      [
+        "DeskLift.pay_all",
+        "DeskLift.pay_row"
+      ],
+      [
+        "DeskLift.shared_good",
+        "DeskLift.Spine.next"
+      ],
+      [
+        "DeskLift.shared_good",
+        "DeskLift.start_good"
+      ],
+      [
+        "DeskLift.shared_lower",
+        "DeskLift.lift_guarantee"
+      ],
+      [
+        "DeskLift.shared_prices",
+        "DeskLift.fractional_min"
+      ],
+      [
+        "DeskLift.shared_prices",
+        "DeskLift.min_width"
+      ],
+      [
+        "DeskLift.shared_prices",
+        "DeskLift.shared_good"
+      ],
+      [
+        "DeskLift.shared_upper",
+        "DeskLift.project_guarantee"
+      ],
+      [
+        "DeskLift.stages",
+        "DeskLift.base"
+      ],
+      [
+        "DeskLift.stages",
+        "DeskLift.step"
+      ],
+      [
+        "DeskLift.step",
+        "DeskLift.carry_menu"
+      ],
+      [
+        "DeskLift.step",
+        "DeskLift.expand_card"
+      ],
+      [
+        "DeskLift.step",
+        "DeskLift.fractional_step"
+      ],
+      [
+        "DeskLift.step",
+        "DeskLift.half_preserved"
+      ],
+      [
+        "DeskLift.step",
+        "DeskLift.preserve_vc"
+      ],
+      [
+        "DeskLift.step",
+        "DeskLift.restrict_comp"
+      ],
+      [
+        "_private.Root.0.DeskLift.Cert.first",
+        "DeskLift.Cert.sound"
+      ],
+      [
+        "_private.Root.0.DeskLift.Cert.first",
+        "_private.Root.0.DeskLift.Cert.branch1"
+      ],
+      [
+        "_private.Root.0.DeskLift.Cert.first",
+        "_private.Root.0.DeskLift.Cert.branch2"
+      ],
+      [
+        "_private.Root.0.DeskLift.Cert.first",
+        "_private.Root.0.DeskLift.Cert.branch3"
+      ],
+      [
+        "_private.Root.0.DeskLift.Cert.first",
+        "_private.Root.0.DeskLift.Cert.branch4"
+      ],
+      [
+        "_private.Root.0.DeskLift.Cert.first",
+        "_private.Root.0.DeskLift.Cert.branch5"
+      ]
+    ],
+    "kernel": {
+      "Conjectures.SampleCompression.MaximumFeasibleTableSupport": [
+        "replaying Conjectures.SampleCompression.MaximumFeasibleTableSupport"
+      ],
+      "Obstruction": [
+        "replaying Obstruction"
+      ],
+      "Fractional": [
+        "replaying Fractional"
+      ],
+      "Sharp": [
+        "replaying Sharp"
+      ],
+      "Lift": [
+        "replaying Lift"
+      ],
+      "Menu": [
+        "replaying Menu"
+      ],
+      "Transport": [
+        "replaying Transport"
+      ],
+      "Dimension": [
+        "replaying Dimension"
+      ],
+      "Prices": [
+        "replaying Prices"
+      ],
+      "Tower": [
+        "replaying Tower"
+      ],
+      "Balance": [
+        "replaying Balance"
+      ],
+      "Refund": [
+        "replaying Refund"
+      ],
+      "BalancedStep": [
+        "replaying BalancedStep"
+      ],
+      "SharedTower": [
+        "replaying SharedTower"
+      ],
+      "Tickets": [
+        "replaying Tickets"
+      ],
+      "Twenty": [
+        "replaying Twenty"
+      ],
+      "Schedule": [
+        "replaying Schedule"
+      ],
+      "GameData": [
+        "replaying GameData"
+      ],
+      "GameBound": [
+        "replaying GameBound"
+      ],
+      "Root": [
+        "replaying Root"
+      ],
+      "SharpGame": [
+        "replaying SharpGame"
+      ]
+    },
+    "calls": [
+      [
+        "mathlib",
+        0
+      ],
+      [
+        "Lean",
+        0
+      ],
+      [
+        "compile Conjectures.SampleCompression.MaximumFeasibleTableSupport",
+        0
+      ],
+      [
+        "compile Obstruction",
+        0
+      ],
+      [
+        "compile Fractional",
+        0
+      ],
+      [
+        "compile Sharp",
+        0
+      ],
+      [
+        "compile Lift",
+        0
+      ],
+      [
+        "compile Menu",
+        0
+      ],
+      [
+        "compile Transport",
+        0
+      ],
+      [
+        "compile Dimension",
+        0
+      ],
+      [
+        "compile Prices",
+        0
+      ],
+      [
+        "compile Tower",
+        0
+      ],
+      [
+        "compile Balance",
+        0
+      ],
+      [
+        "compile Refund",
+        0
+      ],
+      [
+        "compile BalancedStep",
+        0
+      ],
+      [
+        "compile SharedTower",
+        0
+      ],
+      [
+        "compile Tickets",
+        0
+      ],
+      [
+        "compile Twenty",
+        0
+      ],
+      [
+        "compile Schedule",
+        0
+      ],
+      [
+        "compile GameData",
+        0
+      ],
+      [
+        "compile GameBound",
+        0
+      ],
+      [
+        "compile Root",
+        0
+      ],
+      [
+        "compile SharpGame",
+        0
+      ],
+      [
+        "inspect",
+        0
+      ],
+      [
+        "kernel Conjectures.SampleCompression.MaximumFeasibleTableSupport",
+        0
+      ],
+      [
+        "kernel Obstruction",
+        0
+      ],
+      [
+        "kernel Fractional",
+        0
+      ],
+      [
+        "kernel Sharp",
+        0
+      ],
+      [
+        "kernel Lift",
+        0
+      ],
+      [
+        "kernel Menu",
+        0
+      ],
+      [
+        "kernel Transport",
+        0
+      ],
+      [
+        "kernel Dimension",
+        0
+      ],
+      [
+        "kernel Prices",
+        0
+      ],
+      [
+        "kernel Tower",
+        0
+      ],
+      [
+        "kernel Balance",
+        0
+      ],
+      [
+        "kernel Refund",
+        0
+      ],
+      [
+        "kernel BalancedStep",
+        0
+      ],
+      [
+        "kernel SharedTower",
+        0
+      ],
+      [
+        "kernel Tickets",
+        0
+      ],
+      [
+        "kernel Twenty",
+        0
+      ],
+      [
+        "kernel Schedule",
+        0
+      ],
+      [
+        "kernel GameData",
+        0
+      ],
+      [
+        "kernel GameBound",
+        0
+      ],
+      [
+        "kernel Root",
+        0
+      ],
+      [
+        "kernel SharpGame",
+        0
+      ]
+    ],
+    "schedule": {
+      "rows": 28,
+      "weight": 80,
+      "nodes": 45680,
+      "depth": 11,
+      "children_of_root": 5,
+      "tables": 20,
+      "by_depth": [
+        1,
+        5,
+        25,
+        105,
+        392,
+        1182,
+        2950,
+        6073,
+        9711,
+        11217,
+        9052,
+        4967
+      ]
+    },
+    "theorems": [
+      [
+        "DeskLift.all_dimensions",
+        "propext,Classical.choice,Quot.sound"
+      ],
+      [
+        "DeskLift.shared_prices",
+        "propext,Classical.choice,Quot.sound"
+      ],
+      [
+        "DeskLift.Cert.value",
+        "propext,Classical.choice,Quot.sound"
+      ]
+    ]
+  },
+  "lottery": {
+    "ok": true,
+    "sha256": {
+      "Conjectures.SampleCompression.MaximumFeasibleTableSupport": "0562f153aba75109eee5da82576c100e06af218354037f2368f5a8b83cbee5a6",
+      "Obstruction": "1d28e7b5d120ec0e03e391239b7c4580839bb7f34390cfab6484a700dff84682",
+      "Fractional": "9c1e30d0258826fce49320450b37d469f35f157eabf2bb1e619aa54aba69ac4c",
+      "Sharp": "9d609c011907f9ac4bf45191cd2a7c9c418caab613a4562c09571e21b1dd2333",
+      "Lift": "d0a221a039f938625e29f38d1bfb9f5b9a61c27ba4cd7298efd1e3ff37b0c739",
+      "Menu": "480411b15e8cd7bba6ce5391df50f320d6205cf709ce80de8480ec63aef5852a",
+      "Transport": "333dac6987aa9b6ccd7e5bfab1ede0951901c999ffc611becfe469901f0cea5b",
+      "Dimension": "e6063a708e91e9cd94495f6919c946ec6a7add2ddedc15a381f0b1177ddef61f",
+      "Prices": "bf2bbaa6b0ab94f6f8a3baa3ac3143d87e0f2407deb8256fb3f7c87c33cba38f",
+      "Tower": "b0cb964b830c4d9a4ac611bd11e9e64c202ecb56faf31dd94066e141b50e9ed1",
+      "Balance": "cd3eab4267076379eb347ac2f61f2ab23f76d5699e2f80d4e43ad69514e9ead0",
+      "Refund": "6ef1b9ea63ccee03d1c314bc4184393fb4ad9bfa8485a4e076ac3c02177b2340",
+      "BalancedStep": "9fc1be7a25344600f178bbaebe08c84231b2738b8fa5b0e0c72421ea12a2ee28",
+      "SharedTower": "b666bc83472d23ccf741298127fe32c41b7d4fae1e5ab52ebe79ccd3b35d96ad",
+      "Tickets": "df9c2ee9b5fe58a99298c7c2e54afdb29e0a52d3c6955e07e978022046b35f9a",
+      "Twenty": "788b796a71255dd2fd09e94d4c1b41d0094bd0cd8fc565801778b71f78673343",
+      "Schedule": "33af18582a686ebb8e006eebe826d676d68a19ed37f11ac3bded62e746184a84",
+      "GameData": "76cdc0f1ffa8783e7ebe4ca04e7518a9c148d896aec915ffc81d496204aec4a3",
+      "GameBound": "8068969d2cb7b7d475e5f3d87e73633d42cc18c29a8ae35a9e95e065e6ee120d",
+      "Root": "27738e6fba9f11ec8a97a0a4a510272cfbca881dcbae7da9f640ec697d5cfafd",
+      "SharpGame": "0841d23d6bf0c927fdd297bf0c47ddcf738f1b506c097bba50b2d8d6cd57e73a",
+      "Lottery": "0f87c9b162686d2f76e93e922fbad97a2fca12ec5ef0095f536c0718c045d7dc",
+      "InspectLottery": "1eb6421fd023241cc945ebbcaa10989ca5e3b373ae5a02ddb504db3ff53ffc7e"
+    },
+    "declarations": 21,
+    "theorems": [
+      [
+        "equal_curve",
+        "propext, Classical.choice, Quot.sound"
+      ],
+      [
+        "real_curve",
+        "propext, Classical.choice, Quot.sound"
+      ],
+      [
+        "rigid",
+        "propext, Classical.choice, Quot.sound"
+      ]
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "required_edges": [
+      [
+        "DeskLift.Lottery.equal_curve",
+        "DeskLift.Cert.all_upper"
+      ],
+      [
+        "DeskLift.Lottery.equal_curve",
+        "DeskLift.Lottery.mult_sum"
+      ],
+      [
+        "DeskLift.Lottery.equal_curve",
+        "DeskLift.Lottery.reweight"
+      ],
+      [
+        "DeskLift.Lottery.equal_curve",
+        "DeskLift.Twenty.all_lower"
+      ],
+      [
+        "DeskLift.Lottery.real_curve",
+        "DeskLift.Cert.all_upper"
+      ],
+      [
+        "DeskLift.Lottery.real_curve",
+        "DeskLift.Lottery.reweight"
+      ],
+      [
+        "DeskLift.Lottery.real_curve",
+        "DeskLift.Lottery.ticket_cap"
+      ],
+      [
+        "DeskLift.Lottery.real_curve",
+        "DeskLift.Twenty.all_lower"
+      ],
+      [
+        "DeskLift.Lottery.rigid",
+        "DeskLift.Lottery.fails"
+      ],
+      [
+        "DeskLift.Lottery.rigid",
+        "DeskLift.Lottery.one_miss"
+      ],
+      [
+        "DeskLift.Lottery.rigid",
+        "DeskLift.Lottery.ticket_cap"
+      ]
+    ],
+    "kernel": [
+      "replaying Lottery"
+    ],
+    "calls": [
+      [
+        "mathlib",
+        0
+      ],
+      [
+        "compile Lottery",
+        0
+      ],
+      [
+        "inspect Lottery",
+        0
+      ],
+      [
+        "kernel Lottery",
+        0
+      ]
+    ]
+  }
+}

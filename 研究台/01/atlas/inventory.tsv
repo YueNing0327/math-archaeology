@@ -1,0 +1,60 @@
+namespace	slug	title	profile_total	profile_proved	profile_open	catalogue_total	catalogue_proved	catalogue_refuted	confirmed_statement	confirmed_proved	entry_files	received_utc
+AbelianCayleyHamilton	abelian-cayley-hamilton	Alspach 有限阿贝尔群凯莱图哈密顿分解猜想	20	16	4	20	16	0	16	16	16	2026-12-31T09:28:24+00:00
+AiFoundations	ai-foundations	人工智能基础理论	116	104	9	116	104	3	107	104	107	2026-12-31T09:28:24+00:00
+AntimagicGraphs	antimagic-graphs	Hartsfield-Ringel 反魔幻图猜想	46	35	11	46	35	0	35	35	35	2026-12-31T09:28:24+00:00
+ArxivProblems	arxiv-problems	arXiv 论文开放猜想	534	437	82	534	437	15	449	435	451	2026-12-31T09:31:11+00:00
+BenGreen	ben-green	Ben Green 百大数学问题	127	60	49	127	60	18	73	56	77	2026-12-31T09:32:18+00:00
+BookProblems	book-problems	数学专著开放问题	121	21	71	121	21	29	50	21	50	2026-12-31T09:33:25+00:00
+BrownianBuriedPoints	brownian-buried-points	平面布朗运动的埋藏点	33	28	4	33	28	1	15	14	29	2026-12-31T09:34:32+00:00
+Bsd	bsd	BSD 猜想：椭圆曲线的 L 函数与算术不变量	5082	4885	20	5082	4885	67	4918	4852	5141	2026-12-31T09:35:40+00:00
+CaccettaHaggkvist	caccetta-haggkvist	Caccetta–Häggkvist 猜想	144	135	9	144	135	0	133	133	135	2026-12-31T09:35:45+00:00
+CenterManuscripts	center-manuscripts	中心组手稿形式化	991	989	2	991	989	0	970	970	989	2026-12-31T09:36:53+00:00
+ChromaticTrees	chromatic-trees	Stanley 树色对称函数同构猜想	21	18	3	21	18	0	18	18	18	2026-12-31T09:38:00+00:00
+Collatz	collatz	3n+1（考拉兹）猜想研究台	1508	1452	53	1508	1452	3	1287	1284	1455	2026-12-31T09:39:07+00:00
+EdgePublic	edge-public	EDGE -Public项目群	384	317	58	384	318	9	322	313	326	2026-12-31T09:40:14+00:00
+EhMomentFrontier	eh-moment-frontier	Elliott–Halberstam 矩方法前沿	50	42	7	50	42	1	37	36	43	2026-12-31T09:41:23+00:00
+EmberEdisonNumberTheory	ember-edison-number-theory	Ember Edison的数论库	3388	3381	0	3388	3381	0	3287	3287	3380	2026-12-31T09:42:32+00:00
+Erdos	erdos	Erdős 问题集	1114	706	320	1114	706	77	759	683	779	2026-12-31T09:43:39+00:00
+FiveFlow	five-flow	Tutte 五流猜想	105	99	6	105	99	0	99	99	99	2026-12-31T09:44:46+00:00
+GaussianBeal	gaussian-beal	高斯整数上的 Beal 方程与 Helenius 例子的唯一性	48	48	0	48	48	0	48	48	48	2026-12-31T09:45:53+00:00
+GeneralizedRamanujan	generalized-ramanujan	广义拉马努金猜想	315	314	1	315	314	0	314	314	314	2026-12-31T09:47:00+00:00
+Goldbach	goldbach	哥德巴赫猜想	13081	10059	1777	13073	10059	392	9447	9125	10124	2026-12-31T09:48:08+00:00
+GoldbachOther	goldbach-other	哥德巴赫的另一猜想	18	16	2	18	16	0	16	16	16	2026-12-31T09:48:13+00:00
+HashCollisionLab	hash-collision-lab	哈希碰撞实验室	198	198	0	0	0	0	0	0	0	
+InfoInequalities	info-inequalities	信息不等式与熵区域	13	12	1	13	12	0	12	12	12	2026-12-31T09:27:03+00:00
+JoshiAbc	joshi-abc	Joshi abc 猜想	353	177	0	353	177	0	156	156	176	2026-12-31T09:49:24+00:00
+Kourovka	kourovka	Kourovka 群论问题集	38	21	15	38	21	2	23	21	23	2026-12-31T09:50:31+00:00
+Langlands	langlands	朗兰兹纲领	27	26	0	33	32	1	25	24	27	2026-12-31T09:51:38+00:00
+LanglandsBridges	langlands-bridges	刘济豪《函数域上的整体朗兰兹互反律与函子性》形式化	1455	1448	0	1455	1448	7	1449	1442	1455	2026-12-31T09:52:45+00:00
+Legendre	legendre	勒让德猜想	55	23	28	55	23	0	18	18	23	2026-12-31T09:53:52+00:00
+ListEdgeColouring	list-edge-colouring	列表边染色猜想	116	106	10	116	106	0	105	105	106	2026-12-31T09:54:59+00:00
+Liuxiv	liuxiv	刘济豪 liuxiv 论文形式化研究台	247	246	0	247	246	1	247	246	452	2026-12-31T09:56:05+00:00
+LogRank	log-rank	对数秩猜想	313	298	7	313	298	4	272	268	292	2026-12-31T09:57:16+00:00
+LonelyRunner	lonely-runner	孤独跑者猜想	141	131	10	141	131	0	130	130	131	2026-12-31T09:58:24+00:00
+MathEncyclopedia	math-encyclopedia	数学百科未解猜想	352	83	250	352	83	19	99	80	102	2026-12-31T09:59:31+00:00
+Mathoverflow	mathoverflow	MathOverflow 开放问题	13	3	6	13	3	4	7	3	7	2026-12-31T10:00:38+00:00
+MatmulRank	matmul-rank	矩阵乘法的乘法次数	135	130	5	135	130	0	130	130	130	2026-12-31T10:00:43+00:00
+Millennium	millennium	千禧年大奖难题及相关命题	50	42	8	50	42	0	42	42	42	2026-12-31T10:01:51+00:00
+MolsTen	mols-ten	三个 10 阶正交拉丁方	894	876	17	894	876	0	874	874	875	2026-12-31T10:02:59+00:00
+NoThreeInLine	no-three-in-line	无三点共线	291	243	0	291	243	3	188	185	236	2026-12-31T10:04:06+00:00
+OddPerfect	odd-perfect	奇完全数	112	90	21	112	90	1	84	84	156	2026-12-31T10:05:13+00:00
+Oeis	oeis	OEIS 开放猜想精选	639	117	502	639	117	20	132	113	135	2026-12-31T10:06:22+00:00
+OptimizationConstants	optimization-constants	数学优化常数问题	6	4	2	6	4	0	4	4	4	2026-12-31T10:07:29+00:00
+PaperProblems	paper-problems	经典论文开放问题	573	509	59	573	509	5	514	509	514	2026-12-31T10:08:36+00:00
+PerfectFactorsSixtyFour	perfect-factors-sixty-four	K₆₄ 的完美 1-因子分解	61	47	14	61	47	0	45	45	47	2026-12-31T10:09:43+00:00
+PlanarJacobian	planar-jacobian	平面雅可比猜想	86	84	2	86	84	0	84	84	84	2026-12-31T10:10:50+00:00
+PrimeCertificates	prime-certificates	通用素性证书算法优化	1047	1044	3	1047	1044	0	1013	1013	1015	2026-12-31T10:11:59+00:00
+QuadraticPrimes	quadratic-primes	近平方素数	457	402	25	457	402	6	179	173	400	2026-12-31T10:13:06+00:00
+QuantumProblems	quantum-problems	量子信息开放问题	14	2	12	14	2	0	2	2	2	2026-12-31T10:14:13+00:00
+ReluMaxWidth	relu-max-width	两隐藏层 ReLU 网络计算最大值所需的宽度	13	10	2	13	10	1	11	10	11	2026-12-31T10:14:19+00:00
+SampleCompression	sample-compression	线性有标签样本压缩猜想	235	161	64	235	161	10	171	161	171	2026-12-31T10:15:26+00:00
+SierksmaTverberg	sierksma-tverberg	Sierksma Tverberg 分割计数猜想	23	19	4	23	19	0	19	19	19	2026-12-31T10:16:33+00:00
+SteinerFourFiveTwentyOne	steiner-four-five-twenty-one	斯坦纳5元系(4,5,21)存在吗？	195	188	7	195	188	0	188	188	188	2026-12-31T10:17:40+00:00
+SunTwentyFour	sun-twenty-four	孙智伟二十四猜想（OEIS A281976）	18	16	2	18	16	0	16	16	16	2026-12-31T10:18:51+00:00
+Tfc	tfc	自引力物质的最稳形状（Thomas–Fermi–Choquard）	214	208	0	214	208	0	208	208	208	2026-12-31T10:19:58+00:00
+TriangleLogSaving	triangle-log-saving	PCC/AH 猜想及单点零点分析问题	2033	1330	585	2033	1330	118	1324	1214	1438	2026-12-31T10:21:05+00:00
+TuranHypergraphs	turan-hypergraphs	三一致超图的图兰问题【复合母题已被外部证伪】	103	96	0	103	96	2	96	94	98	2026-12-31T10:22:12+00:00
+TwinPrimes	twin-primes	孪生素数猜想	820	650	78	820	650	26	583	559	660	2026-12-31T10:23:19+00:00
+Vizing	vizing	Vizing 图支配数猜想	89	82	7	89	82	0	82	82	82	2026-12-31T10:24:26+00:00
+WrittenOnTheWall	written-on-the-wall	Written on the Wall II 图论猜想	30	17	6	30	17	7	23	16	24	2026-12-31T10:25:33+00:00
+ZeroErrorCodes	zero-error-codes	零错误容量与覆盖码	144	139	5	144	139	0	139	139	139	2026-12-31T09:29:46+00:00

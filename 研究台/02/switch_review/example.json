@@ -1,0 +1,5 @@
+{
+  "alphabet":"AB",
+  "coefficients":{"AABA":1,"ABAA":-1,"ABAB":1,"ABBA":-1,"BAAB":-1,"BABA":1},
+  "prices":[1,5,1]
+}

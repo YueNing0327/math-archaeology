@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只收到一项读数，能分清几对？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1050px;padding:24px 18px;background:#f6f6f0;color:#163234;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+a{color:#006c66}h1{font-size:clamp(25px,4vw,35px);line-height:1.4;margin:.4em 0}
+main{min-width:0}section{margin:1em 0;border-radius:14px;border:1px solid #d9dfda;padding:18px;background:#fffefa}
+p{margin:.5em 0}button,input{font:inherit;min-width:0;color:inherit;border:1px solid #b1c8bf;background:white;padding:7px 11px;border-radius:6px}
+input{width:100%}button{cursor:pointer}button:hover{border-color:#006c66}button:focus-visible{outline:3px solid #9b6415}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}label{display:block;font-size:14px;min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.go{color:white;background:#006c66}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#summary div{padding:10px;background:#edf4ef;border-radius:8px}
+#summary b{font-size:26px;display:block;color:#006c66}small{font-size:13px;color:#465655}
+#proof,#inspect,#info{overflow-wrap:anywhere}.wide{overflow:auto;max-height:60vh}#err{color:#a13b15}
+table{border-spacing:4px;margin:0 auto}td,th{text-align:center;white-space:nowrap;padding:0}
+th{color:#294f4b;background:#e9eee9;border-radius:6px;padding:3px 10px}
+td button{display:block;width:100%;font-family:Consolas,monospace}
+.chosen{background:#006c66;color:white;border-color:#006c66}.hit{outline:2px solid #d76528;outline-offset:-2px}
+.focus{outline:3px solid #af3e12;outline-offset:0}
+td button:hover{filter:brightness(.95)}#proof{padding:10px 14px;border-left:4px solid #006c66;background:#f1f5ef}h2{font-size:20px}
+@media(max-width:580px){.pair{grid-template-columns:1fr}#summary b{font-size:21px}#summary div{font-size:13px;padding:6px}button{font-size:14px}section{padding:12px}body{padding:16px 10px}}</style>
+<main>
+<div><small>合流 · 跨台应用 / 零错误编码与整数和集</small></div>
+<h1>只收到一项读数，能分清几对？</h1>
+<p>先从下表选一批格子。临时只报出第一项或第二项，且知道报的是哪一项。无论报哪项，都要能唯一找到原格子。最多能选几个？</p>
+<section>
+<form id="form">
+<div class="pair">
+<label>行标签 x（逗号分隔）<input id="x" value="0,2,0,1"></label>
+<label>列标签 y（逗号分隔）<input id="y" value="1,3,2,0"></label>
+<label>第一项：ax+by，填 a,b<input id="u" value="1,1"></label>
+<label>第二项：cx+dy，填 c,d<input id="v" value="3,-2"></label>
+</div>
+<div class="actions"><button class="go">找出最优方案</button><button type="button" data-example="0">相反方向取等</button><button type="button" data-example="1">同向取等</button><button type="button" data-example="2">两项各看一边</button><button type="button" data-example="3">和与差</button></div>
+<p><small>允许重号、负数或零。每边 1–40 个整数，绝对值不超过 100 万；重复标签不增加可选数量。</small></p>
+</form>
+<p id="err" role="alert"></p>
+</section>
+<section id="output">
+<div id="summary"></div>
+<p id="info"></p>
+<div class="wide" id="grid"></div>
+<p><b style="color:#006c66">绿色 ✓</b> 是一种最优选择。点任意格，橙框标出与它至少一项相同的格子；再点一次取消。</p>
+<p id="inspect" aria-live="polite"></p>
+<h2>为什么不能再多选？</h2>
+<p id="proof"></p>
+<p>每个格子总有至少一项落在上述对应清单。选中的格子不能重复使用同一项的同一个数值，因此合计能选的个数至多等于两份清单的总长度。</p>
+</section>
+<p><small>这里只处理固定的两个独立输入池。若两边本身就会混淆，需先收缩到独立池；本页不替你决定池的选法。把两个读数都设成相同的式子，就回到只测一项。</small></p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), ids=['x','y','u','v'];
+const examples=[['0,2,0,1','1,3,2,0','1,1','3,-2'],['0,1,2','0,1,2,3','1,1','2,2'],['0,1,2','0,1,2,3','1,0','0,1'],['0,1,2,3','0,1,2,3','1,1','1,-1']];
+function parse(id,len){
+ const a=el(id).value.trim().split(/[,，\s]+/);
+ if(a.some(w=>!/^[-+]?\d+$/.test(w)||Math.abs(+w)>1e6)|| (len?a.length!==len:a.length>40))throw Error('请检查输入：两边不超过 40 个整数，每组系数恰有两个整数；所有数的绝对值不超过 100 万。');
+ return a.map(Number);
+}
+function optimize(cells){
+ const E=new Map(),R=new Map(),L=new Map();
+ for(const [i,[u,v]] of cells.entries()){
+  if(!E.has(u))E.set(u,new Map());
+  if(!E.get(u).has(v))E.get(u).set(v,i);
+ }
+ function extend(u,seen){
+  for(const v of E.get(u).keys()){
+   if(seen.has(v))continue;
+   seen.add(v);
+   if(!R.has(v)||extend(R.get(v),seen)){R.set(v,u);L.set(u,v);return true}
+  }
+  return false;
+ }
+ for(const u of E.keys())extend(u,new Set());
+ const reachable=new Set([...E.keys()].filter(u=>!L.has(u))),V=new Set();
+ for(const u of reachable){
+  for(const v of E.get(u).keys())if(!V.has(v)){V.add(v);reachable.add(R.get(v))}
+ }
+ const U=new Set([...E.keys()].filter(u=>!reachable.has(u))),pick=new Set([...L].map(([u,v])=>E.get(u).get(v)));
+ if(U.size+V.size!==pick.size||cells.some(([u,v])=>!U.has(u)&&!V.has(v))||[0,1].some(z=>new Set([...pick].map(i=>cells[i][z])).size!==pick.size))throw Error('未通过上下界复核。');
+ return {U,V,pick};
+}
+function run(){
+ el('output').hidden=true;el('err').textContent='';
+ try{
+  const X=parse('x'),Y=parse('y'),[a,b]=parse('u',2),[c,d]=parse('v',2),m=new Set(X).size,n=new Set(Y).size;
+  const cells=X.flatMap(x=>Y.map(y=>[a*x+b*y,c*x+d*y])),{U,V,pick}=optimize(cells);
+  let q=null,info='某一系数为零，不套用两轴严格单调的保底界。';
+  if(a&&b&&c&&d){
+    const same=Math.sign(a*b)===Math.sign(c*d);
+    q=Math.min(m,n)==1?m*n:m+n-(same?1:2);
+    info=Math.min(m,n)==1?'只有一个有效行或列，另一边标签就足够。':(same?'两个读数沿同一种阶梯都严格变化：至少 m+n−1 格。':'两个读数的单调方向相反：矩形边框至少可选 m+n−2 格。');
+    if(pick.size<q)throw Error('未通过几何下界复核。')
+  }
+  el('summary').innerHTML=[['标签种数',m+'×'+n],['单调保底',q??'—'],['本表最优',pick.size]].map(([s,k])=>'<div>'+s+'<b>'+k+'</b></div>').join('');
+  el('info').textContent=info;
+  el('grid').innerHTML='<table><tr><th>x / y</th>'+Y.map(y=>'<th>'+y+'</th>').join('')+'</tr>'+X.map((x,i)=>'<tr><th>'+x+'</th>'+Y.map((_,j)=>{const z=i*Y.length+j;return '<td><button class="'+(pick.has(z)?'chosen':'')+'" data-i="'+z+'">'+(pick.has(z)?'✓ ':'')+cells[z].join(' · ')+'</button></td>'}).join('')+'</tr>').join('')+'</table>';
+  el('proof').textContent='第一项 { '+[...U].sort((a,b)=>a-b).join(', ')+' }，第二项 { '+[...V].sort((a,b)=>a-b).join(', ')+' }。合计 '+U.size+' + '+V.size+' = '+pick.size+' 个。';
+  el('inspect').textContent='';
+  let current=-1;
+  el('grid').onclick=e=>{
+    if(!e.target.hasAttribute('data-i'))return;
+    const z=Number(e.target.dataset.i);current=current===z?-1:z;
+    let k=0;
+    for(const b of el('grid').querySelectorAll('button')){
+      const i=Number(b.dataset.i),hit=current>=0&&i!==current&&(cells[i][0]===cells[z][0]||cells[i][1]===cells[z][1]);
+      if(hit)k++;
+      b.classList.toggle('focus',current===i);b.classList.toggle('hit',hit);
+    }
+    el('inspect').textContent=current<0?'':'第 '+(1+Math.floor(z/Y.length))+' 行、第 '+(1+z%Y.length)+' 列：与其他 '+k+' 格冲突。';
+  };
+  el('output').hidden=false;
+ }catch(e){el('err').textContent=e.message;}
+}
+el('form').onsubmit=e=>{e.preventDefault();run()};
+el('form').oninput=()=>{el('output').hidden=true;el('err').textContent='输入已改，请重新计算。'};
+for(const b of document.querySelectorAll('[data-example]'))b.onclick=()=>{ids.forEach((s,j)=>el(s).value=examples[Number(b.dataset.example)][j]);run()};
+run();
+</script>
+</html>

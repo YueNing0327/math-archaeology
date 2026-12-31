@@ -1,0 +1,40 @@
+{
+  "version": "f6a71f16f0bab7e2fb9b14af044f50450665b81e",
+  "profiles_at": "2026-12-31T09:26:25+00:00",
+  "desks": 59,
+  "public_tasks": 38849,
+  "public_proved": 32440,
+  "public_open": 4245,
+  "catalogues": 58,
+  "status": {
+    "P": 32249,
+    "U": 4241,
+    "R": 852,
+    "C": 1306,
+    "S": 1
+  },
+  "matched": {
+    "P": 30328,
+    "R": 763,
+    "C": 3
+  },
+  "scope": 35213,
+  "top": 30927,
+  "entries": 33495,
+  "extracted": 33276,
+  "cut_index": 2568,
+  "direct": 31094,
+  "ambiguous": 0,
+  "unlinked": 2401,
+  "match_files": 31094,
+  "meta": {
+    "balanced": false,
+    "sent": 32249,
+    "received": 30328,
+    "matched": 30328,
+    "missing": 1921,
+    "extra": 0,
+    "loose": 1921,
+    "duplicate_ids": 0
+  }
+}

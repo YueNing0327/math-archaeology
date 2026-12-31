@@ -1,0 +1,11 @@
+{
+  "files": 216,
+  "masks": 4194304,
+  "thresholds": 28,
+  "tiny": 300,
+  "budget": 64000,
+  "separate": 17,
+  "shared": 18,
+  "charge": 60171,
+  "next_charge": 68243
+}

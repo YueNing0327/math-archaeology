@@ -1,0 +1,182 @@
+{
+  "visible": 1,
+  "assumed_hidden_rank": 1,
+  "restriction": false,
+  "count": 2,
+  "cost_layers": {
+    "8": 1,
+    "9": 1
+  },
+  "sum_of_query_costs": 17,
+  "probes": [
+    {
+      "cost": 8,
+      "word": "BB",
+      "row": 0,
+      "column": 0
+    },
+    {
+      "cost": 9,
+      "word": "ABB",
+      "row": 0,
+      "column": 0
+    }
+  ],
+  "parameters": [
+    "0",
+    "3/4"
+  ],
+  "remaining": 0,
+  "determined_through": null,
+  "all_determined": true,
+  "realization": {
+    "A": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/2"
+      ]
+    ],
+    "B": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1/4",
+        "3/4"
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "word": "",
+      "all_returns": [
+        [
+          "1"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "AAB",
+      "all_returns": [
+        [
+          "1/8"
+        ]
+      ],
+      "first_returns": [
+        [
+          "1/8"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "3/8"
+        ]
+      ]
+    },
+    {
+      "word": "ABB",
+      "all_returns": [
+        [
+          "3/16"
+        ]
+      ],
+      "first_returns": [
+        [
+          "3/16"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "9/16"
+        ]
+      ]
+    },
+    {
+      "word": "ABAB",
+      "all_returns": [
+        [
+          "5/32"
+        ]
+      ],
+      "first_returns": [
+        [
+          "3/32"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "1/2"
+        ]
+      ]
+    },
+    {
+      "word": "BA",
+      "all_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "BAAB",
+      "all_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_returns": [
+        [
+          "0"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "0"
+        ]
+      ]
+    },
+    {
+      "word": "ABBB",
+      "all_returns": [
+        [
+          "9/64"
+        ]
+      ],
+      "first_returns": [
+        [
+          "9/64"
+        ]
+      ],
+      "first_time_mass": [
+        [
+          "9/16"
+        ]
+      ]
+    }
+  ]
+}

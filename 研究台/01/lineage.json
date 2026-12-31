@@ -1,0 +1,338 @@
+{
+  "verified_digests": 84,
+  "unique_replayed_files": 49,
+  "originals": 12,
+  "desks": [
+    "goldbach",
+    "legendre",
+    "mols-ten",
+    "quadratic-primes",
+    "sample-compression",
+    "steiner-four-five-twenty-one",
+    "zero-error-codes"
+  ],
+  "upstream": [
+    {
+      "key": "SampleCompression.ClassSizeCapacityBound",
+      "file": "capacity/lean/Conjectures/SampleCompression/ClassSizeCapacityBound.lean",
+      "line": 6,
+      "blob": "71f7cb117cd62a8ccb759ba36e16f36df02041df",
+      "id": "L-sample-compression-class-size-capacity-bound",
+      "desk": "sample-compression",
+      "status": "P",
+      "statement_sha256": "fef76c490e30a3e5138619f7b7f88f91a047b00db6a25de9ef55da71cd570cc9",
+      "comparison": "outer",
+      "evidence": [
+        "capacity/verification.json"
+      ]
+    },
+    {
+      "key": "ZeroErrorCodes.FractionalCliqueCoverCertificate",
+      "file": "capacity/lean/Conjectures/ZeroErrorCodes/FractionalCliqueCoverCertificate.lean",
+      "line": 3,
+      "blob": "3f9d16274a7d510e9960580e20d36875cf92ed52",
+      "id": "L-zero-error-codes-fractional-clique-cover-certificate",
+      "desk": "zero-error-codes",
+      "status": "P",
+      "statement_sha256": "f0bdb6b519334a7d45294b5cad93b49c0e9cc95fae7bd080b028458518cb1b70",
+      "comparison": "outer",
+      "evidence": [
+        "capacity/verification.json"
+      ]
+    },
+    {
+      "key": "MolsTen.GibbsRelativeEntropyNonnegative",
+      "file": "eighth/lean/entropy/Conjectures/MolsTen/GibbsRelativeEntropyNonnegative.lean",
+      "line": 3,
+      "blob": "2a40d569ae33b90f6be219d00aca592928e7a984",
+      "id": "L-mols-ten-gibbs-relative-entropy-nonnegative",
+      "desk": "mols-ten",
+      "status": "P",
+      "statement_sha256": "eae7daf25f3fa29b6302810a9d9d7fdf03a273c7aa12cc2d3a0d9aee814c0599",
+      "comparison": "literal",
+      "evidence": [
+        "eighth/lean/entropy/verification.json"
+      ]
+    },
+    {
+      "key": "MolsTen.ErdosGallaiSubsetInequality",
+      "file": "incidence/Conjectures/MolsTen/ErdosGallaiSubsetInequality.lean",
+      "line": 3,
+      "blob": "08af272045db0154121dce88fd94cbf1e663e2fa",
+      "id": "L-mols-ten-erdos-gallai-subset-inequality",
+      "desk": "mols-ten",
+      "status": "P",
+      "statement_sha256": "aacfad58d368c1aae7a4f4f2f900a8d24af6da457966ce138337130610949750",
+      "comparison": "literal",
+      "evidence": [
+        "incidence/lean.json"
+      ]
+    },
+    {
+      "key": "SteinerFourFiveTwentyOne.ArbitraryUniverseResidualCertificate",
+      "file": "incidence/Conjectures/SteinerFourFiveTwentyOne/ArbitraryUniverseResidualCertificate.lean",
+      "line": 3,
+      "blob": "37cc42d25d2308c6e3a562865c215813a07488a1",
+      "id": "L-steiner-four-five-twenty-one-arbitrary-universe-residual-certificate",
+      "desk": "steiner-four-five-twenty-one",
+      "status": "P",
+      "statement_sha256": "1d9b807eee64f2501083e38e5b6d4f21fa5c57fe7cf5e75bcf8ce4c1c3de4cce",
+      "comparison": "literal",
+      "evidence": [
+        "incidence/lean.json"
+      ]
+    },
+    {
+      "key": "SampleCompression.MaximumFeasibleTableSupport",
+      "file": "integrality/Conjectures/SampleCompression/MaximumFeasibleTableSupport.lean",
+      "line": 73,
+      "blob": "9fbaccfa2c082119eeb8bb7a7cc0a9244340e3cd",
+      "id": "L-sample-compression-maximum-feasible-table-support",
+      "desk": "sample-compression",
+      "status": "P",
+      "statement_sha256": "be61f9b1f153cb6ed2fa8faeea93b5b57d18a22ed1c5e48cc0d4571a0946702f",
+      "comparison": "outer",
+      "evidence": [
+        "integrality/verified.json",
+        "lift_lean/verification-all.json"
+      ]
+    },
+    {
+      "key": "Goldbach.AcantIntsumG2",
+      "file": "transfer/lean/Conjectures/Goldbach/AcantIntsumG2.lean",
+      "line": 5,
+      "blob": "944c4e935728885bff4ff6ad1bbe070ce55dc244",
+      "id": "L-goldbach-acant-intsum-g2",
+      "desk": "goldbach",
+      "status": "P",
+      "statement_sha256": "fd562c0b291fb1899f4376af7ace95a24a651aad502f92080a2ca3249abf3fe9",
+      "comparison": "outer",
+      "evidence": [
+        "transfer/verification.json"
+      ]
+    },
+    {
+      "key": "Legendre.LiLiuRampFloor",
+      "file": "transfer/lean/Conjectures/Legendre/LiLiuRampFloor.lean",
+      "line": 291,
+      "blob": "e8a8494f4a927d7c25f09c086421054950d6f804",
+      "id": "L-legendre-li-liu-ramp-floor",
+      "desk": "legendre",
+      "status": "P",
+      "statement_sha256": "b727c3fd9b5a4599ca908468ec4ce165b9586796ceb0b173a0aa25bb6163205e",
+      "comparison": "outer",
+      "evidence": [
+        "transfer/verification.json"
+      ]
+    },
+    {
+      "key": "MolsTen.ShannonProductIndependentSetCertificate",
+      "file": "transfer/lean/Conjectures/MolsTen/ShannonProductIndependentSetCertificate.lean",
+      "line": 3,
+      "blob": "0dc6e124110c4b23c8d2ed413153b7da30b01af0",
+      "id": "L-mols-ten-shannon-product-independent-set-certificate",
+      "desk": "mols-ten",
+      "status": "P",
+      "statement_sha256": "46461b4b3196e75c68e2e419ec401a13b8d7cc73bc9f2429929294211dc3b76f",
+      "comparison": "outer",
+      "evidence": [
+        "transfer/verification.json"
+      ]
+    },
+    {
+      "key": "MolsTen.SumsetIntegerLowerBound",
+      "file": "transfer/lean/Conjectures/MolsTen/SumsetIntegerLowerBound.lean",
+      "line": 3,
+      "blob": "11fff4cd80b617dfd31ae30e17a44ffe6431d996",
+      "id": "L-mols-ten-sumset-integer-lower-bound",
+      "desk": "mols-ten",
+      "status": "P",
+      "statement_sha256": "24930e9b2a3f39722157dabc7fe61cb98c5d9f6b188bd7863ad2db49d6d001c1",
+      "comparison": "literal",
+      "evidence": [
+        "transfer/verification.json"
+      ]
+    },
+    {
+      "key": "QuadraticPrimes.LiLiuRampFloor",
+      "file": "transfer/lean/Conjectures/QuadraticPrimes/LiLiuRampFloor.lean",
+      "line": 1726,
+      "blob": "333f9b8d9ba88104680bd94edaabf717241a2734",
+      "id": "L-quadratic-primes-li-liu-ramp-floor",
+      "desk": "quadratic-primes",
+      "status": "P",
+      "statement_sha256": "0f4b10723dfa70a80d0b3296e470ebf60c7dbafc8a495ee8915b76759c89a511",
+      "comparison": "outer",
+      "evidence": [
+        "transfer/verification.json"
+      ]
+    },
+    {
+      "key": "ZeroErrorCodes.ProductIndependentSetCertificate",
+      "file": "transfer/lean/Conjectures/ZeroErrorCodes/ProductIndependentSetCertificate.lean",
+      "line": 3,
+      "blob": "0d5fd92a3b9cce9938abd57336ff31db5ce04015",
+      "id": "L-zero-error-codes-product-independent-set-certificate",
+      "desk": "zero-error-codes",
+      "status": "P",
+      "statement_sha256": "d61f730c67c9cb3763af38b080e46309fed49bc97ea9b54e444015aa71b9174b",
+      "comparison": "outer",
+      "evidence": [
+        "transfer/verification.json"
+      ]
+    }
+  ],
+  "modules": {
+    "capacity/lean/Conjectures/SampleCompression/ClassSizeCapacityBound.lean": [
+      "capacity/verification.json"
+    ],
+    "capacity/lean/Conjectures/ZeroErrorCodes/FractionalCliqueCoverCertificate.lean": [
+      "capacity/verification.json"
+    ],
+    "capacity/lean/FiveCycle.lean": [
+      "capacity/verification.json"
+    ],
+    "capacity/lean/FractionalCapacity.lean": [
+      "capacity/verification.json"
+    ],
+    "eighth/lean/Cube.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/Eighth.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/Equality.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/Extrema.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/Parity.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/SecondMoment.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/Witness.lean": [
+      "eighth/lean/verification.json"
+    ],
+    "eighth/lean/entropy/Conjectures/MolsTen/GibbsRelativeEntropyNonnegative.lean": [
+      "eighth/lean/entropy/verification.json"
+    ],
+    "eighth/lean/entropy/EntropyGap.lean": [
+      "eighth/lean/entropy/verification.json"
+    ],
+    "eighth/lean/entropy/RowWitness.lean": [
+      "eighth/lean/entropy/verification.json"
+    ],
+    "incidence/Conjectures/MolsTen/ErdosGallaiSubsetInequality.lean": [
+      "incidence/lean.json"
+    ],
+    "incidence/Conjectures/SteinerFourFiveTwentyOne/ArbitraryUniverseResidualCertificate.lean": [
+      "incidence/lean.json"
+    ],
+    "incidence/ResidualCut.lean": [
+      "incidence/lean.json"
+    ],
+    "integrality/Conjectures/SampleCompression/MaximumFeasibleTableSupport.lean": [
+      "integrality/verified.json",
+      "lift_lean/verification-all.json"
+    ],
+    "integrality/Fractional.lean": [
+      "integrality/verified.json",
+      "lift_lean/verification-all.json"
+    ],
+    "integrality/Obstruction.lean": [
+      "integrality/verified.json",
+      "lift_lean/verification-all.json"
+    ],
+    "integrality/Orientation.lean": [
+      "integrality/verified.json"
+    ],
+    "integrality/Sharp.lean": [
+      "integrality/verified.json",
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Balance.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/BalancedStep.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Dimension.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/GameBound.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/GameData.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Lift.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Lottery.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Menu.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Prices.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Refund.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Root.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Schedule.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/SharedTower.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/SharpGame.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Tickets.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Tower.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Transport.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "lift_lean/Twenty.lean": [
+      "lift_lean/verification-all.json"
+    ],
+    "transfer/lean/Conjectures/Goldbach/AcantIntsumG2.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Conjectures/Legendre/LiLiuRampFloor.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Conjectures/MolsTen/ShannonProductIndependentSetCertificate.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Conjectures/MolsTen/SumsetIntegerLowerBound.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Conjectures/QuadraticPrimes/LiLiuRampFloor.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Conjectures/ZeroErrorCodes/ProductIndependentSetCertificate.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Frame.lean": [
+      "transfer/twin.json"
+    ],
+    "transfer/lean/Readout.lean": [
+      "transfer/verification.json"
+    ],
+    "transfer/lean/Twin.lean": [
+      "transfer/twin.json"
+    ]
+  }
+}

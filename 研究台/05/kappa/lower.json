@@ -1,0 +1,7 @@
+{
+  "h": "729/2500",
+  "through": 64,
+  "finite_sum_lower_millionths": 93,
+  "tail_debit_upper_millionths": 30,
+  "strict_net_lower_bound": "1/20000"
+}

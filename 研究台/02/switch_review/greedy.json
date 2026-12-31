@@ -1,0 +1,4 @@
+{
+  "alphabet":"ABC",
+  "coefficients":{"AABC":1,"AACB":-1,"ABAC":-1,"ABCA":1,"ACAB":1,"ACBA":-1,"ABAA":1,"BAAA":-1}
+}

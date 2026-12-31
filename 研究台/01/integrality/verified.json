@@ -1,0 +1,46 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib_manifest": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "files": [
+    {
+      "file": "Conjectures/SampleCompression/MaximumFeasibleTableSupport.lean",
+      "sha256": "0562f153aba75109eee5da82576c100e06af218354037f2368f5a8b83cbee5a6",
+      "exit": 0,
+      "messages": "",
+      "leanchecker": "replaying Conjectures.SampleCompression.MaximumFeasibleTableSupport",
+      "leanchecker_exit": 0
+    },
+    {
+      "file": "Obstruction.lean",
+      "sha256": "1d28e7b5d120ec0e03e391239b7c4580839bb7f34390cfab6484a700dff84682",
+      "exit": 0,
+      "messages": "'DeskSeparation.arrows_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DeskSeparation.no_comp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker": "replaying Obstruction",
+      "leanchecker_exit": 0
+    },
+    {
+      "file": "Fractional.lean",
+      "sha256": "9c1e30d0258826fce49320450b37d469f35f157eabf2bb1e619aa54aba69ac4c",
+      "exit": 0,
+      "messages": "'DeskSeparation.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DeskSeparation.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DeskSeparation.maximal_separation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker": "replaying Fractional",
+      "leanchecker_exit": 0
+    },
+    {
+      "file": "Sharp.lean",
+      "sha256": "9d609c011907f9ac4bf45191cd2a7c9c418caab613a4562c09571e21b1dd2333",
+      "exit": 0,
+      "messages": "'DeskSeparation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DeskSeparation.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DeskSeparation.min_width' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker": "replaying Sharp",
+      "leanchecker_exit": 0
+    },
+    {
+      "file": "Orientation.lean",
+      "sha256": "50a49fb57a3ec09a516b8dc148ad1a4d6daf796858ebc0e1d9a96a84c4b58465",
+      "exit": 0,
+      "messages": "'DeskSeparation.comp_iff_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DeskSeparation.local_iff_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "leanchecker": "replaying Orientation",
+      "leanchecker_exit": 0
+    }
+  ]
+}

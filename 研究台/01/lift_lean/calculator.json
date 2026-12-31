@@ -1,0 +1,47 @@
+{
+  "invalid_rejected": 8,
+  "families": [
+    {
+      "dimension": 4,
+      "distinct_rows": 69,
+      "budget_checks": 208,
+      "row_API_checks": 207
+    },
+    {
+      "dimension": 5,
+      "distinct_rows": 162,
+      "budget_checks": 208,
+      "row_API_checks": 486
+    },
+    {
+      "dimension": 6,
+      "distinct_rows": 372,
+      "budget_checks": 208,
+      "row_API_checks": 0
+    },
+    {
+      "dimension": 7,
+      "distinct_rows": 840,
+      "budget_checks": 208,
+      "row_API_checks": 0
+    },
+    {
+      "dimension": 8,
+      "distinct_rows": 1872,
+      "budget_checks": 208,
+      "row_API_checks": 0
+    },
+    {
+      "dimension": 9,
+      "distinct_rows": 4128,
+      "budget_checks": 208,
+      "row_API_checks": 0
+    },
+    {
+      "dimension": 10,
+      "distinct_rows": 9024,
+      "budget_checks": 208,
+      "row_API_checks": 0
+    }
+  ]
+}

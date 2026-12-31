@@ -1,0 +1,497 @@
+{
+  "previous": [
+    {
+      "M01": {
+        "rows": 16,
+        "groups": 4,
+        "conditional_bits": 0.75,
+        "min_errors": 6,
+        "max_accuracy": 0.625,
+        "conflict_examples": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            7,
+            10
+          ]
+        ],
+        "premise_failures": [
+          [
+            "E not determined outside T,D",
+            1
+          ],
+          [
+            "E not determined outside T,D",
+            3
+          ],
+          [
+            "E not determined outside T,D",
+            7
+          ]
+        ],
+        "gln_bound_bits": null
+      },
+      "global_profile": {
+        "mass": 16,
+        "labels": 7,
+        "energy": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            37
+          ],
+          [
+            4,
+            44
+          ]
+        ],
+        "layers": [
+          [
+            0,
+            1,
+            7
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "capacity": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            7,
+            16
+          ]
+        ],
+        "conditional_bits": "2.6556390622295664320",
+        "histogram": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "goal12": {
+        "total": 16,
+        "baseline": 10,
+        "width": 1,
+        "goal": 12,
+        "achieved": 12,
+        "precision": 40,
+        "fixed": {
+          "keys": 2,
+          "bits": 1,
+          "hits": 16,
+          "previous": 10
+        },
+        "entropy": {
+          "bits": 0.25,
+          "targets": [
+            1,
+            4,
+            3,
+            4
+          ],
+          "blocks": [
+            [
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "low": 0.25,
+          "high": 0.25,
+          "enclosure": [
+            "1/4",
+            "1/4"
+          ],
+          "gap_bound": "0",
+          "lower_log2": [
+            [
+              "1/4",
+              "2"
+            ]
+          ],
+          "upper_log2": [
+            [
+              "1/4",
+              "2"
+            ]
+          ]
+        },
+        "information": {
+          "points": [
+            {
+              "z": "2",
+              "hits": "12",
+              "targets": [
+                "4/3",
+                "8/3",
+                "4",
+                "4"
+              ],
+              "log2": [
+                [
+                  "1/24",
+                  "2/3"
+                ],
+                [
+                  "1/6",
+                  "4/3"
+                ],
+                [
+                  "-1/8",
+                  "2"
+                ],
+                [
+                  "1/6",
+                  "8/3"
+                ],
+                [
+                  "-3/8",
+                  "3"
+                ],
+                [
+                  "1/4",
+                  "4"
+                ]
+              ]
+            }
+          ],
+          "mix_high": "0",
+          "low": 0.06127812445913161,
+          "high": 0.061278124459134276,
+          "enclosure": [
+            "68993034620027/1125899906842624",
+            "34496517310015/562949953421312"
+          ],
+          "gap_bound": "3/1125899906842624",
+          "lower_log2": [
+            [
+              "1/24",
+              "2/3"
+            ],
+            [
+              "1/6",
+              "4/3"
+            ],
+            [
+              "-1/8",
+              "2"
+            ],
+            [
+              "1/6",
+              "8/3"
+            ],
+            [
+              "-3/8",
+              "3"
+            ],
+            [
+              "1/4",
+              "4"
+            ]
+          ],
+          "upper_log2": [
+            [
+              "1/24",
+              "2/3"
+            ],
+            [
+              "1/6",
+              "4/3"
+            ],
+            [
+              "-1/8",
+              "2"
+            ],
+            [
+              "1/6",
+              "8/3"
+            ],
+            [
+              "-3/8",
+              "3"
+            ],
+            [
+              "1/4",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "M01": {
+        "rows": 16,
+        "groups": 4,
+        "conditional_bits": 0.7500000000000001,
+        "min_errors": 4,
+        "max_accuracy": 0.75,
+        "conflict_examples": [
+          [
+            3,
+            4
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "premise_failures": [
+          [
+            "E not determined outside T,D",
+            3
+          ],
+          [
+            "E not determined outside T,D",
+            7
+          ],
+          [
+            "E not determined outside T,D",
+            13
+          ]
+        ],
+        "gln_bound_bits": null
+      },
+      "global_profile": {
+        "mass": 16,
+        "labels": 7,
+        "energy": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            22
+          ],
+          [
+            3,
+            37
+          ],
+          [
+            4,
+            44
+          ]
+        ],
+        "layers": [
+          [
+            0,
+            1,
+            7
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            3
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "capacity": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            7,
+            16
+          ]
+        ],
+        "conditional_bits": "2.6556390622295664320",
+        "histogram": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "goal12": {
+        "total": 16,
+        "baseline": 12,
+        "width": 1,
+        "goal": 12,
+        "achieved": 12,
+        "precision": 40,
+        "fixed": {
+          "keys": 1,
+          "bits": 0,
+          "hits": 12,
+          "previous": 0
+        },
+        "entropy": {
+          "bits": 0.0,
+          "targets": [
+            2,
+            3,
+            4,
+            3
+          ],
+          "blocks": [
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "low": 0.0,
+          "high": 0.0,
+          "enclosure": [
+            "0",
+            "0"
+          ],
+          "gap_bound": "0",
+          "lower_log2": [],
+          "upper_log2": []
+        },
+        "information": {
+          "points": [
+            {
+              "z": "1",
+              "hits": "12",
+              "targets": [
+                "2",
+                "3",
+                "4",
+                "3"
+              ],
+              "log2": []
+            }
+          ],
+          "mix_high": "0",
+          "low": 0.0,
+          "high": 0.0,
+          "enclosure": [
+            "0",
+            "0"
+          ],
+          "gap_bound": "0",
+          "lower_log2": [],
+          "upper_log2": []
+        }
+      }
+    }
+  ],
+  "direct": 480,
+  "three_bits_upto_16": {
+    "pairs": 139336,
+    "energy": 13794,
+    "histogram": 2978,
+    "maximum": "1/8"
+  },
+  "equal_entropy_energy": [
+    "3/22",
+    "1253923/7808852"
+  ]
+}

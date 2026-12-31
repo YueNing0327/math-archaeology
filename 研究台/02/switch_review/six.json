@@ -1,0 +1,95 @@
+{
+  "grid_points": 10,
+  "cubic_rank": 10,
+  "windows": 80,
+  "compact_runs": 61,
+  "full_sparse": [
+    {
+      "cuts": 0,
+      "order": 1,
+      "terms": 3,
+      "hidden_floor": 0,
+      "continuous_cuts": 0
+    },
+    {
+      "cuts": 1,
+      "order": 2,
+      "terms": 6,
+      "hidden_floor": 2,
+      "continuous_cuts": 1
+    },
+    {
+      "cuts": 2,
+      "order": 4,
+      "terms": 36,
+      "hidden_floor": 5,
+      "continuous_cuts": 2
+    },
+    {
+      "cuts": 3,
+      "order": 6,
+      "terms": 216,
+      "hidden_floor": 8,
+      "continuous_cuts": 3
+    },
+    {
+      "cuts": 4,
+      "order": 9,
+      "terms": 8748,
+      "hidden_floor": 10,
+      "continuous_cuts": 2
+    }
+  ],
+  "first_gap": {
+    "order": 9,
+    "hidden_floor": 10,
+    "minimum_switches": 4,
+    "word": [
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  }
+}

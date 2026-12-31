@@ -1,0 +1,270 @@
+{
+  "instances": 44,
+  "rows": 360956,
+  "cases": [
+    {
+      "n": 4,
+      "t": null,
+      "distinct_samples": 68,
+      "misses": 0
+    },
+    {
+      "n": 4,
+      "t": 2,
+      "distinct_samples": 68,
+      "misses": 1
+    },
+    {
+      "n": 5,
+      "t": null,
+      "distinct_samples": 172,
+      "misses": 0
+    },
+    {
+      "n": 5,
+      "t": 2,
+      "distinct_samples": 175,
+      "misses": 4
+    },
+    {
+      "n": 5,
+      "t": 3,
+      "distinct_samples": 168,
+      "misses": 1
+    },
+    {
+      "n": 6,
+      "t": null,
+      "distinct_samples": 412,
+      "misses": 0
+    },
+    {
+      "n": 6,
+      "t": 2,
+      "distinct_samples": 428,
+      "misses": 11
+    },
+    {
+      "n": 6,
+      "t": 3,
+      "distinct_samples": 415,
+      "misses": 4
+    },
+    {
+      "n": 6,
+      "t": 4,
+      "distinct_samples": 400,
+      "misses": 1
+    },
+    {
+      "n": 7,
+      "t": null,
+      "distinct_samples": 968,
+      "misses": 0
+    },
+    {
+      "n": 7,
+      "t": 2,
+      "distinct_samples": 1007,
+      "misses": 26
+    },
+    {
+      "n": 7,
+      "t": 3,
+      "distinct_samples": 984,
+      "misses": 11
+    },
+    {
+      "n": 7,
+      "t": 4,
+      "distinct_samples": 959,
+      "misses": 4
+    },
+    {
+      "n": 7,
+      "t": 5,
+      "distinct_samples": 928,
+      "misses": 1
+    },
+    {
+      "n": 8,
+      "t": null,
+      "distinct_samples": 2208,
+      "misses": 0
+    },
+    {
+      "n": 8,
+      "t": 2,
+      "distinct_samples": 2304,
+      "misses": 57
+    },
+    {
+      "n": 8,
+      "t": 3,
+      "distinct_samples": 2263,
+      "misses": 26
+    },
+    {
+      "n": 8,
+      "t": 4,
+      "distinct_samples": 2224,
+      "misses": 11
+    },
+    {
+      "n": 8,
+      "t": 5,
+      "distinct_samples": 2175,
+      "misses": 4
+    },
+    {
+      "n": 8,
+      "t": 6,
+      "distinct_samples": 2112,
+      "misses": 1
+    },
+    {
+      "n": 9,
+      "t": null,
+      "distinct_samples": 4976,
+      "misses": 0
+    },
+    {
+      "n": 9,
+      "t": 2,
+      "distinct_samples": 5167,
+      "misses": 120
+    },
+    {
+      "n": 9,
+      "t": 3,
+      "distinct_samples": 5092,
+      "misses": 57
+    },
+    {
+      "n": 9,
+      "t": 4,
+      "distinct_samples": 5031,
+      "misses": 26
+    },
+    {
+      "n": 9,
+      "t": 5,
+      "distinct_samples": 4960,
+      "misses": 11
+    },
+    {
+      "n": 9,
+      "t": 6,
+      "distinct_samples": 4863,
+      "misses": 4
+    },
+    {
+      "n": 9,
+      "t": 7,
+      "distinct_samples": 4736,
+      "misses": 1
+    },
+    {
+      "n": 10,
+      "t": null,
+      "distinct_samples": 11024,
+      "misses": 0
+    },
+    {
+      "n": 10,
+      "t": 2,
+      "distinct_samples": 11420,
+      "misses": 247
+    },
+    {
+      "n": 10,
+      "t": 3,
+      "distinct_samples": 11279,
+      "misses": 120
+    },
+    {
+      "n": 10,
+      "t": 4,
+      "distinct_samples": 11180,
+      "misses": 57
+    },
+    {
+      "n": 10,
+      "t": 5,
+      "distinct_samples": 11079,
+      "misses": 26
+    },
+    {
+      "n": 10,
+      "t": 6,
+      "distinct_samples": 10944,
+      "misses": 11
+    },
+    {
+      "n": 10,
+      "t": 7,
+      "distinct_samples": 10751,
+      "misses": 4
+    },
+    {
+      "n": 10,
+      "t": 8,
+      "distinct_samples": 10496,
+      "misses": 1
+    },
+    {
+      "n": 11,
+      "t": null,
+      "distinct_samples": 24224,
+      "misses": 0
+    },
+    {
+      "n": 11,
+      "t": 2,
+      "distinct_samples": 24967,
+      "misses": 502
+    },
+    {
+      "n": 11,
+      "t": 3,
+      "distinct_samples": 24696,
+      "misses": 247
+    },
+    {
+      "n": 11,
+      "t": 4,
+      "distinct_samples": 24527,
+      "misses": 120
+    },
+    {
+      "n": 11,
+      "t": 5,
+      "distinct_samples": 24380,
+      "misses": 57
+    },
+    {
+      "n": 11,
+      "t": 6,
+      "distinct_samples": 24199,
+      "misses": 26
+    },
+    {
+      "n": 11,
+      "t": 7,
+      "distinct_samples": 23936,
+      "misses": 11
+    },
+    {
+      "n": 11,
+      "t": 8,
+      "distinct_samples": 23551,
+      "misses": 4
+    },
+    {
+      "n": 11,
+      "t": 9,
+      "distinct_samples": 23040,
+      "misses": 1
+    }
+  ]
+}

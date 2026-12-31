@@ -1,0 +1,677 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sha256": {
+    "ThresholdChain": "48f80e6faf90985180fcc15a3e2050917a8b464bb01df1d79ecfe40b2d6bfa57",
+    "BalancedLaws": "f6415a2d030b18512b60b0cb4f9282ccda851b8ccbba860386aa2f0f31f50da5",
+    "ProductExpectation": "bef13d13ef43dbb9bd02b1ba77544ed1ee8c9a520dd56eb6e3cfd5e07ff9ec42",
+    "Check": "2814654618e09e995ac80b0fa72db61e29d81e6d635c78d6ecbecd8495a3546d"
+  },
+  "counts": {
+    "ThresholdChain": 6,
+    "BalancedLaws": 62,
+    "ProductExpectation": 9
+  },
+  "declarations": 77,
+  "print_axioms": {
+    "RectangleTransfer.layers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RectangleTransfer.rectangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RectangleTransfer.rectangle_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RectangleTransfer.product_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RectangleTransfer.product_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RectangleTransfer.product_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "RectangleTransfer.layers_nonneg",
+      "RectangleTransfer.peel_pointwise"
+    ],
+    [
+      "RectangleTransfer.layers",
+      "RectangleTransfer.layers_nonneg"
+    ],
+    [
+      "RectangleTransfer.center",
+      "RectangleTransfer.constant_left"
+    ],
+    [
+      "RectangleTransfer.center",
+      "RectangleTransfer.constant_right"
+    ],
+    [
+      "RectangleTransfer.rectangle",
+      "RectangleTransfer.center"
+    ],
+    [
+      "RectangleTransfer.rectangle",
+      "RectangleTransfer.expectation_bound"
+    ],
+    [
+      "RectangleTransfer.rectangle",
+      "RectangleTransfer.half_bit"
+    ],
+    [
+      "RectangleTransfer.cut_jump",
+      "RectangleTransfer.bit_jump"
+    ],
+    [
+      "RectangleTransfer.cut_jump",
+      "RectangleTransfer.delta_product"
+    ],
+    [
+      "RectangleTransfer.rectangle_test",
+      "RectangleTransfer.rectangle"
+    ],
+    [
+      "RectangleTransfer.rectangle_test",
+      "RectangleTransfer.cut_jump"
+    ],
+    [
+      "RectangleTransfer.one_axis",
+      "RectangleTransfer.rectangle_test"
+    ],
+    [
+      "RectangleTransfer.one_axis",
+      "RectangleTransfer.layers"
+    ],
+    [
+      "RectangleTransfer.one_axis",
+      "RectangleTransfer.delta_product"
+    ],
+    [
+      "RectangleTransfer.product_bound",
+      "RectangleTransfer.one_axis"
+    ],
+    [
+      "RectangleTransfer.product_bound",
+      "RectangleTransfer.layers"
+    ],
+    [
+      "RectangleTransfer.product_bound",
+      "RectangleTransfer.delta_product"
+    ],
+    [
+      "RectangleTransfer.product_uniform",
+      "RectangleTransfer.product_bound"
+    ],
+    [
+      "RectangleTransfer.product_max",
+      "RectangleTransfer.product_uniform"
+    ]
+  ],
+  "kernel": {
+    "ThresholdChain": [
+      "replaying ThresholdChain"
+    ],
+    "BalancedLaws": [
+      "replaying BalancedLaws"
+    ],
+    "ProductExpectation": [
+      "replaying ProductExpectation"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "compile ThresholdChain",
+      "exit": 0
+    },
+    {
+      "stage": "compile BalancedLaws",
+      "exit": 0
+    },
+    {
+      "stage": "compile ProductExpectation",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ThresholdChain",
+      "exit": 0
+    },
+    {
+      "stage": "kernel BalancedLaws",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ProductExpectation",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@RectangleTransfer.product_bound : ∀ {X : Type u_1} {Y : Type u_2} {E : X → Y → Prop} [inst : Fintype X]",
+    "  [inst_1 : Fintype Y] (P Q : RectangleTransfer.Law E) (B : Finset (RectangleTransfer.Box E)),",
+    "  RectangleTransfer.rows P = RectangleTransfer.rows Q →",
+    "    RectangleTransfer.cols P = RectangleTransfer.cols Q →",
+    "      (∀ (f : RectangleTransfer.Cell E → ℝ),",
+    "          (∀ b ∈ B, RectangleTransfer.delta b f = 0) →",
+    "            RectangleTransfer.expectation P f = RectangleTransfer.expectation Q f) →",
+    "        ∀ (u : X → ℝ) (v : Y → ℝ),",
+    "          |RectangleTransfer.expectation P (RectangleTransfer.prodRead E u v) -",
+    "                RectangleTransfer.expectation Q (RectangleTransfer.prodRead E u v)| ≤",
+    "            1 / 2 * ∑ b ∈ B, |RectangleTransfer.delta b (RectangleTransfer.prodRead E u v)|",
+    "@RectangleTransfer.product_uniform : ∀ {X : Type u_1} {Y : Type u_2} {E : X → Y → Prop} [inst : Fintype X]",
+    "  [inst_1 : Fintype Y] (P Q : RectangleTransfer.Law E) (B : Finset (RectangleTransfer.Box E)),",
+    "  RectangleTransfer.rows P = RectangleTransfer.rows Q →",
+    "    RectangleTransfer.cols P = RectangleTransfer.cols Q →",
+    "      RectangleTransfer.Detects P Q B →",
+    "        ∀ (u : X → ℝ) (v : Y → ℝ) (M : ℝ),",
+    "          (∀ b ∈ B, |RectangleTransfer.delta b (RectangleTransfer.prodRead E u v)| ≤ M) →",
+    "            |RectangleTransfer.expectation P (RectangleTransfer.prodRead E u v) -",
+    "                  RectangleTransfer.expectation Q (RectangleTransfer.prodRead E u v)| ≤",
+    "              ↑B.card / 2 * M",
+    "@RectangleTransfer.product_max : ∀ {X : Type u_1} {Y : Type u_2} {E : X → Y → Prop} [inst : Fintype X]",
+    "  [inst_1 : Fintype Y] (P Q : RectangleTransfer.Law E) (B : Finset (RectangleTransfer.Box E)),",
+    "  RectangleTransfer.rows P = RectangleTransfer.rows Q →",
+    "    RectangleTransfer.cols P = RectangleTransfer.cols Q →",
+    "      RectangleTransfer.Detects P Q B →",
+    "        ∀ (u : X → ℝ) (v : Y → ℝ) (hne : B.Nonempty),",
+    "          |RectangleTransfer.expectation P (RectangleTransfer.prodRead E u v) -",
+    "                RectangleTransfer.expectation Q (RectangleTransfer.prodRead E u v)| ≤",
+    "            ↑B.card / 2 * B.sup' hne fun b => |RectangleTransfer.delta b (RectangleTransfer.prodRead E u v)|"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "ThresholdChain",
+      "RectangleTransfer.Bit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box._sizeOf_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box._sizeOf_inst",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.casesOn",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.ctorIdx",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.i",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.i'",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.j",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.j'",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.mk",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.mk._flat_ctor",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.mk.inj",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.mk.injEq",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.mk.noConfusion",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.mk.sizeOf_spec",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.ne",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.noConfusion",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.noConfusionType",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.nw",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.rec",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.recOn",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.se",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Box.sw",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Cell",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.Detects",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.Law.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.add_scale_left",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.add_scale_left._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.add_scale_right",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.add_scale_right._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.bit_jump",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.center",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.center._simp_1_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.cols",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.constant_left",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.constant_right",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.cut_jump",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.delta",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.delta_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.expectation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.expectation_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.expectation_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.gap.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.half_bit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ThresholdChain",
+      "RectangleTransfer.layers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ThresholdChain",
+      "RectangleTransfer.layers_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.one_axis",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ThresholdChain",
+      "RectangleTransfer.peel_pointwise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.prodRead",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.product_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.product_max",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.product_uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.rectangle",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ProductExpectation",
+      "RectangleTransfer.rectangle_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BalancedLaws",
+      "RectangleTransfer.rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ThresholdChain",
+      "RectangleTransfer.variation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ThresholdChain",
+      "RectangleTransfer.variation.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ]
+}

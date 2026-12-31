@@ -1,0 +1,16 @@
+{
+  "h": "261/1000",
+  "K": 42,
+  "U": "115101/125",
+  "tail_positive_coefficients": 88,
+  "subintervals": {
+    "pprime+1": 1,
+    "7-pprime": 1,
+    "pprime": 1,
+    "headroom": 1,
+    "adjacent": 4,
+    "tail_low": 49,
+    "tail_high": 49
+  },
+  "upper_bound": "kappa < 3.07467787945"
+}

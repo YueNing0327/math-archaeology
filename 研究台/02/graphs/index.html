@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只看行列合计，怎么把表读回来？</title>
+<style>
+*{box-sizing:border-box}body{color:#143536;background:#f7f6f0;font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif;margin:auto;max-width:1080px;padding:28px 20px 40px}h1,h2,p{margin:.5em 0}h1{font:700 clamp(26px,4vw,42px)/1.3 "Songti SC",SimSun,serif}h2{font-size:19px}a{color:#006b62;text-underline-offset:.24em}small,.note{font-size:14px;color:#4d6662}b{font-weight:700}article,section{background:#fffefa;padding:19px;border:1px solid #d8e0d9;border-radius:14px;min-width:0}button,input,select{font:inherit;line-height:1.4;max-width:100%;color:inherit;padding:7px 11px;border:1px solid #b1c8c1;border-radius:7px;background:white}button{cursor:pointer;font-weight:540;font-size:14px}button:hover,button:focus-visible{outline:2px solid #197669}button.on{background:#07675f;color:white}button:disabled{opacity:.45;cursor:default}select,input{font-size:15px}input[type=number]{width:75px}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:13px 0}.two,.three{display:grid;gap:13px;grid-template-columns:1fr 1fr;margin-top:16px}.three{grid-template-columns:repeat(3,1fr)}.over{letter-spacing:.07em;font-size:13px;color:#93431f;font-weight:650}.warn{color:#a64119}.big{font:700 38px/1.1 Georgia,serif;color:#006d65}.inset{border-radius:9px;background:#e9f1eb;padding:12px 17px}.cards small{display:block}.matrix{display:grid;gap:6px;width:100%;max-width:390px;margin:12px auto;grid-template-columns:repeat(var(--n),minmax(0,1fr))}.matrix>*{min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;line-height:1.25}.matrix .cell{border-radius:8px;border:1px solid #cad8d2;background:#fbfdfb;font:650 23px/1.14 Consolas,monospace}.matrix .cell.one{background:#dff0e9;color:#00675e}.matrix .lock{background:#ebece8!important;color:#687368!important;border-style:dashed}.cell.cycle{box-shadow:0 0 0 2px #bc592c inset}.matrix small{font:12px/1.26 system-ui,sans-serif}.hdr{color:#51716b;font:650 15px/1.2 system-ui}.matrix .sum{font-weight:700;color:#0d514d;background:#ecf1ec;border-radius:5px}.disabled{background:#f2f2ee;color:#72837f}.label{font-size:13px;color:#9a461c}.list{word-break:break-word;font-size:14px}.tracks{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tracks b{background:#daeae4;padding:4px 8px;border-radius:5px}.lead{max-width:880px}.muted{color:#657a75}details{margin-top:12px}summary{cursor:pointer;font-weight:600}code{padding:1px 4px;background:#f1f3ef;border-radius:4px}#proof{margin-top:14px}.meter>b{font-size:19px}.compact{display:flex;flex-direction:column;gap:5px;border-left:2px solid #95b9aa;padding-left:12px;margin:10px 0}.new{color:#964526;font-weight:700}#choice{margin-top:16px}button[data-show]{width:100%;margin-top:8px}.active-card{outline:2px solid #4a9e84}.striken{color:#92502e}.foot{margin:21px 0}a.home{font-size:14px;float:right}
+@media(max-width:790px){body{padding:15px 12px}.two,.three{grid-template-columns:1fr}.three{gap:9px}section,article{padding:14px}.matrix{gap:4px}.matrix>*{min-height:38px}.matrix .cell{font-size:21px}.matrix small{font-size:11px}.bar{gap:6px}h2{font-size:18px}.three .big{font-size:29px}button{font-size:13px;padding:7px 9px}select{font-size:14px}.three article{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}.three article>*{grid-column:1}.three article .big{grid-column:2;grid-row:1}.three article p,.three article button{grid-column:1 / -1;margin:4px 0}}
+</style>
+<body>
+<div class="over">跨台应用　/　五流猜想 × 有向图短圈</div>
+<h1>只看行列合计，怎么把表读回来？</h1>
+<p class="lead">每格只有 0 和 1。可以相信行列合计和已锁的格，其余未知。这里把真表展示出来做实验，事先制定提问方案的人并不知道它。</p>
+<div class="bar"><label for="preset">案例</label><select id="preset">
+<option value="p">4 人各选一项</option><option value="six">只剩 6 格能翻转</option><option value="eight">只剩 8 格能翻转</option>
+<option value="regular">每人各选两项</option><option value="corner">首行首列免费</option><option value="dear">只有两行收费</option><option value="certain">全表唯一</option></select>
+<button id="reset">恢复案例</button><button id="clear">清除锁定</button></div>
+<div class="two">
+<section><h2>真表 <span class="label" id="dims"></span></h2>
+<div class="bar" id="actions"><button data-action="bit" class="on">改值</button><button data-action="lock">开锁 / 锁定</button><button data-action="price">标价</button><label>每格 <input id="price" type="number" value="3" min="0" max="999" step="1"></label></div>
+<p class="note">选操作再点格子。虚线为已知格，橙框是当前展示的格子。改值会相应改变行列合计。</p>
+<div class="matrix" id="left"></div><div class="note" id="status" aria-live="polite"></div></section>
+<section><h2 id="detailTitle">另一张合法表</h2>
+<div class="bar"><button id="back">显示最短翻转</button><button id="target">逐格最短改动数</button></div>
+<p id="detail"></p><div id="right" class="matrix"></div><div class="note" id="why"></div></section>
+</div>
+<div class="three">
+<article><h2>事后证书 C</h2><div class="big" id="C"></div><p>知道真表的核验者，可挑格来证明这份表就是答案。不是在猜真表。</p><button data-show="C">看应当核验的格</button></article>
+<article><h2>自适应 P</h2><div class="big" id="P"></div><p>先不知道答案。每读一格可以改问法，计最贵那条路径。</p><button data-show="P">看提问顺序</button></article>
+<article><h2>一次选完 F</h2><div class="big" id="F"></div><p>先不知道答案，全部位置要提前定好。任何两份候选都必须能区分。</p><button data-show="F">看固定读取位置</button></article>
+</div>
+<div id="choice" class="inset"></div>
+<section id="robust" style="margin-top:16px">
+<h2>一次读完，还要容忍错报或缺测</h2>
+<p>现在要求所有候选都能识别，且每格最多读一次。缺测会标明位置，错报的位置未知。下面只改变固定计划，不改变上面的三项基准。</p>
+<div class="bar"><label>最多错报 <select id="errors"><option>0</option><option>1</option><option>2</option></select></label>
+<label>最多缺测 <select id="missing"><option>0</option><option>1</option><option>2</option><option>3</option></select></label><button id="draw">在左表标出此计划</button></div>
+<div id="robustDetails"></div><p id="regular" class="note"></p>
+</section>
+<section id="proof">
+<h2>不规则费用，三行三列就能发现问题</h2>
+<p id="threshold" class="note"></p>
+<p>对不锁格、每行每列恰一个 1 的方表，若每格费用是行价加列价，将两组单价分别升序排成 a 和 b，从 1 起编号。三种价格恰为：</p>
+<div class="compact"><span>C = 除最后一项外的所有行价与列价之和。</span><span>P = 各 (aᵢ + bᵢ) 乘以 n − i 再相加。</span><span>F = (n − 1) C。</span></div>
+<div class="bar"><label>每格单价为 1，阶数 n <input type="number" id="n" min="1" max="1000000" value="20" style="width:110px"></label></div>
+<div id="formula" class="tracks"></div>
+<details><summary>为什么有短圈就可以翻转？</summary>
+<p>把每个未锁的 0 画成一条从行到列的箭头，1 画成从列到行的箭头。回到出发点的简单有向圈在每个经过的行和列恰有一个 0 和一个 1，全部翻转就保持合计。任何合法变化在每个顶点都有同样多的入边和出边，拆开后必含这样的圈。</p>
+<p>没有锁时，只要不唯一，一定有一处四格矩形能翻转。但锁定以后，最小圈可能更长。选“只剩 6 格能翻转”，检查四格都看不出问题。</p>
+</details>
+<details><summary>证据和范围</summary><p>页面直接枚举 3×3、4×4 的所有合法表。C 与 F 对可读格的子集做精确筛选。P 在候选集合上用有限决策树递推；超过状态预算会明确标记无结果，不当作不可解。所有运算都在本机进行。</p>
+<p>Lean 核验的是二元表、指定格的短圈充要判据和无锁四格定理，三种价格的解析公式另有证明与独立计算检查。详见同目录 README.md、Proof.md、tested.json。</p></details>
+</section>
+<p class="note foot">本地研究工具 · 下标展示从 1 开始，Python 接口下标从 0 开始。无缺测、无错报，所询问的是一个指定格的值。</p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),val=(id,t)=>{$(id).textContent=t};
+const count=x=>{let c=0;while(x){x&=x-1;c++}return c};
+const each=(x,f)=>{for(;x;x&=x-1)f(31-Math.clz32(x&-x))};
+const setup={
+ p:['1000','0100','0010','0001'],six:['100','010','001'],eight:['1000','0100','0010','0001'],
+ regular:['1100','0110','0011','1001'],corner:['010','100','001'],dear:['1000','0100','0010','0001'],
+ certain:['1100','1100','1000','0000']};
+let n,x,locked,price,action='bit',marg,mode='short',d;
+const code=k=>'R'+(1+Math.floor(k/n))+'C'+(1+k%n);
+const label=(mask)=>{let list=[];each(mask,k=>list.push(code(k)));return list.join('、')||'无'};
+function activate(v){
+ n=setup[v].length;x=0;locked=0;price=[];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ const k=i*n+j;if(setup[v][i][j]=='1')x|=1<<k;
+ if((v=='six'||v=='eight')&&j!=i&&j!=(i+1)%n)locked|=1<<k;
+ price.push(v=='corner'?+(i>0&&j>0):v=='dear'?+(i>=2):1)
+ }
+ mode='short';refresh()
+}
+function margins(w){
+ const out=Array(2*n).fill(0);
+ each(w,k=>{out[Math.floor(k/n)]++;out[n+k%n]++});return out
+}
+const priceOf=mask=>{let z=0;each(mask,k=>z+=price[k]);return z};
+function analyze(){
+ marg=margins(x);
+ const M=[];let possible=(1<<(n*n))-1-locked;
+ const rowsT=Array.from({length:n},(_,i)=>{
+    const opts=[];for(let r=0;r<1<<n;r++)if(count(r)==marg[i]&&!(((r^(x>>(i*n)))<<(i*n))&locked))opts.push(r);
+    return opts
+ });
+ function visit(i,v){if(i==n){if(margins(v).every((a,b)=>a==marg[b]))M.push(v);return}
+    for(const row of rowsT[i])visit(i+1,v|(row<<(n*i)))
+ }
+ visit(0,0);
+ const deltas=M.filter(t=>t!=x).map(t=>t^x).sort((a,b)=>count(a)-count(b)||a-b);
+ const windows=Array(n*n).fill(null);
+ for(const delta of deltas)each(delta,k=>{if(windows[k]===null)windows[k]=count(delta)});
+ const allPairs=new Set(); for(const a of M)for(const b of M)if(a<b)allPairs.add(a^b);
+ const all=Array.from(allPairs).sort((a,b)=>count(a)-count(b)||a-b);
+ let C=Infinity,F=Infinity,Cmask=0,Fmask=0;
+ for(let check=possible;;check=(check-1)&possible){
+    const z=priceOf(check);
+    if((z<F||(z==F&&count(check)<count(Fmask)))&&all.every(delta=>(delta&check)!=0)){F=z;Fmask=check}
+    if((z<C||(z==C&&count(check)<count(Cmask)))&&deltas.every(delta=>(delta&check)!=0)){C=z;Cmask=check}
+    if(check==0)break
+ }
+ let P=null,branch=[],pMask=0,run=0;
+ if(M.length==1)P=0;
+ else {
+  const support=Array.from({length:n*n},(_,i)=>M.reduce((a,v,k)=>a|((v>>i&1)?1n<<BigInt(k):0n),0n));
+  const memo=new Map(),head=(1n<<BigInt(M.length))-1n;
+  let calls=0;
+  function score(S){
+    if((S&(S-1n))==0n)return [0,-1];
+    if(memo.has(S))return memo.get(S);
+    if(++calls>130000)throw Error('limit');
+    let best=Infinity,id=-1;
+    for(let k=0;k<support.length;k++){
+       if(price[k]>=best)continue;
+       const Y=S&support[k],Z=S^Y;if(!Y||!Z)continue;
+       const a=score(Y)[0];if(price[k]+a>=best)continue;
+       const q=price[k]+Math.max(a,score(Z)[0]);
+       if(q<best){best=q;id=k}
+    }
+    const r=[best,id];memo.set(S,r);return r
+  }
+  try{
+    P=score(head)[0];let S=head;
+    while((S&(S-1n))!=0n){
+      const k=score(S)[1],bit=x>>k&1;
+      branch.push(code(k)+'='+bit);run+=price[k];pMask|=1<<k;
+      S=bit?(S&support[k]):(S&~support[k]);
+    }
+  }catch(e){if(e.message!='limit')throw e;P=null}
+ }
+ return {M,C,F,P,Cmask,Fmask,pMask,branch,run,windows,delta:deltas[0]||0,all,possible}
+}
+function reliability(){
+ const distance=1+2*Number($('errors').value)+Number($('missing').value);
+ let chosen=0,price=Infinity;
+ if(!d.all.length)price=0;
+ else if(distance<=count(d.all[0])){
+   for(let q=d.possible;;q=(q-1)&d.possible){
+     const cost=priceOf(q);
+     if((cost<price||cost==price&&count(q)<count(chosen))&&d.all.every(mask=>count(mask&q)>=distance)){price=cost;chosen=q}
+     if(!q)break
+   }
+ }
+ d.robust=chosen;
+ $('draw').disabled=!Number.isFinite(price);
+ val('robustDetails',Number.isFinite(price)?'要求两份不同候选至少有 '+distance+' 处读数不同。最低价 '+price+'，读 '+count(chosen)+' 格。':'至少需要 '+distance+' 处读数不同；即使全读，也有两份表只差 '+count(d.all[0])+' 格。');
+ const reg=!locked&&marg[0]>0&&marg[0]<n&&marg.every(v=>v==marg[0]);
+ val('regular',reg?'本例未锁格、行列各自等和。未读格的必要且充分条件：'+(['森林（没有圈）。','星形森林（没有三边简单路）。','至多一格。','一格都不能留。'][distance-1]||'没有可行计划。'):'当前使用候选表逐对距离精算。等和无锁表另有不用枚举的公式。')
+}
+function grid(id,w,hilite,title='',windows=false){
+ const el=$(id);el.innerHTML='';el.style.setProperty('--n',n+2);
+ const insert=(txt,c='hdr')=>{const m=document.createElement('span');m.className=c;m.textContent=txt;el.append(m)};
+ insert(title);
+ for(let j=0;j<n;j++)insert('C'+(j+1));
+ insert('合计');
+ for(let i=0;i<n;i++){
+    insert('R'+(i+1));
+    for(let j=0;j<n;j++){
+      const k=i*n+j,b=w>>k&1,lock=(locked>>k)&1,high=hilite>>k&1;
+      const cell=document.createElement(id=='left'?'button':'span');
+      cell.className='cell'+(b?' one':'')+(lock?' lock':'')+(high?' cycle':'');
+      cell.innerHTML=windows?(d.windows[k]??'—'):b+'<small>'+(lock?'已锁':id=='left'?'价 '+price[k]:high?'变化':'')+'</small>';
+      if(id=='left'){
+        cell.setAttribute('aria-label',code(k)+' 值 '+b+' '+(lock?'已锁定':'可读，价格'+price[k]));
+        cell.onclick=()=>{if(action=='bit')x^=1<<k;else if(action=='lock')locked^=1<<k;
+            else {const p=$('price').valueAsNumber;if(!Number.isInteger(p)||p<0||p>999){val('status','价格应为 0 至 999 的整数');return}price[k]=p}
+            mode='short';refresh()
+        }
+      }
+      el.append(cell);
+    }
+    insert(windows?'':marg[i],'sum')
+ }
+ insert(windows?'':'合计');
+ for(let j=0;j<n;j++)insert(windows?'':marg[n+j],'sum');
+ insert(windows?'':count(w),'sum')
+}
+function panels(){
+ const p=d.P===null?'超出预算':d.P;
+ const selected=mode=='C'?d.Cmask:mode=='P'?d.pMask:mode=='F'?d.Fmask:mode=='robust'?d.robust:d.delta;
+ grid('left',x,selected,'表');
+ if(mode=='target'){
+    val('detailTitle','指定格翻转需要改几格？');val('detail','每格标的是所有合法变化中，涉及它的最小改动总格数。');
+    grid('right',x,0,'最少',true);val('why','— 表示没有合法的另一张表能改到它。')
+ }else{
+    const k=count(d.delta);
+    val('detailTitle',k?'另一张合法表':'现在只剩一个答案');
+    val('detail',k?'最少改 '+k+' 格即可混淆。两张表的全部行列合计、已锁位置完全一致。':'不必再读。行列合计与已有信息已经确定全部格子。');
+    grid('right',x^d.delta,d.delta,k?'异表':'唯一');
+    val('why',k?'右表橙框是差异格：'+label(d.delta)+'。':'没有可闭合的未锁箭头圈。')
+ }
+ val('status','与合计、锁定相容的表共 '+d.M.length+' 张。左表橙框：'+(mode=='C'?'事后核验格':mode=='F'?'固定询问格':mode=='P'?'真表的自适应路径':mode=='robust'?'容错固定计划':'最短翻转涉及格')+'。');
+ val('C',d.C);val('P',p);val('F',d.F);
+ document.querySelectorAll('[data-show]').forEach(b=>{b.parentElement.classList.toggle('active-card',b.dataset.show==mode);b.disabled=b.dataset.show=='P'&&d.P===null});
+ val('choice',mode=='C'?'只核验这些真值就够：'+label(d.Cmask)+'。核验价 '+d.C+'，未必能拿这组位置去识别其他表。':
+  mode=='F'?'事先固定读取：'+label(d.Fmask)+'。总价 '+d.F+'，每一份候选都能唯一识别。':
+  mode=='P'?'沿真表依次收到：'+(d.branch.join(' → ')||'不必提问')+'。这条路径花 '+d.run+'，最坏路径花 '+d.P+'。':
+  mode=='robust'?'容错固定计划：'+label(d.robust)+'。':'花费按每格价格相加，不是读数次数。总有 C ≤ P ≤ F；C 只核对一份答案，而 P、F 必须能识别所有候选。');
+}
+function refresh(){
+ d=analyze();val('dims',n+' × '+n);reliability();panels();
+ const mono=price.every((v,k)=>(k<n||v>=price[k-n])&&(k%n==0||v>=price[k-1]));
+ let msg='下述三行判据专用于行列合计全为 1、无锁定、费用沿两轴不降的方表。';
+ if(mono&&!locked&&marg.every(y=>y==1)){
+   let bad=null;for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++)if(price[i*n+j]>price[i*n]+price[j])bad=[i,j];
+   const triangle=price.reduce((s,v,k)=>s+(Math.floor(k/n)+k%n<n-1?v:0),0);
+   msg='左上三角总价 '+triangle+'。';
+   if(bad){let [i,j]=bad;msg+='以行 1、'+(i+1)+'、'+n+' 和列 1、'+(j+1)+'、'+n+' 组成的 3×3 子表违反条件：中心价 '+price[i*n+j]+' 大于左邻与上邻价格之和 '+(price[i*n]+price[j])+'。此时不保证所有子表都能按三角价格办到。'}
+   else msg+='全部三行三列都通过：每个内部格的价格不超过其所在行最左格与所在列最上格之和。因此每个方形子表的自适应最坏价格都恰是自己左上三角的总价。'
+ }val('threshold',msg)
+}
+function formula(){
+ const n=$('n').valueAsNumber;
+ if(!Number.isInteger(n)||n<1||n>1000000){val('formula','请填入 1 至 100 万的整数。');return}
+ $('formula').innerHTML=['C = '+(n-1),'P = '+(n*(n-1)/2),'F = '+(n-1)**2].map(x=>'<b>'+x+'</b>').join('')
+}
+$('preset').onchange=()=>activate($('preset').value);
+$('errors').onchange=$('missing').onchange=()=>{mode='short';reliability();panels()};
+$('draw').onclick=()=>{mode='robust';panels();$('left').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>activate($('preset').value);
+$('clear').onclick=()=>{locked=0;mode='short';refresh()};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{action=b.dataset.action;document.querySelectorAll('[data-action]').forEach(e=>e.classList.toggle('on',e==b))});
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{mode=b.dataset.show;panels()});
+$('back').onclick=()=>{mode='short';panels()};$('target').onclick=()=>{mode='target';panels()};
+$('n').oninput=formula;formula();activate('p');
+</script></body></html>

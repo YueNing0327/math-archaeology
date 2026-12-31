@@ -1,0 +1,35 @@
+{
+  "h": "273/1000",
+  "through": 256,
+  "coefficient_scale": 100000000000,
+  "gamma_intervals": [
+    [
+      "193/100",
+      207772539698,
+      207772539699
+    ],
+    [
+      "93/100",
+      -1417868490093,
+      -1417868490092
+    ],
+    [
+      "128/25",
+      -271696836673,
+      -271696836672
+    ],
+    [
+      "9",
+      158079579720,
+      158079579721
+    ]
+  ],
+  "partial_upper_millionths": -6348,
+  "tail_upper_millionths": 2654,
+  "strict_upper_on_nonnegative_quantity": "-3/1000",
+  "strict_lower_bound_kappa": "3.00634",
+  "pi_over_two_sqrt_h": [
+    "3.00634317209",
+    "3.00634317210"
+  ]
+}

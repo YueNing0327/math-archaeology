@@ -1,0 +1,201 @@
+{
+  "visible": 1,
+  "hidden_rank": 1,
+  "cap": 3,
+  "reference": {
+    "A": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/2"
+      ]
+    ],
+    "B": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1/4",
+        "0"
+      ]
+    ]
+  },
+  "additional_scalar_tests": 24,
+  "full_price_cutoff": 17,
+  "count_before_removing_known": 34,
+  "sum_of_query_costs": 263,
+  "probes": [
+    {
+      "word": "AAAB",
+      "row": 0,
+      "column": 0,
+      "cost": 7,
+      "expected": "1/16"
+    },
+    {
+      "word": "AABA",
+      "row": 0,
+      "column": 0,
+      "cost": 7,
+      "expected": "0"
+    },
+    {
+      "word": "ABAA",
+      "row": 0,
+      "column": 0,
+      "cost": 7,
+      "expected": "0"
+    },
+    {
+      "word": "AAAAB",
+      "row": 0,
+      "column": 0,
+      "cost": 8,
+      "expected": "1/32"
+    },
+    {
+      "word": "BB",
+      "row": 0,
+      "column": 0,
+      "cost": 8,
+      "expected": "0"
+    },
+    {
+      "word": "ABB",
+      "row": 0,
+      "column": 0,
+      "cost": 9,
+      "expected": "0"
+    },
+    {
+      "word": "BAB",
+      "row": 0,
+      "column": 0,
+      "cost": 9,
+      "expected": "0"
+    },
+    {
+      "word": "BBA",
+      "row": 0,
+      "column": 0,
+      "cost": 9,
+      "expected": "0"
+    },
+    {
+      "word": "AABB",
+      "row": 0,
+      "column": 0,
+      "cost": 10,
+      "expected": "0"
+    },
+    {
+      "word": "ABAB",
+      "row": 0,
+      "column": 0,
+      "cost": 10,
+      "expected": "1/16"
+    },
+    {
+      "word": "ABBA",
+      "row": 0,
+      "column": 0,
+      "cost": 10,
+      "expected": "0"
+    },
+    {
+      "word": "BAAB",
+      "row": 0,
+      "column": 0,
+      "cost": 10,
+      "expected": "0"
+    },
+    {
+      "word": "AAABB",
+      "row": 0,
+      "column": 0,
+      "cost": 11,
+      "expected": "0"
+    },
+    {
+      "word": "AABAB",
+      "row": 0,
+      "column": 0,
+      "cost": 11,
+      "expected": "1/32"
+    },
+    {
+      "word": "ABAAB",
+      "row": 0,
+      "column": 0,
+      "cost": 11,
+      "expected": "1/32"
+    },
+    {
+      "word": "BBB",
+      "row": 0,
+      "column": 0,
+      "cost": 12,
+      "expected": "0"
+    },
+    {
+      "word": "ABBB",
+      "row": 0,
+      "column": 0,
+      "cost": 13,
+      "expected": "0"
+    },
+    {
+      "word": "BABB",
+      "row": 0,
+      "column": 0,
+      "cost": 13,
+      "expected": "0"
+    },
+    {
+      "word": "BBAB",
+      "row": 0,
+      "column": 0,
+      "cost": 13,
+      "expected": "0"
+    },
+    {
+      "word": "AABBB",
+      "row": 0,
+      "column": 0,
+      "cost": 14,
+      "expected": "0"
+    },
+    {
+      "word": "ABABB",
+      "row": 0,
+      "column": 0,
+      "cost": 14,
+      "expected": "0"
+    },
+    {
+      "word": "ABBAB",
+      "row": 0,
+      "column": 0,
+      "cost": 14,
+      "expected": "0"
+    },
+    {
+      "word": "BBBB",
+      "row": 0,
+      "column": 0,
+      "cost": 16,
+      "expected": "0"
+    },
+    {
+      "word": "ABBBB",
+      "row": 0,
+      "column": 0,
+      "cost": 17,
+      "expected": "0"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "module": "returns",
+  "test": "main() with frozen real verify() result; no Lean rebuilt in this check",
+  "source_sha256": "50b924a30f99a127752fa3f44f899a7fac3f51e2dc2ed60195773ed0dcf89d85",
+  "receipt_sha256": "1b4e7bb4c4ecba456a820ef9846262f45315e2ec7b24251d816564e361efddf4",
+  "original": "accepted",
+  "field_order": "accepted",
+  "missing": "rejected",
+  "extra": "rejected",
+  "passed_as_one": "rejected",
+  "exit_as_bool": "rejected",
+  "nested": "rejected",
+  "order": "rejected",
+  "digest": "rejected",
+  "audit": "rejected",
+  "kernel": "rejected"
+}

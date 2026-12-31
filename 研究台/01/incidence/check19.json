@@ -1,0 +1,121 @@
+{
+  "verified": true,
+  "limit": 19,
+  "positive_profiles": 3199739,
+  "divisible": 1066611,
+  "counts": {
+    "yes": 447430,
+    "early": 512666,
+    "recursive": 106515,
+    "not_divisible": 2133128
+  },
+  "by_size": {
+    "3": {
+      "yes": 1,
+      "early": 0,
+      "recursive": 0,
+      "not_divisible": 0
+    },
+    "4": {
+      "yes": 0,
+      "early": 0,
+      "recursive": 0,
+      "not_divisible": 1
+    },
+    "5": {
+      "yes": 1,
+      "early": 1,
+      "recursive": 0,
+      "not_divisible": 4
+    },
+    "6": {
+      "yes": 3,
+      "early": 0,
+      "recursive": 0,
+      "not_divisible": 4
+    },
+    "7": {
+      "yes": 8,
+      "early": 4,
+      "recursive": 0,
+      "not_divisible": 24
+    },
+    "8": {
+      "yes": 12,
+      "early": 2,
+      "recursive": 1,
+      "not_divisible": 30
+    },
+    "9": {
+      "yes": 39,
+      "early": 30,
+      "recursive": 7,
+      "not_divisible": 144
+    },
+    "10": {
+      "yes": 68,
+      "early": 19,
+      "recursive": 7,
+      "not_divisible": 192
+    },
+    "11": {
+      "yes": 210,
+      "early": 208,
+      "recursive": 37,
+      "not_divisible": 910
+    },
+    "12": {
+      "yes": 394,
+      "early": 160,
+      "recursive": 56,
+      "not_divisible": 1210
+    },
+    "13": {
+      "yes": 1243,
+      "early": 1336,
+      "recursive": 277,
+      "not_divisible": 5712
+    },
+    "14": {
+      "yes": 2344,
+      "early": 1162,
+      "recursive": 370,
+      "not_divisible": 7752
+    },
+    "15": {
+      "yes": 7513,
+      "early": 8785,
+      "recursive": 1804,
+      "not_divisible": 36162
+    },
+    "16": {
+      "yes": 14285,
+      "early": 8092,
+      "recursive": 2487,
+      "not_divisible": 49749
+    },
+    "17": {
+      "yes": 46120,
+      "early": 57775,
+      "recursive": 11473,
+      "not_divisible": 230736
+    },
+    "18": {
+      "yes": 88241,
+      "early": 55641,
+      "recursive": 16370,
+      "not_divisible": 320448
+    },
+    "19": {
+      "yes": 286948,
+      "early": 379451,
+      "recursive": 73626,
+      "not_divisible": 1480050
+    }
+  },
+  "used_seeds": 1411,
+  "max_depth": 7,
+  "max_moves": 24,
+  "all_teams_reconstructed": true,
+  "seed_sha256": "e73cdab6a4178e035b2653e8071157a605dc9236ab91420506b9033d8207ab8e"
+}

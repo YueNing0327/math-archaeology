@@ -1,0 +1,37 @@
+{
+  "commit": "f6a71f16f0bab7e2fb9b14af044f50450665b81e",
+  "files": {
+    "sources/FiniteDifference.lean": {
+      "upstream": "lean/Conjectures/CenterManuscripts/RankWeakFromConnectedFiniteDifference.lean",
+      "blob": "287870223e96f4c86b8bdaa0f9258b098f6d1e21"
+    },
+    "sources/Fermat.lean": {
+      "upstream": "lean/Conjectures/Goldbach/Fermat1640InfiniteDescentX4MinusY4.lean",
+      "blob": "a7f2c61b9cb89c1c8fe7d93ef69cb164902a3d4e"
+    },
+    "sources/GelfondSchneider.lean": {
+      "upstream": "lean/Conjectures/Goldbach/GelfondSchneider1934HilbertSeventhProblem.lean",
+      "blob": "c6158f9b26f5df5083f8a781af2ebf1e7e9e6a79"
+    },
+    "sources/Delta.lean": {
+      "upstream": "lean/Conjectures/MolsTen/DeltaEncodingTelescopingIdentity.lean",
+      "blob": "05f156c6807207216d0eb873de57e19bf214b45e"
+    },
+    "sources/HeckeCompressionDefect.lean": {
+      "upstream": "lean/Conjectures/GeneralizedRamanujan/HeckeCompressionDefect.lean",
+      "blob": "6a8582dfc5386239d36fa0f6ef3e38117a57b431"
+    },
+    "sources/SpectralFilter.lean": {
+      "upstream": "lean/Conjectures/GeneralizedRamanujan/SpectralFilter.lean",
+      "blob": "9324af35253c9c64a97df0a2a5df5bb5a835e167"
+    },
+    "sources/NewtonSpectrumRigidity.lean": {
+      "upstream": "lean/Conjectures/Liuxiv/NewtonSpectrumRigidity.lean",
+      "blob": "22e7204452bbe8c64ea89d8426b35b99b7b3f7a3"
+    },
+    "sources/PositiveQuadratureRecovery.lean": {
+      "upstream": "lean/Conjectures/AiFoundations/PositiveQuadratureRecovery.lean",
+      "blob": "ebd958b45d8ba91b8b5bfb08665fdd466e55d3ce"
+    }
+  }
+}

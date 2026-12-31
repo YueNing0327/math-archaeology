@@ -1,0 +1,1048 @@
+{
+  "bytes": {
+    "BenGreen.FiveApLog": 2853,
+    "BenGreen.RestrictedSums": 2324,
+    "BenGreen.TwoSmooth": 2375,
+    "Bsd.ClosureHwDenNe": 3367,
+    "Bsd.ClosurePlaceCpNormLeOne": 435,
+    "Bsd.ClosurePlaceCpNormLeOneLt": 630,
+    "Bsd.ClosurePlaceCpNormUnit": 626,
+    "Bsd.ClosurePlaceIntegralOfFin": 8858,
+    "Bsd.ClosurePlaceUnramDiffLogEq": 709,
+    "Bsd.ClosureShaWildFinitePeriodCodingStage": 22452,
+    "Bsd.EntireContinuationRational": 880,
+    "Bsd.ShaAvArenaGaugeGainSubLe": 5225,
+    "CenterManuscripts.ChenRelativeRepresentation": 3293,
+    "CenterManuscripts.GoldbachGlobalConditional": 26842,
+    "CenterManuscripts.RankFromWeakBsd": 7745,
+    "EmberEdisonNumberTheory.BuchstabK3MertensEulerProductTail": 2486,
+    "EmberEdisonNumberTheory.BuchstabK3SlabEnclosureGrh": 1391,
+    "EmberEdisonNumberTheory.BuchstabLinnikFiniteBridge": 4773,
+    "EmberEdisonNumberTheory.BuchstabSharpPrimitiveCharacterBilinearBound": 8821,
+    "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero": 4206,
+    "EmberEdisonNumberTheory.FiniteBinaryGoldbachMiddle": 1365,
+    "EmberEdisonNumberTheory.FrontierDeepMinorBinaryTransfer": 1496,
+    "EmberEdisonNumberTheory.FrontierPowerMomentCount": 5264,
+    "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger": 1315,
+    "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix": 2600,
+    "EmberEdisonNumberTheory.FrontierWeakGoldbachSemiprimeCount": 1192,
+    "EmberEdisonNumberTheory.LixiangBombieriVinogradov": 1174,
+    "EmberEdisonNumberTheory.OaiDirichletRealZeroGap": 2045,
+    "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch": 1552,
+    "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound": 1575,
+    "EmberEdisonNumberTheory.OaiEisensteinDedekindZetaCriticalStrip": 4595,
+    "EmberEdisonNumberTheory.OaiPiApproximationFlintHills": 1086,
+    "EmberEdisonNumberTheory.OaiTotientMain": 3256,
+    "EmberEdisonNumberTheory.OeisErdos373FactorialProducts": 733,
+    "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan": 1053,
+    "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences": 1367,
+    "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals": 1290,
+    "EmberEdisonNumberTheory.VisioPrimeRoughChowlaEndToEndGrh": 3107,
+    "Erdos.Beal16ErhEffectiveShimuraProduct": 8175,
+    "Erdos.Ea14DegreeOneCount": 7918,
+    "Erdos.EpsColemanVkPrimeSum": 69882,
+    "Erdos.EpsModFiveTheta": 13319,
+    "Erdos.EpsMrtShortExponential": 27770,
+    "Erdos.EpsOai007DeletedEnvelope": 33770,
+    "Erdos.EpsOai007TruncatedSiteWeight": 12120,
+    "Erdos.EpsOai007WordwiseTrace": 14694,
+    "Erdos.MerelAllDimensions": 70927,
+    "Erdos.Oai14Beal": 333,
+    "Erdos.P142": 5401,
+    "Erdos.P145": 2648,
+    "Erdos.P334": 1719,
+    "Erdos.P367": 29846,
+    "Erdos.P373": 35483,
+    "Erdos.P787": 2183,
+    "Erdos.P935": 25308,
+    "Erdos.TotientSeedAmplificationBoundedRatio": 811,
+    "Goldbach.AlpogeRouteRatiosSqrtAnchoredHadamardZeroIdentity": 5941,
+    "Goldbach.Anon16LocalDyadic": 2870,
+    "Goldbach.Anon16LocalOdd": 2846,
+    "Goldbach.BealFull": 334,
+    "Goldbach.BealSixBox": 590,
+    "Goldbach.BsdClosureHwQuad": 2151,
+    "Goldbach.BsdClosurePlaceApiDifflog": 25397,
+    "Goldbach.BsdClosurePlaceApiNumDen": 5891,
+    "Goldbach.BsdClosurePlaceBasisDual": 1070,
+    "Goldbach.BsdClosurePlaceClearP": 3622,
+    "Goldbach.BsdClosurePlaceCoordLe": 5785,
+    "Goldbach.BsdClosurePlacePadtraceCoordIntLe": 841,
+    "Goldbach.BsdClosurePlaceRatInteger": 1922,
+    "Goldbach.BsdClosurePlaceRatProductFormula": 6990,
+    "Goldbach.BsdClosurePlaceRdLogSum": 1490,
+    "Goldbach.BsdClosurePlaceWeakSingle": 3315,
+    "Goldbach.BuchstabK4BrunWeightPositive": 5347,
+    "Goldbach.ChowlaMinorArcDeterminantForm": 497821,
+    "Goldbach.CosetLograngeAp": 213828,
+    "Goldbach.CubicTraceUniformCharacterPrefix": 765,
+    "Goldbach.Davenport1937UniformMobiusExponentialSum": 3956,
+    "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths": 1139,
+    "Goldbach.DswCubic": 10318,
+    "Goldbach.DswLarge": 27432,
+    "Goldbach.DswResidual": 64604,
+    "Goldbach.DswSpecial": 26015,
+    "Goldbach.FiniteStandard4e18RolledTail": 3584,
+    "Goldbach.FixedApBmorClassical": 6692,
+    "Goldbach.FrontierGrhGoldbachTransfer": 2585,
+    "Goldbach.GrhProgressionError": 203084,
+    "Goldbach.Hua1938LemmaWeylExponentialSumMoments": 1135,
+    "Goldbach.JsLemma51Assembly": 127623,
+    "Goldbach.KcOmegaShift2SatheLimit": 130006,
+    "Goldbach.Legendre1798ThreeSquareTheorem": 379,
+    "Goldbach.LiLiuMissErhSplitPairCubicIndicator": 13905,
+    "Goldbach.LinnikAdjacentBinaryExceptionCount": 1261,
+    "Goldbach.Mertens1874ThreePrimeTheorems": 4439,
+    "Goldbach.MertensPremiseAssembly": 5087,
+    "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh": 1303,
+    "Goldbach.MontgomeryVaughan1974HilbertInequalityDirichletPolynomials": 1207,
+    "Goldbach.OaiDec12A14AlgebraicindependentExpPi": 839,
+    "Goldbach.OaiDec12A15AlgebraicindependentEAddPiEMulPi": 1936,
+    "Goldbach.OaiDec12A16ExpExpTranscendental": 4301,
+    "Goldbach.OaiDec12A19TranscendentalOdd": 1304,
+    "Goldbach.OaiDec12A20IrrationalOdd": 1853,
+    "Goldbach.OaiDec12B01AbcVariantsLtConstantMul": 2377,
+    "Goldbach.OaiDec12B02Abc": 2947,
+    "Goldbach.OaiDec12B04GeneralizedRiemannHypothesis": 2512,
+    "Goldbach.OaiDec12B05ExtendedRiemannHypothesis": 3062,
+    "Goldbach.OaiDec12B07SimultaneousApproximation": 1475,
+    "Goldbach.OaiDec12B09FourExponentialsConjecture": 5658,
+    "Goldbach.OaiDec12B11HoffmanAlgebraicindependentPiOddzeta": 867,
+    "Goldbach.OaiDec12B19Schanuel": 814,
+    "Goldbach.Ogp00Additive": 3050,
+    "Goldbach.Ogp00ElliottAll": 4028,
+    "Goldbach.Ogp00ElliottMoving": 3729,
+    "Goldbach.Ogp14Artin": 2437,
+    "Goldbach.Ogp14SieveAsymptotic": 3847,
+    "Goldbach.Ogp15Merel": 1445,
+    "Goldbach.Ogp15MerelOrder": 1500,
+    "Goldbach.Ogp15Rational": 2252,
+    "Goldbach.Pascadi2024ExceptionalMaassLargeSieve": 1324,
+    "Goldbach.PortLinnikBinaryExponentList": 2014,
+    "Goldbach.PortLinnikPositiveDyadicPadding": 1130,
+    "Goldbach.PortWangRefinedExcludedSemiprimeUpper": 2103,
+    "Goldbach.RhSchoenfeldPiAssembly": 177532,
+    "Goldbach.RhSchoenfeldPsi": 742958,
+    "Goldbach.SharpMultiplicativeLargeSieve": 4118,
+    "Goldbach.SiegelWalfisz1936PrimesInApLogPower": 4151,
+    "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps": 2848,
+    "Goldbach.SurplusAffinePrimeBv": 39433,
+    "Goldbach.SurplusAffineProductBv": 2744,
+    "Goldbach.Tp18UnitLaw": 4763,
+    "Goldbach.WeakShiftsDistinctPrimeMatching": 9130,
+    "Goldbach.ZetaZeroCountExplicit": 596868,
+    "Goldbach.ZwsEffective": 1420,
+    "JoshiAbc.Endpoint": 2652,
+    "JoshiAbc.OpenaiEffectiveAbc": 1514,
+    "JoshiAbc.UniformFreyUpper": 3383,
+    "Legendre.RedThetaUniformWeightPrimeRigidity": 89029,
+    "MathEncyclopedia.AlaogluRationalPrimePowers": 4501,
+    "MathEncyclopedia.AperyTranscendental": 428,
+    "MathEncyclopedia.ArtinConstantNonpower": 1694,
+    "MathEncyclopedia.ArtinPositiveDensity": 1567,
+    "MathEncyclopedia.ArtinPowerEntangled": 1975,
+    "MathEncyclopedia.ArtinPowerPlain": 1813,
+    "MathEncyclopedia.CooksonHillsCosine": 4509,
+    "MathEncyclopedia.HallCubeSquareWeak": 9991,
+    "MathEncyclopedia.IrrationalEPlusPi": 950,
+    "MathEncyclopedia.IrrationalEPowerE": 715,
+    "MathEncyclopedia.IrrationalETimesPi": 953,
+    "MathEncyclopedia.IrrationalLogPi": 1439,
+    "MathEncyclopedia.IrrationalPiPowerE": 9410,
+    "MathEncyclopedia.IrrationalPiPowerPi": 6004,
+    "MathEncyclopedia.PillaiCoefficientPowers": 7968,
+    "MathEncyclopedia.RealExpTheoryDecision": 2007,
+    "MathEncyclopedia.RudinSquareCount": 62479,
+    "MathEncyclopedia.TransExpPiSquare": 560,
+    "MathEncyclopedia.TransLogLogTwo": 565,
+    "MathEncyclopedia.TransLogPi": 840,
+    "MathEncyclopedia.TransPiRootTwo": 561,
+    "MathEncyclopedia.TransPiSelf": 552,
+    "MathEncyclopedia.TransPiToE": 12109,
+    "MathEncyclopedia.TransSineE": 559,
+    "MathEncyclopedia.TransTowerFour": 589,
+    "MathEncyclopedia.TransTowerFourIntegrality": 684,
+    "MathEncyclopedia.TransTowerThree": 576,
+    "MathEncyclopedia.ZetaIrrational11": 443,
+    "MathEncyclopedia.ZetaIrrational7": 441,
+    "MathEncyclopedia.ZetaIrrational9": 441,
+    "MathEncyclopedia.ZetaZeroDensityExponent": 5942,
+    "Mathoverflow.SimultaneousIntegralPowers": 4460,
+    "OddPerfect.RedAForcedSquareExcess": 90828,
+    "OddPerfect.RoughRamifiedSingletonCount": 8953,
+    "Oeis.A114362Conjecture1": 3925,
+    "Oeis.A160324Goal2": 2086,
+    "Oeis.A167604": 1247,
+    "Oeis.A195441": 33290,
+    "Oeis.A275697": 13294,
+    "PlanarJacobian.AuditFieldGeneratorInverse": 116080,
+    "PlanarJacobian.InverseDescent": 3866,
+    "QuadraticPrimes.FiDiagonalFormLocalAndClasses": 23990,
+    "QuadraticPrimes.FiSingleBaseArtinAssembly": 35856,
+    "QuadraticPrimes.LpfBaseline": 27469,
+    "TriangleLogSaving.Bz01": 83265,
+    "TriangleLogSaving.Mv02": 44664,
+    "TriangleLogSaving.N04bV2": 56535,
+    "TriangleLogSaving.N04cV2": 29645,
+    "TriangleLogSaving.N05aV2": 54645,
+    "TriangleLogSaving.SA2": 33020,
+    "TriangleLogSaving.SA5": 55005,
+    "TriangleLogSaving.SI19": 23921,
+    "TriangleLogSaving.SI7": 46684,
+    "TriangleLogSaving.SM22": 24492,
+    "TriangleLogSaving.SN1": 33526,
+    "TriangleLogSaving.SN11": 95755,
+    "TriangleLogSaving.SN12": 93849,
+    "TriangleLogSaving.SN1V2": 18794,
+    "TriangleLogSaving.SN3": 79843,
+    "TriangleLogSaving.SN4": 31942,
+    "TriangleLogSaving.SN5": 45105,
+    "TriangleLogSaving.SN6": 37664,
+    "TriangleLogSaving.SN7": 10384,
+    "TriangleLogSaving.SN8": 53097,
+    "TriangleLogSaving.SN9": 42058,
+    "TriangleLogSaving.SR7": 38950,
+    "TriangleLogSaving.Z02cV2": 18246,
+    "TriangleLogSaving.Z05bV2": 22446,
+    "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass": 2486,
+    "TwinPrimes.FqsawinLargeQUniformEZero": 3742,
+    "TwinPrimes.OddtwinAffineCountCoordinates": 6665,
+    "TwinPrimes.OddtwinPrimeToHalfBand": 4425,
+    "TwinPrimes.OddtwinSievedAffineFibers": 3542,
+    "TwinPrimes.OddtwinSpectralDiscardedCells": 6944,
+    "TwinPrimes.OddtwinSpectralGridCertificate": 14908,
+    "TwinPrimes.OddtwinUpperBandElimination": 8773,
+    "TwinPrimes.PrimeGap186Kloosterman2Correlation": 12209,
+    "TwinPrimes.PrimeGap186Kloosterman3Bound": 4269,
+    "TwinPrimes.RedBFiniteTwinsDampedCurvature": 23223,
+    "TwinPrimes.SplitSwitchHarmonicBaseline": 17501
+  },
+  "edges": [
+    [
+      "Erdos → BenGreen",
+      "BenGreen.FiveApLog",
+      "Erdos.P142"
+    ],
+    [
+      "Erdos → BenGreen",
+      "BenGreen.RestrictedSums",
+      "Erdos.P787"
+    ],
+    [
+      "Erdos → BenGreen",
+      "BenGreen.TwoSmooth",
+      "Erdos.P334"
+    ],
+    [
+      "Goldbach → Bsd",
+      "Bsd.ClosureHwDenNe",
+      "Goldbach.BsdClosureHwQuad"
+    ],
+    [
+      "Goldbach → Bsd",
+      "Bsd.ClosureShaWildFinitePeriodCodingStage",
+      "Goldbach.BsdClosurePlaceApiDifflog"
+    ],
+    [
+      "Goldbach → Bsd",
+      "Bsd.ClosureShaWildFinitePeriodCodingStage",
+      "Goldbach.BsdClosurePlaceClearP"
+    ],
+    [
+      "Goldbach → Bsd",
+      "Bsd.ClosureShaWildFinitePeriodCodingStage",
+      "Goldbach.BsdClosurePlaceWeakSingle"
+    ],
+    [
+      "Goldbach → Bsd",
+      "Bsd.ShaAvArenaGaugeGainSubLe",
+      "Goldbach.BsdClosurePlaceRatProductFormula"
+    ],
+    [
+      "Goldbach → CenterManuscripts",
+      "CenterManuscripts.ChenRelativeRepresentation",
+      "Goldbach.PortWangRefinedExcludedSemiprimeUpper"
+    ],
+    [
+      "Goldbach → CenterManuscripts",
+      "CenterManuscripts.GoldbachGlobalConditional",
+      "Goldbach.ZwsEffective"
+    ],
+    [
+      "Bsd → CenterManuscripts",
+      "CenterManuscripts.RankFromWeakBsd",
+      "Bsd.EntireContinuationRational"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabK3MertensEulerProductTail",
+      "Goldbach.RhSchoenfeldPiAssembly"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabK3SlabEnclosureGrh",
+      "Goldbach.JsLemma51Assembly"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabK3SlabEnclosureGrh",
+      "Goldbach.MertensPremiseAssembly"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabK3SlabEnclosureGrh",
+      "Goldbach.RhSchoenfeldPiAssembly"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabLinnikFiniteBridge",
+      "Goldbach.PortLinnikBinaryExponentList"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabLinnikFiniteBridge",
+      "Goldbach.PortLinnikPositiveDyadicPadding"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.BuchstabSharpPrimitiveCharacterBilinearBound",
+      "Goldbach.SharpMultiplicativeLargeSieve"
+    ],
+    [
+      "PlanarJacobian → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+      "PlanarJacobian.AuditFieldGeneratorInverse"
+    ],
+    [
+      "PlanarJacobian → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.DaniilkiKellerFieldGeneratorAnyCharZero",
+      "PlanarJacobian.InverseDescent"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.FiniteBinaryGoldbachMiddle",
+      "Goldbach.FiniteStandard4e18RolledTail"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.FrontierDeepMinorBinaryTransfer",
+      "Goldbach.FrontierGrhGoldbachTransfer"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.FrontierPowerMomentCount",
+      "Goldbach.Hua1938LemmaWeylExponentialSumMoments"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.OaiDirichletRealZeroGap",
+      "Goldbach.OaiDec12B04GeneralizedRiemannHypothesis"
+    ],
+    [
+      "JoshiAbc → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.OaiEffectiveAbcRationalCutoffBound",
+      "JoshiAbc.OpenaiEffectiveAbc"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.OaiEisensteinDedekindZetaCriticalStrip",
+      "Goldbach.OaiDec12B05ExtendedRiemannHypothesis"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.OeisErdos373FactorialProducts",
+      "Goldbach.OaiDec12B02Abc"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.OeisSchanuelAlgebraicSpan",
+      "Goldbach.OaiDec12B19Schanuel"
+    ],
+    [
+      "TwinPrimes → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+      "TwinPrimes.PrimeGap186Kloosterman2Correlation"
+    ],
+    [
+      "TwinPrimes → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.PrimeGap186FromPhysicalIntegrals",
+      "TwinPrimes.PrimeGap186Kloosterman3Bound"
+    ],
+    [
+      "Goldbach → EmberEdisonNumberTheory",
+      "EmberEdisonNumberTheory.VisioPrimeRoughChowlaEndToEndGrh",
+      "Goldbach.ChowlaMinorArcDeterminantForm"
+    ],
+    [
+      "Goldbach → Erdos",
+      "Erdos.Beal16ErhEffectiveShimuraProduct",
+      "Goldbach.OaiDec12B02Abc"
+    ],
+    [
+      "Goldbach → Erdos",
+      "Erdos.EpsModFiveTheta",
+      "Goldbach.FixedApBmorClassical"
+    ],
+    [
+      "Goldbach → Erdos",
+      "Erdos.P145",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "Goldbach → Erdos",
+      "Erdos.P367",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "Goldbach → Erdos",
+      "Erdos.P373",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "Goldbach → Erdos",
+      "Erdos.P935",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "EmberEdisonNumberTheory → Erdos",
+      "Erdos.TotientSeedAmplificationBoundedRatio",
+      "EmberEdisonNumberTheory.OaiTotientMain"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Anon16LocalDyadic",
+      "Erdos.Oai14Beal"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Anon16LocalOdd",
+      "Erdos.Oai14Beal"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.BealFull",
+      "Erdos.Oai14Beal"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.BealSixBox",
+      "Erdos.Oai14Beal"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlaceApiNumDen",
+      "Bsd.ClosurePlaceIntegralOfFin"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlaceBasisDual",
+      "Bsd.ClosurePlaceCpNormLeOne"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlaceCoordLe",
+      "Bsd.ClosurePlaceCpNormLeOne"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlacePadtraceCoordIntLe",
+      "Bsd.ClosurePlaceCpNormLeOne"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlaceRatInteger",
+      "Bsd.ClosurePlaceCpNormLeOneLt"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlaceRatInteger",
+      "Bsd.ClosurePlaceCpNormUnit"
+    ],
+    [
+      "Bsd → Goldbach",
+      "Goldbach.BsdClosurePlaceRdLogSum",
+      "Bsd.ClosurePlaceUnramDiffLogEq"
+    ],
+    [
+      "EmberEdisonNumberTheory → Goldbach",
+      "Goldbach.BuchstabK4BrunWeightPositive",
+      "EmberEdisonNumberTheory.BuchstabK3SlabEnclosureGrh"
+    ],
+    [
+      "QuadraticPrimes → Goldbach",
+      "Goldbach.DeshouillersIwaniec1982QuadraticLargestPrimeFactorSixFifths",
+      "QuadraticPrimes.LpfBaseline"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswLarge",
+      "TwinPrimes.OddtwinSievedAffineFibers"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswResidual",
+      "TwinPrimes.OddtwinAffineCountCoordinates"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswResidual",
+      "TwinPrimes.OddtwinPrimeToHalfBand"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswResidual",
+      "TwinPrimes.OddtwinSpectralDiscardedCells"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswResidual",
+      "TwinPrimes.OddtwinSpectralGridCertificate"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswResidual",
+      "TwinPrimes.OddtwinUpperBandElimination"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.DswSpecial",
+      "TwinPrimes.OddtwinSievedAffineFibers"
+    ],
+    [
+      "EmberEdisonNumberTheory → Goldbach",
+      "Goldbach.LinnikAdjacentBinaryExceptionCount",
+      "EmberEdisonNumberTheory.FrontierTwistedMangoldtPrefix"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00Additive",
+      "Erdos.EpsColemanVkPrimeSum"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00Additive",
+      "Erdos.EpsModFiveTheta"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00Additive",
+      "Erdos.EpsMrtShortExponential"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00Additive",
+      "Erdos.EpsOai007WordwiseTrace"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottAll",
+      "Erdos.EpsModFiveTheta"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottAll",
+      "Erdos.EpsOai007DeletedEnvelope"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottMoving",
+      "Erdos.EpsModFiveTheta"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottMoving",
+      "Erdos.EpsMrtShortExponential"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottMoving",
+      "Erdos.EpsOai007DeletedEnvelope"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottMoving",
+      "Erdos.EpsOai007TruncatedSiteWeight"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp00ElliottMoving",
+      "Erdos.EpsOai007WordwiseTrace"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp14Artin",
+      "Erdos.Ea14DegreeOneCount"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp14SieveAsymptotic",
+      "Erdos.Ea14DegreeOneCount"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp15Merel",
+      "Erdos.MerelAllDimensions"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp15MerelOrder",
+      "Erdos.MerelAllDimensions"
+    ],
+    [
+      "Erdos → Goldbach",
+      "Goldbach.Ogp15Rational",
+      "Erdos.MerelAllDimensions"
+    ],
+    [
+      "QuadraticPrimes → Goldbach",
+      "Goldbach.Pascadi2024ExceptionalMaassLargeSieve",
+      "QuadraticPrimes.LpfBaseline"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+      "TwinPrimes.PrimeGap186Kloosterman2Correlation"
+    ],
+    [
+      "TwinPrimes → Goldbach",
+      "Goldbach.Stadlmann2023SmoothModuli21over40AndMeanSquareGaps",
+      "TwinPrimes.PrimeGap186Kloosterman3Bound"
+    ],
+    [
+      "EmberEdisonNumberTheory → Goldbach",
+      "Goldbach.SurplusAffinePrimeBv",
+      "EmberEdisonNumberTheory.LixiangBombieriVinogradov"
+    ],
+    [
+      "EmberEdisonNumberTheory → Goldbach",
+      "Goldbach.SurplusAffineProductBv",
+      "EmberEdisonNumberTheory.LixiangBombieriVinogradov"
+    ],
+    [
+      "QuadraticPrimes → Goldbach",
+      "Goldbach.Tp18UnitLaw",
+      "QuadraticPrimes.FiDiagonalFormLocalAndClasses"
+    ],
+    [
+      "EmberEdisonNumberTheory → Goldbach",
+      "Goldbach.WeakShiftsDistinctPrimeMatching",
+      "EmberEdisonNumberTheory.FrontierWeakGoldbachSemiprimeCount"
+    ],
+    [
+      "Goldbach → JoshiAbc",
+      "JoshiAbc.Endpoint",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "EmberEdisonNumberTheory → JoshiAbc",
+      "JoshiAbc.OpenaiEffectiveAbc",
+      "EmberEdisonNumberTheory.OaiEffectiveAbcOptimalSearch"
+    ],
+    [
+      "Goldbach → JoshiAbc",
+      "JoshiAbc.UniformFreyUpper",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "Goldbach → Legendre",
+      "Legendre.RedThetaUniformWeightPrimeRigidity",
+      "Goldbach.GrhProgressionError"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.AlaogluRationalPrimePowers",
+      "Goldbach.OaiDec12B09FourExponentialsConjecture"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.AperyTranscendental",
+      "Goldbach.OaiDec12A19TranscendentalOdd"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ArtinConstantNonpower",
+      "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh"
+    ],
+    [
+      "QuadraticPrimes → MathEncyclopedia",
+      "MathEncyclopedia.ArtinConstantNonpower",
+      "QuadraticPrimes.FiSingleBaseArtinAssembly"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ArtinPositiveDensity",
+      "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh"
+    ],
+    [
+      "QuadraticPrimes → MathEncyclopedia",
+      "MathEncyclopedia.ArtinPositiveDensity",
+      "QuadraticPrimes.FiSingleBaseArtinAssembly"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ArtinPowerEntangled",
+      "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh"
+    ],
+    [
+      "QuadraticPrimes → MathEncyclopedia",
+      "MathEncyclopedia.ArtinPowerEntangled",
+      "QuadraticPrimes.FiSingleBaseArtinAssembly"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ArtinPowerPlain",
+      "Goldbach.MontgomeryVaughan1973ExplicitBrunTitchmarsh"
+    ],
+    [
+      "QuadraticPrimes → MathEncyclopedia",
+      "MathEncyclopedia.ArtinPowerPlain",
+      "QuadraticPrimes.FiSingleBaseArtinAssembly"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.CooksonHillsCosine",
+      "EmberEdisonNumberTheory.OaiPiApproximationFlintHills"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.CooksonHillsCosine",
+      "Goldbach.OaiDec12B07SimultaneousApproximation"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.HallCubeSquareWeak",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.IrrationalEPlusPi",
+      "Goldbach.OaiDec12A15AlgebraicindependentEAddPiEMulPi"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.IrrationalEPowerE",
+      "Goldbach.OaiDec12A16ExpExpTranscendental"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.IrrationalETimesPi",
+      "Goldbach.OaiDec12A15AlgebraicindependentEAddPiEMulPi"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.IrrationalLogPi",
+      "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.IrrationalPiPowerE",
+      "Goldbach.OaiDec12B19Schanuel"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.IrrationalPiPowerPi",
+      "Goldbach.OaiDec12B19Schanuel"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.PillaiCoefficientPowers",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.RealExpTheoryDecision",
+      "Goldbach.OaiDec12B19Schanuel"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.RudinSquareCount",
+      "Goldbach.OaiDec12B01AbcVariantsLtConstantMul"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransExpPiSquare",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransLogLogTwo",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.TransLogPi",
+      "Goldbach.OaiDec12A14AlgebraicindependentExpPi"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransPiRootTwo",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransPiSelf",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.TransPiToE",
+      "Goldbach.OaiDec12B19Schanuel"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransSineE",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransTowerFour",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransTowerFourIntegrality",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "EmberEdisonNumberTheory → MathEncyclopedia",
+      "MathEncyclopedia.TransTowerThree",
+      "EmberEdisonNumberTheory.OeisSchanuelExponentialConsequences"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ZetaIrrational11",
+      "Goldbach.OaiDec12A20IrrationalOdd"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ZetaIrrational7",
+      "Goldbach.OaiDec12A20IrrationalOdd"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ZetaIrrational9",
+      "Goldbach.OaiDec12A20IrrationalOdd"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ZetaZeroDensityExponent",
+      "Goldbach.OaiDec12B04GeneralizedRiemannHypothesis"
+    ],
+    [
+      "Goldbach → MathEncyclopedia",
+      "MathEncyclopedia.ZetaZeroDensityExponent",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → Mathoverflow",
+      "Mathoverflow.SimultaneousIntegralPowers",
+      "Goldbach.OaiDec12B09FourExponentialsConjecture"
+    ],
+    [
+      "Goldbach → OddPerfect",
+      "OddPerfect.RedAForcedSquareExcess",
+      "Goldbach.CosetLograngeAp"
+    ],
+    [
+      "Goldbach → OddPerfect",
+      "OddPerfect.RoughRamifiedSingletonCount",
+      "Goldbach.OaiDec12B02Abc"
+    ],
+    [
+      "Goldbach → Oeis",
+      "Oeis.A114362Conjecture1",
+      "Goldbach.OaiDec12B11HoffmanAlgebraicindependentPiOddzeta"
+    ],
+    [
+      "Goldbach → Oeis",
+      "Oeis.A160324Goal2",
+      "Goldbach.Legendre1798ThreeSquareTheorem"
+    ],
+    [
+      "Goldbach → Oeis",
+      "Oeis.A167604",
+      "Goldbach.AlpogeRouteRatiosSqrtAnchoredHadamardZeroIdentity"
+    ],
+    [
+      "Goldbach → Oeis",
+      "Oeis.A195441",
+      "Goldbach.RhSchoenfeldPsi"
+    ],
+    [
+      "Goldbach → Oeis",
+      "Oeis.A275697",
+      "Goldbach.GrhProgressionError"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.Bz01",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.Mv02",
+      "Goldbach.Davenport1937UniformMobiusExponentialSum"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.N04bV2",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.N04cV2",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.N05aV2",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SA2",
+      "Goldbach.RhSchoenfeldPsi"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SA5",
+      "Goldbach.RhSchoenfeldPsi"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SI19",
+      "Goldbach.Mertens1874ThreePrimeTheorems"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SI7",
+      "Goldbach.MontgomeryVaughan1974HilbertInequalityDirichletPolynomials"
+    ],
+    [
+      "EmberEdisonNumberTheory → TriangleLogSaving",
+      "TriangleLogSaving.SM22",
+      "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SM22",
+      "Goldbach.Mertens1874ThreePrimeTheorems"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN1",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN11",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "EmberEdisonNumberTheory → TriangleLogSaving",
+      "TriangleLogSaving.SN12",
+      "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN12",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN1V2",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN3",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN4",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN5",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN6",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "EmberEdisonNumberTheory → TriangleLogSaving",
+      "TriangleLogSaving.SN7",
+      "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SN8",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "EmberEdisonNumberTheory → TriangleLogSaving",
+      "TriangleLogSaving.SN9",
+      "EmberEdisonNumberTheory.FrontierTwistedMangoldtInteger"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.SR7",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.Z02cV2",
+      "Goldbach.RhSchoenfeldPsi"
+    ],
+    [
+      "Goldbach → TriangleLogSaving",
+      "TriangleLogSaving.Z05bV2",
+      "Goldbach.ZetaZeroCountExplicit"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.ChangingOneSmallFactorAndReversingTheProductivePrimeClass",
+      "Goldbach.SiegelWalfisz1936PrimesInApLogPower"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.FqsawinLargeQUniformEZero",
+      "Goldbach.DswCubic"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.FqsawinLargeQUniformEZero",
+      "Goldbach.DswLarge"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.FqsawinLargeQUniformEZero",
+      "Goldbach.DswSpecial"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.RedBFiniteTwinsDampedCurvature",
+      "Goldbach.KcOmegaShift2SatheLimit"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.SplitSwitchHarmonicBaseline",
+      "Goldbach.CubicTraceUniformCharacterPrefix"
+    ],
+    [
+      "Goldbach → TwinPrimes",
+      "TwinPrimes.SplitSwitchHarmonicBaseline",
+      "Goldbach.LiLiuMissErhSplitPairCubicIndicator"
+    ]
+  ],
+  "aliases": [
+    [
+      "Goldbach.BealFull",
+      "Erdos.Oai14Beal"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+# Keep archived proof sources and receipts byte-identical on all platforms.
+.gitattributes text eol=lf
+*.lean -text
+*.py -text
+*.json -text
+*.jsonl -text
+*.tsv -text
+*.svg -text
+*.cjs -text
+*.html -text
+licenses/Apache-2.0.txt -text

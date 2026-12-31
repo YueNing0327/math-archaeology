@@ -1,0 +1,102 @@
+{
+  "two": {
+    "all_matrices": 16,
+    "square_zero": 4,
+    "pairs": 16,
+    "triples": 64,
+    "combinations": 512
+  },
+  "four": {
+    "all_matrices": 256,
+    "square_zero": 16,
+    "pairs": 256,
+    "triples": 4096,
+    "combinations": 262144
+  },
+  "cuts": {
+    "matrices_per_plan": 256,
+    "schedules": 729,
+    "support_limits": 2187
+  },
+  "noisy_cases": 4861,
+  "generated": {
+    "designs": 420,
+    "actual_cuts": 2024320
+  },
+  "optima": {
+    "plans": 121302,
+    "criteria": 135
+  },
+  "rejections": 8,
+  "star": {
+    "n": 5,
+    "zeros": 1,
+    "effective_zeros": 1,
+    "lost": 0,
+    "flips": 0,
+    "d": 1,
+    "layers": 0,
+    "connectivity": 2,
+    "minimum": 5,
+    "lower_degree": 2,
+    "method": "cycle_power",
+    "without_repetition": true,
+    "observations": 4,
+    "minimum_cut": 0,
+    "guaranteed": false,
+    "supports_tested": 1,
+    "supports_possible": 5,
+    "worst_zero": [
+      0
+    ],
+    "side_U": [
+      4
+    ],
+    "side_V": [
+      1,
+      2,
+      3
+    ],
+    "margin": -1,
+    "ambiguity": {
+      "erased": 0,
+      "false_positives_good": 0,
+      "false_negatives_bad": 0,
+      "crossing": []
+    }
+  },
+  "robust": {
+    "n": 8,
+    "zeros": 2,
+    "effective_zeros": 2,
+    "lost": 1,
+    "flips": 2,
+    "d": 6,
+    "layers": 1,
+    "connectivity": 3,
+    "minimum": 40,
+    "lower_degree": 10,
+    "method": "cycle_power_and_chords",
+    "without_repetition": false,
+    "observations": 40,
+    "minimum_cut": 6,
+    "guaranteed": true,
+    "supports_tested": 28,
+    "supports_possible": 28,
+    "worst_zero": [
+      0,
+      2
+    ],
+    "side_U": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "side_V": [
+      1
+    ],
+    "margin": 0
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "games": {
+    "six": {
+      "worst_hit_rate": "33/34",
+      "rows": 63,
+      "tables": 34,
+      "dual_rows": 34,
+      "dual_mass": 34,
+      "unavoidable_miss": 1,
+      "states": 4386,
+      "orbit": 8
+    },
+    "other1": {
+      "worst_hit_rate": "27/28",
+      "rows": 65,
+      "tables": 28,
+      "dual_rows": 28,
+      "dual_mass": 28,
+      "unavoidable_miss": 1,
+      "states": 4393,
+      "orbit": 64
+    },
+    "other2": {
+      "worst_hit_rate": "24/25",
+      "rows": 65,
+      "tables": 25,
+      "dual_rows": 25,
+      "dual_mass": 25,
+      "unavoidable_miss": 1,
+      "states": 9396,
+      "orbit": 64
+    },
+    "other3": {
+      "worst_hit_rate": "20/21",
+      "rows": 67,
+      "tables": 21,
+      "dual_rows": 37,
+      "dual_mass": 147,
+      "unavoidable_miss": 7,
+      "states": 29965,
+      "orbit": 192
+    },
+    "other4": {
+      "worst_hit_rate": "64/67",
+      "rows": 67,
+      "tables": 35,
+      "dual_rows": 29,
+      "dual_mass": 201,
+      "unavoidable_miss": 9,
+      "states": 31185,
+      "orbit": 64
+    },
+    "nine": {
+      "worst_hit_rate": "19/20",
+      "rows": 69,
+      "tables": 20,
+      "dual_rows": 28,
+      "dual_mass": 80,
+      "unavoidable_miss": 4,
+      "states": 23710,
+      "orbit": 192
+    }
+  },
+  "classes": {
+    "33/34": 8,
+    "27/28": 64,
+    "24/25": 64,
+    "20/21": 192,
+    "64/67": 64,
+    "19/20": 192
+  },
+  "family": [
+    {
+      "n": 4,
+      "concepts": 9,
+      "rows": 69,
+      "at_19_of_20": 42,
+      "at_20_of_20": 27
+    },
+    {
+      "n": 5,
+      "concepts": 11,
+      "rows": 162,
+      "at_19_of_20": 80,
+      "at_20_of_20": 82
+    },
+    {
+      "n": 6,
+      "concepts": 13,
+      "rows": 372,
+      "at_19_of_20": 156,
+      "at_20_of_20": 216
+    },
+    {
+      "n": 7,
+      "concepts": 15,
+      "rows": 840,
+      "at_19_of_20": 308,
+      "at_20_of_20": 532
+    },
+    {
+      "n": 8,
+      "concepts": 17,
+      "rows": 1872,
+      "at_19_of_20": 612,
+      "at_20_of_20": 1260
+    },
+    {
+      "n": 9,
+      "concepts": 19,
+      "rows": 4128,
+      "at_19_of_20": 1220,
+      "at_20_of_20": 2908
+    },
+    {
+      "n": 10,
+      "concepts": 21,
+      "rows": 9024,
+      "at_19_of_20": 2436,
+      "at_20_of_20": 6588
+    }
+  ]
+}

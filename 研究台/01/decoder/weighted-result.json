@@ -1,0 +1,136 @@
+{
+  "width": 4,
+  "unique_rows": 5,
+  "k": 0,
+  "optimum": {
+    "score": 3,
+    "total": 11,
+    "accuracy": "3/11",
+    "table": {
+      "????": "0000"
+    },
+    "encoding": [
+      {
+        "row": "0000",
+        "weight": 3,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "0111",
+        "weight": 2,
+        "key": "????",
+        "ok": false
+      },
+      {
+        "row": "1011",
+        "weight": 2,
+        "key": "????",
+        "ok": false
+      },
+      {
+        "row": "1101",
+        "weight": 2,
+        "key": "????",
+        "ok": false
+      },
+      {
+        "row": "1110",
+        "weight": 2,
+        "key": "????",
+        "ok": false
+      }
+    ]
+  },
+  "fixed_encoding": {
+    "known_bit_weight": 44,
+    "majority_bit_errors": 20,
+    "witness_bit_errors": 24,
+    "binary_conflicts": [
+      {
+        "key": "????",
+        "coordinate": 1,
+        "counts_01": [
+          5,
+          6
+        ]
+      },
+      {
+        "key": "????",
+        "coordinate": 2,
+        "counts_01": [
+          5,
+          6
+        ]
+      },
+      {
+        "key": "????",
+        "coordinate": 3,
+        "counts_01": [
+          5,
+          6
+        ]
+      },
+      {
+        "key": "????",
+        "coordinate": 4,
+        "counts_01": [
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "local_capacities": {
+    "????": 3
+  },
+  "local_capacity_sum": 3,
+  "keys": 1,
+  "options": 5,
+  "states": 1,
+  "minimum_perfect_k": 1,
+  "perfect": {
+    "score": 11,
+    "total": 11,
+    "accuracy": "1",
+    "table": {
+      "????": "0000",
+      "0???": "0111",
+      "1???": "1011",
+      "?1??": "1101",
+      "??1?": "1110"
+    },
+    "encoding": [
+      {
+        "row": "0000",
+        "weight": 3,
+        "key": "????",
+        "ok": true
+      },
+      {
+        "row": "0111",
+        "weight": 2,
+        "key": "0???",
+        "ok": true
+      },
+      {
+        "row": "1011",
+        "weight": 2,
+        "key": "1???",
+        "ok": true
+      },
+      {
+        "row": "1101",
+        "weight": 2,
+        "key": "?1??",
+        "ok": true
+      },
+      {
+        "row": "1110",
+        "weight": 2,
+        "key": "??1?",
+        "ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="388" viewBox="0 0 944 388" role="img" aria-labelledby="title desc">
+<title id="title">奇数阶取等构造中的两个符号块</title>
+<desc id="desc">小块有 p 个符号，补块有 p 加一个符号。左上全为小块符号，交叉处全为补块符号，右下除一条完美匹配外全为小块符号。</desc>
+<rect width="944" height="388" rx="14" fill="#f0f2eb"/>
+<g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" fill="#17483c">
+<g transform="translate(126 60)">
+ <g font-size="22" text-anchor="middle" font-family="Cambria,Georgia,serif"><text x="62" y="-17">p</text><text x="204" y="-17">p + 1</text><text x="-32" y="70">p</text><text x="-37" y="212">p + 1</text></g>
+ <path d="M0 0h124v124H0Zm124 124h160v160H124Z" fill="#b8d9c8"/>
+ <path d="M124 0h160v124H124ZM0 124h124v160H0Z" fill="#f0d0b7"/>
+ <path d="M129 129L279 279" stroke-width="11" stroke="#b45a32"/>
+ <path d="M0 0H284V284H0ZM124 0V284M0 124H284" fill="none" stroke="#577568" stroke-width="1.6"/>
+ <g font-size="27" text-anchor="middle" font-family="Georgia,serif" font-weight="bold"><text x="62" y="71">P</text><text x="204" y="71" fill="#8a4227">Q</text><text x="62" y="213" fill="#8a4227">Q</text><text x="237" y="178">P</text><text x="168" y="253">P</text></g>
+</g>
+<path d="M464 36V350" stroke="#c2d0c6"/>
+<text x="509" y="77" font-weight="bold" font-size="24">奇数阶　k = 2p + 1</text>
+<rect x="510" y="111" width="20" height="20" fill="#b8d9c8"/>
+<rect x="510" y="155" width="20" height="20" fill="#f0d0b7"/>
+<path d="M511 201l18 18" stroke="#b45a32" stroke-width="5"/>
+<g font-size="19" fill="#2e5349">
+ <text x="546" y="128">P 类：共 p 个符号</text>
+ <text x="546" y="172">Q 类：共 p + 1 个符号</text>
+ <text x="546" y="216">每行每列恰一格仍用 Q 类</text>
+</g>
+<path d="M509 245H896" stroke="#c2d0c6"/>
+<text x="509" y="287" font-size="19">这条匹配让行、列、符号的补集</text>
+<text x="509" y="320" font-size="19">共用同一套编号，决定了奇阶损失。</text>
+</g></svg>

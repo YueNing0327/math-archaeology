@@ -1,0 +1,8 @@
+{
+  "checked": {
+    "distinct_query_sets": 120,
+    "scalar_probes": 3945,
+    "binary_reference_pairs": 65536,
+    "disjoint_support_witnesses": 456
+  }
+}

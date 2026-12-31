@@ -1,0 +1,54 @@
+{
+  "default": {
+    "symbolic_ordinates": 38808,
+    "prefixes": 996,
+    "diagonal_checked": 6875,
+    "nonconstant_monomials": 69231,
+    "max_degree": 3,
+    "same_cost_earlier": 5192,
+    "nonlinear_in_cheap": 36881,
+    "exhaustive_binary_prefixes": 896,
+    "same_cost_later_outside_panel": 9
+  },
+  "refined": {
+    "symbolic_ordinates": 38808,
+    "prefixes": 996,
+    "diagonal_checked": 6875,
+    "nonconstant_monomials": 69231,
+    "max_degree": 3,
+    "same_cost_earlier": 5201,
+    "nonlinear_in_cheap": 36881,
+    "exhaustive_binary_prefixes": 896
+  },
+  "tie": {
+    "default": [
+      "AAAA",
+      "AAAB",
+      "AABA",
+      "AABB",
+      "ABAA",
+      "ABAB",
+      "ABBA",
+      "ABBB",
+      "AAABA",
+      "AABBA",
+      "ABABA",
+      "ABBBA"
+    ],
+    "refined": [
+      "AAAA",
+      "AAAB",
+      "AABA",
+      "AABB",
+      "ABAA",
+      "ABAB",
+      "ABBA",
+      "ABBB",
+      "AAAAB",
+      "AABAB",
+      "ABAAB",
+      "ABBAB"
+    ],
+    "test_values": 4
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "target_count": 60,
+  "by_target_length": {
+    "2": 120,
+    "3": 496,
+    "4": 2016,
+    "5": 8128
+  },
+  "probes": 10760,
+  "all_traces_equal": true,
+  "one_failure_per_target": true,
+  "two_group_checks": 126,
+  "example_macro_gap": "1/384",
+  "switch": {
+    "word": "AB",
+    "hidden": 1,
+    "visible": 3,
+    "gap": "1/384",
+    "checks": {
+      "all_probability": true,
+      "all_positive": true,
+      "all_doubly_stochastic": true,
+      "stochastic_readout": true
+    }
+  }
+}

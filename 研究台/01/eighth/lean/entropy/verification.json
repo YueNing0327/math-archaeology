@@ -1,0 +1,334 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "upstream": "f6a71f16f0bab7e2fb9b14af044f50450665b81e",
+  "sha256": {
+    "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative": "2cb4b314fdc57d8393d9005e1a35355db124f4aff30de7fff8971a385dfdd91f",
+    "EntropyGap": "d15d914a660fbd8a8176b173a4e8c62326d9b80c42939b83ac4b8b3e2ca5ad0a",
+    "RowWitness": "b655d0adf6e2c57a3247b4c5fa3932aa06c2efc4e89bf22ce43f537fe153d137",
+    "AuditEntropy": "35e48e058932680b3855602b6782fcfcfd9895afa5a2074e0a1fd880672bb1b7"
+  },
+  "modules": [
+    "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+    "EntropyGap",
+    "RowWitness"
+  ],
+  "declarations": 41,
+  "counts": {
+    "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative": 8,
+    "EntropyGap": 27,
+    "RowWitness": 6
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "EntropyGap.positive_cap",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative"
+    ],
+    [
+      "EntropyGap.ordered_bounds",
+      "EntropyGap.positive_cap"
+    ],
+    [
+      "EntropyGap.ordered_bounds",
+      "EntropyGap.positive_floor"
+    ],
+    [
+      "EntropyGap.row_bounds",
+      "EntropyGap.ordered_bounds"
+    ],
+    [
+      "EntropyGap.remainder_bounds",
+      "EntropyGap.row_bounds"
+    ],
+    [
+      "EntropyGap.load_gap",
+      "EntropyGap.remainder_bounds"
+    ],
+    [
+      "EntropyGap.load_gap",
+      "EntropyGap.remainder_identity"
+    ],
+    [
+      "EntropyGap.entropy_bound",
+      "EntropyGap.load_gap"
+    ],
+    [
+      "EntropyGap.row_witness",
+      "EntropyGap.load_tie"
+    ],
+    [
+      "EntropyGap.row_witness",
+      "EntropyGap.load_four_one"
+    ],
+    [
+      "EntropyGap.row_extremum",
+      "EntropyGap.row_witness"
+    ],
+    [
+      "EntropyGap.row_extremum",
+      "EntropyGap.entropy_bound"
+    ]
+  ],
+  "kernel": {
+    "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative": [
+      "replaying Conjectures.MolsTen.GibbsRelativeEntropyNonnegative"
+    ],
+    "EntropyGap": [
+      "replaying EntropyGap"
+    ],
+    "RowWitness": [
+      "replaying RowWitness"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib revision",
+      "returncode": 0
+    },
+    {
+      "stage": "Lean version",
+      "returncode": 0
+    },
+    {
+      "stage": "compile Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "returncode": 0
+    },
+    {
+      "stage": "compile EntropyGap",
+      "returncode": 0
+    },
+    {
+      "stage": "compile RowWitness",
+      "returncode": 0
+    },
+    {
+      "stage": "audit",
+      "returncode": 0
+    },
+    {
+      "stage": "kernel Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "returncode": 0
+    },
+    {
+      "stage": "kernel EntropyGap",
+      "returncode": 0
+    },
+    {
+      "stage": "kernel RowWitness",
+      "returncode": 0
+    }
+  ],
+  "audit": [
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_1",
+      "propext"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_2",
+      "propext"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_3",
+      "propext"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_4",
+      "propext"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_5",
+      "propext"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative",
+      "Conjectures.MolsTen.GibbsRelativeEntropyNonnegative._simp_1_7",
+      "propext"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.Table",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "RowWitness",
+      "EntropyGap.cap_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.entropy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.entropy.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.entropy_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "RowWitness",
+      "EntropyGap.eq_entropy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.hits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.hits.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.load",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.load.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "RowWitness",
+      "EntropyGap.load_four_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.load_gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "RowWitness",
+      "EntropyGap.load_tie",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.logLoad",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.logLoad.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.log_cap_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.ordered_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.positive_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.positive_floor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.remainder",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.remainder.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.remainder_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.remainder_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.residual",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.residual._proof_1",
+      "propext"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.residual.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.row_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "RowWitness",
+      "EntropyGap.row_extremum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "RowWitness",
+      "EntropyGap.row_witness",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.total.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.xlog",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "EntropyGap",
+      "EntropyGap.xlog.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "d": 5,
+    "scales": 2,
+    "matches_high_moments": 1,
+    "input_bits": 42,
+    "bit_limit": 69,
+    "max_cell_over_step": 100,
+    "mass_bits": 45,
+    "gap_lower_numerator": 125905846005912,
+    "gap_lower_denominator": 1000000000000000
+  },
+  {
+    "d": 6,
+    "scales": 3,
+    "matches_high_moments": 2,
+    "input_bits": 72,
+    "bit_limit": 105,
+    "max_cell_over_step": 400,
+    "mass_bits": 75,
+    "gap_lower_numerator": 125876717006990,
+    "gap_lower_denominator": 1000000000000000
+  },
+  {
+    "d": 10,
+    "scales": 7,
+    "matches_high_moments": 6,
+    "input_bits": 189,
+    "bit_limit": 249,
+    "max_cell_over_step": 3600,
+    "mass_bits": 192,
+    "gap_lower_numerator": 125249141229163,
+    "gap_lower_denominator": 1000000000000000
+  },
+  {
+    "d": 100,
+    "scales": 97,
+    "matches_high_moments": 96,
+    "input_bits": 2658,
+    "bit_limit": 3489,
+    "max_cell_over_step": 921600,
+    "mass_bits": 2661,
+    "gap_lower_numerator": 125035217288395,
+    "gap_lower_denominator": 1000000000000000
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "oracle_cases": 66048,
+  "limited_intervals": 2068,
+  "malformed": 7,
+  "family_checks": 37
+}

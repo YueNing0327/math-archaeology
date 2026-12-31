@@ -1,0 +1,20 @@
+{
+  "n": 100000000,
+  "pi_n": 5761455,
+  "small_primes": 1229,
+  "log2_t_lower_if_many": 4316168,
+  "odd_exceptions": [
+    3,
+    11,
+    73,
+    101,
+    137
+  ],
+  "max_discard": 3279,
+  "selected": 8505000,
+  "frequency_cap": 11,
+  "merged_constraints": 2760321,
+  "log2_available_lower": 20594449,
+  "log2_records_upper": 20590207,
+  "strict_upper_on_s": 8510000
+}
