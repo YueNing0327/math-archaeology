@@ -1,0 +1,4446 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependencies": {
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+  },
+  "source": "Desk 13 Soft.md sections 1-2. Includes global exponential tilt, support bound and explicit heterogeneous product certificate.",
+  "prior": {
+    "modules": {
+      "PrefixLayers": "../layerslean/PrefixLayers.lean",
+      "FiniteLaw": "../ranklean/FiniteLaw.lean",
+      "RankReading": "../ranklean/RankReading.lean",
+      "Priority": "../ranklean/Priority.lean",
+      "SortedLayer": "../ranklean/SortedLayer.lean",
+      "Experiment": "../ranklean/Experiment.lean",
+      "RankTheorem": "../ranklean/RankTheorem.lean",
+      "SharpRank": "../ranklean/SharpRank.lean",
+      "Extrema": "../ranklean/Extrema.lean",
+      "Fractional": "../harmoniclean/Fractional.lean"
+    },
+    "verified_against": [
+      "../layerslean/verification.json",
+      "../ranklean/verification.json",
+      "../harmoniclean/verification.json"
+    ]
+  },
+  "imports": {
+    "PrefixLayers.lean": [
+      "Mathlib.Analysis.Convex.Jensen",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "FiniteLaw.lean": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Perm",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "RankReading.lean": [
+      "FiniteLaw"
+    ],
+    "Priority.lean": [
+      "FiniteLaw",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Order.Interval.Finset.Fin",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Logic.Equiv.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.GroupTheory.Perm.Basic"
+    ],
+    "SortedLayer.lean": [
+      "Priority",
+      "PrefixLayers",
+      "Mathlib.Data.Fin.Tuple.Sort"
+    ],
+    "Experiment.lean": [
+      "RankReading",
+      "SortedLayer"
+    ],
+    "RankTheorem.lean": [
+      "Experiment"
+    ],
+    "SharpRank.lean": [
+      "RankTheorem"
+    ],
+    "Extrema.lean": [
+      "SharpRank"
+    ],
+    "Fractional.lean": [
+      "Extrema",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+    ],
+    "SoftChannel.lean": [
+      "Fractional",
+      "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+      "Mathlib.Analysis.Calculus.DerivativeTest",
+      "Mathlib.Analysis.Convex.Function"
+    ],
+    "PowerRows.lean": [
+      "SoftChannel"
+    ],
+    "Variational.lean": [
+      "PowerRows"
+    ],
+    "ExponentialTilt.lean": [
+      "Variational"
+    ],
+    "Spectral.lean": [
+      "ExponentialTilt"
+    ],
+    "ActiveColumns.lean": [
+      "Spectral",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Dimension.Finite",
+      "Mathlib.LinearAlgebra.Dimension.Constructions"
+    ],
+    "Signal.lean": [
+      "ActiveColumns"
+    ],
+    "IndependentBlocks.lean": [
+      "Signal"
+    ],
+    "Failure.lean": [
+      "IndependentBlocks"
+    ],
+    "Endpoints.lean": [
+      "Failure"
+    ],
+    "Check.lean": [
+      "Endpoints",
+      "Lean"
+    ]
+  },
+  "mathlib_references": {
+    "Fintype.prod_sum": [
+      "Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+      308,
+      "lemma prod_sum"
+    ],
+    "IsCompact.exists_isMinOn": [
+      "Mathlib/Topology/Order/Compact.lean",
+      255,
+      "theorem IsCompact.exists_isMinOn "
+    ],
+    "Real.continuous_mul_log": [
+      "Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean",
+      44,
+      "lemma continuous_mul_log "
+    ],
+    "Real.log_lt_sub_one_of_pos": [
+      "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      259,
+      "theorem log_lt_sub_one_of_pos "
+    ],
+    "isLocalMax_of_deriv_deriv_neg": [
+      "Mathlib/Analysis/Calculus/DerivativeTest.lean",
+      410,
+      "theorem isLocalMax_of_deriv_deriv_neg "
+    ],
+    "LinearIndependent.fintype_card_le_finrank": [
+      "Mathlib/LinearAlgebra/Dimension/Finite.lean",
+      162,
+      "theorem fintype_card_le_finrank "
+    ],
+    "tendsto_pow_atTop_nhds_zero_of_lt_one": [
+      "Mathlib/Analysis/SpecificLimits/Basic.lean",
+      189,
+      "theorem tendsto_pow_atTop_nhds_zero_of_lt_one "
+    ]
+  },
+  "mathlib_import_olean_sha256": {
+    "Mathlib.Analysis.Convex.Jensen": "94b7a198881f2a37b193b38bffa65effbc4fb1a4ff0d0d0cf50bca5b0b3f887c",
+    "Mathlib.Basic.Real.Basic": "47e972d32100969f0c7f6dc5a413dac152d941c4e14fc9cbc2d4b43e9d05ef63",
+    "Mathlib.Tactic.Positivity": "a16d40cb1dde8f4c177e7f9f0ab169aed3a9e29c8015070c8a1bca294ac8abd1",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic": "4e1fa86ea3d8a3528243ce4dec399b46f305ca4bdad8d7b70fb1b03ba964ac33",
+    "Mathlib.Algebra.BigOperators.Ring.Finset": "b52d267868cba593139f03b0fe336b4a76c25d607e00aff01ad83540d91acbc9",
+    "Mathlib.Data.Fintype.BigOperators": "0064738fc1b3b099237401af336fdb516b661981a83c70ab411f747aa6d0180a",
+    "Mathlib.Data.Fintype.Pi": "51139e0a8ce43a04cc0bfcff179b548bd034c1e6fd35894aac9cddf3192ac650",
+    "Mathlib.Data.Fintype.Perm": "49cf5a89af8f5ed33492552fc5c14e9c5b5cf2eca943a86edd0bb8fb9acdabd9",
+    "Mathlib.Tactic.Linarith": "93dc12bfc3fc322fc4ed054e013bdaba10b97da70f02f3eb2f177512e6a3f373",
+    "Mathlib.Tactic.Ring": "a8692039dfd1a85e1a1f422f0f9d6ec69ccc4ba24e829b034f94c2e435e815f4",
+    "Mathlib.Tactic.FieldSimp": "976875a59edb69c0d2f58e092b94e312a5b8d2176dac9eff3eeb7553c52693a1",
+    "Mathlib.Data.Finset.Powerset": "62131537aaf335b14e2d936e96f6da863dfb6373af33ed3154bb63dc512ed15b",
+    "Mathlib.Data.Fintype.Powerset": "4284b204416913b68a7fe6b01c1146b82c65785f789ab7248ad17aed9c350c42",
+    "Mathlib.Order.Interval.Finset.Fin": "18fed48bfe6ac3562cb491322e6e7785a39f59fa995ef3532f3ef5ba812161e5",
+    "Mathlib.Data.Fintype.EquivFin": "706709a7c74d6854350cec003b9ab008ab5df46c8c86ef02b040d29f38340c61",
+    "Mathlib.Logic.Equiv.Basic": "18fe44ef7cefa9cd6f32f6f3fe7c17a9fc2d94a9cc95fed180d6ebb6b86fa449",
+    "Mathlib.Data.Finset.Max": "50ab7519f950080b47a518a6ee1346135a6f32576254554064fb641ed28dad73",
+    "Mathlib.GroupTheory.Perm.Basic": "0cdd6849744f60ccfbbc9f6554ce8af03202c1ac673c149ad2c442ac8736fd4a",
+    "Mathlib.Data.Fin.Tuple.Sort": "f6a9b667b4d06ad0da459b0921c083a5f36425b829099be08f18fc13558b3f2b",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "61ab913f31bb3e942e39f54523d70463c2732d96bb870ddb43529458bf4a7fbf",
+    "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog": "2fd5e3f00bc67b529e964a4a963ced253acc2cd0474895a06266c335af246b21",
+    "Mathlib.Analysis.Calculus.DerivativeTest": "5c86dc9b76af71ea9c236c253fa870ddd34731b2c6a664bbcb0cbba5f10cd0a0",
+    "Mathlib.Analysis.Convex.Function": "d4d85c5efa9a584336f30b950ea9b0f01be599c9c46816631ce0015efdb61540",
+    "Mathlib.LinearAlgebra.Dimension.Finrank": "4861f6f518ff2405d7b9ad070e1d828cc8c6fd70118023b7fbe2a3f7aa2c8d4f",
+    "Mathlib.LinearAlgebra.Dimension.Finite": "3efdc815a74824b5d0bd60212d4a0233fa73b6452ec68175f4e6462409496c01",
+    "Mathlib.LinearAlgebra.Dimension.Constructions": "ddb3ce6891ef7453182bdbba8b9fa73c892f71dd0907ad2cf02a2e67c41fbcfd"
+  },
+  "sha256": {
+    "PrefixLayers.lean": "7cba7a856e91b76d386ecab6551385ee9480756fd6281b2baf67d24bdd290104",
+    "FiniteLaw.lean": "8d5c5a2c328ee42b9b2b744412140560d9b438afef81a76419b964ae977c1004",
+    "RankReading.lean": "201295a180698c4eb2167c10957b24afa477f8894d7740a2651870a3fc81fa44",
+    "Priority.lean": "e93a193f226f2de4ef5a647d7b3462c110397a6de54dcbcfe264a950574b58fc",
+    "SortedLayer.lean": "127efa2cbb06e14472a1d0c25ad1eddab59688bc5979af6ca7741a3f727e87c2",
+    "Experiment.lean": "04ae559692f1b7c06b1c518843ebd0c8a75415a5b60e5c2bf266825054add918",
+    "RankTheorem.lean": "83bfdc0d25538a38374f8c14e15d9d2ed05162dce35c57d0f1a1dfb51f8c0403",
+    "SharpRank.lean": "92418fbcae3aaab879e1d596d703d97f4cc0497a2c15a6ca3e1d03f44657a7de",
+    "Extrema.lean": "555f000bbafd72704852043e435cfe6fab432cebb69c29d6d36fb93cbbd32dee",
+    "Fractional.lean": "6f9e49c888110713802b16d919a2c32c549c0ef7450618ea29aef2a0e24b0073",
+    "SoftChannel.lean": "c9a6f099ba8cee11da7cf67754e1d11ed76f80f1a2e30d0867777689d6b95614",
+    "PowerRows.lean": "93f4ee87c998745475652a89f4ca93d2daea02e7070e20c6f376d4d2d5908802",
+    "Variational.lean": "f595fcc15c2fd2c7acabe8dd3fcbf57c80a13352d748dd4b8584093811c20e0f",
+    "ExponentialTilt.lean": "44e9acc25bcfcd4c5ed6e01226b8f31679f1864bf5f8632246dd843b437b9a2b",
+    "Spectral.lean": "6b94290e27f60d1e5d0789e13e2d943ee15b85ea0bdfc76db837d0275425bb82",
+    "ActiveColumns.lean": "43f098d1e09daa2141a4446a2ddbc9b7f389dc2b222cdb03569283b067dcf03e",
+    "Signal.lean": "2ff6700b797a7f8a39f2355fdd34db3796ed39782803794254a66858baeb3876",
+    "IndependentBlocks.lean": "c96ec8efb82f504e65e956d1c2182db610838689b601a6383d16ebe1b5a9a596",
+    "Failure.lean": "d3289e70233ee72ddd6474154cc9999b5f37bb818f81e0a11b7fa5edcf56f4f4",
+    "Endpoints.lean": "5860f84ce429c09e87e755c98c7edf2781cd51257d3f8a3f11fc2737e655c4ea",
+    "Check.lean": "651ad64357cd4aa651673930771d5e5ee0b43a84d351e4684fb173fcc69405a2"
+  },
+  "lean_flags": [
+    "-j2",
+    "--tstack=131072",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "counts": {
+    "Priority": 24,
+    "PrefixLayers": 18,
+    "FiniteLaw": 74,
+    "Fractional": 54,
+    "SortedLayer": 41,
+    "Experiment": 54,
+    "Extrema": 17,
+    "RankTheorem": 18,
+    "Endpoints": 14,
+    "SharpRank": 22,
+    "RankReading": 6,
+    "PowerRows": 19,
+    "Spectral": 18,
+    "IndependentBlocks": 16,
+    "SoftChannel": 53,
+    "ActiveColumns": 14,
+    "Variational": 33,
+    "Failure": 7,
+    "Signal": 22,
+    "ExponentialTilt": 24
+  },
+  "declarations": 548,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "SoftPrice.System.minimum",
+      "SoftPrice.System.compact_poly"
+    ],
+    [
+      "SoftPrice.System.minimum",
+      "SoftPrice.System.continuous_potential"
+    ],
+    [
+      "SoftPrice.System.minimum",
+      "IsCompact.exists_isMinOn"
+    ],
+    [
+      "SoftPrice.System.continuous_potential",
+      "Real.continuous_mul_log"
+    ],
+    [
+      "SoftPrice.System.attained",
+      "SoftPrice.System.minimum"
+    ],
+    [
+      "SoftPrice.System.price_le",
+      "SoftPrice.System.minimum"
+    ],
+    [
+      "SoftPrice.System.monotone",
+      "SoftPrice.System.price_le"
+    ],
+    [
+      "SoftPrice.System.monotone",
+      "SoftPrice.System.attained"
+    ],
+    [
+      "SoftPrice.System.concave",
+      "SoftPrice.System.price_le"
+    ],
+    [
+      "SoftPrice.System.concave",
+      "SoftPrice.System.attained"
+    ],
+    [
+      "SoftPrice.System.noise_derivative",
+      "SoftPrice.System.price_le"
+    ],
+    [
+      "SoftPrice.cross_lower",
+      "RankRead.Law.log_score"
+    ],
+    [
+      "SoftPrice.cross_equal",
+      "Real.log_lt_sub_one_of_pos"
+    ],
+    [
+      "SoftPrice.row_optimum",
+      "SoftPrice.cross_lower"
+    ],
+    [
+      "SoftPrice.row_optimum",
+      "SoftPrice.cross_equal"
+    ],
+    [
+      "SoftPrice.row_optimum",
+      "RankRead.Law.E_support"
+    ],
+    [
+      "SoftPrice.System.power_compare",
+      "SoftPrice.row_optimum"
+    ],
+    [
+      "SoftPrice.System.power_compare",
+      "SoftPrice.System.log_norm"
+    ],
+    [
+      "SoftPrice.System.score_le_cost",
+      "SoftPrice.System.power_compare"
+    ],
+    [
+      "SoftPrice.System.score_le_cost",
+      "SoftPrice.System.hard_row"
+    ],
+    [
+      "SoftPrice.System.response_identity",
+      "SoftPrice.System.power_compare"
+    ],
+    [
+      "SoftPrice.System.response_cost_le",
+      "SoftPrice.System.response_identity"
+    ],
+    [
+      "SoftPrice.System.response_cost_le",
+      "SoftPrice.cross_lower"
+    ],
+    [
+      "SoftPrice.System.price_le_score",
+      "SoftPrice.System.response_cost_le"
+    ],
+    [
+      "SoftPrice.System.optimal_marginal",
+      "SoftPrice.System.score_le_cost"
+    ],
+    [
+      "SoftPrice.System.optimal_marginal",
+      "SoftPrice.System.price_le_score"
+    ],
+    [
+      "SoftPrice.System.variational",
+      "SoftPrice.System.optimal_marginal"
+    ],
+    [
+      "SoftPrice.System.variational",
+      "SoftPrice.System.attained"
+    ],
+    [
+      "SoftPrice.System.variational",
+      "SoftPrice.System.price_le_score"
+    ],
+    [
+      "SoftPrice.System.fixed_point",
+      "SoftPrice.System.response_identity"
+    ],
+    [
+      "SoftPrice.System.fixed_point",
+      "SoftPrice.cross_equal"
+    ],
+    [
+      "SoftPrice.System.every_power",
+      "SoftPrice.System.optimal_marginal"
+    ],
+    [
+      "SoftPrice.System.every_power",
+      "SoftPrice.System.power_compare"
+    ],
+    [
+      "SoftPrice.System.fixed_endpoint",
+      "SoftPrice.System.fixed_point"
+    ],
+    [
+      "SoftPrice.System.fixed_endpoint",
+      "SoftPrice.System.fixed_cost"
+    ],
+    [
+      "SoftPrice.System.power_fixed_point",
+      "SoftPrice.System.fixed_point"
+    ],
+    [
+      "RankRead.Model.endpoint_one",
+      "SoftPrice.System.fixed_endpoint"
+    ],
+    [
+      "SoftPrice.System.tilted_score",
+      "SoftPrice.power_tilt"
+    ],
+    [
+      "SoftPrice.System.tilted_score",
+      "SoftPrice.System.log_norm"
+    ],
+    [
+      "SoftPrice.System.log_mgf_test",
+      "SoftPrice.System.tilted_score"
+    ],
+    [
+      "SoftPrice.System.log_mgf_test",
+      "SoftPrice.System.every_power"
+    ],
+    [
+      "SoftPrice.System.log_mgf_test",
+      "SoftPrice.System.optimal_marginal"
+    ],
+    [
+      "SoftPrice.System.log_mgf_test",
+      "SoftPrice.System.price_le_score"
+    ],
+    [
+      "SoftPrice.second_nonneg",
+      "isLocalMax_of_deriv_deriv_neg"
+    ],
+    [
+      "SoftPrice.log_deriv",
+      "SoftPrice.mgf_deriv"
+    ],
+    [
+      "SoftPrice.log_second",
+      "SoftPrice.mgf_deriv"
+    ],
+    [
+      "SoftPrice.log_second",
+      "SoftPrice.E_deriv"
+    ],
+    [
+      "SoftPrice.System.within_bound",
+      "SoftPrice.System.log_mgf_test"
+    ],
+    [
+      "SoftPrice.System.within_bound",
+      "SoftPrice.log_second"
+    ],
+    [
+      "SoftPrice.System.within_bound",
+      "SoftPrice.log_deriv"
+    ],
+    [
+      "SoftPrice.System.within_bound",
+      "SoftPrice.second_nonneg"
+    ],
+    [
+      "SoftPrice.System.spectral",
+      "SoftPrice.System.decompose"
+    ],
+    [
+      "SoftPrice.System.spectral",
+      "SoftPrice.System.within_bound"
+    ],
+    [
+      "SoftPrice.System.kernel_zero",
+      "SoftPrice.System.spectral"
+    ],
+    [
+      "SoftPrice.System.kernel_zero",
+      "SoftPrice.zero_variance"
+    ],
+    [
+      "SoftPrice.System.active_columns",
+      "SoftPrice.System.kernel_zero"
+    ],
+    [
+      "SoftPrice.System.active_columns",
+      "SoftPrice.System.every_power"
+    ],
+    [
+      "SoftPrice.System.support_bound",
+      "SoftPrice.System.active_columns"
+    ],
+    [
+      "SoftPrice.System.support_bound",
+      "LinearIndependent.fintype_card_le_finrank"
+    ],
+    [
+      "SoftPrice.System.entropy_by_split",
+      "SoftPrice.entropy_split"
+    ],
+    [
+      "SoftPrice.System.relative_split",
+      "SoftPrice.System.entropy_by_split"
+    ],
+    [
+      "SoftPrice.System.relative_split",
+      "SoftPrice.System.card_limit"
+    ],
+    [
+      "SoftPrice.System.signal",
+      "SoftPrice.System.relative_split"
+    ],
+    [
+      "SoftPrice.System.signal",
+      "SoftPrice.System.decompose"
+    ],
+    [
+      "SoftPrice.System.signal",
+      "SoftPrice.bit_variance"
+    ],
+    [
+      "SoftPrice.System.optimal_signal",
+      "SoftPrice.System.signal"
+    ],
+    [
+      "SoftPrice.System.optimal_signal",
+      "SoftPrice.System.support_bound"
+    ],
+    [
+      "SoftPrice.System.optimal_signal",
+      "SoftPrice.System.noise_floor"
+    ],
+    [
+      "SoftPrice.E_product",
+      "Fintype.prod_sum"
+    ],
+    [
+      "SoftPrice.H_product",
+      "RankRead.Law.E_table"
+    ],
+    [
+      "SoftPrice.H_product",
+      "SoftPrice.atom_product"
+    ],
+    [
+      "SoftPrice.variance_product",
+      "SoftPrice.E_product"
+    ],
+    [
+      "SoftPrice.variance_product",
+      "SoftPrice.centered_product"
+    ],
+    [
+      "SoftPrice.System.independent_marginal",
+      "SoftPrice.E_product"
+    ],
+    [
+      "SoftPrice.System.independent_cost",
+      "SoftPrice.H_product"
+    ],
+    [
+      "SoftPrice.System.independent_cost",
+      "SoftPrice.System.independent_marginal"
+    ],
+    [
+      "SoftPrice.System.witness_product",
+      "SoftPrice.variance_product"
+    ],
+    [
+      "SoftPrice.System.witness_product",
+      "SoftPrice.E_product"
+    ],
+    [
+      "SoftPrice.System.product_failure",
+      "SoftPrice.System.witness_product"
+    ],
+    [
+      "SoftPrice.System.product_failure",
+      "SoftPrice.System.spectral"
+    ],
+    [
+      "SoftPrice.System.single_failure",
+      "SoftPrice.System.random_signal"
+    ],
+    [
+      "SoftPrice.System.single_failure",
+      "SoftPrice.System.normalize"
+    ],
+    [
+      "SoftPrice.System.single_failure",
+      "SoftPrice.System.product_failure"
+    ],
+    [
+      "SoftPrice.System.uniform_failure",
+      "SoftPrice.System.product_failure"
+    ],
+    [
+      "SoftPrice.System.uniform_failure",
+      "SoftPrice.System.independent_cost"
+    ],
+    [
+      "SoftPrice.System.uniform_failure",
+      "SoftPrice.System.optimal_signal"
+    ],
+    [
+      "SoftPrice.System.eventually_failure",
+      "SoftPrice.System.uniform_failure"
+    ],
+    [
+      "SoftPrice.System.eventually_failure",
+      "tendsto_pow_atTop_nhds_zero_of_lt_one"
+    ],
+    [
+      "SoftPrice.System.strict_block_price",
+      "SoftPrice.System.uniform_failure"
+    ]
+  ],
+  "print_axioms": {
+    "SoftPrice.System.attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.noise_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.row_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.variational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.fixed_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.power_fixed_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.every_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.optimal_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.fixed_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.endpoint_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.endpoint_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.log_mgf_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.spectral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.active_columns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.support_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.entropy_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.noise_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.optimal_signal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.independent_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.witness_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.product_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.single_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.uniform_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.eventually_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SoftPrice.System.strict_block_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "PrefixLayers": [
+      "replaying PrefixLayers"
+    ],
+    "FiniteLaw": [
+      "replaying FiniteLaw"
+    ],
+    "RankReading": [
+      "replaying RankReading"
+    ],
+    "Priority": [
+      "replaying Priority"
+    ],
+    "SortedLayer": [
+      "replaying SortedLayer"
+    ],
+    "Experiment": [
+      "replaying Experiment"
+    ],
+    "RankTheorem": [
+      "replaying RankTheorem"
+    ],
+    "SharpRank": [
+      "replaying SharpRank"
+    ],
+    "Extrema": [
+      "replaying Extrema"
+    ],
+    "Fractional": [
+      "replaying Fractional"
+    ],
+    "SoftChannel": [
+      "replaying SoftChannel"
+    ],
+    "PowerRows": [
+      "replaying PowerRows"
+    ],
+    "Variational": [
+      "replaying Variational"
+    ],
+    "ExponentialTilt": [
+      "replaying ExponentialTilt"
+    ],
+    "Spectral": [
+      "replaying Spectral"
+    ],
+    "ActiveColumns": [
+      "replaying ActiveColumns"
+    ],
+    "Signal": [
+      "replaying Signal"
+    ],
+    "IndependentBlocks": [
+      "replaying IndependentBlocks"
+    ],
+    "Failure": [
+      "replaying Failure"
+    ],
+    "Endpoints": [
+      "replaying Endpoints"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "Mathlib source check",
+      "exit": 0
+    },
+    {
+      "stage": "dependency plausible",
+      "exit": 0
+    },
+    {
+      "stage": "dependency LeanSearchClient",
+      "exit": 0
+    },
+    {
+      "stage": "dependency importGraph",
+      "exit": 0
+    },
+    {
+      "stage": "dependency proofwidgets",
+      "exit": 0
+    },
+    {
+      "stage": "dependency aesop",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Qq",
+      "exit": 0
+    },
+    {
+      "stage": "dependency batteries",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Cli",
+      "exit": 0
+    },
+    {
+      "stage": "compile PrefixLayers",
+      "exit": 0
+    },
+    {
+      "stage": "compile FiniteLaw",
+      "exit": 0
+    },
+    {
+      "stage": "compile RankReading",
+      "exit": 0
+    },
+    {
+      "stage": "compile Priority",
+      "exit": 0
+    },
+    {
+      "stage": "compile SortedLayer",
+      "exit": 0
+    },
+    {
+      "stage": "compile Experiment",
+      "exit": 0
+    },
+    {
+      "stage": "compile RankTheorem",
+      "exit": 0
+    },
+    {
+      "stage": "compile SharpRank",
+      "exit": 0
+    },
+    {
+      "stage": "compile Extrema",
+      "exit": 0
+    },
+    {
+      "stage": "compile Fractional",
+      "exit": 0
+    },
+    {
+      "stage": "compile SoftChannel",
+      "exit": 0
+    },
+    {
+      "stage": "compile PowerRows",
+      "exit": 0
+    },
+    {
+      "stage": "compile Variational",
+      "exit": 0
+    },
+    {
+      "stage": "compile ExponentialTilt",
+      "exit": 0
+    },
+    {
+      "stage": "compile Spectral",
+      "exit": 0
+    },
+    {
+      "stage": "compile ActiveColumns",
+      "exit": 0
+    },
+    {
+      "stage": "compile Signal",
+      "exit": 0
+    },
+    {
+      "stage": "compile IndependentBlocks",
+      "exit": 0
+    },
+    {
+      "stage": "compile Failure",
+      "exit": 0
+    },
+    {
+      "stage": "compile Endpoints",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PrefixLayers",
+      "exit": 0
+    },
+    {
+      "stage": "kernel FiniteLaw",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RankReading",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Priority",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SortedLayer",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Experiment",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RankTheorem",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SharpRank",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Extrema",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Fractional",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SoftChannel",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PowerRows",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Variational",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ExponentialTilt",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Spectral",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ActiveColumns",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Signal",
+      "exit": 0
+    },
+    {
+      "stage": "kernel IndependentBlocks",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Failure",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Endpoints",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@SoftPrice.System.attained : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X) (θ : ℝ),",
+    "  ∃ r, s.Optimal θ r",
+    "@SoftPrice.System.objective : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X) (θ : ℝ)",
+    "  (r : SoftPrice.Rows C X), s.cost θ r = (s.marginal r).H - s.inputNoise r + θ * s.inputNoise r",
+    "@SoftPrice.System.monotone : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X),",
+    "  Monotone s.price",
+    "@SoftPrice.System.concave : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X),",
+    "  ConcaveOn ℝ Set.univ s.price",
+    "@SoftPrice.System.noise_derivative : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  {θ d : ℝ}, HasDerivAt s.price d θ → ∀ {r : SoftPrice.Rows C X}, s.Optimal θ r → s.inputNoise r = d",
+    "@SoftPrice.row_optimum : ∀ {X : Type} [inst : Fintype X] [inst_1 : DecidableEq X] {ε : ℝ} {A : Finset X}",
+    "  {p q : RankRead.Law X},",
+    "  0 < ε →",
+    "    ∀ (ha : SoftPrice.Hits q A),",
+    "      (∀ (x : X), 0 < p.mass x → x ∈ A) →",
+    "        SoftPrice.Dominates q p →",
+    "          -ε * Real.log (SoftPrice.powerSum ε q A) ≤ SoftPrice.cross p q - ε * p.H ∧",
+    "            (SoftPrice.cross p q - ε * p.H = -ε * Real.log (SoftPrice.powerSum ε q A) ↔ p = SoftPrice.powerRow ε q A ha)",
+    "@SoftPrice.System.variational : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [DecidableEq X] {θ : ℝ}, θ ≤ 1 → IsLeast {v | ∃ q, s.Covers q ∧ s.score θ q = v} (s.price θ)",
+    "@SoftPrice.System.fixed_point : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [inst_2 : DecidableEq X] {θ : ℝ},",
+    "  θ ≤ 1 →",
+    "    ∀ {q : RankRead.Law X} (hq : s.OptimalLaw θ q), s.Optimal θ (s.response θ q ⋯) ∧ s.marginal (s.response θ q ⋯) = q",
+    "@SoftPrice.System.power_fixed_point : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] [inst_2 : DecidableEq X]",
+    "  (s : SoftPrice.System C X) {θ : ℝ},",
+    "  θ < 1 →",
+    "    ∀ {q : RankRead.Law X} (hq : s.OptimalLaw θ q),",
+    "      s.Optimal θ (s.power θ q ⋯) ∧",
+    "        ∀ (x : X),",
+    "          (∑ c, s.w.mass c * if x ∈ s.menu c then q.mass x ^ (1 - θ)⁻¹ / ∑ y ∈ s.menu c, q.mass y ^ (1 - θ)⁻¹ else 0) =",
+    "            q.mass x",
+    "@SoftPrice.System.every_power : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [inst_2 : DecidableEq X] {θ : ℝ},",
+    "  θ < 1 → ∀ {r : SoftPrice.Rows C X} (hr : s.Optimal θ r), r = s.power θ (s.marginal r) ⋯",
+    "@SoftPrice.System.optimal_marginal : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [DecidableEq X] {θ : ℝ}, θ ≤ 1 → ∀ {r : SoftPrice.Rows C X}, s.Optimal θ r → s.OptimalLaw θ (s.marginal r)",
+    "@SoftPrice.System.fixed_endpoint : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [inst_2 : DecidableEq X], IsLeast {v | ∃ f, s.legal f ∧ (s.w.push f).H = v} (s.price 1)",
+    "@RankRead.Model.endpoint_zero : ∀ {C : Type} [inst : Fintype C] {n : ℕ} (m : RankRead.Model C n) (hw : m.positive),",
+    "  (m.soft hw).price 0 = m.F",
+    "@RankRead.Model.endpoint_one : ∀ {C : Type} [inst : Fintype C] {n : ℕ} (m : RankRead.Model C n) (hw : m.positive),",
+    "  (m.soft hw).price 1 = m.M",
+    "@SoftPrice.System.log_mgf_test : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] [DecidableEq X]",
+    "  (s : SoftPrice.System C X) {θ : ℝ},",
+    "  θ < 1 →",
+    "    ∀ {r : SoftPrice.Rows C X},",
+    "      s.Optimal θ r →",
+    "        ∀ (z : X → ℝ) (t : ℝ),",
+    "          ((1 - θ) * s.w.E fun c => Real.log (SoftPrice.mgf (r c) z t)) ≤",
+    "            Real.log (SoftPrice.mgf (s.marginal r) z ((1 - θ) * t))",
+    "@SoftPrice.System.spectral : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [DecidableEq X] {θ : ℝ},",
+    "  θ < 1 →",
+    "    ∀ {r : SoftPrice.Rows C X},",
+    "      s.Optimal θ r →",
+    "        ∀ (z : X → ℝ), θ * SoftPrice.variance (s.marginal r) z ≤ SoftPrice.variance s.w (SoftPrice.System.condMean r z)",
+    "@SoftPrice.System.active_columns : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] [inst_2 : DecidableEq X]",
+    "  (s : SoftPrice.System C X) {θ : ℝ},",
+    "  0 < θ → θ < 1 → ∀ {r : SoftPrice.Rows C X}, s.Optimal θ r → LinearIndependent ℝ fun x => s.column ↑x",
+    "@SoftPrice.System.support_bound : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] [DecidableEq X]",
+    "  (s : SoftPrice.System C X) {θ : ℝ},",
+    "  0 < θ → θ < 1 → ∀ {r : SoftPrice.Rows C X}, s.Optimal θ r → Fintype.card (s.Active r) ≤ Fintype.card C",
+    "@SoftPrice.entropy_split : ∀ {x d : ℝ}, 0 ≤ x → x ≤ 1 → 0 < d → -(x * Real.log x) ≤ d + (1 - Real.log d) * (x * (1 - x))",
+    "@SoftPrice.System.noise_floor : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  {θ : ℝ}, θ < 1 → ∀ {r : SoftPrice.Rows C X}, s.Optimal θ r → (s.price 1 - s.price θ) / (1 - θ) ≤ s.inputNoise r",
+    "@SoftPrice.System.optimal_signal : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] [DecidableEq X]",
+    "  (s : SoftPrice.System C X) {θ : ℝ},",
+    "  0 < θ →",
+    "    θ < 1 →",
+    "      s.price θ < s.price 1 →",
+    "        ∀ {r : SoftPrice.Rows C X}, s.Optimal θ r → 0 ≤ s.rate θ ∧ s.rate θ < 1 ∧ ∃ z, s.Witness r (s.rate θ) z",
+    "@SoftPrice.System.independent_cost : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] {N : ℕ}",
+    "  (s : SoftPrice.System C X) (θ : ℝ) (r : Fin N → SoftPrice.Rows C X),",
+    "  (s.block N).cost θ (SoftPrice.independent r) = ∑ i, s.cost θ (r i)",
+    "@SoftPrice.System.witness_product : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] {N : ℕ}",
+    "  (s : SoftPrice.System C X),",
+    "  0 < N →",
+    "    ∀ {r : Fin N → SoftPrice.Rows C X} {z : Fin N → X → ℝ} {ρ : Fin N → ℝ},",
+    "      (∀ (i : Fin N), s.Witness (r i) (ρ i) (z i)) →",
+    "        (s.block N).Witness (SoftPrice.independent r) (∏ i, ρ i) (SoftPrice.productRead z)",
+    "@SoftPrice.System.product_failure : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] {N : ℕ}",
+    "  (s : SoftPrice.System C X) [DecidableEq X],",
+    "  0 < N →",
+    "    ∀ {θ : ℝ},",
+    "      θ < 1 →",
+    "        ∀ {r : Fin N → SoftPrice.Rows C X},",
+    "          (∀ (i : Fin N), s.allowed (r i)) →",
+    "            ∀ {z : Fin N → X → ℝ} {ρ : Fin N → ℝ},",
+    "              (∀ (i : Fin N), s.Witness (r i) (ρ i) (z i)) →",
+    "                ∏ i, ρ i < θ → (s.block N).price θ < (s.block N).cost θ (SoftPrice.independent r)",
+    "@SoftPrice.System.single_failure : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [DecidableEq X] {θ : ℝ},",
+    "  0 < θ →",
+    "    θ < 1 →",
+    "      ∀ {r : SoftPrice.Rows C X},",
+    "        s.Optimal θ r →",
+    "          SoftPrice.System.RandomRow r →",
+    "            ∃ ρ z,",
+    "              θ ≤ ρ ∧",
+    "                ρ < 1 ∧",
+    "                  (s.marginal r).E z = 0 ∧",
+    "                    SoftPrice.variance (s.marginal r) z = 1 ∧",
+    "                      s.between r z = ρ ∧",
+    "                        (∀ (N : ℕ),",
+    "                            0 < N →",
+    "                              ρ ^ N < θ → (s.block N).price θ < (s.block N).cost θ (SoftPrice.independent fun x => r)) ∧",
+    "                          ∀ᶠ (N : ℕ) in Filter.atTop, ρ ^ N < θ",
+    "@SoftPrice.System.uniform_failure : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [DecidableEq X] {θ : ℝ},",
+    "  0 < θ →",
+    "    θ < 1 →",
+    "      s.price θ < s.price 1 →",
+    "        ∀ {N : ℕ},",
+    "          0 < N →",
+    "            s.rate θ ^ N < θ →",
+    "              ∀ (r : Fin N → SoftPrice.Rows C X),",
+    "                (∀ (i : Fin N), s.Optimal θ (r i)) →",
+    "                  (s.block N).allowed (SoftPrice.independent r) ∧",
+    "                    (s.block N).cost θ (SoftPrice.independent r) = ↑N * s.price θ ∧",
+    "                      (s.block N).price θ < (s.block N).cost θ (SoftPrice.independent r)",
+    "@SoftPrice.System.eventually_failure : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] (s : SoftPrice.System C X)",
+    "  [DecidableEq X] {θ : ℝ},",
+    "  0 < θ →",
+    "    θ < 1 →",
+    "      s.price θ < s.price 1 →",
+    "        ∀ᶠ (N : ℕ) in Filter.atTop,",
+    "          ∀ (r : Fin N → SoftPrice.Rows C X),",
+    "            (∀ (i : Fin N), s.Optimal θ (r i)) → (s.block N).price θ < (s.block N).cost θ (SoftPrice.independent r)",
+    "@SoftPrice.System.strict_block_price : ∀ {C X : Type} [inst : Fintype C] [inst_1 : Fintype X] [DecidableEq X]",
+    "  (s : SoftPrice.System C X) {θ : ℝ},",
+    "  0 < θ → θ < 1 → s.price θ < s.price 1 → ∀ {N : ℕ}, 0 < N → s.rate θ ^ N < θ → (s.block N).price θ < ↑N * s.price θ"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "Priority",
+      "Equiv.subtypeCongr.eq_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "Fintype.equivOfCardEq.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.concave_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.prefix_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.prefix_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.recompose",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_prefix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_read",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weight.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weights_probability",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.B",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.B.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_add",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_comm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_congr",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_const",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_indicator",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_mix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_mono",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_mul",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_pair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_perm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_push",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_sub",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Law.E_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_table",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H_flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H_perm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.by_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ext",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ext.match_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ext_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.Law.flat.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat_of_equal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer_bend",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.log_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Law.mix_active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.order",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Law.positive_atom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push._simp_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_comp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_perm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_perm._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_at",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_dec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_end",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.reproduce",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_clip",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_rep",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.Active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F_le_M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F_le_charge",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.Hstar_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar_le_seed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.M_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.M_le_Hstar",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_best",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_end",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_mixture",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.allow",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.alpha",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.alpha.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.alpha_bend",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.assign",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.b",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.b.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.b_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_le_info",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.common_of_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_allowed._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_info_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.cost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.endpoint_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.endpoint_one._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.endpoint_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.equation_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.equation_three",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.feasible",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.feasible_compact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.feasible_of_rep",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.fixedValues",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.fixedValues.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.fixed_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.flat_covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.gain_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.givenSeed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.givenSeed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.good",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.hit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.info",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.info.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.legal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.marginal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.marginal_covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu._simp_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.menu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.menu.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.menu_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.Model.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart._proof_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positive_sharp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.rank_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.represented_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.represents",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.seedValues",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.seedValues_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_fair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_rank_row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_ranks",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.sharpModel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.Model.simultaneous_sharp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.soft",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.soft.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "RankRead.Model.soft.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.values",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.values_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.w",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Seed",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.SymRec",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.atom_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block_card",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.card_front",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.chooseFirst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.chooseFirst.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.cost_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.cost_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.divergence",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.divergence_flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.divergence_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.equal_fibres",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.fair_label",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_eq_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_rank_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.first_rotate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.first_rotate._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.flat_image",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.front",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.improve",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.instDecidableFront",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.log_list",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.log_restrict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.map_mul",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority_profile",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.profile",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.profile.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.profile_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.push_active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.rankLayer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.rankLayer._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.rankLayer.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.rankLayer_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.rank_independent_of_order",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.rank_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.rank_mass._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.rank_mass._simp_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.rank_reading",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.ranks",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.ranks.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.row_tilt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.subset_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.supportCost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.supportCost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_minimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_values",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.tilt_normalized",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.tilt_normalized._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.top_uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.top_uniform._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.transport",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.uniformList_rotate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.Dominates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.E_deriv",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.E_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.H_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.Hits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.Rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.Active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.Covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.Optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.OptimalLaw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.RandomRow",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.Witness",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_6",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_7",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.active_columns._simp_1_8",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.active_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.available",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.best",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.best._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.best_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.best_max",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.System.between",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.block._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.block._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.card_limit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.column",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.column.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.compact_poly",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.concave",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.System.condMean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.continuous_potential",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.cost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.cost_cross",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.covers_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.System.decompose",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.dom_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.entropy_by_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.entropy_by_split._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.eventually_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.every_power",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.exists_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.fixed_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.fixed_endpoint",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.fixed_point",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.hard_row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.independent_allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.independent_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.independent_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.inputNoise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.inputNoise.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.kernel_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.kernel_zero._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "SoftPrice.System.legal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.legal_rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.legal_rows._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.System.log_mgf_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.log_norm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.marginal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mem_poly",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.menu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.minimum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.mix_cross",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "SoftPrice.System.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.monotone",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noise_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.noise_floor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noise_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.noise_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "SoftPrice.System.norm_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.normalize",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.objective",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.optimal_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.optimal_signal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.poly",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.potential",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.power",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.power.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.power_compare",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "SoftPrice.System.power_fixed_point",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.price",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.price_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.price_le_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.product_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "SoftPrice.System.random_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.random_signal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.relative_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response_allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response_cost_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response_dom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response_dom._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.response_mix_dom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.rowNorm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.rowNorm.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.System.score.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.score_le_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.signal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.single_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.System.spectral",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.splitMass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.splitMass.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Endpoints",
+      "SoftPrice.System.strict_block_price",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ActiveColumns",
+      "SoftPrice.System.support_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.System.tilted_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Failure",
+      "SoftPrice.System.uniform_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variational",
+      "SoftPrice.System.variational",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.w",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.System.width",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.System.within_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.System.witness_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.atom_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.bit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.bit_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.bit_variance",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.centered_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross_equal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross_self",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.dLog",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.dMgf",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.dMgf.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.entropy_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.factor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.factor._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.factor.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.independent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.log_deriv",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.log_second",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.mass_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.mgf",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.mgf.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.mgf_deriv",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.mgf_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.mgf_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.powerRow.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerSum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.powerSum.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerSum_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_allowed._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_dom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_dom._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_11",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_6",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_8",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.power_tilt._simp_1_9",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.productRead",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.productRead.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.row_optimum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.second_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure_H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.tilt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.tilt._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.tilt._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.tilt._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.tilt.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExponentialTilt",
+      "SoftPrice.tilt_hits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Signal",
+      "SoftPrice.var_shift",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.variance",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.variance.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.variance_centered",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.variance_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IndependentBlocks",
+      "SoftPrice.variance_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Spectral",
+      "SoftPrice.zero_variance",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ]
+}

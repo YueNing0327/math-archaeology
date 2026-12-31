@@ -1,0 +1,2955 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sha256": {
+    "PairCounts": "50e2e513526878336238a09dbb0e2f052a68b64ae1d085124dec149b49c24476",
+    "PairWeights": "af08617a7591bd3934c7c40b082a3f35a7bba6d522d3467cf3ee7eb479ed25a3",
+    "PairMoment": "0efcbe9bed424e88dc8d1f0aed0fd732de1070111eb4cd978ad1dbc027d26a03",
+    "PairBound": "5e55c4eb47df7f4c0166c80506d69e5b2ce087c6745616dc4660f78746f17267",
+    "PairSquare": "389972fdb6a905314247c5fad1bd079220b4f11f1b744ed36c9b10d6f040e6be",
+    "PairLedger": "00e6204e070e785bf7f9694fab625c36d49f418c20870a7bf67a5b85f85dc39f",
+    "PairRigidity": "857ea61e3179356f31998de0c4f69a4a73bf7ac5f7a48175ae68b45e5ae236fb",
+    "PairEquality": "fa516b4ffd2dcb101b03be18903887831178eff42535a8bf91b089a33c686c45",
+    "PairPartitions": "5a12d09bf959d408cded6fda030e09715b91e1dcdc9395f86933f98fb8c3e189",
+    "PairDesign": "1e17f9af127f8da9ab778e5bdec369a2428a8e72a1bc90c0f5058ac725d1a3ad",
+    "PairObstructions": "1aa51691421dd0011544aa974b5262dd6092bf26007450542f1e09ac7714366f",
+    "PairSharp": "60048454fe32dda5f7d4d91175905862f5720015e6b99cfa63ae856445118f51",
+    "PairCurve": "8f8b0f0cdda31cf650d14c7fc8b2da7d0113ec3809793d810e8595b60024eb6c",
+    "PairFibers": "da2624ba4ad8aff8c58bcd1d536f8a1b92a28b2deaac4aa844fea9f1dff0605f",
+    "PairMarking": "47a036212a2f9c83e99137d39c4af04a09e4f18b21e11dd2fd43c49cb4d6bdfc",
+    "PairProjection": "c5c825823d7a93de4d54d8b917f65edad4d4130e0ec00a8afbc9ee15d876d3aa",
+    "CheckPair": "eb4ec84df03dbc0f516de3f4ce9dbd9e37803f0b818af1c7cedaee3e21b786ff"
+  },
+  "counts": {
+    "PairBound": 9,
+    "PairFibers": 11,
+    "PairRigidity": 22,
+    "PairDesign": 26,
+    "PairPartitions": 13,
+    "PairEquality": 7,
+    "PairLedger": 16,
+    "PairSharp": 12,
+    "PairCurve": 12,
+    "PairObstructions": 16,
+    "PairProjection": 32,
+    "PairCounts": 26,
+    "PairMoment": 25,
+    "PairWeights": 19,
+    "PairMarking": 21,
+    "PairSquare": 9
+  },
+  "declarations": 276,
+  "print_axioms": {
+    "PairDefect.pair_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.budget_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.with_replacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.square_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.perfect_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.ledger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.equality_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.square_structure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.repeated_divides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.representatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.affine_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.arithmetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.strict_tall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.all_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.curve_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.prefix_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.projection_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairDefect.missing_fraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "PairDefect.adjusted_sum",
+      "PairDefect.feature_sum"
+    ],
+    [
+      "PairDefect.affine_partitions",
+      "PairDefect.joint_eq"
+    ],
+    [
+      "PairDefect.affine_partitions",
+      "PairDefect.orthogonal"
+    ],
+    [
+      "PairDefect.affine_partitions",
+      "PairDefect.same_partition"
+    ],
+    [
+      "PairDefect.affine_repeated",
+      "PairDefect.affine_partitions"
+    ],
+    [
+      "PairDefect.affine_repeated",
+      "PairDefect.coordinate_onto"
+    ],
+    [
+      "PairDefect.affine_repeated",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.affine_repeated",
+      "PairDefect.orthogonal"
+    ],
+    [
+      "PairDefect.affine_sharp",
+      "PairDefect.affine_repeated"
+    ],
+    [
+      "PairDefect.affine_sharp",
+      "PairDefect.repeated_mean"
+    ],
+    [
+      "PairDefect.all_rows",
+      "PairDefect.curve_active"
+    ],
+    [
+      "PairDefect.all_rows",
+      "PairDefect.pairTotal_nonneg"
+    ],
+    [
+      "PairDefect.all_rows",
+      "PairDefect.pair_bound"
+    ],
+    [
+      "PairDefect.alphabet_budget",
+      "PairDefect.occupied_le_symbols"
+    ],
+    [
+      "PairDefect.anchor",
+      "PairDefect.block_move"
+    ],
+    [
+      "PairDefect.anchor",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.anchor",
+      "PairDefect.self_mem"
+    ],
+    [
+      "PairDefect.anchor",
+      "PairDefect.shared_or_injective"
+    ],
+    [
+      "PairDefect.arithmetic",
+      "PairDefect.alphabet_budget"
+    ],
+    [
+      "PairDefect.arithmetic",
+      "PairDefect.equality_iff"
+    ],
+    [
+      "PairDefect.augmented",
+      "PairDefect.deficit_congr"
+    ],
+    [
+      "PairDefect.block_move",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.budget_bound",
+      "PairDefect.budget_diagonal"
+    ],
+    [
+      "PairDefect.budget_bound",
+      "PairDefect.pairTotal_nonneg"
+    ],
+    [
+      "PairDefect.budget_bound",
+      "PairDefect.positive_part"
+    ],
+    [
+      "PairDefect.budget_bound",
+      "PairDefect.with_replacement"
+    ],
+    [
+      "PairDefect.budget_diagonal",
+      "PairDefect.diagonal_eq"
+    ],
+    [
+      "PairDefect.class_size",
+      "PairDefect.count_class"
+    ],
+    [
+      "PairDefect.class_size",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.collisionLoss_eq",
+      "PairDefect.defect_count"
+    ],
+    [
+      "PairDefect.collisionLoss_eq",
+      "PairDefect.deficit_joint_self"
+    ],
+    [
+      "PairDefect.collisionLoss_eq",
+      "PairDefect.gram_sum"
+    ],
+    [
+      "PairDefect.collisionLoss_eq",
+      "PairDefect.off_split"
+    ],
+    [
+      "PairDefect.collisionLoss_nonneg",
+      "PairDefect.product_share"
+    ],
+    [
+      "PairDefect.collision_zero_iff",
+      "PairDefect.product_exact"
+    ],
+    [
+      "PairDefect.collision_zero_iff",
+      "PairDefect.product_share"
+    ],
+    [
+      "PairDefect.collision_zero_iff",
+      "PairDefect.vanish"
+    ],
+    [
+      "PairDefect.corrected",
+      "PairDefect.diagonal_nonneg"
+    ],
+    [
+      "PairDefect.corrected",
+      "PairDefect.moment"
+    ],
+    [
+      "PairDefect.corrected",
+      "PairDefect.remainder_nonneg"
+    ],
+    [
+      "PairDefect.correction_nonneg",
+      "PairDefect.remainder_nonneg"
+    ],
+    [
+      "PairDefect.count_class",
+      "PairDefect.joint_eq"
+    ],
+    [
+      "PairDefect.count_class",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.count_class",
+      "PairDefect.same_partition"
+    ],
+    [
+      "PairDefect.curve_support",
+      "PairDefect.curve_nonneg"
+    ],
+    [
+      "PairDefect.curve_support",
+      "PairDefect.raw_below"
+    ],
+    [
+      "PairDefect.curve_support",
+      "PairDefect.raw_support"
+    ],
+    [
+      "PairDefect.defect_count",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.defect_count",
+      "PairDefect.reciprocal_sum"
+    ],
+    [
+      "PairDefect.defect_count",
+      "PairDefect.same_block_sum"
+    ],
+    [
+      "PairDefect.deficit_congr",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.deficit_fibers",
+      "PairDefect.count_fibers"
+    ],
+    [
+      "PairDefect.deficit_fibers",
+      "PairDefect.occupied_fibers"
+    ],
+    [
+      "PairDefect.deficit_nonneg",
+      "PairDefect.occupied_le_rows"
+    ],
+    [
+      "PairDefect.diagonal_nonneg",
+      "PairDefect.deficit_nonneg"
+    ],
+    [
+      "PairDefect.direction_count",
+      "PairDefect.reciprocal_sum"
+    ],
+    [
+      "PairDefect.dispersion_nonneg",
+      "PairDefect.gap_nonneg"
+    ],
+    [
+      "PairDefect.energy",
+      "PairDefect.defect_count"
+    ],
+    [
+      "PairDefect.energy",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.equality_iff",
+      "PairDefect.active_max"
+    ],
+    [
+      "PairDefect.equality_iff",
+      "PairDefect.mean_eq_total"
+    ],
+    [
+      "PairDefect.equality_iff",
+      "PairDefect.total_equality"
+    ],
+    [
+      "PairDefect.exact_moment",
+      "PairDefect.adjusted_sum"
+    ],
+    [
+      "PairDefect.exact_moment",
+      "PairDefect.collisionLoss_eq"
+    ],
+    [
+      "PairDefect.exact_moment",
+      "PairDefect.spread_eq"
+    ],
+    [
+      "PairDefect.exact_moment",
+      "PairDefect.weight_diag"
+    ],
+    [
+      "PairDefect.extend_eq",
+      "PairDefect.augmented"
+    ],
+    [
+      "PairDefect.extend_eq",
+      "PairDefect.marked_eq"
+    ],
+    [
+      "PairDefect.extension_sum",
+      "PairDefect.deficit_fibers"
+    ],
+    [
+      "PairDefect.feature_sum",
+      "PairDefect.weight_sum"
+    ],
+    [
+      "PairDefect.fixed_prefix",
+      "PairDefect.extend_eq"
+    ],
+    [
+      "PairDefect.fixed_prefix",
+      "PairDefect.in_layer"
+    ],
+    [
+      "PairDefect.fixed_prefix",
+      "PairDefect.marked_constant"
+    ],
+    [
+      "PairDefect.fixed_prefix",
+      "PairDefect.prefix_bound"
+    ],
+    [
+      "PairDefect.geometric",
+      "PairDefect.mass_joint_le"
+    ],
+    [
+      "PairDefect.geometric",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.injective_mean",
+      "PairDefect.injective_deficit"
+    ],
+    [
+      "PairDefect.ledger",
+      "PairDefect.exact_moment"
+    ],
+    [
+      "PairDefect.marked_constant",
+      "PairDefect.marked_eq"
+    ],
+    [
+      "PairDefect.marked_constant",
+      "PairDefect.off_one"
+    ],
+    [
+      "PairDefect.marked_sum",
+      "PairDefect.in_layer"
+    ],
+    [
+      "PairDefect.marked_sum",
+      "PairDefect.marked_constant"
+    ],
+    [
+      "PairDefect.marked_sum",
+      "PairDefect.marking_bijection"
+    ],
+    [
+      "PairDefect.marking_bijection",
+      "PairDefect.source_mem"
+    ],
+    [
+      "PairDefect.marking_bijection",
+      "PairDefect.target_mem"
+    ],
+    [
+      "PairDefect.mass_fiber",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.mass_joint_le",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.mass_pos",
+      "PairDefect.self_mem"
+    ],
+    [
+      "PairDefect.missing_fraction",
+      "PairDefect.projection_bound"
+    ],
+    [
+      "PairDefect.missing_fraction",
+      "PairDefect.square_curve"
+    ],
+    [
+      "PairDefect.moment",
+      "PairDefect.feature_sum"
+    ],
+    [
+      "PairDefect.moment",
+      "PairDefect.norm_bound"
+    ],
+    [
+      "PairDefect.moment",
+      "PairDefect.ordered_cauchy"
+    ],
+    [
+      "PairDefect.moment",
+      "PairDefect.weight_diag"
+    ],
+    [
+      "PairDefect.move_two",
+      "PairDefect.marked_sum"
+    ],
+    [
+      "PairDefect.norm_bound",
+      "PairDefect.energy"
+    ],
+    [
+      "PairDefect.norm_bound",
+      "PairDefect.gram_sum"
+    ],
+    [
+      "PairDefect.norm_bound",
+      "PairDefect.off_mono"
+    ],
+    [
+      "PairDefect.norm_bound",
+      "PairDefect.off_split"
+    ],
+    [
+      "PairDefect.norm_bound",
+      "PairDefect.overlap"
+    ],
+    [
+      "PairDefect.occupied_fibers",
+      "PairDefect.mass_fiber"
+    ],
+    [
+      "PairDefect.off_constant",
+      "PairDefect.off_one"
+    ],
+    [
+      "PairDefect.off_one",
+      "PairDefect.off_split"
+    ],
+    [
+      "PairDefect.ordered_cauchy",
+      "PairDefect.off_one"
+    ],
+    [
+      "PairDefect.orthogonal",
+      "PairDefect.joint_eq"
+    ],
+    [
+      "PairDefect.orthogonal",
+      "PairDefect.vertical_unique"
+    ],
+    [
+      "PairDefect.overlap",
+      "PairDefect.defect_count"
+    ],
+    [
+      "PairDefect.overlap",
+      "PairDefect.product_share"
+    ],
+    [
+      "PairDefect.pairTotal_nonneg",
+      "PairDefect.deficit_nonneg"
+    ],
+    [
+      "PairDefect.pair_bound",
+      "PairDefect.alphabet_budget"
+    ],
+    [
+      "PairDefect.pair_bound",
+      "PairDefect.budget_bound"
+    ],
+    [
+      "PairDefect.perfect_cap",
+      "PairDefect.injective_mean"
+    ],
+    [
+      "PairDefect.perfect_cap",
+      "PairDefect.square_bound"
+    ],
+    [
+      "PairDefect.pigeonhole",
+      "PairDefect.occupied_le_symbols"
+    ],
+    [
+      "PairDefect.pigeonhole",
+      "PairDefect.off_constant"
+    ],
+    [
+      "PairDefect.pigeonhole",
+      "PairDefect.off_mono"
+    ],
+    [
+      "PairDefect.prefix_bound",
+      "PairDefect.all_rows"
+    ],
+    [
+      "PairDefect.prefix_bound",
+      "PairDefect.count_fibers"
+    ],
+    [
+      "PairDefect.prefix_bound",
+      "PairDefect.extension_sum"
+    ],
+    [
+      "PairDefect.prefix_bound",
+      "PairDefect.sum_curve"
+    ],
+    [
+      "PairDefect.product_exact",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.product_exact",
+      "PairDefect.weight_diag"
+    ],
+    [
+      "PairDefect.product_share",
+      "PairDefect.geometric"
+    ],
+    [
+      "PairDefect.product_share",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.product_share",
+      "PairDefect.weight_diag"
+    ],
+    [
+      "PairDefect.projection_bound",
+      "PairDefect.fixed_prefix"
+    ],
+    [
+      "PairDefect.projection_bound",
+      "PairDefect.move_two"
+    ],
+    [
+      "PairDefect.reciprocal_sum",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.remainder_nonneg",
+      "PairDefect.dispersion_nonneg"
+    ],
+    [
+      "PairDefect.repeated_mean",
+      "PairDefect.repeated_total"
+    ],
+    [
+      "PairDefect.repeated_mean",
+      "PairDefect.square_rows"
+    ],
+    [
+      "PairDefect.repeated_of_rigid",
+      "PairDefect.class_size"
+    ],
+    [
+      "PairDefect.repeated_of_rigid",
+      "PairDefect.reciprocal_sum"
+    ],
+    [
+      "PairDefect.repeated_of_rigid",
+      "PairDefect.separated_of_large"
+    ],
+    [
+      "PairDefect.repeated_of_rigid",
+      "PairDefect.square_block"
+    ],
+    [
+      "PairDefect.repeated_of_rigid",
+      "PairDefect.square_rate"
+    ],
+    [
+      "PairDefect.repeated_of_rigid",
+      "PairDefect.square_rows"
+    ],
+    [
+      "PairDefect.repeated_total",
+      "PairDefect.injective_deficit"
+    ],
+    [
+      "PairDefect.repeated_total",
+      "PairDefect.same_block_sum"
+    ],
+    [
+      "PairDefect.repeated_total",
+      "PairDefect.same_deficit"
+    ],
+    [
+      "PairDefect.representatives",
+      "PairDefect.direction_count"
+    ],
+    [
+      "PairDefect.same_block_sum",
+      "PairDefect.self_mem"
+    ],
+    [
+      "PairDefect.same_deficit",
+      "PairDefect.joint_eq"
+    ],
+    [
+      "PairDefect.same_deficit",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.same_deficit",
+      "PairDefect.same_partition"
+    ],
+    [
+      "PairDefect.same_partition",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.separated_of_large",
+      "PairDefect.anchor"
+    ],
+    [
+      "PairDefect.separated_of_large",
+      "PairDefect.shared_block"
+    ],
+    [
+      "PairDefect.shared_block",
+      "PairDefect.joint_eq"
+    ],
+    [
+      "PairDefect.shared_block",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.shared_or_injective",
+      "PairDefect.block_move"
+    ],
+    [
+      "PairDefect.shared_or_injective",
+      "PairDefect.joint_eq"
+    ],
+    [
+      "PairDefect.shared_or_injective",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.shared_or_injective",
+      "PairDefect.self_mem"
+    ],
+    [
+      "PairDefect.shared_or_injective",
+      "PairDefect.shared_block"
+    ],
+    [
+      "PairDefect.spread_eq",
+      "PairDefect.off_constant"
+    ],
+    [
+      "PairDefect.spread_zero_iff",
+      "PairDefect.uniform_load"
+    ],
+    [
+      "PairDefect.spread_zero_iff",
+      "PairDefect.uniform_mean"
+    ],
+    [
+      "PairDefect.spread_zero_iff",
+      "PairDefect.vanish"
+    ],
+    [
+      "PairDefect.square_bound",
+      "PairDefect.pair_bound"
+    ],
+    [
+      "PairDefect.square_bound",
+      "PairDefect.square_reduce"
+    ],
+    [
+      "PairDefect.square_bound",
+      "PairDefect.square_rows"
+    ],
+    [
+      "PairDefect.square_curve",
+      "PairDefect.square_reduce"
+    ],
+    [
+      "PairDefect.square_equality_iff",
+      "PairDefect.active_max"
+    ],
+    [
+      "PairDefect.square_equality_iff",
+      "PairDefect.alphabet_budget"
+    ],
+    [
+      "PairDefect.square_equality_iff",
+      "PairDefect.equality_iff"
+    ],
+    [
+      "PairDefect.square_equality_iff",
+      "PairDefect.square_reduce"
+    ],
+    [
+      "PairDefect.square_equality_iff",
+      "PairDefect.square_rows"
+    ],
+    [
+      "PairDefect.square_rate",
+      "PairDefect.square_block"
+    ],
+    [
+      "PairDefect.square_structure_iff",
+      "PairDefect.repeated_mean"
+    ],
+    [
+      "PairDefect.square_structure_iff",
+      "PairDefect.repeated_of_rigid"
+    ],
+    [
+      "PairDefect.square_structure_iff",
+      "PairDefect.square_equality_iff"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.alphabet_budget"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.class_size"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.equality_iff"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.mem_block"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.pair_bound"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.pigeonhole"
+    ],
+    [
+      "PairDefect.strict_tall",
+      "PairDefect.separated_of_large"
+    ],
+    [
+      "PairDefect.sum_curve",
+      "PairDefect.curve_support"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.budget_diagonal"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.collisionLoss_nonneg"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.collision_zero_iff"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.correction_nonneg"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.ledger"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.spread_nonneg"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.spread_zero_iff"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.three_zero"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.uniform_of_correction"
+    ],
+    [
+      "PairDefect.total_equality",
+      "PairDefect.uniform_totals"
+    ],
+    [
+      "PairDefect.uniform_mean",
+      "PairDefect.adjusted_sum"
+    ],
+    [
+      "PairDefect.uniform_mean",
+      "PairDefect.uniform_totals"
+    ],
+    [
+      "PairDefect.uniform_of_correction",
+      "PairDefect.dispersion_nonneg"
+    ],
+    [
+      "PairDefect.uniform_of_correction",
+      "PairDefect.gap_nonneg"
+    ],
+    [
+      "PairDefect.uniform_of_correction",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.uniform_of_correction",
+      "PairDefect.remainder_nonneg"
+    ],
+    [
+      "PairDefect.uniform_of_correction",
+      "PairDefect.root_gap"
+    ],
+    [
+      "PairDefect.uniform_of_correction",
+      "PairDefect.vanish"
+    ],
+    [
+      "PairDefect.uniform_totals",
+      "PairDefect.diagonal_eq"
+    ],
+    [
+      "PairDefect.uniform_totals",
+      "PairDefect.reciprocal_sum"
+    ],
+    [
+      "PairDefect.weight_sum",
+      "PairDefect.mass_pos"
+    ],
+    [
+      "PairDefect.weight_sum",
+      "PairDefect.reciprocal_sum"
+    ],
+    [
+      "PairDefect.weight_sum",
+      "PairDefect.same_block_sum"
+    ],
+    [
+      "PairDefect.weight_sum",
+      "PairDefect.tangent_identity"
+    ],
+    [
+      "PairDefect.with_replacement",
+      "PairDefect.corrected"
+    ],
+    [
+      "PairDefect.with_replacement",
+      "PairDefect.diagonal_nonneg"
+    ],
+    [
+      "PairDefect.with_replacement",
+      "PairDefect.remainder_nonneg"
+    ]
+  ],
+  "kernel": {
+    "PairCounts": [
+      "replaying PairCounts"
+    ],
+    "PairWeights": [
+      "replaying PairWeights"
+    ],
+    "PairMoment": [
+      "replaying PairMoment"
+    ],
+    "PairBound": [
+      "replaying PairBound"
+    ],
+    "PairSquare": [
+      "replaying PairSquare"
+    ],
+    "PairLedger": [
+      "replaying PairLedger"
+    ],
+    "PairRigidity": [
+      "replaying PairRigidity"
+    ],
+    "PairEquality": [
+      "replaying PairEquality"
+    ],
+    "PairPartitions": [
+      "replaying PairPartitions"
+    ],
+    "PairDesign": [
+      "replaying PairDesign"
+    ],
+    "PairObstructions": [
+      "replaying PairObstructions"
+    ],
+    "PairSharp": [
+      "replaying PairSharp"
+    ],
+    "PairCurve": [
+      "replaying PairCurve"
+    ],
+    "PairFibers": [
+      "replaying PairFibers"
+    ],
+    "PairMarking": [
+      "replaying PairMarking"
+    ],
+    "PairProjection": [
+      "replaying PairProjection"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairCounts",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairWeights",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairMoment",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairBound",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairSquare",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairLedger",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairRigidity",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairEquality",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairPartitions",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairDesign",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairObstructions",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairSharp",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairCurve",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairFibers",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairMarking",
+      "exit": 0
+    },
+    {
+      "stage": "compile PairProjection",
+      "exit": 0
+    },
+    {
+      "stage": "CheckPair.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairCounts",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairWeights",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairMoment",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairBound",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairSquare",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairLedger",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairRigidity",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairEquality",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairPartitions",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairDesign",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairObstructions",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairSharp",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairCurve",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairFibers",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairMarking",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PairProjection",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@PairDefect.pair_bound : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype I]",
+    "  (T : I → U → A) [inst_2 : Fintype A],",
+    "  2 ≤ Fintype.card I →",
+    "    2 ≤ Fintype.card A →",
+    "      Fintype.card A ≤ Fintype.card U →",
+    "        max 0",
+    "              (PairDefect.count I * (PairDefect.count U - PairDefect.count A) ^ 2 /",
+    "                  (PairDefect.count A * (PairDefect.count U - 1)) -",
+    "                (PairDefect.count U - PairDefect.count A)) /",
+    "            (PairDefect.count I - 1) ≤",
+    "          PairDefect.meanDefect T",
+    "@PairDefect.budget_bound : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype I]",
+    "  (T : I → U → A) {r : ℝ},",
+    "  1 < PairDefect.count I →",
+    "    0 < r →",
+    "      1 < PairDefect.count U →",
+    "        r ≤ PairDefect.count U →",
+    "          PairDefect.Budget T r →",
+    "            max 0",
+    "                  (PairDefect.count I * (PairDefect.count U - r) ^ 2 / (r * (PairDefect.count U - 1)) -",
+    "                    (PairDefect.count U - r)) /",
+    "                (PairDefect.count I - 1) ≤",
+    "              PairDefect.meanDefect T",
+    "@PairDefect.square_bound : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype I]",
+    "  (T : I → U → A) [inst_2 : Fintype A],",
+    "  2 ≤ Fintype.card I →",
+    "    2 ≤ Fintype.card A →",
+    "      Fintype.card U = Fintype.card A ^ 2 →",
+    "        PairDefect.count A * (PairDefect.count A - 1) * (PairDefect.count I - PairDefect.count A - 1) /",
+    "            ((PairDefect.count A + 1) * (PairDefect.count I - 1)) ≤",
+    "          PairDefect.meanDefect T",
+    "@PairDefect.ledger : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype I]",
+    "  (T : I → U → A) {r : ℝ},",
+    "  0 < r →",
+    "    1 < PairDefect.count U →",
+    "      ∀ (t : ℝ),",
+    "        PairDefect.pairTotal T - (t ^ 2 / (r * (PairDefect.count U - 1)) - t) =",
+    "          PairDefect.collisionLoss T + PairDefect.spread (PairDefect.features T) +",
+    "              PairDefect.correction T r *",
+    "                  (2 * √(PairDefect.count U / r) * PairDefect.diagonal T + PairDefect.correction T r) /",
+    "                (PairDefect.count U * (PairDefect.count U - 1)) +",
+    "            (PairDefect.diagonal T - t) * (PairDefect.diagonal T + t - r * (PairDefect.count U - 1)) /",
+    "              (r * (PairDefect.count U - 1))",
+    "@PairDefect.equality_iff : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype I]",
+    "  (T : I → U → A) {r : ℝ},",
+    "  1 < PairDefect.count I →",
+    "    0 < r →",
+    "      1 < PairDefect.count U →",
+    "        r ≤ PairDefect.count U →",
+    "          PairDefect.Budget T r →",
+    "            r * (PairDefect.count U - 1) ≤ PairDefect.count I * (PairDefect.count U - r) →",
+    "              (PairDefect.meanDefect T =",
+    "                  max 0",
+    "                      (PairDefect.count I * (PairDefect.count U - r) ^ 2 / (r * (PairDefect.count U - 1)) -",
+    "                        (PairDefect.count U - r)) /",
+    "                    (PairDefect.count I - 1) ↔",
+    "                PairDefect.Uniform T r ∧ PairDefect.Regular T r ∧ PairDefect.Unsplittable T r)",
+    "@PairDefect.square_structure_iff : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U]",
+    "  [inst_1 : Fintype A] [inst_2 : Fintype I] (T : I → U → A),",
+    "  2 ≤ Fintype.card A →",
+    "    Fintype.card U = Fintype.card A ^ 2 →",
+    "      Fintype.card A + 1 ≤ Fintype.card I →",
+    "        (PairDefect.meanDefect T =",
+    "            PairDefect.count A * (PairDefect.count A - 1) * (PairDefect.count I - PairDefect.count A - 1) /",
+    "              ((PairDefect.count A + 1) * (PairDefect.count I - 1)) ↔",
+    "          PairDefect.Repeated T)",
+    "@PairDefect.repeated_divides : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype A]",
+    "  [inst_2 : Fintype I] (T : I → U → A),",
+    "  1 < PairDefect.count I → PairDefect.Repeated T → Fintype.card A + 1 ∣ Fintype.card I",
+    "@PairDefect.representatives : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype A]",
+    "  [inst_2 : Fintype I] (T : I → U → A),",
+    "  1 < PairDefect.count I →",
+    "    PairDefect.Repeated T →",
+    "      ∃ R,",
+    "        R.card = Fintype.card A + 1 ∧",
+    "          (∀ i ∈ R, ∀ j ∈ R, i ≠ j → Function.Injective (PairDefect.joint (T i) (T j))) ∧",
+    "            ∀ (i : I), ∃ j ∈ R, PairDefect.partition T i = PairDefect.partition T j",
+    "PairDefect.affine_sharp : ∀ (K : Type u_1) (J : Type u_2) [inst : Field K] [inst_1 : Fintype K] [inst_2 : Fintype J]",
+    "  [Nonempty J],",
+    "  PairDefect.meanDefect (PairDefect.affine K J) =",
+    "    PairDefect.count K * (PairDefect.count K - 1) * (PairDefect.count (Option K × J) - PairDefect.count K - 1) /",
+    "      ((PairDefect.count K + 1) * (PairDefect.count (Option K × J) - 1))",
+    "@PairDefect.arithmetic : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype A]",
+    "  [inst_2 : Fintype I] (T : I → U → A),",
+    "  2 ≤ Fintype.card I →",
+    "    2 ≤ Fintype.card A →",
+    "      Fintype.card A ≤ Fintype.card U →",
+    "        PairDefect.count A * (PairDefect.count U - 1) ≤ PairDefect.count I * (PairDefect.count U - PairDefect.count A) →",
+    "          PairDefect.meanDefect T =",
+    "              max 0",
+    "                  (PairDefect.count I * (PairDefect.count U - PairDefect.count A) ^ 2 /",
+    "                      (PairDefect.count A * (PairDefect.count U - 1)) -",
+    "                    (PairDefect.count U - PairDefect.count A)) /",
+    "                (PairDefect.count I - 1) →",
+    "            Fintype.card A ∣ Fintype.card U ∧",
+    "              Fintype.card A * (Fintype.card U - 1) ∣ Fintype.card I * (Fintype.card U - Fintype.card A)",
+    "@PairDefect.strict_tall : ∀ {U : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype U] [inst_1 : Fintype A]",
+    "  [inst_2 : Fintype I] (T : I → U → A),",
+    "  2 ≤ Fintype.card I →",
+    "    2 ≤ Fintype.card A →",
+    "      Fintype.card A ^ 2 < Fintype.card U →",
+    "        max 0",
+    "              (PairDefect.count I * (PairDefect.count U - PairDefect.count A) ^ 2 /",
+    "                  (PairDefect.count A * (PairDefect.count U - 1)) -",
+    "                (PairDefect.count U - PairDefect.count A)) /",
+    "            (PairDefect.count I - 1) <",
+    "          PairDefect.meanDefect T",
+    "@PairDefect.prefix_bound : ∀ {U : Type u_1} {A : Type u_2} {B : Type u_3} {I : Type u_4} [inst : Fintype U] (p : U → B)",
+    "  [inst_1 : Fintype B] [inst_2 : Fintype I] (T : I → U → A) [inst_3 : Fintype A],",
+    "  2 ≤ Fintype.card I →",
+    "    2 ≤ Fintype.card A →",
+    "      0 < PairDefect.count B →",
+    "        PairDefect.count B *",
+    "              PairDefect.curve (PairDefect.count A) (PairDefect.count I) (PairDefect.count U / PairDefect.count B) *",
+    "            (PairDefect.count I * (PairDefect.count I - 1)) ≤",
+    "          PairDefect.extensions p T",
+    "@PairDefect.projection_bound : ∀ {U : Type u_1} {I : Type u_2} {A : Type u_3} [inst : Fintype U] (T : I → U → A)",
+    "  [inst_1 : Fintype I] [inst_2 : Fintype A] {n : ℕ},",
+    "  2 ≤ Fintype.card A →",
+    "    n + 2 ≤ Fintype.card I →",
+    "      PairDefect.projectionMean T (n + 2) ≤",
+    "        PairDefect.count U -",
+    "          PairDefect.count A ^ n *",
+    "            PairDefect.curve (PairDefect.count A) (PairDefect.count I - ↑n)",
+    "              (PairDefect.count U / PairDefect.count A ^ n)",
+    "@PairDefect.missing_fraction : ∀ {U : Type u_1} {I : Type u_2} {A : Type u_3} [inst : Fintype U] (T : I → U → A)",
+    "  [inst_1 : Fintype I] [inst_2 : Fintype A] {n : ℕ},",
+    "  2 ≤ Fintype.card A →",
+    "    n + 2 ≤ Fintype.card I →",
+    "      Fintype.card U = Fintype.card A ^ (n + 2) →",
+    "        (PairDefect.count A - 1) / (PairDefect.count A * (PairDefect.count A + 1)) *",
+    "            (max 0 (PairDefect.count I - ↑n - 1 - PairDefect.count A) / (PairDefect.count I - ↑n - 1)) ≤",
+    "          1 - PairDefect.projectionMean T (n + 2) / PairDefect.count A ^ (n + 2)"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.Budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.Fiber",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.Regular",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.Repeated",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.Separated",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.Uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.Unsplittable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.active_max",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.adjusted_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.affine",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.affine_partitions",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.affine_repeated",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.affine_sharp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.affine_sharp._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.agreements",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.all_rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.alphabet_budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.anchor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._proof_1_11",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_10",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_6",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_8",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.arithmetic._simp_1_9",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.augmented",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.augmented._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.augmented._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.block.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.block_move",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.budget_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.budget_diagonal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.class_size",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.collisionLoss",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.collisionLoss.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.collisionLoss_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.collisionLoss_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.collision_zero_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.coordinate",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.coordinate.eq_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.coordinate.eq_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.coordinate.match_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.coordinate_onto",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.corrected",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.correction",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.correction.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.correction_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.count.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.count_class",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.count_fibers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.curve",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.curve.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.curve_active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.curve_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.curve_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.defect_count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.deficit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.deficit.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.deficit_congr",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.deficit_congr._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.deficit_fibers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.deficit_joint_self",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.deficit_joint_self._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.deficit_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.diagonal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.diagonal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.diagonal_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.diagonal_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.direction_count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.dispersion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.dispersion.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.dispersion_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.energy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.equality_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.exact_moment",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.extend",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.extend.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.extend_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.extension_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.extensions",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.feature_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.feature_sum._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.features",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.features.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.fixed_prefix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.fixed_prefix._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.fixed_prefix._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.gap.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.gap_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.geometric",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.gram_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.in_layer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.in_layer._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.injective_deficit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.injective_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.joint",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.joint.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.joint_eq",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.layer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.layer.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.ledger",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.loadMean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marked",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marked_constant",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marked_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marked_eq._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marked_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marking_bijection",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.marking_bijection._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.mass.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.mass_fiber",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.mass_joint_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.mass_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.meanDefect",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.meanDefect.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.mean_eq_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.mem_block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_6",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_7",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.missing_fraction._simp_1_8",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.moment",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.move_two",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.norm_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.norm_bound._simp_1_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.occupied",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.occupied.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.occupied_fibers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.occupied_fibers._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.occupied_le_rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.occupied_le_symbols",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.off",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.off_constant",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.off_mono",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.off_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.off_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.ordered_cauchy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.orthogonal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.overlap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.pairCount",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.pairCount.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.pairTotal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.pairTotal_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.pair_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.partition",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.perfect_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.perfect_cap._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.pigeonhole",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.positive_part",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.prefix_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.prefix_bound._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.product_exact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.product_exact._simp_1_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.product_share",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.project",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.project_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.projectionMean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.projectionMean.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.projection_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.raw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.raw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.raw_below",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.raw_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.reciprocal_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.remainder",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.remainder.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.remainder_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_divides",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_mean._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_of_rigid",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.repeated_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.representatives",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairFibers",
+      "PairDefect.restrict",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.root_gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.same_block_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.same_block_sum._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.same_deficit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.same_deficit._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.same_partition",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.self_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.separated_of_large",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCounts",
+      "PairDefect.share",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.share.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.shared_block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairPartitions",
+      "PairDefect.shared_or_injective",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.slope._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.source",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.source.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.source_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.source_mem._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.spread",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.spread_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.spread_eq._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairLedger",
+      "PairDefect.spread_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.spread_zero_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.square_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.square_bound._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairProjection",
+      "PairDefect.square_curve._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.square_equality_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.square_equality_iff._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_rate._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.square_reduce",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSquare",
+      "PairDefect.square_rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_structure_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairDesign",
+      "PairDefect.square_structure_iff._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.strict_tall",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.strict_tall._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairObstructions",
+      "PairDefect.strict_tall._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.sum_curve",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.supportTotal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMoment",
+      "PairDefect.supportTotal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairCurve",
+      "PairDefect.tangent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.tangent_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.target",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.target.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.target_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairMarking",
+      "PairDefect.target_mem._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.three_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairEquality",
+      "PairDefect.total_equality",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_load",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_mean._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_of_correction",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.uniform_totals",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairRigidity",
+      "PairDefect.vanish",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairSharp",
+      "PairDefect.vertical_unique",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.weight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.weight.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.weight_diag",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.weight_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.weight_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairWeights",
+      "PairDefect.weight_sum._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PairBound",
+      "PairDefect.with_replacement",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ]
+}

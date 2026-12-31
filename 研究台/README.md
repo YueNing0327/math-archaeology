@@ -1,6 +1,18 @@
 # 研究台 · 合流数学札记
 
-[数学考古首页](../README.md) · [第十二辑](12/README.md) · [原台命题与出处](12/Sources.md) · [证明范围](12/Checks.md) · [版本与许可](SOURCES.md)
+[数学考古首页](../README.md) · [第十三辑](13/README.md) · [全站取材](13/Sources.md) · [证明范围](13/Checks.md) · [版本与许可](SOURCES.md)
+
+## 第十三辑：纸上的最优，做得到吗？
+
+[第十三辑](13/README.md)从一个补空问题开始。看到的位照抄，没看到的位原本各掷一次公平硬币。给掷硬币定价后，最先改变的不是其中某一位，而是**所有位合起来的奇偶性**。哪怕只漏看一位，也看不出这次变化。[定价门槛的证明](13/Parity.md)接着说明这条结论在哪种输入下成立。
+
+[双钟定理](13/Duality.md)把同一张名单的两种最优费用联系起来。若要逐项保留输出比例，修复却可能很贵：各标号概率都远离零、比例可随表变化时，熵余量趋零而修复费用不趋零的反例，最少需要[两轴十个标号](13/LowRank.md)，有三轴或更多时只需[五个标号](13/Uniform.md)。
+
+[命中率问题](13/kappa/Guide.md)从主项走到了精确取整。在文中连续归一化口径下，对所有充分大的 $`R`$，有 $`d_*(R)=2+\lceil\sqrt R\,A(1/R)\rceil`$。这里用的是[整条解析曲线](13/kappa/Gluing.md)，不是用截断式代替它；[系数递推](13/kappa/Jets.md)另有证明。
+
+[本辑目录](13/CONTENTS.md) · [原台命题](13/Sources.md) · [核验范围](13/Checks.md)：七组 Lean 记录去重后覆盖 112 个证明模块，含[双钟的完整反函数公式](13/duallean/README.md)和[整数误差检验与取等条件](13/cubelean/README.md)，并非全辑都已形式化。Lean 源码依文件头的 [Apache-2.0](licenses/Apache-2.0.txt) 声明。
+
+## 第十二辑：小交换能管住全局吗？
 
 两张运输表里，各地发出和收到的总量都相同。任意两笔货交换目的地，只要新线路都合法，费用就至多变化一元。**两张表的平均运费还能相差很大吗？**
 
@@ -12,6 +24,7 @@
 
 | 辑 | 从问题进入 |
 |---|---|
+| [ⅩⅢ](13/README.md) | [纸上的最优，做得到吗？](13/README.md) · [二元补全](13/Parity.md) · [可逆配对](13/pairing/README.md) · [临界门槛](13/kappa/Guide.md) |
 | [Ⅻ](12/README.md) | [小交换能管住全局吗？](12/Compass.md) · [信息费用的全局形状](12/Surface.md) · [整数对数附近的精确公式](12/Corner.md) |
 | [Ⅺ](11/README.md) | [一半的观测，能不能省？](11/Partial.md) |
 | [Ⅹ](10/README.md) | [同样是 70 个三角形，怎样看出赛程不同？](10/crossing/README.md) |
@@ -25,7 +38,7 @@
 | [Ⅱ](02/README.md) | 多少次检查才够？ · [改变操作顺序的代价](02/switch/Tickets.md) |
 | [Ⅰ](01/README.md) | [同一张解码表能否共用？](01/decoder/README.md) · [同样的报表能差多少？](01/eighth/README.md) |
 
-**沿 κ 读下去**：[临界阶数](04/threshold/README.md) → [双侧界](05/kappa/README.md) → [可计算性](06/kappa/Computable.md) → [极值势唯一性](07/kappa/README.md) → [第一段精确曲线](08/kappa/README.md) → [第一次换形](09/kappa/README.md) → [第二次换形](10/kappa/README.md) → [右侧展开](11/kappa/README.md)。
+**沿 κ 读下去**：[临界阶数](04/threshold/README.md) → [双侧界](05/kappa/README.md) → [可计算性](06/kappa/Computable.md) → [极值势唯一性](07/kappa/README.md) → [第一段精确曲线](08/kappa/README.md) → [第一次换形](09/kappa/README.md) → [第二次换形](10/kappa/README.md) → [右侧展开](11/kappa/README.md) → [有限幂次的精确取整](13/kappa/Gluing.md)。
 
 ## 怎样核对
 

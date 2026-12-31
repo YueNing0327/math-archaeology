@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="353" viewBox="0 0 984 353" role="img" aria-labelledby="heading desc">
+<title id="heading">同一个获胜标号，记录与种子互换</title>
+<desc id="desc">两组独立的中心化极值时钟 G 和 G'。取 z_i 加 sG_i 加 G'_i 最大的标号 X。固定 G 时输出概率正比于 exp(z_i+sG_i)，固定 G' 时正比于 exp((z_i+G'_i)/s)。两边边际均为 p。</desc>
+<rect width="984" height="353" rx="16" fill="#f5f4ec"/>
+<defs>
+ <g id="clock" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+  <circle r="31"/><circle r="2" fill="currentColor"/>
+  <path d="M0 -30V-25 M30 0H25 M0 30V25 M-30 0H-25"/>
+ </g>
+</defs>
+<g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" font-size="22" fill="#143d46" text-anchor="middle">
+ <g color="#125460" transform="translate(138 68)">
+  <use href="#clock"/><path d="M-13 6L0 0V-20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+ </g>
+ <g color="#a94625" transform="translate(846 68)">
+  <use href="#clock"/><path d="M-11 -12L0 0L15 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+ </g>
+ <text x="138" y="136" font-weight="bold">独立种子 G</text>
+ <text x="846" y="136" font-weight="bold" fill="#963d1c">记录 G′</text>
+ <rect x="306" y="32" width="372" height="114" rx="10" fill="#183f48"/>
+ <text x="492" y="71" fill="#f8eed1" font-family="Cambria Math, Georgia, serif" font-size="31" font-style="italic">zᵢ + s Gᵢ + G′ᵢ</text>
+ <text x="492" y="116" font-size="21" fill="#fffef7">取总分最高的标号 X</text>
+ <path d="M187 68H290L278 62M290 68L278 74" fill="none" stroke="#145563" stroke-width="2.5"/>
+ <path d="M797 68H694L706 62M694 68L706 74" fill="none" stroke="#a94625" stroke-width="2.5"/>
+ <path d="M492 146V176H246V195 M492 176H738V195" stroke="#6b8b87" fill="none" stroke-width="1.7"/>
+ <rect x="32" y="195" width="428" height="98" rx="8" fill="#dfebe6"/>
+ <rect x="524" y="195" width="428" height="98" rx="8" fill="#f4e4d6"/>
+ <text x="246" y="229" font-weight="bold">知道种子时</text>
+ <text x="738" y="229" font-weight="bold" fill="#8b381e">知道记录时</text>
+ <g font-size="26" font-family="Cambria Math, Georgia, serif">
+  <text x="246" y="271">P(X = i | G) ∝ exp(zᵢ + s Gᵢ)</text>
+  <text x="738" y="271" fill="#82321d">P(X = i | G′) ∝ exp((zᵢ + G′ᵢ) / s)</text>
+ </g>
+ <text x="492" y="331" font-size="19" fill="#48605f">换位只需把 s 换成倒数、把 z 除以 s。总体输出律仍是同一份 p。</text>
+</g>
+</svg>

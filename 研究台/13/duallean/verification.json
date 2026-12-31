@@ -1,0 +1,8042 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependencies": {
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+  },
+  "source": "Desk 13 Duality.md. Exact finite score dual, continuous iid centered clocks, fixed marginal, finite alphabet and unrestricted formulas (1)-(8), exact-budget approximants, Gamma moments and passage to all slopes.",
+  "prior": {
+    "modules": {
+      "PrefixLayers": "../layerslean/PrefixLayers.lean",
+      "FiniteLaw": "../ranklean/FiniteLaw.lean",
+      "RankReading": "../ranklean/RankReading.lean",
+      "Priority": "../ranklean/Priority.lean",
+      "SortedLayer": "../ranklean/SortedLayer.lean",
+      "Experiment": "../ranklean/Experiment.lean",
+      "RankTheorem": "../ranklean/RankTheorem.lean",
+      "SharpRank": "../ranklean/SharpRank.lean",
+      "Extrema": "../ranklean/Extrema.lean",
+      "SeedCompression": "../ranklean/SeedCompression.lean",
+      "Fractional": "../harmoniclean/Fractional.lean",
+      "SoftChannel": "../softlean/SoftChannel.lean",
+      "PowerRows": "../softlean/PowerRows.lean"
+    },
+    "verified_against": [
+      "../layerslean/verification.json",
+      "../ranklean/verification.json",
+      "../harmoniclean/verification.json",
+      "../softlean/verification.json"
+    ]
+  },
+  "imports": {
+    "PrefixLayers.lean": [
+      "Mathlib.Analysis.Convex.Jensen",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "FiniteLaw.lean": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Perm",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "RankReading.lean": [
+      "FiniteLaw"
+    ],
+    "Priority.lean": [
+      "FiniteLaw",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Order.Interval.Finset.Fin",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Logic.Equiv.Basic",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.GroupTheory.Perm.Basic"
+    ],
+    "SortedLayer.lean": [
+      "Priority",
+      "PrefixLayers",
+      "Mathlib.Data.Fin.Tuple.Sort"
+    ],
+    "Experiment.lean": [
+      "RankReading",
+      "SortedLayer"
+    ],
+    "RankTheorem.lean": [
+      "Experiment"
+    ],
+    "SharpRank.lean": [
+      "RankTheorem"
+    ],
+    "Extrema.lean": [
+      "SharpRank"
+    ],
+    "SeedCompression.lean": [
+      "Extrema",
+      "Mathlib.MeasureTheory.Integral.Bochner.Set"
+    ],
+    "Fractional.lean": [
+      "Extrema",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+    ],
+    "SoftChannel.lean": [
+      "Fractional",
+      "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
+      "Mathlib.Analysis.Calculus.DerivativeTest",
+      "Mathlib.Analysis.Convex.Function"
+    ],
+    "PowerRows.lean": [
+      "SoftChannel"
+    ],
+    "ScoreTest.lean": [
+      "SeedCompression",
+      "PowerRows"
+    ],
+    "Separation.lean": [
+      "ScoreTest",
+      "Mathlib.Analysis.LocallyConvex.Separation",
+      "Mathlib.Analysis.Convex.Topology"
+    ],
+    "ExactScore.lean": [
+      "Separation"
+    ],
+    "GibbsLedger.lean": [
+      "ExactScore"
+    ],
+    "MaxStable.lean": [
+      "GibbsLedger",
+      "Mathlib.Probability.CDF",
+      "Mathlib.MeasureTheory.Constructions.Pi",
+      "Mathlib.MeasureTheory.Integral.Layercake",
+      "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals"
+    ],
+    "FiniteClock.lean": [
+      "MaxStable"
+    ],
+    "Swap.lean": [
+      "FiniteClock"
+    ],
+    "ExactBudget.lean": [
+      "Swap"
+    ],
+    "ClockLedger.lean": [
+      "ExactBudget"
+    ],
+    "Support.lean": [
+      "ClockLedger",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+    ],
+    "BoundaryRegion.lean": [
+      "Support"
+    ],
+    "ExactFrontier.lean": [
+      "BoundaryRegion"
+    ],
+    "ClockTangent.lean": [
+      "ExactFrontier",
+      "Mathlib.Analysis.Calculus.ParametricIntegral",
+      "Mathlib.Topology.Order.MonotoneContinuity"
+    ],
+    "EdgeValues.lean": [
+      "ClockTangent"
+    ],
+    "Balanced.lean": [
+      "EdgeValues"
+    ],
+    "Legendre.lean": [
+      "Balanced"
+    ],
+    "StrictGap.lean": [
+      "Legendre"
+    ],
+    "TiltGeometry.lean": [
+      "StrictGap"
+    ],
+    "ParametricDual.lean": [
+      "TiltGeometry"
+    ],
+    "Uniform.lean": [
+      "ParametricDual"
+    ],
+    "FixedAlphabet.lean": [
+      "Uniform"
+    ],
+    "EverySlope.lean": [
+      "FixedAlphabet"
+    ],
+    "ClockMoment.lean": [
+      "FixedAlphabet",
+      "Mathlib.NumberTheory.Harmonic.GammaDeriv",
+      "Mathlib.MeasureTheory.Integral.Pi"
+    ],
+    "SampleMean.lean": [
+      "ClockMoment",
+      "Mathlib.Probability.Independence.Integration"
+    ],
+    "StrictJensen.lean": [
+      "SampleMean"
+    ],
+    "Truncation.lean": [
+      "StrictJensen"
+    ],
+    "ClockLimit.lean": [
+      "Truncation"
+    ],
+    "GammaEdge.lean": [
+      "ClockLimit",
+      "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup"
+    ],
+    "GlobalInverse.lean": [
+      "GammaEdge"
+    ],
+    "SlopeControl.lean": [
+      "GlobalInverse"
+    ],
+    "Unrestricted.lean": [
+      "SlopeControl",
+      "EverySlope"
+    ],
+    "Corollaries.lean": [
+      "Unrestricted"
+    ],
+    "Check.lean": [
+      "Corollaries",
+      "Lean"
+    ]
+  },
+  "mathlib_references": {
+    "integral_exp_neg_Ioi": [
+      "Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.lean",
+      57,
+      "theorem integral_exp_neg_Ioi "
+    ],
+    "Real.eulerMascheroniConstant_eq_neg_deriv": [
+      "Mathlib/NumberTheory/Harmonic/GammaDeriv.lean",
+      91,
+      "lemma eulerMascheroniConstant_eq_neg_deriv "
+    ],
+    "Real.deriv_Gamma_one_eq_integral_log": [
+      "Mathlib/Analysis/SpecialFunctions/Gamma/Deriv.lean",
+      167,
+      "theorem deriv_Gamma_one_eq_integral_log "
+    ],
+    "Real.Gamma_eq_integral": [
+      "Mathlib/Analysis/SpecialFunctions/Gamma/Basic.lean",
+      405,
+      "theorem Gamma_eq_integral "
+    ],
+    "ProbabilityTheory.iIndepFun_pi": [
+      "Mathlib/Probability/Independence/Basic.lean",
+      894,
+      "lemma iIndepFun_pi "
+    ],
+    "ProbabilityTheory.IndepFun.integral_mul_eq_mul_integral": [
+      "Mathlib/Probability/Independence/Integration.lean",
+      404,
+      "lemma IndepFun.integral_mul_eq_mul_integral"
+    ],
+    "Real.convexOn_log_Gamma": [
+      "Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.lean",
+      111,
+      "theorem convexOn_log_Gamma "
+    ],
+    "geometric_hahn_banach_point_closed": [
+      "Mathlib/Analysis/LocallyConvex/Separation.lean",
+      223,
+      "theorem geometric_hahn_banach_point_closed "
+    ],
+    "geometric_hahn_banach_of_nonempty_interior_point": [
+      "Mathlib/Analysis/LocallyConvex/Separation.lean",
+      185,
+      "theorem geometric_hahn_banach_of_nonempty_interior_point"
+    ],
+    "MeasureTheory.lintegral_eq_lintegral_meas_lt": [
+      "Mathlib/MeasureTheory/Integral/Layercake.lean",
+      512,
+      "theorem lintegral_eq_lintegral_meas_lt "
+    ],
+    "MeasureTheory.Measure.pi_pi": [
+      "Mathlib/MeasureTheory/Constructions/Pi.lean",
+      290,
+      "theorem pi_pi "
+    ],
+    "MeasureTheory.tendsto_integral_of_dominated_convergence": [
+      "Mathlib/MeasureTheory/Integral/DominatedConvergence.lean",
+      57,
+      "theorem tendsto_integral_of_dominated_convergence "
+    ],
+    "hasDerivAt_integral_of_dominated_loc_of_deriv_le": [
+      "Mathlib/Analysis/Calculus/ParametricIntegral.lean",
+      569,
+      "theorem hasDerivAt_integral_of_dominated_loc_of_deriv_le "
+    ],
+    "MeasureTheory.measurePreserving_piCongrLeft": [
+      "Mathlib/MeasureTheory/Constructions/Pi.lean",
+      734,
+      "theorem measurePreserving_piCongrLeft "
+    ]
+  },
+  "mathlib_import_olean_sha256": {
+    "Mathlib.Analysis.Convex.Jensen": "94b7a198881f2a37b193b38bffa65effbc4fb1a4ff0d0d0cf50bca5b0b3f887c",
+    "Mathlib.Basic.Real.Basic": "47e972d32100969f0c7f6dc5a413dac152d941c4e14fc9cbc2d4b43e9d05ef63",
+    "Mathlib.Tactic.Positivity": "a16d40cb1dde8f4c177e7f9f0ab169aed3a9e29c8015070c8a1bca294ac8abd1",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic": "4e1fa86ea3d8a3528243ce4dec399b46f305ca4bdad8d7b70fb1b03ba964ac33",
+    "Mathlib.Algebra.BigOperators.Ring.Finset": "b52d267868cba593139f03b0fe336b4a76c25d607e00aff01ad83540d91acbc9",
+    "Mathlib.Data.Fintype.BigOperators": "0064738fc1b3b099237401af336fdb516b661981a83c70ab411f747aa6d0180a",
+    "Mathlib.Data.Fintype.Pi": "51139e0a8ce43a04cc0bfcff179b548bd034c1e6fd35894aac9cddf3192ac650",
+    "Mathlib.Data.Fintype.Perm": "49cf5a89af8f5ed33492552fc5c14e9c5b5cf2eca943a86edd0bb8fb9acdabd9",
+    "Mathlib.Tactic.Linarith": "93dc12bfc3fc322fc4ed054e013bdaba10b97da70f02f3eb2f177512e6a3f373",
+    "Mathlib.Tactic.Ring": "a8692039dfd1a85e1a1f422f0f9d6ec69ccc4ba24e829b034f94c2e435e815f4",
+    "Mathlib.Tactic.FieldSimp": "976875a59edb69c0d2f58e092b94e312a5b8d2176dac9eff3eeb7553c52693a1",
+    "Mathlib.Data.Finset.Powerset": "62131537aaf335b14e2d936e96f6da863dfb6373af33ed3154bb63dc512ed15b",
+    "Mathlib.Data.Fintype.Powerset": "4284b204416913b68a7fe6b01c1146b82c65785f789ab7248ad17aed9c350c42",
+    "Mathlib.Order.Interval.Finset.Fin": "18fed48bfe6ac3562cb491322e6e7785a39f59fa995ef3532f3ef5ba812161e5",
+    "Mathlib.Data.Fintype.EquivFin": "706709a7c74d6854350cec003b9ab008ab5df46c8c86ef02b040d29f38340c61",
+    "Mathlib.Logic.Equiv.Basic": "18fe44ef7cefa9cd6f32f6f3fe7c17a9fc2d94a9cc95fed180d6ebb6b86fa449",
+    "Mathlib.Data.Finset.Max": "50ab7519f950080b47a518a6ee1346135a6f32576254554064fb641ed28dad73",
+    "Mathlib.GroupTheory.Perm.Basic": "0cdd6849744f60ccfbbc9f6554ce8af03202c1ac673c149ad2c442ac8736fd4a",
+    "Mathlib.Data.Fin.Tuple.Sort": "f6a9b667b4d06ad0da459b0921c083a5f36425b829099be08f18fc13558b3f2b",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set": "8eb4b9d2963b417db919674d1f71bf0990f6c7e51d706121cd7b7a394f08b0f5",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Continuity": "61ab913f31bb3e942e39f54523d70463c2732d96bb870ddb43529458bf4a7fbf",
+    "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog": "2fd5e3f00bc67b529e964a4a963ced253acc2cd0474895a06266c335af246b21",
+    "Mathlib.Analysis.Calculus.DerivativeTest": "5c86dc9b76af71ea9c236c253fa870ddd34731b2c6a664bbcb0cbba5f10cd0a0",
+    "Mathlib.Analysis.Convex.Function": "d4d85c5efa9a584336f30b950ea9b0f01be599c9c46816631ce0015efdb61540",
+    "Mathlib.Analysis.LocallyConvex.Separation": "db444a59cdbbdc841210a65a97b9664194ed6dad260409d7ec2f442d9766b1cf",
+    "Mathlib.Analysis.Convex.Topology": "7071051b292599a1eaad2875dbf4b5656b1dd4e64447d87cbbaa4d71133a4766",
+    "Mathlib.Probability.CDF": "f42c4387eca5b02c1a17d87037cb55e9defa792f67d006f678970d6c306ad04f",
+    "Mathlib.MeasureTheory.Constructions.Pi": "6a2a102d0e301a9323b6a28e4de075d7e7f04367eb31f73f36bc4fe08f154ef9",
+    "Mathlib.MeasureTheory.Integral.Layercake": "35abbb3862c966563992b568f6aa597d175d78ad158533d1007da5101d3ea65c",
+    "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals": "4cd67ee0791009dc569bdcf5cc3d8caf8f2d54ef1bf6315808b2eac7bae28a12",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence": "23922376c45bd2d635fb67fb9b2e468e3a907c58449655e6db25f7ce18748838",
+    "Mathlib.Analysis.Calculus.ParametricIntegral": "31e11a57f286ecd092d81463e56c652df9499665d9ba83ed0c185cac246fe4d5",
+    "Mathlib.Topology.Order.MonotoneContinuity": "fa3574cbf20adaf124e08ce8cd808cd1ac8b8d31dcb063202dbd54495bd4d52b",
+    "Mathlib.NumberTheory.Harmonic.GammaDeriv": "5038f0f0c2162fbd080e72ed9cddb87b5820b2847ffb549c96baf04799d8e6cc",
+    "Mathlib.MeasureTheory.Integral.Pi": "85b8fff0ba7aad8b821a504a425a88c7ac4dd68c267082c720e778975842af4f",
+    "Mathlib.Probability.Independence.Integration": "34b68862a4a2ce7656377663dc7335734870f01d725bc7a7a550548fe858370c",
+    "Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup": "865aef52d5870ab6fb0b171f9215eeec9f8f33c31c129503caeaad14c79ed1a4"
+  },
+  "sha256": {
+    "PrefixLayers.lean": "7cba7a856e91b76d386ecab6551385ee9480756fd6281b2baf67d24bdd290104",
+    "FiniteLaw.lean": "8d5c5a2c328ee42b9b2b744412140560d9b438afef81a76419b964ae977c1004",
+    "RankReading.lean": "201295a180698c4eb2167c10957b24afa477f8894d7740a2651870a3fc81fa44",
+    "Priority.lean": "e93a193f226f2de4ef5a647d7b3462c110397a6de54dcbcfe264a950574b58fc",
+    "SortedLayer.lean": "127efa2cbb06e14472a1d0c25ad1eddab59688bc5979af6ca7741a3f727e87c2",
+    "Experiment.lean": "04ae559692f1b7c06b1c518843ebd0c8a75415a5b60e5c2bf266825054add918",
+    "RankTheorem.lean": "83bfdc0d25538a38374f8c14e15d9d2ed05162dce35c57d0f1a1dfb51f8c0403",
+    "SharpRank.lean": "92418fbcae3aaab879e1d596d703d97f4cc0497a2c15a6ca3e1d03f44657a7de",
+    "Extrema.lean": "555f000bbafd72704852043e435cfe6fab432cebb69c29d6d36fb93cbbd32dee",
+    "SeedCompression.lean": "f8ec94a59c3db42d59cc817f2114dd09948825a1d67ebe323072ca7543395a9d",
+    "Fractional.lean": "6f9e49c888110713802b16d919a2c32c549c0ef7450618ea29aef2a0e24b0073",
+    "SoftChannel.lean": "c9a6f099ba8cee11da7cf67754e1d11ed76f80f1a2e30d0867777689d6b95614",
+    "PowerRows.lean": "93f4ee87c998745475652a89f4ca93d2daea02e7070e20c6f376d4d2d5908802",
+    "ScoreTest.lean": "e9ff2c72f115daaa307605525987cb30cefb000648d7777c00c2eec58da8051d",
+    "Separation.lean": "3b27ccb82e19ddc84c74bc8c804f7c946168fbe978f24f96d5e1893ab6923afd",
+    "ExactScore.lean": "d65182c0506c4d3e211b5b1ceedc6279a390da7b3e157f40297f32bcbae346dc",
+    "GibbsLedger.lean": "d5e87fb06df395604fcf05c0922a5466b9a32255d8df41f015884ffe8c02648d",
+    "MaxStable.lean": "a8339ca1839bc1249da497e476f1659e92ac8bd9343f7b47e0c78f4b03115e20",
+    "FiniteClock.lean": "b708ecf65d09983156d3726c7b5175f3fd2ef79646ef3a83c6a4e0d4bddd34b6",
+    "Swap.lean": "7245bd7d9206dfe7efe0a065dc3572f7244df7fda6923674500657793f3a5d28",
+    "ExactBudget.lean": "c74d319f04b4fed7799d56abfa749d46cb29e1394af711fc1615297ff1b6f8ac",
+    "ClockLedger.lean": "7280aa77273bd01ae8891d5e87d2264c408d3b1ba2e69018b6277f3062d2d87f",
+    "Support.lean": "c3730ed8f7e12a5f73eecb3bfeee33bf47ff72d7b77b44426453bcf3ffb2527b",
+    "BoundaryRegion.lean": "be0bfe269b7475298e174a039168b4d08b6eea94befe5a990b81b591ef59d647",
+    "ExactFrontier.lean": "f072bb753703775e8b97647e99cc968ea269dfee840e535ea00f988f203ad96d",
+    "ClockTangent.lean": "2f019c8ee3fc0bd87876b7409c5360d7a584717a42bc479cc48000fe1bb81097",
+    "EdgeValues.lean": "e6ae371da191419331f0297a8e815b5b37c3115948133408a1596e5d5b1ae690",
+    "Balanced.lean": "df4e11dc5e741b516ba665c2fd6a1024da93effb038dd967161ab36d18d522e4",
+    "Legendre.lean": "29cf8ea2306548fba37f0094fc548d18653262e5ee63529a024fe714df2d91e1",
+    "StrictGap.lean": "a89705efc40833ce7ae941fb21f43928d6fefef7a05922202572edb86c94b5c1",
+    "TiltGeometry.lean": "490e6bcf4692bf67bf1e531a2ab6b5100c77d14ca05017e944b52a3af6452960",
+    "ParametricDual.lean": "186ccdd6d0ce226a8b92301d5353d8a612898d733be10e90efac7cb27b9a9edb",
+    "Uniform.lean": "a82adff1828e99f11d26797d5de333eb1e8712be5d268fc703149881bb0ecc67",
+    "FixedAlphabet.lean": "0693f7401e3b26830efc9a9e1fca5a16f29893807e31eed8fa246f17a2fff9cf",
+    "EverySlope.lean": "3da5da2f188d8a46b9197f696d5f170dafe7596f4e105d29c480c1930256207d",
+    "ClockMoment.lean": "563c83367c47ea328a9b438cc62829021ebd4c83b73362ed580ea0c19256578a",
+    "SampleMean.lean": "c3ab663a07da704b8133463a1b1da6f703fbe089aa04ea939f3d6f2b7575709e",
+    "StrictJensen.lean": "29c2ed9687ced01b0b9ad6ce4f006aa1f597e541946ce7b946fe6f1ef614a9ee",
+    "Truncation.lean": "9c5d261bffed76b36ebae4c1dd688115f97cafad060ca953c30479a8ff8c68f8",
+    "ClockLimit.lean": "542714841253a4475161be8bf27757dd27f7dba6e179a4fda5c738246c4dea9e",
+    "GammaEdge.lean": "ebbfe3cf304513d60561fe9eccda180cc3d215d0ddf50207b3c54b1d679dd98d",
+    "GlobalInverse.lean": "10d910aedad587ca57ab1c41fd1393cb3de38c3f78f7431039e13797c774e9eb",
+    "SlopeControl.lean": "74beb9baceef9e99ff778614849ebb217c63ab9eedd198f4e76a9e4d57aaeb84",
+    "Unrestricted.lean": "13c551a624e8f418e36f3b9c45cbe5db778be4ebda7f3d25e80ac8a0d62d0b15",
+    "Corollaries.lean": "d23c62cd71d54e09c7a54527360eb7981b7d99b390732620457d1d2b1d969a47",
+    "Check.lean": "3926c37a31e2a78dfeb374f2c0e02c3ac6ea43420ab9edd2f9804a73ddce4b23"
+  },
+  "lean_flags": [
+    "-j2",
+    "--tstack=131072",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "counts": {
+    "ExactBudget": 27,
+    "BoundaryRegion": 28,
+    "Balanced": 14,
+    "ParametricDual": 7,
+    "Uniform": 18,
+    "EverySlope": 7,
+    "MaxStable": 36,
+    "GammaEdge": 18,
+    "GlobalInverse": 8,
+    "Legendre": 17,
+    "FiniteClock": 35,
+    "ClockLedger": 22,
+    "ScoreTest": 17,
+    "Separation": 18,
+    "FixedAlphabet": 14,
+    "ExactFrontier": 19,
+    "Support": 18,
+    "Swap": 17,
+    "ClockLimit": 4,
+    "SampleMean": 17,
+    "StrictJensen": 5,
+    "ClockTangent": 16,
+    "GibbsLedger": 30,
+    "ExactScore": 8,
+    "TiltGeometry": 14,
+    "ClockMoment": 24,
+    "StrictGap": 13,
+    "Truncation": 16,
+    "EdgeValues": 17,
+    "SlopeControl": 5,
+    "Corollaries": 7,
+    "Unrestricted": 8,
+    "Priority": 24,
+    "PrefixLayers": 18,
+    "FiniteLaw": 74,
+    "Fractional": 54,
+    "SortedLayer": 41,
+    "Experiment": 54,
+    "Extrema": 17,
+    "SeedCompression": 14,
+    "RankTheorem": 18,
+    "SharpRank": 22,
+    "RankReading": 6,
+    "PowerRows": 19,
+    "SoftChannel": 53
+  },
+  "declarations": 938,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "DualClock.test_iff",
+      "SoftPrice.cross_lower"
+    ],
+    [
+      "DualClock.test_iff",
+      "RankRead.push_active"
+    ],
+    [
+      "RankRead.Model.earned_le",
+      "RankRead.Model.Hstar_attained"
+    ],
+    [
+      "RankRead.Model.earned_le",
+      "RankRead.Model.shift_earned"
+    ],
+    [
+      "RankRead.Model.score_lower",
+      "RankRead.Model.earned_le"
+    ],
+    [
+      "RankRead.Model.score_lower",
+      "DualClock.test_iff"
+    ],
+    [
+      "RankRead.Model.hull_lower",
+      "RankRead.Model.Hstar_le_seed"
+    ],
+    [
+      "RankRead.Model.dual_approx",
+      "RankRead.Model.hull_lower"
+    ],
+    [
+      "RankRead.Model.dual_approx",
+      "RankRead.Model.optimum_mem"
+    ],
+    [
+      "RankRead.Model.dual_approx",
+      "geometric_hahn_banach_point_closed"
+    ],
+    [
+      "RankRead.Model.exact_score",
+      "DualClock.compact_box"
+    ],
+    [
+      "RankRead.Model.exact_score",
+      "RankRead.Model.earned_le"
+    ],
+    [
+      "RankRead.Model.exact_score",
+      "RankRead.Model.dual_approx"
+    ],
+    [
+      "RankRead.Model.exact_score",
+      "RankRead.Model.clip_valid"
+    ],
+    [
+      "DualClock.kl_zero",
+      "DualClock.kl_identity"
+    ],
+    [
+      "DualClock.kl_zero",
+      "SoftPrice.cross_equal"
+    ],
+    [
+      "DualClock.potential_identity",
+      "DualClock.gibbs"
+    ],
+    [
+      "RankRead.Model.seed_ledger",
+      "DualClock.potential_identity"
+    ],
+    [
+      "RankRead.Model.seed_ledger",
+      "RankRead.Model.shift_marginal"
+    ],
+    [
+      "RankRead.Model.direct_identity",
+      "DualClock.potential_identity"
+    ],
+    [
+      "RankRead.Model.finite_certificate",
+      "RankRead.Model.score_lower"
+    ],
+    [
+      "RankRead.Model.finite_certificate",
+      "RankRead.Model.direct_identity"
+    ],
+    [
+      "RankRead.Model.finite_certificate",
+      "RankRead.Model.seed_ledger"
+    ],
+    [
+      "DualClock.raw_tail",
+      "DualClock.raw_cdf"
+    ],
+    [
+      "DualClock.raw_integrable",
+      "DualClock.raw_tail"
+    ],
+    [
+      "DualClock.raw_integrable",
+      "MeasureTheory.lintegral_eq_lintegral_meas_lt"
+    ],
+    [
+      "DualClock.G_int",
+      "DualClock.raw_integrable"
+    ],
+    [
+      "DualClock.best_map",
+      "DualClock.raw_cdf"
+    ],
+    [
+      "DualClock.best_map",
+      "MeasureTheory.Measure.pi_pi"
+    ],
+    [
+      "DualClock.best_zero",
+      "DualClock.best_map"
+    ],
+    [
+      "DualClock.best_zero",
+      "DualClock.raw_integrable"
+    ],
+    [
+      "DualClock.best_zero",
+      "DualClock.centered_best"
+    ],
+    [
+      "DualClock.Partition.weighted_read",
+      "RankRead.integral_fibres"
+    ],
+    [
+      "DualClock.Partition.weighted_read",
+      "DualClock.Partition.score_integral"
+    ],
+    [
+      "DualClock.Partition.test",
+      "DualClock.best_zero"
+    ],
+    [
+      "DualClock.Partition.test",
+      "DualClock.Partition.weighted_read"
+    ],
+    [
+      "DualClock.Partition.winner_law",
+      "DualClock.Partition.test"
+    ],
+    [
+      "DualClock.Partition.winner_law",
+      "SoftPrice.cross_equal"
+    ],
+    [
+      "DualClock.Partition.winner_law",
+      "DualClock.best_zero"
+    ],
+    [
+      "DualClock.Partition.winner_law",
+      "DualClock.winner_exact"
+    ],
+    [
+      "RankRead.Model.canonical_saturated",
+      "DualClock.Partition.winner_law"
+    ],
+    [
+      "RankRead.Model.canonical_saturated",
+      "DualClock.Partition.test"
+    ],
+    [
+      "RankRead.Model.transpose_values",
+      "RankRead.Model.saturation_identity"
+    ],
+    [
+      "RankRead.Model.transpose_values",
+      "RankRead.Model.Hstar_le_seed"
+    ],
+    [
+      "RankRead.Model.transpose_values",
+      "RankRead.Model.score_lower"
+    ],
+    [
+      "RankRead.Model.swap_exact",
+      "RankRead.Model.transpose_values"
+    ],
+    [
+      "RankRead.Model.swap_exact",
+      "RankRead.Model.canonical_saturated"
+    ],
+    [
+      "RankRead.Model.refine_certificate",
+      "RankRead.Model.refine_keep"
+    ],
+    [
+      "RankRead.Model.refine_certificate",
+      "RankRead.Model.refine_marginal"
+    ],
+    [
+      "RankRead.Model.refine_certificate",
+      "RankRead.Model.refine_noise"
+    ],
+    [
+      "RankRead.Model.refine_certificate",
+      "RankRead.Model.positive_version"
+    ],
+    [
+      "DualClock.exchange",
+      "RankRead.Model.refine_certificate"
+    ],
+    [
+      "DualClock.exchange",
+      "RankRead.Model.transpose_values"
+    ],
+    [
+      "DualClock.exact_reciprocity",
+      "DualClock.exchange"
+    ],
+    [
+      "DualClock.Partition.ledger",
+      "DualClock.Partition.expected_reward"
+    ],
+    [
+      "DualClock.Partition.ledger",
+      "DualClock.reward_identity"
+    ],
+    [
+      "RankRead.Model.clock_ledger",
+      "DualClock.Partition.ledger"
+    ],
+    [
+      "RankRead.Model.clock_ledger",
+      "RankRead.Model.canonical_saturated"
+    ],
+    [
+      "RankRead.Model.clock_ledger",
+      "RankRead.Model.saturation_identity"
+    ],
+    [
+      "RankRead.Model.clock_upper",
+      "RankRead.Model.clock_ledger"
+    ],
+    [
+      "DualClock.chosen_limit",
+      "DualClock.reward_in_law"
+    ],
+    [
+      "DualClock.chosen_limit",
+      "DualClock.reward_sigma"
+    ],
+    [
+      "DualClock.integrated_limit",
+      "DualClock.chosen_limit"
+    ],
+    [
+      "DualClock.integrated_limit",
+      "MeasureTheory.tendsto_integral_of_dominated_convergence"
+    ],
+    [
+      "DualClock.all_scores",
+      "DualClock.integrated_limit"
+    ],
+    [
+      "DualClock.all_scores",
+      "DualClock.Partition.expected_reward"
+    ],
+    [
+      "DualClock.all_scores",
+      "DualClock.Partition.test"
+    ],
+    [
+      "DualClock.support_iff",
+      "RankRead.Model.clock_upper"
+    ],
+    [
+      "DualClock.support_iff",
+      "DualClock.all_scores"
+    ],
+    [
+      "DualClock.support_iff",
+      "RankRead.Model.swap_exact"
+    ],
+    [
+      "DualClock.support_swapped",
+      "DualClock.support_iff"
+    ],
+    [
+      "DualClock.reciprocal",
+      "DualClock.support_swapped"
+    ],
+    [
+      "DualClock.reciprocal",
+      "DualClock.support_iff"
+    ],
+    [
+      "DualClock.region_convex",
+      "DualClock.join_mean"
+    ],
+    [
+      "DualClock.region_realize",
+      "RankRead.Model.refine_certificate"
+    ],
+    [
+      "DualClock.top_boundary",
+      "DualClock.region_realize"
+    ],
+    [
+      "DualClock.support_coefficients",
+      "DualClock.top_boundary"
+    ],
+    [
+      "DualClock.support_coefficients",
+      "DualClock.region_convex"
+    ],
+    [
+      "DualClock.support_coefficients",
+      "DualClock.region_interior"
+    ],
+    [
+      "DualClock.support_coefficients",
+      "geometric_hahn_banach_of_nonempty_interior_point"
+    ],
+    [
+      "DualClock.supporting_value",
+      "DualClock.support_coefficients"
+    ],
+    [
+      "DualClock.supporting_value",
+      "RankRead.Model.exact_score"
+    ],
+    [
+      "DualClock.supporting_value",
+      "DualClock.support_iff"
+    ],
+    [
+      "DualClock.fixed_frontier",
+      "DualClock.supporting_value"
+    ],
+    [
+      "DualClock.fixed_frontier",
+      "DualClock.frontier_le"
+    ],
+    [
+      "DualClock.tangent",
+      "hasDerivAt_integral_of_dominated_loc_of_deriv_le"
+    ],
+    [
+      "DualClock.tangent",
+      "DualClock.path_derivative"
+    ],
+    [
+      "DualClock.stationary_origin",
+      "DualClock.tangent"
+    ],
+    [
+      "DualClock.stationary_origin",
+      "DualClock.G_zero"
+    ],
+    [
+      "DualClock.small_slope",
+      "DualClock.stationary_origin"
+    ],
+    [
+      "DualClock.dual_at_H",
+      "DualClock.small_slope"
+    ],
+    [
+      "DualClock.dual_at_H",
+      "DualClock.reciprocal"
+    ],
+    [
+      "DualClock.frontier_lt",
+      "DualClock.small_slope"
+    ],
+    [
+      "DualClock.frontier_involution",
+      "DualClock.reverse_upper"
+    ],
+    [
+      "DualClock.frontier_involution",
+      "DualClock.interior_contact"
+    ],
+    [
+      "DualClock.dual_all",
+      "DualClock.fixed_frontier"
+    ],
+    [
+      "DualClock.dual_all",
+      "DualClock.dual_at_H"
+    ],
+    [
+      "DualClock.intercept",
+      "DualClock.recenter"
+    ],
+    [
+      "DualClock.intercept",
+      "DualClock.ceiling_continuous"
+    ],
+    [
+      "DualClock.balanced_mean",
+      "DualClock.tangent"
+    ],
+    [
+      "DualClock.balanced_mean",
+      "DualClock.Fp_le"
+    ],
+    [
+      "DualClock.Fp_reciprocal",
+      "DualClock.intercept"
+    ],
+    [
+      "DualClock.Fp_reciprocal",
+      "DualClock.center_scale"
+    ],
+    [
+      "DualClock.saving_identity",
+      "DualClock.dual_all"
+    ],
+    [
+      "DualClock.saving_identity",
+      "DualClock.line_le"
+    ],
+    [
+      "DualClock.Jp_strict",
+      "DualClock.frontier_strict"
+    ],
+    [
+      "DualClock.inverse_spec",
+      "DualClock.saving_identity"
+    ],
+    [
+      "DualClock.inverse_spec",
+      "DualClock.frontier_involution"
+    ],
+    [
+      "DualClock.Jp_continuous",
+      "DualClock.Jp_bijective"
+    ],
+    [
+      "DualClock.fixed_marginal_duality",
+      "DualClock.saving_identity"
+    ],
+    [
+      "DualClock.fixed_marginal_duality",
+      "DualClock.inverse_spec"
+    ],
+    [
+      "DualClock.fixed_marginal_duality",
+      "DualClock.information_eq"
+    ],
+    [
+      "DualClock.finite_information_approximation",
+      "DualClock.exact_approximation"
+    ],
+    [
+      "DualClock.finite_information_approximation",
+      "DualClock.inverse_spec"
+    ],
+    [
+      "DualClock.excess_positive",
+      "DualClock.clock_spread"
+    ],
+    [
+      "DualClock.excess_positive",
+      "DualClock.kl_zero"
+    ],
+    [
+      "DualClock.strict_cost",
+      "DualClock.excess_positive"
+    ],
+    [
+      "DualClock.strict_cost",
+      "RankRead.Model.clock_ledger"
+    ],
+    [
+      "DualClock.interior_unattained",
+      "DualClock.strict_cost"
+    ],
+    [
+      "DualClock.integrated_remainder",
+      "DualClock.point_remainder"
+    ],
+    [
+      "DualClock.integrated_remainder",
+      "DualClock.balanced_mean"
+    ],
+    [
+      "DualClock.slope_bound",
+      "DualClock.integrated_remainder"
+    ],
+    [
+      "DualClock.strict_slope",
+      "DualClock.clock_spread"
+    ],
+    [
+      "DualClock.strict_slope",
+      "DualClock.zero_tilt_gap"
+    ],
+    [
+      "DualClock.normalized_unique",
+      "DualClock.intercept_shift"
+    ],
+    [
+      "DualClock.Fp_derivative",
+      "DualClock.slope_bound"
+    ],
+    [
+      "DualClock.Fp_derivative",
+      "DualClock.sandwich_derivative"
+    ],
+    [
+      "DualClock.parametric",
+      "DualClock.interior_contact"
+    ],
+    [
+      "DualClock.parametric",
+      "DualClock.inverse_contact"
+    ],
+    [
+      "DualClock.parametric",
+      "DualClock.derivative_strict"
+    ],
+    [
+      "DualClock.parametric",
+      "DualClock.contact"
+    ],
+    [
+      "DualClock.uniform_mean",
+      "DualClock.clock_permute"
+    ],
+    [
+      "DualClock.uniform_mean",
+      "MeasureTheory.measurePreserving_piCongrLeft"
+    ],
+    [
+      "DualClock.ceiling_spread",
+      "DualClock.mean_kernel"
+    ],
+    [
+      "DualClock.ceiling_spread",
+      "DualClock.exp_ratio"
+    ],
+    [
+      "DualClock.Fp_uniform",
+      "DualClock.ceiling_spread"
+    ],
+    [
+      "DualClock.Fp_le_uniform",
+      "DualClock.ceiling_spread"
+    ],
+    [
+      "RankRead.Model.level_upper",
+      "RankRead.Model.clock_upper"
+    ],
+    [
+      "RankRead.Model.level_upper",
+      "DualClock.Fp_le_uniform"
+    ],
+    [
+      "RankRead.Model.swapped_upper",
+      "RankRead.Model.level_upper"
+    ],
+    [
+      "RankRead.Model.swapped_upper",
+      "RankRead.Model.swap_exact"
+    ],
+    [
+      "RankRead.Model.finite_alphabet_bounds",
+      "RankRead.Model.level_upper"
+    ],
+    [
+      "RankRead.Model.finite_alphabet_bounds",
+      "RankRead.Model.swapped_upper"
+    ],
+    [
+      "RankRead.Model.finite_alphabet_bounds",
+      "DualClock.Fp_uniform"
+    ],
+    [
+      "DualClock.absolute_costs",
+      "DualClock.fixed_marginal_duality"
+    ],
+    [
+      "DualClock.absolute_costs",
+      "RankRead.Model.finite_alphabet_bounds"
+    ],
+    [
+      "DualClock.absolute_savings",
+      "DualClock.fixed_marginal_duality"
+    ],
+    [
+      "DualClock.absolute_savings",
+      "RankRead.Model.finite_alphabet_bounds"
+    ],
+    [
+      "DualClock.alphabet_duality",
+      "DualClock.absolute_costs"
+    ],
+    [
+      "DualClock.alphabet_duality",
+      "DualClock.absolute_savings"
+    ],
+    [
+      "DualClock.scaled_intercept",
+      "DualClock.center_scale"
+    ],
+    [
+      "DualClock.scaled_intercept",
+      "DualClock.Fp_reciprocal"
+    ],
+    [
+      "DualClock.scaled_intercept",
+      "DualClock.normalized_unique"
+    ],
+    [
+      "DualClock.Fp_origin",
+      "DualClock.stationary_origin"
+    ],
+    [
+      "DualClock.Fp_origin",
+      "DualClock.Fp_derivative"
+    ],
+    [
+      "DualClock.derivative_reciprocal",
+      "DualClock.Fp_smooth"
+    ],
+    [
+      "DualClock.derivative_reciprocal",
+      "DualClock.Fp_reciprocal"
+    ],
+    [
+      "DualClock.interior_derivative",
+      "DualClock.Fp_origin"
+    ],
+    [
+      "DualClock.interior_derivative",
+      "DualClock.derivative_strict"
+    ],
+    [
+      "DualClock.interior_derivative",
+      "DualClock.derivative_reciprocal"
+    ],
+    [
+      "DualClock.interior_derivative",
+      "DualClock.strict_slope"
+    ],
+    [
+      "DualClock.equation_seven",
+      "DualClock.parametric"
+    ],
+    [
+      "DualClock.equation_seven",
+      "DualClock.interior_derivative"
+    ],
+    [
+      "DualClock.exponential_map",
+      "integral_exp_neg_Ioi"
+    ],
+    [
+      "DualClock.exponential_map",
+      "DualClock.raw_cdf"
+    ],
+    [
+      "DualClock.raw_formula",
+      "DualClock.exponential_map"
+    ],
+    [
+      "DualClock.center_eq",
+      "DualClock.raw_formula"
+    ],
+    [
+      "DualClock.center_eq",
+      "Real.eulerMascheroniConstant_eq_neg_deriv"
+    ],
+    [
+      "DualClock.center_eq",
+      "Real.deriv_Gamma_one_eq_integral_log"
+    ],
+    [
+      "DualClock.log_mg",
+      "DualClock.center_eq"
+    ],
+    [
+      "DualClock.mg_formula",
+      "DualClock.raw_formula"
+    ],
+    [
+      "DualClock.mg_formula",
+      "Real.Gamma_eq_integral"
+    ],
+    [
+      "DualClock.cross_zero",
+      "ProbabilityTheory.iIndepFun_pi"
+    ],
+    [
+      "DualClock.cross_zero",
+      "ProbabilityTheory.IndepFun.integral_mul_eq_mul_integral"
+    ],
+    [
+      "DualClock.second_moment",
+      "DualClock.cross_zero"
+    ],
+    [
+      "DualClock.avg_exp_mean",
+      "DualClock.mg_formula"
+    ],
+    [
+      "DualClock.Λ_integral",
+      "DualClock.avg_log"
+    ],
+    [
+      "DualClock.strict_Jensen",
+      "DualClock.Λ_integral"
+    ],
+    [
+      "DualClock.strict_Jensen",
+      "DualClock.avg_exp_mean"
+    ],
+    [
+      "DualClock.strict_Jensen",
+      "DualClock.upper_event"
+    ],
+    [
+      "DualClock.strict_Jensen",
+      "DualClock.log_mg"
+    ],
+    [
+      "DualClock.mu_limit",
+      "MeasureTheory.tendsto_integral_of_dominated_convergence"
+    ],
+    [
+      "DualClock.mu_limit",
+      "DualClock.mg_formula"
+    ],
+    [
+      "DualClock.point_lower",
+      "DualClock.inverse_average"
+    ],
+    [
+      "DualClock.average_lower",
+      "DualClock.point_lower"
+    ],
+    [
+      "DualClock.average_lower",
+      "DualClock.Λ_integral"
+    ],
+    [
+      "DualClock.average_lower",
+      "DualClock.avg_exp_mean"
+    ],
+    [
+      "DualClock.average_lower",
+      "DualClock.second_moment"
+    ],
+    [
+      "DualClock.eventually_large",
+      "DualClock.average_lower"
+    ],
+    [
+      "DualClock.eventually_large",
+      "DualClock.mu_limit"
+    ],
+    [
+      "DualClock.Λ_limit",
+      "DualClock.strict_Jensen"
+    ],
+    [
+      "DualClock.Λ_limit",
+      "DualClock.eventually_large"
+    ],
+    [
+      "DualClock.Λinf_strict",
+      "DualClock.recurrence"
+    ],
+    [
+      "DualClock.Λinf_strict",
+      "Real.convexOn_log_Gamma"
+    ],
+    [
+      "DualClock.Λinf_strict",
+      "strictConcaveOn_log_Ioi"
+    ],
+    [
+      "DualClock.Λinf_large",
+      "DualClock.recurrence"
+    ],
+    [
+      "DualClock.boundary_zero",
+      "DualClock.Λinf_stationary"
+    ],
+    [
+      "DualClock.boundary_attained",
+      "DualClock.Λinf_large"
+    ],
+    [
+      "DualClock.inverse_eq",
+      "DualClock.boundary_attained"
+    ],
+    [
+      "DualClock.slope_price_strict",
+      "DualClock.Λinf_strict"
+    ],
+    [
+      "DualClock.positive_slope",
+      "DualClock.boundary_attained"
+    ],
+    [
+      "DualClock.positive_slope",
+      "DualClock.slope_price_strict"
+    ],
+    [
+      "DualClock.Λ_scale",
+      "DualClock.support_iff"
+    ],
+    [
+      "DualClock.Λ_scale",
+      "RankRead.Model.level_upper"
+    ],
+    [
+      "DualClock.local_budget",
+      "DualClock.eventually_large"
+    ],
+    [
+      "DualClock.local_budget",
+      "DualClock.Λ_mono"
+    ],
+    [
+      "DualClock.slope_control",
+      "DualClock.local_budget"
+    ],
+    [
+      "DualClock.slope_control",
+      "DualClock.eventually_large"
+    ],
+    [
+      "DualClock.slope_control",
+      "DualClock.Λ_scale"
+    ],
+    [
+      "DualClock.eventual_inverse",
+      "DualClock.slope_control"
+    ],
+    [
+      "DualClock.eventual_inverse",
+      "DualClock.inverse_spec"
+    ],
+    [
+      "DualClock.unlimited_ratio",
+      "DualClock.strict_Jensen"
+    ],
+    [
+      "DualClock.unlimited_ratio",
+      "RankRead.Model.swapped_upper"
+    ],
+    [
+      "DualClock.unlimited_strict",
+      "DualClock.unlimited_ratio"
+    ],
+    [
+      "DualClock.unlimited_strict",
+      "DualClock.boundary_attained"
+    ],
+    [
+      "DualClock.unlimited_approximation",
+      "DualClock.eventual_inverse"
+    ],
+    [
+      "DualClock.unlimited_approximation",
+      "DualClock.finite_information_approximation"
+    ],
+    [
+      "DualClock.unlimited_approximation",
+      "DualClock.unlimited_strict"
+    ],
+    [
+      "DualClock.unlimited_approach",
+      "DualClock.unlimited_approximation"
+    ],
+    [
+      "DualClock.unrestricted_duality",
+      "DualClock.unlimited_approach"
+    ],
+    [
+      "DualClock.unrestricted_duality",
+      "DualClock.inverse_eq"
+    ],
+    [
+      "DualClock.unrestricted_duality",
+      "DualClock.inverse_unique"
+    ],
+    [
+      "DualClock.unrestricted_duality",
+      "DualClock.unlimited_upper"
+    ],
+    [
+      "DualClock.max_winner",
+      "DualClock.best_zero"
+    ],
+    [
+      "DualClock.max_winner",
+      "DualClock.Partition.winner_law"
+    ],
+    [
+      "DualClock.every_positive_slope",
+      "DualClock.positive_entropy"
+    ],
+    [
+      "DualClock.every_positive_slope",
+      "DualClock.equation_seven"
+    ],
+    [
+      "DualClock.every_positive_slope",
+      "DualClock.interior_derivative"
+    ],
+    [
+      "DualClock.unique_equation",
+      "DualClock.positive_slope"
+    ],
+    [
+      "DualClock.unique_equation",
+      "DualClock.slope_price_strict"
+    ]
+  ],
+  "print_axioms": {
+    "DualClock.test_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.score_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.exact_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.direct_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.seed_ledger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.finite_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.best_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.best_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Partition.test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Partition.winner_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.swap_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.refine_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.exact_reciprocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.clock_ledger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.support_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.reciprocal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.fixed_frontier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.exact_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.normalized_intercept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.balanced_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Fp_reciprocal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Jp_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Jp_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Jp_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.fixed_marginal_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.finite_information_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.interior_unattained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.normalized_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Fp_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Fp_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankRead.Model.finite_alphabet_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.alphabet_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.scaled_intercept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.derivative_reciprocal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.equation_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.center_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.mg_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Λ_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.strict_Jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.average_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Λ_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.Λinf_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.positive_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.inverse_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.slope_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.unlimited_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.unlimited_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.unrestricted_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.max_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.every_positive_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DualClock.unique_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "PrefixLayers": [
+      "replaying PrefixLayers"
+    ],
+    "FiniteLaw": [
+      "replaying FiniteLaw"
+    ],
+    "RankReading": [
+      "replaying RankReading"
+    ],
+    "Priority": [
+      "replaying Priority"
+    ],
+    "SortedLayer": [
+      "replaying SortedLayer"
+    ],
+    "Experiment": [
+      "replaying Experiment"
+    ],
+    "RankTheorem": [
+      "replaying RankTheorem"
+    ],
+    "SharpRank": [
+      "replaying SharpRank"
+    ],
+    "Extrema": [
+      "replaying Extrema"
+    ],
+    "SeedCompression": [
+      "replaying SeedCompression"
+    ],
+    "Fractional": [
+      "replaying Fractional"
+    ],
+    "SoftChannel": [
+      "replaying SoftChannel"
+    ],
+    "PowerRows": [
+      "replaying PowerRows"
+    ],
+    "ScoreTest": [
+      "replaying ScoreTest"
+    ],
+    "Separation": [
+      "replaying Separation"
+    ],
+    "ExactScore": [
+      "replaying ExactScore"
+    ],
+    "GibbsLedger": [
+      "replaying GibbsLedger"
+    ],
+    "MaxStable": [
+      "replaying MaxStable"
+    ],
+    "FiniteClock": [
+      "replaying FiniteClock"
+    ],
+    "Swap": [
+      "replaying Swap"
+    ],
+    "ExactBudget": [
+      "replaying ExactBudget"
+    ],
+    "ClockLedger": [
+      "replaying ClockLedger"
+    ],
+    "Support": [
+      "replaying Support"
+    ],
+    "BoundaryRegion": [
+      "replaying BoundaryRegion"
+    ],
+    "ExactFrontier": [
+      "replaying ExactFrontier"
+    ],
+    "ClockTangent": [
+      "replaying ClockTangent"
+    ],
+    "EdgeValues": [
+      "replaying EdgeValues"
+    ],
+    "Balanced": [
+      "replaying Balanced"
+    ],
+    "Legendre": [
+      "replaying Legendre"
+    ],
+    "StrictGap": [
+      "replaying StrictGap"
+    ],
+    "TiltGeometry": [
+      "replaying TiltGeometry"
+    ],
+    "ParametricDual": [
+      "replaying ParametricDual"
+    ],
+    "Uniform": [
+      "replaying Uniform"
+    ],
+    "FixedAlphabet": [
+      "replaying FixedAlphabet"
+    ],
+    "EverySlope": [
+      "replaying EverySlope"
+    ],
+    "ClockMoment": [
+      "replaying ClockMoment"
+    ],
+    "SampleMean": [
+      "replaying SampleMean"
+    ],
+    "StrictJensen": [
+      "replaying StrictJensen"
+    ],
+    "Truncation": [
+      "replaying Truncation"
+    ],
+    "ClockLimit": [
+      "replaying ClockLimit"
+    ],
+    "GammaEdge": [
+      "replaying GammaEdge"
+    ],
+    "GlobalInverse": [
+      "replaying GlobalInverse"
+    ],
+    "SlopeControl": [
+      "replaying SlopeControl"
+    ],
+    "Unrestricted": [
+      "replaying Unrestricted"
+    ],
+    "Corollaries": [
+      "replaying Corollaries"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "Mathlib source check",
+      "exit": 0
+    },
+    {
+      "stage": "dependency plausible",
+      "exit": 0
+    },
+    {
+      "stage": "dependency LeanSearchClient",
+      "exit": 0
+    },
+    {
+      "stage": "dependency importGraph",
+      "exit": 0
+    },
+    {
+      "stage": "dependency proofwidgets",
+      "exit": 0
+    },
+    {
+      "stage": "dependency aesop",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Qq",
+      "exit": 0
+    },
+    {
+      "stage": "dependency batteries",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Cli",
+      "exit": 0
+    },
+    {
+      "stage": "compile PrefixLayers",
+      "exit": 0
+    },
+    {
+      "stage": "compile FiniteLaw",
+      "exit": 0
+    },
+    {
+      "stage": "compile RankReading",
+      "exit": 0
+    },
+    {
+      "stage": "compile Priority",
+      "exit": 0
+    },
+    {
+      "stage": "compile SortedLayer",
+      "exit": 0
+    },
+    {
+      "stage": "compile Experiment",
+      "exit": 0
+    },
+    {
+      "stage": "compile RankTheorem",
+      "exit": 0
+    },
+    {
+      "stage": "compile SharpRank",
+      "exit": 0
+    },
+    {
+      "stage": "compile Extrema",
+      "exit": 0
+    },
+    {
+      "stage": "compile SeedCompression",
+      "exit": 0
+    },
+    {
+      "stage": "compile Fractional",
+      "exit": 0
+    },
+    {
+      "stage": "compile SoftChannel",
+      "exit": 0
+    },
+    {
+      "stage": "compile PowerRows",
+      "exit": 0
+    },
+    {
+      "stage": "compile ScoreTest",
+      "exit": 0
+    },
+    {
+      "stage": "compile Separation",
+      "exit": 0
+    },
+    {
+      "stage": "compile ExactScore",
+      "exit": 0
+    },
+    {
+      "stage": "compile GibbsLedger",
+      "exit": 0
+    },
+    {
+      "stage": "compile MaxStable",
+      "exit": 0
+    },
+    {
+      "stage": "compile FiniteClock",
+      "exit": 0
+    },
+    {
+      "stage": "compile Swap",
+      "exit": 0
+    },
+    {
+      "stage": "compile ExactBudget",
+      "exit": 0
+    },
+    {
+      "stage": "compile ClockLedger",
+      "exit": 0
+    },
+    {
+      "stage": "compile Support",
+      "exit": 0
+    },
+    {
+      "stage": "compile BoundaryRegion",
+      "exit": 0
+    },
+    {
+      "stage": "compile ExactFrontier",
+      "exit": 0
+    },
+    {
+      "stage": "compile ClockTangent",
+      "exit": 0
+    },
+    {
+      "stage": "compile EdgeValues",
+      "exit": 0
+    },
+    {
+      "stage": "compile Balanced",
+      "exit": 0
+    },
+    {
+      "stage": "compile Legendre",
+      "exit": 0
+    },
+    {
+      "stage": "compile StrictGap",
+      "exit": 0
+    },
+    {
+      "stage": "compile TiltGeometry",
+      "exit": 0
+    },
+    {
+      "stage": "compile ParametricDual",
+      "exit": 0
+    },
+    {
+      "stage": "compile Uniform",
+      "exit": 0
+    },
+    {
+      "stage": "compile FixedAlphabet",
+      "exit": 0
+    },
+    {
+      "stage": "compile EverySlope",
+      "exit": 0
+    },
+    {
+      "stage": "compile ClockMoment",
+      "exit": 0
+    },
+    {
+      "stage": "compile SampleMean",
+      "exit": 0
+    },
+    {
+      "stage": "compile StrictJensen",
+      "exit": 0
+    },
+    {
+      "stage": "compile Truncation",
+      "exit": 0
+    },
+    {
+      "stage": "compile ClockLimit",
+      "exit": 0
+    },
+    {
+      "stage": "compile GammaEdge",
+      "exit": 0
+    },
+    {
+      "stage": "compile GlobalInverse",
+      "exit": 0
+    },
+    {
+      "stage": "compile SlopeControl",
+      "exit": 0
+    },
+    {
+      "stage": "compile Unrestricted",
+      "exit": 0
+    },
+    {
+      "stage": "compile Corollaries",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PrefixLayers",
+      "exit": 0
+    },
+    {
+      "stage": "kernel FiniteLaw",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RankReading",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Priority",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SortedLayer",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Experiment",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RankTheorem",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SharpRank",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Extrema",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SeedCompression",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Fractional",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SoftChannel",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PowerRows",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ScoreTest",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Separation",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ExactScore",
+      "exit": 0
+    },
+    {
+      "stage": "kernel GibbsLedger",
+      "exit": 0
+    },
+    {
+      "stage": "kernel MaxStable",
+      "exit": 0
+    },
+    {
+      "stage": "kernel FiniteClock",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Swap",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ExactBudget",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ClockLedger",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Support",
+      "exit": 0
+    },
+    {
+      "stage": "kernel BoundaryRegion",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ExactFrontier",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ClockTangent",
+      "exit": 0
+    },
+    {
+      "stage": "kernel EdgeValues",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Balanced",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Legendre",
+      "exit": 0
+    },
+    {
+      "stage": "kernel StrictGap",
+      "exit": 0
+    },
+    {
+      "stage": "kernel TiltGeometry",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ParametricDual",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Uniform",
+      "exit": 0
+    },
+    {
+      "stage": "kernel FixedAlphabet",
+      "exit": 0
+    },
+    {
+      "stage": "kernel EverySlope",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ClockMoment",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SampleMean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel StrictJensen",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Truncation",
+      "exit": 0
+    },
+    {
+      "stage": "kernel ClockLimit",
+      "exit": 0
+    },
+    {
+      "stage": "kernel GammaEdge",
+      "exit": 0
+    },
+    {
+      "stage": "kernel GlobalInverse",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SlopeControl",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Unrestricted",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Corollaries",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@DualClock.test_iff : ∀ {n : ℕ} {C : Type} [inst : Fintype C] (w : RankRead.Law C) (Y : DualClock.Scores C n),",
+    "  DualClock.Test w Y ↔ DualClock.Valid w Y",
+    "@RankRead.Model.score_lower : ∀ {n : ℕ} {C : Type} [inst : Fintype C] (m : RankRead.Model C n) [inst_1 : DecidableEq C]",
+    "  {Y : DualClock.Scores C n}, DualClock.Test m.w Y → m.earned Y ≤ m.Hstar",
+    "@RankRead.Model.exact_score : ∀ {C : Type} [inst : Fintype C] {n : ℕ} [NeZero n] (m : RankRead.Model C n)",
+    "  [inst_2 : DecidableEq C],",
+    "  (∀ (c : C), 0 < m.w.mass c) → ∃ Y ∈ DualClock.box m.w n, DualClock.Test m.w Y ∧ m.earned Y = m.Hstar",
+    "@RankRead.Model.direct_identity : ∀ {n : ℕ} [inst : NeZero n] {C : Type} [inst_1 : Fintype C] (m : RankRead.Model C n)",
+    "  (Y : DualClock.Scores C n) (z : Fin n → ℝ) {s : ℝ},",
+    "  0 < s → m.direct Y z s = m.earned Y + s * m.noise + s * DualClock.residual m.w m.row Y (fun i => z i / s) s⁻¹",
+    "@RankRead.Model.seed_ledger : ∀ {n : ℕ} [inst : NeZero n] {C U : Type} [inst_1 : Fintype C] [inst_2 : Fintype U]",
+    "  (m : RankRead.Model C n) [inst_3 : DecidableEq C] {d : RankRead.Law U} {F : U → C → Fin n},",
+    "  m.realizes d F →",
+    "    ∀ (G : DualClock.Scores U n),",
+    "      (d.E fun u => (DualClock.output m.w F u).E (G u)) = m.noise →",
+    "        ∀ (z : Fin n → ℝ) (s : ℝ),",
+    "          DualClock.potential d G m.marginal z s - s * m.noise - m.Hstar =",
+    "              (d.E fun u => (DualClock.output m.w F u).H) - m.Hstar +",
+    "                DualClock.residual d (DualClock.output m.w F) G z s ∧",
+    "            0 ≤ (d.E fun u => (DualClock.output m.w F u).H) - m.Hstar ∧",
+    "              0 ≤ DualClock.residual d (DualClock.output m.w F) G z s",
+    "@RankRead.Model.finite_certificate : ∀ {n : ℕ} [inst : NeZero n] {C U : Type} [inst_1 : Fintype C] [inst_2 : Fintype U]",
+    "  (m : RankRead.Model C n) [inst_3 : DecidableEq C] (p : RankRead.Law (Fin n)) (v : ℝ),",
+    "  m.marginal = p →",
+    "    m.noise = v →",
+    "      ∀ {Y : DualClock.Scores C n},",
+    "        DualClock.Test m.w Y →",
+    "          ∀ {d : RankRead.Law U} {F : U → C → Fin n},",
+    "            m.realizes d F →",
+    "              ∀ (G : DualClock.Scores U n),",
+    "                (d.E fun u => (DualClock.output m.w F u).E (G u)) = v →",
+    "                  ∀ {s : ℝ},",
+    "                    0 < s →",
+    "                      ∀ (z : Fin n → ℝ),",
+    "                        have lo :=",
+    "                          s * DualClock.potential m.w Y p (fun i => z i / s) s⁻¹ -",
+    "                              s * DualClock.residual m.w m.row Y (fun i => z i / s) s⁻¹ -",
+    "                            s * v;",
+    "                        have hi :=",
+    "                          DualClock.potential d G p z s - DualClock.residual d (DualClock.output m.w F) G z s - s * v;",
+    "                        lo ≤ m.Hstar ∧",
+    "                          m.Hstar ≤ hi ∧",
+    "                            hi - lo = (d.E fun u => (DualClock.output m.w F u).H) - m.Hstar + (m.Hstar - m.earned Y)",
+    "@DualClock.best_map : ∀ {n : ℕ} (q : RankRead.Law (Fin n)),",
+    "  MeasureTheory.Measure.map (DualClock.best q) (DualClock.clock n) = DualClock.raw",
+    "@DualClock.best_zero : ∀ {n : ℕ} (q : RankRead.Law (Fin n)),",
+    "  ∫ (ω : DualClock.Sample n), DualClock.best q (DualClock.G ω) ∂DualClock.clock n = 0",
+    "@DualClock.Partition.test : ∀ {n : ℕ} {U : Type} [inst : Fintype U] (P : DualClock.Partition n U),",
+    "  DualClock.Test P.law P.score",
+    "@DualClock.Partition.winner_law : ∀ {n : ℕ} {U : Type} [inst : Fintype U] (P : DualClock.Partition n U)",
+    "  (q : RankRead.Law (Fin n)) (f : U → Fin n),",
+    "  (∀ (ω : DualClock.Sample n), f (P.code ω) = DualClock.winner q ω) →",
+    "    P.law.push f = q ∧ (P.law.E fun u => P.score u (f u)) = q.H",
+    "@RankRead.Model.swap_exact : ∀ {C : Type} [inst : Fintype C] {n : ℕ} (m : RankRead.Model C n) [inst_1 : DecidableEq C],",
+    "  m.swapped.positive ∧ m.swapped.marginal = m.marginal ∧ m.Hstar ≤ m.swapped.noise ∧ m.swapped.Hstar = m.noise",
+    "@RankRead.Model.refine_certificate : ∀ {C : Type} [inst : Fintype C] {n : ℕ} (m : RankRead.Model C n) [DecidableEq C]",
+    "  {v : ℝ},",
+    "  0 ≤ v →",
+    "    v ≤ m.noise →",
+    "      ∀ {Y : DualClock.Scores C n},",
+    "        DualClock.Test m.w Y → ∃ D x x_1 q, q.positive ∧ q.marginal = m.marginal ∧ q.noise = v ∧ m.earned Y ≤ q.Hstar",
+    "@DualClock.exact_reciprocity : ∀ {n : ℕ} (p : RankRead.Law (Fin n)) {d b : ℝ},",
+    "  0 ≤ d → 0 ≤ b → (DualClock.Achieves p d b ↔ DualClock.Achieves p b d)",
+    "@RankRead.Model.clock_ledger : ∀ {C : Type} [inst : Fintype C] [inst_1 : DecidableEq C] {n : ℕ} [inst_2 : NeZero n]",
+    "  (m : RankRead.Model C n) (z : Fin n → ℝ) (s : ℝ),",
+    "  have P := DualClock.assignment m.row;",
+    "  have q := DualClock.output m.w fun f => f;",
+    "  DualClock.ceiling z s - m.marginal.E z - s * m.noise - m.Hstar =",
+    "      (P.law.E fun f => (q f).H) - m.Hstar + P.excess q z s ∧",
+    "    0 ≤ (P.law.E fun f => (q f).H) - m.Hstar ∧ 0 ≤ P.excess q z s",
+    "@DualClock.support_iff : ∀ {n : ℕ} [NeZero n] (z : Fin n → ℝ) {s : ℝ},",
+    "  0 ≤ s →",
+    "    ∀ (B : ℝ),",
+    "      DualClock.ceiling z s ≤ B ↔",
+    "        ∀ (C : Type) [inst : Fintype C] [inst_1 : DecidableEq C] (m : RankRead.Model C n),",
+    "          m.positive → m.marginal.E z + m.Hstar + s * m.noise ≤ B",
+    "@DualClock.reciprocal : ∀ {n : ℕ} [NeZero n] (z : Fin n → ℝ) {s : ℝ},",
+    "  0 < s → DualClock.ceiling z s = s * DualClock.ceiling (fun i => z i / s) s⁻¹",
+    "@DualClock.fixed_frontier : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    ∀ {d : ℝ},",
+    "      0 ≤ d →",
+    "        d < p.H →",
+    "          IsLUB (DualClock.costs p d) (DualClock.frontier p d) ∧",
+    "            IsLeast (DualClock.dualValues p d) (DualClock.frontier p d) ∧",
+    "              sSup (DualClock.costs p d) = sInf (DualClock.dualValues p d)",
+    "@DualClock.exact_approximation : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)) {d ε : ℝ},",
+    "  0 ≤ d →",
+    "    d ≤ p.H →",
+    "      0 < ε →",
+    "        ∃ C x x_1 m,",
+    "          m.positive ∧",
+    "            m.marginal = p ∧ m.noise = d ∧ DualClock.frontier p d - ε < m.Hstar ∧ m.Hstar ≤ DualClock.frontier p d",
+    "@DualClock.normalized_intercept : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → ∀ {s : ℝ}, 0 ≤ s → ∃ z, ∑ i, z i = 0 ∧ DualClock.centered p s z = DualClock.Fp p s",
+    "@DualClock.balanced_mean : ∀ {n : ℕ} [inst : NeZero n] (p : RankRead.Law (Fin n)) {s : ℝ} {z : Fin n → ℝ},",
+    "  DualClock.centered p s z = DualClock.Fp p s →",
+    "    ∀ (i : Fin n),",
+    "      ∫ (ω : DualClock.Sample n), (DualClock.sigma (DualClock.logits z s ω)).mass i ∂DualClock.clock n = p.mass i",
+    "@DualClock.Fp_reciprocal : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → ∀ {s : ℝ}, 0 < s → DualClock.Fp p s = s * DualClock.Fp p s⁻¹ + (s - 1) * p.H",
+    "@DualClock.Jp_continuous : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → ContinuousOn (DualClock.Jp p) (Set.Icc 0 p.H)",
+    "@DualClock.Jp_strict : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → StrictMonoOn (DualClock.Jp p) (Set.Icc 0 p.H)",
+    "@DualClock.Jp_bijective : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → Set.BijOn (DualClock.Jp p) (Set.Icc 0 p.H) (Set.Icc 0 p.H)",
+    "@DualClock.fixed_marginal_duality : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    ∀ {d t : ℝ},",
+    "      d ∈ Set.Icc 0 p.H →",
+    "        t ∈ Set.Icc 0 p.H →",
+    "          IsGLB (DualClock.savings p d) (DualClock.Jp p d) ∧",
+    "            sInf (DualClock.savings p d) = DualClock.Jp p d ∧",
+    "              IsLUB (DualClock.informationCosts p t) (DualClock.inverseBudget p t) ∧",
+    "                sSup (DualClock.informationCosts p t) = DualClock.inverseBudget p t ∧",
+    "                  DualClock.Jp p (DualClock.inverseBudget p t) = t",
+    "@DualClock.finite_information_approximation : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    ∀ {t ε : ℝ},",
+    "      t ∈ Set.Icc 0 p.H →",
+    "        0 < ε →",
+    "          ∃ C x x_1 m,",
+    "            m.positive ∧",
+    "              m.marginal = p ∧",
+    "                m.marginal.H - m.noise = t ∧",
+    "                  DualClock.inverseBudget p t - ε < m.Hstar ∧",
+    "                    m.Hstar ≤ DualClock.inverseBudget p t ∧ DualClock.Jp p (DualClock.inverseBudget p t) = t",
+    "@DualClock.interior_unattained : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → ∀ {d : ℝ}, 0 < d → d < p.H → DualClock.frontier p d ∉ DualClock.costs p d",
+    "@DualClock.endpoints : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) → p.H ∈ DualClock.costs p 0 ∧ 0 ∈ DualClock.costs p p.H",
+    "@DualClock.normalized_unique : ∀ {n : ℕ} [NeZero n] {p : RankRead.Law (Fin n)} {z y : Fin n → ℝ} {s : ℝ},",
+    "  DualClock.centered p s z = DualClock.Fp p s →",
+    "    DualClock.centered p s y = DualClock.Fp p s → ∑ i, z i = 0 → ∑ i, y i = 0 → z = y",
+    "@DualClock.Fp_derivative : ∀ {n : ℕ} [inst : NeZero n] (p : RankRead.Law (Fin n)) {s : ℝ} {z : Fin n → ℝ},",
+    "  DualClock.centered p s z = DualClock.Fp p s → HasDerivAt (DualClock.Fp p) (DualClock.tiltMean z s) s",
+    "@DualClock.parametric : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    ∀ {d : ℝ},",
+    "      0 < d →",
+    "        d < p.H →",
+    "          ∃ s,",
+    "            0 < s ∧",
+    "              HasDerivAt (DualClock.Fp p) d s ∧",
+    "                HasDerivAt (DualClock.Fp p) (DualClock.frontier p d) s⁻¹ ∧",
+    "                  DualClock.Jp p d = s * d - DualClock.Fp p s ∧",
+    "                    DualClock.Jp p d = p.H - deriv (DualClock.Fp p) s⁻¹ ∧",
+    "                      ∀ (u : ℝ), 0 < u → deriv (DualClock.Fp p) u = d → u = s",
+    "DualClock.Fp_uniform : ∀ (n : ℕ) [inst : NeZero n] (s : ℝ), DualClock.Fp (DualClock.uniformLaw n) s = DualClock.Λ n s",
+    "@RankRead.Model.finite_alphabet_bounds : ∀ {C : Type} [inst : Fintype C] {n : ℕ} [inst_1 : NeZero n]",
+    "  (m : RankRead.Model C n) [inst_2 : DecidableEq C],",
+    "  DualClock.Jp (DualClock.uniformLaw n) m.noise ≤ m.marginal.H - m.Hstar ∧",
+    "    DualClock.Jp (DualClock.uniformLaw n) m.Hstar ≤ m.marginal.H - m.noise",
+    "DualClock.alphabet_duality : ∀ (n : ℕ) [inst : NeZero n] {d t : ℝ},",
+    "  d ∈ Set.Icc 0 (Real.log ↑n) →",
+    "    t ∈ Set.Icc 0 (Real.log ↑n) →",
+    "      sSup (DualClock.budgetCosts n t) = DualClock.inverseBudget (DualClock.uniformLaw n) t ∧",
+    "        sInf (DualClock.budgetSavings n d) = DualClock.Jp (DualClock.uniformLaw n) d ∧",
+    "          DualClock.Jp (DualClock.uniformLaw n) (sSup (DualClock.budgetCosts n t)) = t",
+    "@DualClock.scaled_intercept : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    ∀ {z y : Fin n → ℝ} {s : ℝ},",
+    "      0 < s →",
+    "        DualClock.centered p s z = DualClock.Fp p s →",
+    "          DualClock.centered p s⁻¹ y = DualClock.Fp p s⁻¹ → ∑ i, z i = 0 → ∑ i, y i = 0 → y = fun i => z i / s",
+    "@DualClock.derivative_reciprocal : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    ∀ {s : ℝ}, 0 < s → s * deriv (DualClock.Fp p) s - DualClock.Fp p s = p.H - deriv (DualClock.Fp p) s⁻¹",
+    "@DualClock.equation_seven : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    0 < p.H →",
+    "      ∀ {s : ℝ},",
+    "        0 < s →",
+    "          DualClock.Jp p (deriv (DualClock.Fp p) s) = s * deriv (DualClock.Fp p) s - DualClock.Fp p s ∧",
+    "            DualClock.Jp p (deriv (DualClock.Fp p) s) = p.H - deriv (DualClock.Fp p) s⁻¹",
+    "DualClock.center_eq : DualClock.center = Real.eulerMascheroniConstant",
+    "@DualClock.mg_formula : ∀ {s : ℝ}, s < 1 → ∫ (x : ℝ), DualClock.expScore s x ∂DualClock.raw = DualClock.mg s",
+    "DualClock.Λ_integral : ∀ (n : ℕ) [inst : NeZero n] (s : ℝ),",
+    "  MeasureTheory.Integrable (fun ω => Real.log (DualClock.avg n (DualClock.expScore s) ω)) (DualClock.clock n) ∧",
+    "    ∫ (ω : DualClock.Sample n), Real.log (DualClock.avg n (DualClock.expScore s) ω) ∂DualClock.clock n = DualClock.Λ n s",
+    "DualClock.strict_Jensen : ∀ (n : ℕ) [inst : NeZero n] {s : ℝ}, 0 < s → s < 1 → DualClock.Λ n s < DualClock.Λinf s",
+    "DualClock.average_lower : ∀ (n : ℕ) [inst : NeZero n] {s : ℝ},",
+    "  0 < s →",
+    "    ∀ {K : ℕ},",
+    "      0 < DualClock.mu s K →",
+    "        ∀ {δ : ℝ},",
+    "          0 < δ →",
+    "            Real.log (DualClock.mu s K) ≤",
+    "              DualClock.Λ n s + (4 * δ)⁻¹ * (DualClock.squareCost s K / ↑n) + δ * DualClock.mg (-2 * s)",
+    "@DualClock.Λ_limit : ∀ {s : ℝ},",
+    "  0 < s → s < 1 → Filter.Tendsto (fun n => DualClock.Λ (n + 1) s) Filter.atTop (nhds (DualClock.Λinf s))",
+    "DualClock.Λinf_strict : StrictConvexOn ℝ (Set.Iio 1) DualClock.Λinf",
+    "@DualClock.positive_slope : ∀ {t : ℝ},",
+    "  0 < t →",
+    "    ∃! s,",
+    "      s ∈ Set.Ioo 0 1 ∧",
+    "        s * deriv DualClock.Λinf s - DualClock.Λinf s = t ∧ DualClock.boundary t = deriv DualClock.Λinf s",
+    "@DualClock.inverse_unique : ∀ {t v : ℝ}, 0 ≤ t → 0 ≤ v → DualClock.J v = t → v = DualClock.boundary t",
+    "@DualClock.slope_control : ∀ {t v : ℝ},",
+    "  0 < t →",
+    "    0 ≤ v → v < DualClock.boundary t → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (s : ℝ), 0 ≤ s → s * v - DualClock.Λ (n + 1) s ≤ t",
+    "@DualClock.unlimited_approximation : ∀ {t ε : ℝ},",
+    "  0 < t →",
+    "    0 < ε →",
+    "      ∀ᶠ (n : ℕ) in Filter.atTop,",
+    "        ∃ C x x_1 m,",
+    "          m.positive ∧",
+    "            m.marginal = DualClock.uniformLaw (n + 1) ∧",
+    "              m.marginal.H - m.noise = t ∧ DualClock.boundary t - ε < m.Hstar ∧ m.Hstar < DualClock.boundary t",
+    "@DualClock.unlimited_strict : ∀ {t y : ℝ}, 0 < t → y ∈ DualClock.unlimited t → y < DualClock.boundary t",
+    "@DualClock.unrestricted_duality : ∀ {t : ℝ},",
+    "  0 ≤ t →",
+    "    IsLUB (DualClock.unlimited t) (DualClock.boundary t) ∧",
+    "      sSup (DualClock.unlimited t) = sInf (DualClock.candidates t) ∧",
+    "        0 ≤ sSup (DualClock.unlimited t) ∧",
+    "          DualClock.J (sSup (DualClock.unlimited t)) = t ∧",
+    "            ∀ (v : ℝ), 0 ≤ v → DualClock.J v = t → v = sSup (DualClock.unlimited t)",
+    "@DualClock.max_winner : ∀ {n : ℕ} [inst : NeZero n] (z : Fin n → ℝ),",
+    "  ∫ (ω : DualClock.Sample n), Finset.univ.sup' ⋯ fun i => z i + DualClock.G ω i ∂DualClock.clock n = DualClock.psi z ∧",
+    "    (∀ (i : Fin n),",
+    "        (DualClock.clock n).real {ω | DualClock.winner (DualClock.sigma z) ω = i} = (DualClock.sigma z).mass i) ∧",
+    "      ∀ (ω : DualClock.Sample n) (i : Fin n),",
+    "        z i + DualClock.G ω i ≤",
+    "          z (DualClock.winner (DualClock.sigma z) ω) + DualClock.G ω (DualClock.winner (DualClock.sigma z) ω)",
+    "@DualClock.every_positive_slope : ∀ {n : ℕ} [NeZero n] (p : RankRead.Law (Fin n)),",
+    "  (∀ (i : Fin n), 0 < p.mass i) →",
+    "    2 ≤ n →",
+    "      ∀ {s : ℝ},",
+    "        0 < s →",
+    "          0 < deriv (DualClock.Fp p) s ∧",
+    "            deriv (DualClock.Fp p) s < p.H ∧",
+    "              DualClock.Jp p (deriv (DualClock.Fp p) s) = s * deriv (DualClock.Fp p) s - DualClock.Fp p s ∧",
+    "                DualClock.Jp p (deriv (DualClock.Fp p) s) = p.H - deriv (DualClock.Fp p) s⁻¹",
+    "@DualClock.unique_equation : ∀ {t : ℝ},",
+    "  0 < t → ∃! s, s ∈ Set.Ioo 0 1 ∧ s * deriv DualClock.Λinf s - DualClock.Λinf s = t"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "DualClock.Achieves",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.Coordinates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.Fp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.Fp_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.Fp_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.Fp_le_uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.Fp_le_uniform._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.Fp_origin",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.Fp_reciprocal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.Fp_reciprocal._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.Fp_smooth",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.Fp_uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.G",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.G.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.G_int",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.G_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.J",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.J_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.Jp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.Jp_bijective",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.Jp_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.Jp_maps",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.Jp_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.aggregate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.code",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.excess",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.excess.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.excess_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.expected_reward",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.integrable_excess",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.ledger",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mass_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.measurable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.score_integral",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.Partition.score_kernel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.weighted_read",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.Partition.winner_law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.Sample",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.Scores",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.Space",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.Test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.Valid",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.abs_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.absolute_costs",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.absolute_savings",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.achieved_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.active.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.active_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.affine_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.all_scores",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.alphabet_duality",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "DualClock.assignment",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "DualClock.assignment._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "DualClock.assignment._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.at_left",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.at_right",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLimit",
+      "DualClock.average_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.avg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.avg.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictJensen",
+      "DualClock.avg_exp_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.avg_int",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictJensen",
+      "DualClock.avg_log",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.avg_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.avg_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.balance",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.balance_min",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.balanced_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.basis",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.basis.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.best",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.best_ge",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_integrable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_7",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_8",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_map._simp_1_9",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_preserving",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.best_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.boundary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.boundary_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.boundary_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.boundary_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.boundary_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "DualClock.box",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.budgetCosts",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.budgetSavings",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.candidate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.candidate._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.candidate._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.candidate_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.candidates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.candidates_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.ceiling",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.ceiling.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.ceiling_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.ceiling_deriv",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.ceiling_diff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.ceiling_spread",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.ceiling_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.center",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.center.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.center_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.center_scale",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.centered",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.centered.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.centered_best",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "DualClock.channel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "DualClock.channel.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.chosen",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.chosen_ge",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.chosen_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.chosen_limit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.clock",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.clock.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.clock_permute",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.clock_probability",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.clock_spread",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.coef",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.coef.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.coef.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "DualClock.compact_box",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.constant",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.constant.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.constant_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.constant_noise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.constant_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.contact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.continuous_best",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.continuous_reward",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.coord_int",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.coord_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.costs",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.costs_bounded",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.costs_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.cross_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.cut",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.cut_int",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.cut_measurable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.cut_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.decode",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.decode_field",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.density",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.density.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.density_measurable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.derivative_reciprocal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.derivative_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.distribution",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.distribution._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.distribution._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.divergenceField",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.divergenceField.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.dualValues",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.dual_all",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.dual_at_H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.endpoints",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "DualClock.entropy_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.equation_seven",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SlopeControl",
+      "DualClock.eventual_inverse",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLimit",
+      "DualClock.eventually_large",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.every_positive_slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.exactLabel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.exactLabel._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.exactLabel._simp_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.exactLabel.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.exact_approximation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "DualClock.exact_reciprocity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.excess_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "DualClock.exchange",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.expScore",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.expScore.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.exp_ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential_map",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential_map._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential_map._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential_map._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential_map._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.exponential_map._simp_1_6",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.field",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.field.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.finite_information_approximation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.fixed_frontier",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.fixed_marginal_duality",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.fluct",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.fluct.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.fluct_int",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.fluct_sq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.fluct_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.frontier",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_involution",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.frontier_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_lt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.frontier_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.gibbs",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.height",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.height.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.informationCosts",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.information_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.integrated_limit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.integrated_remainder",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.intercept",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.intercept_shift",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.interior_contact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.interior_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.interior_unattained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.inverseBudget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.inverseBudget.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.inverse_average",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.inverse_average._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.inverse_average._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.inverse_contact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.inverse_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.inverse_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.inverse_unique",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.joinLaw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.joinLaw._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.joinLaw._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.joinLaw._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.joinLaw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.join_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.kl",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.kl.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.kl.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.kl_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.kl_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.kl_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.lineD",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.lineD.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.lineD_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.lineZ",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.lineZ.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.line_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.lines",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.lines_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.lines_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SlopeControl",
+      "DualClock.local_budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.logP",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.logP.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.logP_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "DualClock.log_card",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.log_mg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.log_ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.log_sigma",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.logits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.logits.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.logits_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.logits_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.logits_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.lower_clock",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.max_winner",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.mean_kernel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.mg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.mg.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.mg_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.mg_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.mu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.mu_limit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.nat_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.normalized_intercept",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.normalized_unique",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.normed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.normed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.normed_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.normed_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.normed_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.offset",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.offset.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.offset_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.output",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "DualClock.output.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.parametric",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.path_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.point_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.point_remainder",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.positive_entropy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.positive_entropy._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.positive_entropy._proof_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.positive_slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.potential",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.potential.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.potential_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.psi",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.psi.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.psi_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.psi_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.psi_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.psi_integrable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.psi_log",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.ratio.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.ratio_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.rawH",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.rawH.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.rawH_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw_cdf",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.raw_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw_integrable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw_probability",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "MaxStable",
+      "DualClock.raw_tail",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Balanced",
+      "DualClock.recenter",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.reciprocal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "DualClock.reciprocal_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Truncation",
+      "DualClock.reciprocal_tangent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.recurrence",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.region",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.region_basic",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.region_convex",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.region_interior",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.region_realize",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.residual",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.residual.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.residual.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.residual_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.reverse_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.reward",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.reward_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.reward_in_law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.reward_integrable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.reward_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "DualClock.reward_sigma",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.sandwich_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.saving_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Legendre",
+      "DualClock.savings",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.scaled_intercept",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EverySlope",
+      "DualClock.scaled_intercept._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.score_int",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_6",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_7",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SampleMean",
+      "DualClock.second_moment._simp_1_8",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.selector",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.selector._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.selector._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.sigma",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.sigma._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.sigma._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.sigma._simp_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "DualClock.sigma.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.sigma.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.sigma_continuous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.sigma_integrable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.slope.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.slope_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SlopeControl",
+      "DualClock.slope_control",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GlobalInverse",
+      "DualClock.slope_price_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "EdgeValues",
+      "DualClock.small_slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLimit",
+      "DualClock.squareCost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.stationary_origin",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictJensen",
+      "DualClock.strict_Jensen",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.strict_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.strict_slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.support_coefficients",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.support_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.support_swapped",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.supporting_value",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockTangent",
+      "DualClock.tangent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.test_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BoundaryRegion",
+      "DualClock.test_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.ties",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.ties.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.ties_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.tiltMean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ParametricDual",
+      "DualClock.tiltMean.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.tiltMean.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.tilt_integrable",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactFrontier",
+      "DualClock.top_boundary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.two_labels",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictGap",
+      "DualClock.two_labels._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniformLaw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniformLaw._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniformLaw.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniformLaw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniform_entropy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniform_mean",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.uniform_member",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.uniform_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Corollaries",
+      "DualClock.unique_equation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unlimited",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unlimited_approach",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unlimited_approximation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unlimited_ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unlimited_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unlimited_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.unrestricted_duality",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictJensen",
+      "DualClock.upper_event",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "DualClock.valid_box",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "DualClock.valid_projection",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.vertical",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "DualClock.vertical.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner_cell",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner_cell._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner_cell._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner_cell._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner_cell._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "FiniteClock",
+      "DualClock.winner_exact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Support",
+      "DualClock.winner_flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "DualClock.zero_box",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Unrestricted",
+      "DualClock.zero_feasible",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "TiltGeometry",
+      "DualClock.zero_tilt_gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.Λ",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "DualClock.Λ.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.Λ.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "StrictJensen",
+      "DualClock.Λ_integral",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLimit",
+      "DualClock.Λ_limit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SlopeControl",
+      "DualClock.Λ_mono",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λ_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SlopeControl",
+      "DualClock.Λ_scale",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Uniform",
+      "DualClock.Λ_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.Λinf",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockMoment",
+      "DualClock.Λinf.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λinf_diff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λinf_large",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λinf_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λinf_stationary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λinf_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GammaEdge",
+      "DualClock.Λinf_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "Equiv.subtypeCongr.eq_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "Fintype.equivOfCardEq.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.concave_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.prefix_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.prefix_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.recompose",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_prefix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_read",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weight.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weights_probability",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.B",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.B.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_add",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_comm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_congr",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_const",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_indicator",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_mix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_mono",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_mul",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_pair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_perm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_push",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_sub",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Law.E_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.E_table",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H_flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.H_perm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.by_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ext",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ext.match_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.ext_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.Law.flat.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.flat_of_equal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.layer_bend",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.log_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Law.mix_active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mix_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.order",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.pair.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Law.positive_atom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push._simp_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_comp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_perm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_perm._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.push_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_at",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_dec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_end",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.ranked_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.reproduce",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.table.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_attained._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_clip",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.Law.top_rep",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FiniteLaw",
+      "RankRead.Law.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.Active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F_le_M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F_le_charge",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.F_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.Hstar_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.Hstar_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.Model.Hstar_le_integral",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Hstar_le_seed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.Hstar_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.M_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.M_le_Hstar",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_best",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_end",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_mixture",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.Q_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.Saturated",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.active_earned",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.active_noise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.active_star_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.active_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.active_valid",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.allow",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.alpha",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.alpha.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.alpha_bend",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.assign",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.b",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.b.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.b_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.bracketing",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.canonical_saturated",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_le_info",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.charge_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "RankRead.Model.clip_valid",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "RankRead.Model.clock_ledger",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ClockLedger",
+      "RankRead.Model.clock_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.common_of_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.Model.compress_seed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.Model.compress_seed._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_allowed._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_info_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.conditional_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.cost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.direct",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.direct.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.direct_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.direct_softmax",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.dual_approx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.dual_approx._simp_1_5",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.earned",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.earned.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.earned_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.equation_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.equation_three",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactScore",
+      "RankRead.Model.exact_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.feasible",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.feasible_compact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.feasible_of_rep",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.finite_alphabet_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.finite_certificate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.fixedValues",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.fixed_attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.flat_covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.fraction",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.fraction_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.gain_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.givenSeed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.givenSeed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.good",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.hit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.hull_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.info",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.info.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.label_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.level_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.marginal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.marginal_covers",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu._simp_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.mem_menu._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.menu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.menu.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.menu_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.Model.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.noise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.noise.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.noise_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.noise_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.Model.optimal_measure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.optimum_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.point",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.point.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positivePart._proof_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.positive_sharp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.positive_version",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.rank_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.realizes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refine_certificate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refine_keep",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refine_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refine_noise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refine_project",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refine_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refined",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refined.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw._simp_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinedLaw.match_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "RankRead.Model.refinement_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.represented_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.represents",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.saturation_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.score_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.seedValues",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.seedValues_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_fair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GibbsLedger",
+      "RankRead.Model.seed_ledger",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_rank_row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_ranks",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Model.seed_row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extrema",
+      "RankRead.Model.sharpModel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.shift_earned",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ScoreTest",
+      "RankRead.Model.shift_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.Model.simultaneous_sharp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.swap_exact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.swapped",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FixedAlphabet",
+      "RankRead.Model.swapped_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.target",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Separation",
+      "RankRead.Model.target.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.transposeChannel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Swap",
+      "RankRead.Model.transpose_values",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.values",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.Model.values_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.Model.w",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.Seed",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.SymRec",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.atom_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.atomic",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.atomic._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.atomic.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.atomic_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block_card",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.block_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.card_front",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.chooseFirst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.chooseFirst.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.cost_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.cost_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.divergence",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.divergence_flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.divergence_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.equal_fibres",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.event_fibres",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.fair_label",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.fibres",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.fibres._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.fibres._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_eq_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.first_rank_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.first_rotate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.first_rotate._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.flat_image",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.front",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.improve",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.instDecidableFront",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.instIsProbabilityMeasureAtomic",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SeedCompression",
+      "RankRead.integral_fibres",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.log_list",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.log_restrict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.map_mul",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.priority_profile",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.profile",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.profile.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.profile_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.push_active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.rankLayer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.rankLayer._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.rankLayer.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Experiment",
+      "RankRead.rankLayer_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankTheorem",
+      "RankRead.rank_independent_of_order",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.rank_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.rank_mass._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.rank_mass._simp_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.rank_reading",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.ranks",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.ranks.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.restrictLaw.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.row_tilt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.subset_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.supportCost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Fractional",
+      "RankRead.supportCost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_minimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.symmetric_values",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.tilt_normalized",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RankReading",
+      "RankRead.tilt_normalized._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.top_uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.top_uniform._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Priority",
+      "RankRead.transport",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList._proof_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_at._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SortedLayer",
+      "RankRead.uniformList_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpRank",
+      "RankRead.uniformList_rotate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.Dominates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.Hits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.Rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.Optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.attained",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.available",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.compact_poly",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.concave",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.continuous_potential",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.cost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.exists_legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.fixed_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.inputNoise",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.inputNoise.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.legal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.legal_rows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.legal_rows._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.marginal.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mem_poly",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.menu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.minimum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.monotone",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noise_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.noise_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.objective",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.poly",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.potential",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.price",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.price_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.System.w",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross_equal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.cross_self",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow._simp_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerRow.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerSum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.powerSum_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_allowed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_allowed._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_dom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.power_dom._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "PowerRows",
+      "SoftPrice.row_optimum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SoftChannel",
+      "SoftPrice.sure_H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "_private.ExactBudget.0.RankRead.Model.refinedLaw.match_1.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "_private.ExactBudget.0.RankRead.Model.refinedLaw.match_1.eq_2",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "ExactBudget",
+      "_private.ExactBudget.0.RankRead.Model.refinedLaw.match_1.splitter",
+      ""
+    ]
+  ]
+}

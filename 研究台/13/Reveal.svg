@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="964" height="326" viewBox="0 0 964 326" role="img" aria-labelledby="head detail">
+<title id="head">第一次改变的是两位的奇偶性</title>
+<desc id="detail">单价不超过两位同时亮起的概率，四个输出等可能。越过边界一点，偶数个一的两个字各增加同样多，奇数个一的两个字各减少同样多；行列之和不变。</desc>
+<rect width="964" height="326" fill="#f5f4ec" rx="14"/>
+<defs>
+ <g id="labels" font-family="Georgia, Cambria, serif" fill="#345854" font-size="22" text-anchor="middle">
+  <text x="51" y="-13">0</text><text x="153" y="-13">1</text>
+  <text x="-22" y="44">0</text><text x="-22" y="117">1</text>
+  <text x="230" y="44">½</text><text x="230" y="117">½</text>
+  <text x="51" y="175">½</text><text x="153" y="175">½</text>
+  <path d="M0 73H204 M102 0V146" stroke="#fcfbf5" stroke-width="3"/>
+ </g>
+</defs>
+<g font-family="Microsoft YaHei, Noto Sans SC, sans-serif" fill="#123f49">
+<g font-weight="bold" font-size="22">
+ <text x="57" y="39">原来　四个字等可能</text>
+ <text x="372" y="39">越过门槛　偏爱偶数</text>
+</g>
+<g transform="translate(60 90)">
+ <rect width="204" height="146" fill="#dae8e4" rx="5"/>
+ <use href="#labels"/>
+ <g fill="#114a57" text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="30">
+  <text x="51" y="46">¼</text><text x="153" y="46">¼</text>
+  <text x="51" y="119">¼</text><text x="153" y="119">¼</text>
+ </g>
+</g>
+<g transform="translate(378 90)">
+ <rect width="204" height="146" fill="#f5dfd1" rx="5"/>
+ <path d="M0 5Q0 0 5 0H102V73H0ZM102 73H204V141Q204 146 199 146H102Z" fill="#145563"/>
+ <use href="#labels"/>
+ <g text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="26">
+  <g fill="#fffdf3"><text x="51" y="45">¼ + ε</text><text x="153" y="118">¼ + ε</text></g>
+  <g fill="#913816"><text x="153" y="45">¼ − ε</text><text x="51" y="118">¼ − ε</text></g>
+ </g>
+</g>
+<path d="M653 28V296" stroke="#bac9c4" stroke-width="1.3"/>
+<text font-size="18" x="338" y="303" text-anchor="middle" fill="#4d6664">行看第一位，列看第二位。两张表都只统计最终输出。</text>
+<g font-size="21">
+ <text x="684" y="62" font-weight="bold">只看一位</text>
+ <text x="684" y="99">每种结果仍各占一半</text>
+ <text x="684" y="161" font-weight="bold">两位一起看</text>
+ <text x="684" y="198">相同的概率变为</text>
+ <text x="684" y="247" fill="#ac4725" font-size="34" font-family="Georgia, Cambria, serif">½ + 2ε</text>
+ <text x="684" y="284" font-size="17" fill="#4d6664">另一份最优方案反向变化。</text>
+</g>
+</g>
+</svg>

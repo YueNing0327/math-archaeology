@@ -1,0 +1,634 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependencies": {
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+  },
+  "source": "Original Lean formalization for desk 13. Only Mathlib and Lean imports.",
+  "imports": {
+    "PrefixLayers.lean": [
+      "Mathlib.Analysis.Convex.Jensen",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "Discovery.lean": [
+      "PrefixLayers",
+      "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "GuessCertificate.lean": [
+      "Discovery"
+    ],
+    "Check.lean": [
+      "GuessCertificate",
+      "Lean"
+    ]
+  },
+  "mathlib_references": {
+    "Finset.sum_range_sub'": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      935,
+      "prod_range_div'"
+    ],
+    "ConcaveOn.le_map_sum": [
+      "Mathlib/Analysis/Convex/Jensen.lean",
+      72,
+      "ConcaveOn.le_map_sum"
+    ],
+    "Real.exp_le_exp": [
+      "Mathlib/Analysis/Complex/Exponential.lean",
+      312,
+      "exp_le_exp "
+    ],
+    "convexOn_exp": [
+      "Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean",
+      62,
+      "convexOn_exp "
+    ]
+  },
+  "mathlib_import_olean_sha256": {
+    "Mathlib.Analysis.Convex.Jensen": "94b7a198881f2a37b193b38bffa65effbc4fb1a4ff0d0d0cf50bca5b0b3f887c",
+    "Mathlib.Basic.Real.Basic": "47e972d32100969f0c7f6dc5a413dac152d941c4e14fc9cbc2d4b43e9d05ef63",
+    "Mathlib.Tactic.Positivity": "a16d40cb1dde8f4c177e7f9f0ab169aed3a9e29c8015070c8a1bca294ac8abd1",
+    "Mathlib.Analysis.Convex.SpecificFunctions.Basic": "be28dccd16a5a4903b26fe0fb679ee503841ea25a054a571af149cf40d7cb234",
+    "Mathlib.Tactic.Linarith": "93dc12bfc3fc322fc4ed054e013bdaba10b97da70f02f3eb2f177512e6a3f373"
+  },
+  "sha256": {
+    "PrefixLayers.lean": "7cba7a856e91b76d386ecab6551385ee9480756fd6281b2baf67d24bdd290104",
+    "Discovery.lean": "f3825ef96287068862ce537cc32569e697b503c22c0e8748f2db073fc49e0b19",
+    "GuessCertificate.lean": "fad6d1e8f6007bc22faad5c5f3c98d2d225fa9ec7b8db6982b26da94f3fa0013",
+    "Check.lean": "218263d430f8d0ccebd5ac87c6d58dde0f4debb9d65b45590512bdfd0eeb9657"
+  },
+  "lean_flags": [
+    "-j2",
+    "--tstack=131072",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "counts": {
+    "PrefixLayers": 18,
+    "Discovery": 16,
+    "GuessCertificate": 4
+  },
+  "declarations": 38,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "PrefixLayers.recompose",
+      "Finset.sum_range_sub'"
+    ],
+    [
+      "PrefixLayers.prefix_mass",
+      "PrefixLayers.recompose"
+    ],
+    [
+      "PrefixLayers.prefix_mass",
+      "PrefixLayers.uniform_prefix"
+    ],
+    [
+      "PrefixLayers.weights_probability",
+      "PrefixLayers.prefix_mass"
+    ],
+    [
+      "PrefixLayers.prefix_optimal",
+      "PrefixLayers.prefix_mass"
+    ],
+    [
+      "PrefixLayers.prefix_optimal",
+      "PrefixLayers.recompose"
+    ],
+    [
+      "PrefixLayers.concave_bound",
+      "PrefixLayers.recompose"
+    ],
+    [
+      "PrefixLayers.concave_bound",
+      "PrefixLayers.weights_probability"
+    ],
+    [
+      "PrefixLayers.concave_bound",
+      "PrefixLayers.uniform_read"
+    ],
+    [
+      "PrefixLayers.concave_bound",
+      "ConcaveOn.le_map_sum"
+    ],
+    [
+      "PrefixLayers.perspective_bound",
+      "PrefixLayers.perspective_concave"
+    ],
+    [
+      "PrefixLayers.perspective_bound",
+      "PrefixLayers.concave_bound"
+    ],
+    [
+      "PrefixLayers.perspective_bound",
+      "PrefixLayers.perspective_uniform"
+    ],
+    [
+      "PrefixLayers.response_concave",
+      "convexOn_exp"
+    ],
+    [
+      "PrefixLayers.response_monotone",
+      "Real.exp_le_exp"
+    ],
+    [
+      "PrefixLayers.discovery_concave",
+      "PrefixLayers.perspective_concave"
+    ],
+    [
+      "PrefixLayers.discovery_bound",
+      "PrefixLayers.perspective_bound"
+    ],
+    [
+      "PrefixLayers.support_iff",
+      "PrefixLayers.uniform_law"
+    ],
+    [
+      "PrefixLayers.support_iff",
+      "PrefixLayers.uniform_prefix"
+    ],
+    [
+      "PrefixLayers.support_iff",
+      "PrefixLayers.concave_bound"
+    ],
+    [
+      "PrefixLayers.support_iff",
+      "PrefixLayers.prefix_mass"
+    ],
+    [
+      "PrefixLayers.discovery_floor_iff",
+      "PrefixLayers.support_iff"
+    ],
+    [
+      "PrefixLayers.discovery_floor_iff",
+      "PrefixLayers.discovery_concave"
+    ],
+    [
+      "PrefixLayers.discovery_floor_iff",
+      "PrefixLayers.perspective_uniform"
+    ]
+  ],
+  "print_axioms": {
+    "PrefixLayers.uniform_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.recompose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.prefix_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.weights_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.prefix_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.concave_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.perspective_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.perspective_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.discovery_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.discovery_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.support_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrefixLayers.discovery_floor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "PrefixLayers": [
+      "replaying PrefixLayers"
+    ],
+    "Discovery": [
+      "replaying Discovery"
+    ],
+    "GuessCertificate": [
+      "replaying GuessCertificate"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "Mathlib source check",
+      "exit": 0
+    },
+    {
+      "stage": "dependency plausible",
+      "exit": 0
+    },
+    {
+      "stage": "dependency LeanSearchClient",
+      "exit": 0
+    },
+    {
+      "stage": "dependency importGraph",
+      "exit": 0
+    },
+    {
+      "stage": "dependency proofwidgets",
+      "exit": 0
+    },
+    {
+      "stage": "dependency aesop",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Qq",
+      "exit": 0
+    },
+    {
+      "stage": "dependency batteries",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Cli",
+      "exit": 0
+    },
+    {
+      "stage": "compile PrefixLayers",
+      "exit": 0
+    },
+    {
+      "stage": "compile Discovery",
+      "exit": 0
+    },
+    {
+      "stage": "compile GuessCertificate",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PrefixLayers",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Discovery",
+      "exit": 0
+    },
+    {
+      "stage": "kernel GuessCertificate",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@PrefixLayers.uniform_law : ∀ {n k : ℕ},",
+    "  k < n →",
+    "    PrefixLayers.uniform k n = 0 ∧",
+    "      (∀ i < n, PrefixLayers.uniform k (i + 1) ≤ PrefixLayers.uniform k i) ∧",
+    "        ∑ i ∈ Finset.range n, PrefixLayers.uniform k i = 1",
+    "@PrefixLayers.recompose : ∀ {n i : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 → i ≤ n → r i = ∑ k ∈ Finset.range n, PrefixLayers.weight r k * PrefixLayers.uniform k i",
+    "@PrefixLayers.prefix_mass : ∀ {n : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 →",
+    "    ∀ (j : ℕ), ∑ i ∈ Finset.range (min j n), r i = ∑ k ∈ Finset.range n, PrefixLayers.weight r k * min (↑j / (↑k + 1)) 1",
+    "@PrefixLayers.weights_probability : ∀ {n : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 →",
+    "    (∀ k < n, r (k + 1) ≤ r k) →",
+    "      ∑ i ∈ Finset.range n, r i = 1 →",
+    "        (∀ k ∈ Finset.range n, 0 ≤ PrefixLayers.weight r k) ∧ ∑ k ∈ Finset.range n, PrefixLayers.weight r k = 1",
+    "@PrefixLayers.prefix_optimal : ∀ {n : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 →",
+    "    (∀ k < n, r (k + 1) ≤ r k) →",
+    "      ∀ {S : Finset ℕ} {j : ℕ}, S ⊆ Finset.range n → S.card ≤ j → ∑ i ∈ S, r i ≤ ∑ i ∈ Finset.range (min j n), r i",
+    "@PrefixLayers.concave_bound : ∀ {n : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 →",
+    "    (∀ k < n, r (k + 1) ≤ r k) →",
+    "      ∑ i ∈ Finset.range n, r i = 1 →",
+    "        ∀ {f : ℝ → ℝ},",
+    "          ConcaveOn ℝ (Set.Icc 0 1) f →",
+    "            f 0 = 0 →",
+    "              ∑ k ∈ Finset.range n, PrefixLayers.weight r k * ((↑k + 1) * f (1 / (↑k + 1))) ≤",
+    "                ∑ i ∈ Finset.range n, f (r i)",
+    "@PrefixLayers.perspective_concave : ∀ {φ : ℝ → ℝ},",
+    "  ConcaveOn ℝ (Set.Ici 0) φ →",
+    "    MonotoneOn φ (Set.Ici 0) → ∀ {s : ℝ}, 0 ≤ s → ConcaveOn ℝ (Set.Ici 0) (PrefixLayers.perspective φ s)",
+    "@PrefixLayers.perspective_bound : ∀ {n : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 →",
+    "    (∀ k < n, r (k + 1) ≤ r k) →",
+    "      ∑ i ∈ Finset.range n, r i = 1 →",
+    "        ∀ {φ : ℝ → ℝ},",
+    "          ConcaveOn ℝ (Set.Ici 0) φ →",
+    "            MonotoneOn φ (Set.Ici 0) →",
+    "              ∀ {s : ℝ},",
+    "                0 ≤ s →",
+    "                  ∑ k ∈ Finset.range n, PrefixLayers.weight r k * φ ((↑k + 1) * s) ≤",
+    "                    ∑ i ∈ Finset.range n, r i * φ (s / r i)",
+    "@PrefixLayers.discovery_concave : ∀ {s : ℝ}, 0 ≤ s → ConcaveOn ℝ (Set.Ici 0) (PrefixLayers.discovery s)",
+    "@PrefixLayers.discovery_bound : ∀ {n : ℕ} {r : ℕ → ℝ},",
+    "  r n = 0 →",
+    "    (∀ k < n, r (k + 1) ≤ r k) →",
+    "      ∑ i ∈ Finset.range n, r i = 1 →",
+    "        ∀ {s : ℝ},",
+    "          0 ≤ s →",
+    "            ∑ k ∈ Finset.range n, PrefixLayers.weight r k * (1 - Real.exp (-((↑k + 1) * s))) ≤",
+    "              ∑ i ∈ Finset.range n, r i * (1 - Real.exp (-(s / r i)))",
+    "@PrefixLayers.support_iff : ∀ {n j : ℕ} {a b c : ℝ} {f : ℝ → ℝ},",
+    "  ConcaveOn ℝ (Set.Icc 0 1) f →",
+    "    f 0 = 0 →",
+    "      0 ≤ b →",
+    "        ((∀ (r : ℕ → ℝ),",
+    "            r n = 0 →",
+    "              (∀ i < n, r (i + 1) ≤ r i) →",
+    "                ∑ i ∈ Finset.range n, r i = 1 →",
+    "                  c ≤ a * ∑ i ∈ Finset.range (min j n), r i + b * ∑ i ∈ Finset.range n, f (r i)) ↔",
+    "          ∀ k < n, c ≤ a * min (↑j / (↑k + 1)) 1 + b * ((↑k + 1) * f (1 / (↑k + 1))))",
+    "@PrefixLayers.discovery_floor_iff : ∀ {n j : ℕ} {b c s : ℝ},",
+    "  0 ≤ s →",
+    "    0 ≤ b →",
+    "      ((∀ (r : ℕ → ℝ),",
+    "          r n = 0 →",
+    "            (∀ i < n, r (i + 1) ≤ r i) →",
+    "              ∑ i ∈ Finset.range n, r i = 1 →",
+    "                c - b * ∑ i ∈ Finset.range n, r i * (1 - Real.exp (-(s / r i))) ≤ ∑ i ∈ Finset.range (min j n), r i) ↔",
+    "        ∀ k < n, c ≤ min (↑j / (↑k + 1)) 1 + b * (1 - Real.exp (-((↑k + 1) * s))))"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.concave_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.discovery",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GuessCertificate",
+      "PrefixLayers.discovery.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.discovery_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.discovery_concave",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GuessCertificate",
+      "PrefixLayers.discovery_floor_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GuessCertificate",
+      "PrefixLayers.discovery_floor_iff._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.discovery_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective_concave",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective_concave._simp_1_2",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective_concave._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective_uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.perspective_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.prefix_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.prefix_optimal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.recompose",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.response_concave",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.response_concave._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "PrefixLayers.response_monotone",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "GuessCertificate",
+      "PrefixLayers.support_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_prefix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_read",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.uniform_subset._simp_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weight.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PrefixLayers",
+      "PrefixLayers.weights_probability",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Discovery",
+      "_private.Discovery.0.PrefixLayers.budget_piece",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ]
+}

@@ -1,0 +1,6922 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependencies": {
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+  },
+  "source": "Desk 13 Cube.md. Finite integer-error dual and interval extension (2), active-label threshold and logarithmic order (3), rigidity (4), binary product equivalence (5), aggregate weights (6) and gate classification/realization (7), noisy bound with appearance errors (8). Includes zero-weight reduction, uniform double-hit incidence, exact global maximum failure, general gate and cyclic realizations. Also proves binary bias multiset uniqueness from integer moments; no bibliographical equivalence or asymptotic repair result is asserted.",
+  "prior": {
+    "modules": {},
+    "verified_against": []
+  },
+  "imports": {
+    "AxisLaw.lean": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.FieldSimp"
+    ],
+    "Midpoint.lean": [
+      "AxisLaw"
+    ],
+    "IntegerDual.lean": [
+      "Midpoint"
+    ],
+    "Replacement.lean": [
+      "IntegerDual"
+    ],
+    "Equality.lean": [
+      "Replacement"
+    ],
+    "AveragePath.lean": [
+      "AxisLaw"
+    ],
+    "NoisyTransfer.lean": [
+      "Replacement"
+    ],
+    "NoisyPath.lean": [
+      "NoisyTransfer",
+      "AveragePath"
+    ],
+    "NoisyBound.lean": [
+      "NoisyPath"
+    ],
+    "Flip.lean": [
+      "Equality"
+    ],
+    "Words.lean": [
+      "Flip"
+    ],
+    "Selectors.lean": [
+      "Words"
+    ],
+    "Rigidity.lean": [
+      "Selectors"
+    ],
+    "BinaryMarginal.lean": [
+      "Rigidity"
+    ],
+    "SupportAtoms.lean": [
+      "AxisLaw"
+    ],
+    "RawObstruction.lean": [
+      "SupportAtoms",
+      "BinaryMarginal"
+    ],
+    "Cyclic.lean": [
+      "RawObstruction",
+      "Mathlib.Logic.Equiv.Fin.Rotate"
+    ],
+    "Construction.lean": [
+      "Cyclic"
+    ],
+    "Attainment.lean": [
+      "Construction"
+    ],
+    "Incidence.lean": [
+      "Attainment",
+      "NoisyBound"
+    ],
+    "OptimalFailure.lean": [
+      "Incidence"
+    ],
+    "FourTypes.lean": [
+      "BinaryMarginal"
+    ],
+    "Biases.lean": [
+      "FourTypes",
+      "Construction",
+      "NoisyTransfer"
+    ],
+    "Switch.lean": [
+      "Biases"
+    ],
+    "AnyGate.lean": [
+      "Switch"
+    ],
+    "Classification.lean": [
+      "AnyGate",
+      "OptimalFailure"
+    ],
+    "CubeOrder.lean": [
+      "Classification",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Order.Lattice.Nat"
+    ],
+    "Odds.lean": [
+      "AxisLaw",
+      "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+      "Mathlib.Data.Finset.Max"
+    ],
+    "BiasLaw.lean": [
+      "Odds"
+    ],
+    "Check.lean": [
+      "CubeOrder",
+      "BiasLaw",
+      "Lean"
+    ]
+  },
+  "mathlib_references": {
+    "Fintype.prod_sum": [
+      "Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+      308,
+      "lemma prod_sum "
+    ],
+    "Finset.mul_prod_erase": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      773,
+      "theorem mul_prod_erase "
+    ],
+    "Finset.prod_boole": [
+      "Mathlib/Algebra/BigOperators/GroupWithZero/Finset.lean",
+      44,
+      "lemma prod_boole "
+    ],
+    "Finset.prod_le_prod₀": [
+      "Mathlib/Algebra/Order/BigOperators/GroupWithZero/Finset.lean",
+      41,
+      "lemma prod_le_prod₀ "
+    ],
+    "Finset.card_eq_two": [
+      "Mathlib/Data/Finset/Card.lean",
+      801,
+      "theorem card_eq_two "
+    ],
+    "Finset.sum_bij": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+      457,
+      "theorem prod_bij "
+    ],
+    "Finset.sum_subtype": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      470,
+      "theorem prod_subtype "
+    ],
+    "finCycle_eq_finRotate_iterate": [
+      "Mathlib/Logic/Equiv/Fin/Rotate.lean",
+      126,
+      "lemma finCycle_eq_finRotate_iterate "
+    ],
+    "Nat.le_log_of_pow_le": [
+      "Mathlib/Data/Nat/Log.lean",
+      166,
+      "theorem le_log_of_pow_le "
+    ],
+    "Nat.log_pow": [
+      "Mathlib/Data/Nat/Log.lean",
+      218,
+      "theorem log_pow "
+    ],
+    "Nat.sSup_mem": [
+      "Mathlib/Order/Lattice/Nat.lean",
+      145,
+      "theorem sSup_mem "
+    ],
+    "pow_unbounded_of_one_lt": [
+      "Mathlib/Algebra/Order/Archimedean/Basic.lean",
+      159,
+      "lemma pow_unbounded_of_one_lt "
+    ]
+  },
+  "mathlib_import_olean_sha256": {
+    "Mathlib.Basic.Real.Basic": "47e972d32100969f0c7f6dc5a413dac152d941c4e14fc9cbc2d4b43e9d05ef63",
+    "Mathlib.Algebra.Order.BigOperators.Ring.Finset": "ed92fc9b0d69d73de273d7bade76207916de8efdea22d122dfa244eec91a4fcb",
+    "Mathlib.Algebra.BigOperators.Ring.Finset": "b52d267868cba593139f03b0fe336b4a76c25d607e00aff01ad83540d91acbc9",
+    "Mathlib.Data.Fintype.BigOperators": "0064738fc1b3b099237401af336fdb516b661981a83c70ab411f747aa6d0180a",
+    "Mathlib.Tactic.Linarith": "93dc12bfc3fc322fc4ed054e013bdaba10b97da70f02f3eb2f177512e6a3f373",
+    "Mathlib.Tactic.Positivity": "a16d40cb1dde8f4c177e7f9f0ab169aed3a9e29c8015070c8a1bca294ac8abd1",
+    "Mathlib.Tactic.FieldSimp": "976875a59edb69c0d2f58e092b94e312a5b8d2176dac9eff3eeb7553c52693a1",
+    "Mathlib.Logic.Equiv.Fin.Rotate": "cc925c09d817d563285ce12e1f0841f1d882072c2aa74ec4dea8d4e96dc1b541",
+    "Mathlib.Data.Nat.Log": "084f788cffb76a30858662259d0cbe5b8d0948d9db9dcff343e71314d7673efa",
+    "Mathlib.Order.Lattice.Nat": "66d76ec84bbb85f9bdf9756746ef853ee519f83b59573ac4cf5be2c441caa88c",
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic": "6986ad382da2352fdcf72c581b569341d822ee395f0f68a5d9693354258f9308",
+    "Mathlib.Data.Finset.Max": "50ab7519f950080b47a518a6ee1346135a6f32576254554064fb641ed28dad73"
+  },
+  "sha256": {
+    "AxisLaw.lean": "5d653f777867539734841ae8118d07ad7913c75787312a5e4d1f4b800e0fb9cc",
+    "Midpoint.lean": "f8eb66e22e774fe025f34d475cee3ac16c12c2a9e1dd94cacfcaa71f675afb59",
+    "IntegerDual.lean": "661ab0b8d62b766cd6b3c293c1c827e6d66e93c0bad6b9995bd34a46664ca4e2",
+    "Replacement.lean": "cb55b16159e15861cbac897db998c9191d33bf7d6c67d7366701d0d94e298adb",
+    "Equality.lean": "db211c110a0c9c2f3e0c27300603070ed94f56ad05ea64655ca44e34eb7709a8",
+    "AveragePath.lean": "28167612f3fb2bd287183f40b5a7928ac2df98258fe1a3fccc6590252bdefce9",
+    "NoisyTransfer.lean": "423ebd252fdd186476e9284b7ab4f3e228253b2fc1a6161c6c4a64773b1fb084",
+    "NoisyPath.lean": "6731dc3b532244f85b6c83fe582d1acf4f5d7c8b48b31caa0a4fd22534a4cac5",
+    "NoisyBound.lean": "8d72aba1d62090eafb5f75c5c0ff94d4c8882c9930959f97b0fdc269ab3b2e9c",
+    "Flip.lean": "cd45da1f0bdc76a4ce0a9ba0d07ee8907f1ca5e117659245eb8d4ef1ba1183a3",
+    "Words.lean": "65a9f44fac538b4575081f6fb20a3c8113abb588df62c92df3939bc41d189cdc",
+    "Selectors.lean": "ae3112e4b4555146b7a109bc246c25d49077f543097755fc35b1a1f07e18d61c",
+    "Rigidity.lean": "395adda88b91b98b7eab4582d6d2ed8bdad32628b5ca0edad346a73c702b8f78",
+    "BinaryMarginal.lean": "36f4c829a0affb71cac84aff53755e17de81d0c4b408e12206f4ab42ab79c847",
+    "SupportAtoms.lean": "9bce76e51be308496fe02974549b0be7bfcbaf604c112f2f286b1682d5555942",
+    "RawObstruction.lean": "506e3dc4db613eeb33367bcec89602e0a541e681d7bf7ae2ec2ef8570853adcc",
+    "Cyclic.lean": "9eb43ff759bd3563a83581c068a57799273c3233a74bcd2e94f480bb80ec4633",
+    "Construction.lean": "5c677400c96789095269f2ad43383fdb82271560340333dd77f338611649006f",
+    "Attainment.lean": "62325bf3029deebee3290a961d9160140cb9625f4d453a4e18cba3f82c1048c5",
+    "Incidence.lean": "7ad0bfd68ff1553a881fc04b9241b5ffbb1ddeb3689855f8481d05030166f844",
+    "OptimalFailure.lean": "5d1d0a9b28e80169cef4248f1f20e14907966f4548f51dfd45fba839d8106ebe",
+    "FourTypes.lean": "508864ae60876a42a081751a579451532d6f858b666b50bae29a0571becc78c4",
+    "Biases.lean": "30e04d04d76e27db3c4c4d1915cfcf816bdc7678a81dac745a3faa5800fb2714",
+    "Switch.lean": "cd4431f56daeb0ca82a748a63815895224aec44320c95b29d7f4fc4f849a9e94",
+    "AnyGate.lean": "fa21aac77507d34f768062927405222dd20f54d7cbf70798afedc825408f44fa",
+    "Classification.lean": "d7bcffb8119b3f6b22eb55834c4f320ad0da55ed9531ff07e87b2b9d50de1173",
+    "CubeOrder.lean": "837052c5c5defa4bb05fe7b4630f8f48594a0be91286c4e266b7f5c3886bb165",
+    "Odds.lean": "1a671e00017851632b18c8a5a9521582a5d6bc06499e49c08aff1a6a83f60f5f",
+    "BiasLaw.lean": "dfc1806fcba2515c69bbacc4bc758974b0f9a5ef5163600ea3d1ddf2612e071d",
+    "Check.lean": "6ddd30078ffdeb5ddc933cb1aef1f3579586bcbefeb3169c5af665a7b667ebbf"
+  },
+  "lean_flags": [
+    "-j2",
+    "--tstack=131072",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "counts": {
+    "AxisLaw": 52,
+    "BiasLaw": 15,
+    "Odds": 3,
+    "Construction": 46,
+    "Attainment": 10,
+    "Cyclic": 9,
+    "Midpoint": 22,
+    "Switch": 22,
+    "AnyGate": 15,
+    "NoisyTransfer": 8,
+    "BinaryMarginal": 28,
+    "RawObstruction": 36,
+    "Incidence": 20,
+    "SupportAtoms": 32,
+    "Replacement": 46,
+    "Equality": 12,
+    "Words": 36,
+    "Selectors": 24,
+    "Rigidity": 7,
+    "Biases": 14,
+    "Classification": 10,
+    "FourTypes": 14,
+    "Flip": 17,
+    "NoisyBound": 6,
+    "NoisyPath": 21,
+    "IntegerDual": 7,
+    "AveragePath": 3,
+    "CubeOrder": 9,
+    "OptimalFailure": 2
+  },
+  "declarations": 546,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "CubeTest.Bias.bit_sum",
+      "CubeTest.Bias.high_pos"
+    ],
+    [
+      "CubeTest.Bias.bit_sum",
+      "CubeTest.Bias.ratio.eq_1"
+    ],
+    [
+      "CubeTest.Bias.high_pos",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Bias.largest",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Bias.largest",
+      "Finset.prod_le_prod₀"
+    ],
+    [
+      "CubeTest.Bias.max_dominates",
+      "CubeTest.Bias.envelope"
+    ],
+    [
+      "CubeTest.Bias.max_dominates",
+      "Finset.mul_prod_erase"
+    ],
+    [
+      "CubeTest.Bias.max_dominates",
+      "Finset.prod_le_prod₀"
+    ],
+    [
+      "CubeTest.Bias.max_dominates",
+      "pow_unbounded_of_one_lt"
+    ],
+    [
+      "CubeTest.Bias.moments",
+      "CubeTest.Bias.bit_sum"
+    ],
+    [
+      "CubeTest.Bias.moments",
+      "Fintype.prod_sum"
+    ],
+    [
+      "CubeTest.Bias.ratio_cap",
+      "CubeTest.Bias.high_pos"
+    ],
+    [
+      "CubeTest.Bias.ratio_iff",
+      "CubeTest.Bias.high.eq_1"
+    ],
+    [
+      "CubeTest.Bias.ratio_iff",
+      "CubeTest.Bias.high_pos"
+    ],
+    [
+      "CubeTest.Bias.ratio_iff",
+      "CubeTest.Bias.low.eq_1"
+    ],
+    [
+      "CubeTest.Bias.ratio_iff",
+      "CubeTest.Bias.ratio.eq_1"
+    ],
+    [
+      "CubeTest.Bias.ratio_iff",
+      "CubeTest.Bias.ratio_pos"
+    ],
+    [
+      "CubeTest.Bias.ratio_iff",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.Bias.ratio_pos",
+      "CubeTest.Bias.high_pos"
+    ],
+    [
+      "CubeTest.Bias.ratio_pos",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Bias.recover",
+      "CubeTest.Bias.max_dominates"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.high_pos"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.largest"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.moments"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.ratio_cap"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.ratio_pos"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.recover"
+    ],
+    [
+      "CubeTest.Bias.unique",
+      "CubeTest.Bias.unique._simp_1_1"
+    ],
+    [
+      "CubeTest.Bias.unique._simp_1_1",
+      "CubeTest.Bias.ratio_iff"
+    ],
+    [
+      "CubeTest.Cyclic.Rate.mk.injEq",
+      "CubeTest.Cyclic.Rate.mk.inj"
+    ],
+    [
+      "CubeTest.Cyclic.changed",
+      "CubeTest.Cyclic.changed._proof_1"
+    ],
+    [
+      "CubeTest.Cyclic.changed",
+      "CubeTest.Cyclic.changed._proof_2"
+    ],
+    [
+      "CubeTest.Cyclic.changed._proof_1",
+      "CubeTest.Cyclic.Rate.cap"
+    ],
+    [
+      "CubeTest.Cyclic.changed._proof_1",
+      "CubeTest.Cyclic.Rate.pos"
+    ],
+    [
+      "CubeTest.Cyclic.changed._proof_2",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.Cyclic.failure",
+      "CubeTest.Cyclic.changed_mass"
+    ],
+    [
+      "CubeTest.Cyclic.failure",
+      "CubeTest.Cyclic.failure._simp_1_1"
+    ],
+    [
+      "CubeTest.Cyclic.failure",
+      "CubeTest.Cyclic.failure._simp_1_2"
+    ],
+    [
+      "CubeTest.Cyclic.failure",
+      "CubeTest.Cyclic.failure._simp_1_3"
+    ],
+    [
+      "CubeTest.Cyclic.failure",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Cyclic.failure",
+      "Fintype.prod_sum"
+    ],
+    [
+      "CubeTest.Cyclic.failure._simp_1_3",
+      "CubeTest.Cyclic.failure_iff"
+    ],
+    [
+      "CubeTest.Cyclic.failure_iff",
+      "CubeTest.Cyclic.failure_iff._simp_1_1"
+    ],
+    [
+      "CubeTest.Cyclic.failure_iff",
+      "CubeTest.Cyclic.no_singleton"
+    ],
+    [
+      "CubeTest.Cyclic.failure_iff",
+      "CubeTest.Cyclic.unique_label"
+    ],
+    [
+      "CubeTest.Cyclic.failure_pos",
+      "CubeTest.Cyclic.Rate.pos"
+    ],
+    [
+      "CubeTest.Cyclic.failure_pos",
+      "CubeTest.Cyclic.failure"
+    ],
+    [
+      "CubeTest.Cyclic.largest",
+      "CubeTest.Cyclic.largest._proof_1"
+    ],
+    [
+      "CubeTest.Cyclic.largest",
+      "CubeTest.Cyclic.largest._proof_2"
+    ],
+    [
+      "CubeTest.Cyclic.largest._proof_1",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Cyclic.largest_failure",
+      "CubeTest.Cyclic.Rate.cap"
+    ],
+    [
+      "CubeTest.Cyclic.largest_failure",
+      "CubeTest.Cyclic.failure"
+    ],
+    [
+      "CubeTest.Cyclic.largest_failure",
+      "CubeTest.Cyclic.marginal"
+    ],
+    [
+      "CubeTest.Cyclic.largest_failure",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Cyclic.largest_failure",
+      "Finset.prod_le_prod₀"
+    ],
+    [
+      "CubeTest.Cyclic.marginal",
+      "CubeTest.Cyclic.old_rate"
+    ],
+    [
+      "CubeTest.Cyclic.matched",
+      "CubeTest.Cyclic.matched._simp_1_2"
+    ],
+    [
+      "CubeTest.Cyclic.matched",
+      "CubeTest.Cyclic.matched._simp_1_3"
+    ],
+    [
+      "CubeTest.Cyclic.matched",
+      "CubeTest.Cyclic.old_rate"
+    ],
+    [
+      "CubeTest.Cyclic.matched",
+      "CubeTest.Cyclic.read_mass"
+    ],
+    [
+      "CubeTest.Cyclic.mixed_bijective",
+      "CubeTest.Cyclic.propagate"
+    ],
+    [
+      "CubeTest.Cyclic.old_rate",
+      "CubeTest.Cyclic.direct_mass"
+    ],
+    [
+      "CubeTest.Cyclic.old_rate",
+      "CubeTest.Cyclic.old_rate._simp_1_2"
+    ],
+    [
+      "CubeTest.Cyclic.old_rate",
+      "CubeTest.Cyclic.old_rate._simp_1_3"
+    ],
+    [
+      "CubeTest.Cyclic.original",
+      "CubeTest.Cyclic.original._proof_1"
+    ],
+    [
+      "CubeTest.Cyclic.original",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.Cyclic.original._proof_1",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Cyclic.propagate",
+      "finCycle_eq_finRotate_iterate"
+    ],
+    [
+      "CubeTest.Cyclic.proper",
+      "CubeTest.Cyclic.unique_label"
+    ],
+    [
+      "CubeTest.Cyclic.unique_label",
+      "CubeTest.Cyclic.mixed_bijective"
+    ],
+    [
+      "CubeTest.Cyclic.unique_label",
+      "CubeTest.Cyclic.unique_label._simp_1_2"
+    ],
+    [
+      "CubeTest.Cyclic.unique_label",
+      "CubeTest.Cyclic.unique_label._simp_1_3"
+    ],
+    [
+      "CubeTest.Gate.compatible",
+      "CubeTest.Gate.cuts_eq"
+    ],
+    [
+      "CubeTest.Gate.compatible",
+      "CubeTest.Gate.proper"
+    ],
+    [
+      "CubeTest.Gate.compatible",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Gate.cuts_eq",
+      "CubeTest.Gate.cuts_eq._simp_1_2"
+    ],
+    [
+      "CubeTest.Gate.cuts_eq._simp_1_2",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "CubeTest.Cyclic.changed_mass"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "CubeTest.Gate.cuts_eq"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "CubeTest.Gate.exact_failure._simp_1_2"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "CubeTest.Gate.exact_failure._simp_1_3"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "CubeTest.Gate.failure_iff"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Gate.exact_failure",
+      "Fintype.prod_sum"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.failure_iff._proof_1_5"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.failure_iff._proof_1_6"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.failure_iff._simp_1_1"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.failure_iff._simp_1_2"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.failure_iff._simp_1_3"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.proper"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.Gate.size"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.parity_unit"
+    ],
+    [
+      "CubeTest.Gate.failure_iff",
+      "CubeTest.singleton_iff"
+    ],
+    [
+      "CubeTest.Gate.failure_iff._simp_1_1",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Gate.marginal",
+      "CubeTest.Cyclic.direct_mass"
+    ],
+    [
+      "CubeTest.Gate.marginal",
+      "CubeTest.Gate.marginal._simp_1_2"
+    ],
+    [
+      "CubeTest.Gate.marginal._simp_1_2",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Gate.matched",
+      "CubeTest.Cyclic.read_mass"
+    ],
+    [
+      "CubeTest.Gate.matched",
+      "CubeTest.Gate.matched._simp_1_2"
+    ],
+    [
+      "CubeTest.Gate.matched._simp_1_2",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Gate.realized",
+      "CubeTest.Cyclic.Rate.pos"
+    ],
+    [
+      "CubeTest.Gate.realized",
+      "CubeTest.Gate.compatible"
+    ],
+    [
+      "CubeTest.Gate.realized",
+      "CubeTest.Gate.exact_failure"
+    ],
+    [
+      "CubeTest.Gate.realized",
+      "CubeTest.Gate.marginal"
+    ],
+    [
+      "CubeTest.Gate.realized",
+      "CubeTest.Gate.matched"
+    ],
+    [
+      "CubeTest.Law.abs",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Law.available",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.Law.const",
+      "CubeTest.Law.E.eq_1"
+    ],
+    [
+      "CubeTest.Law.const",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.Law.mk.injEq",
+      "CubeTest.Law.mk.inj"
+    ],
+    [
+      "CubeTest.Law.mono",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Law.nonneg",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Law.positive",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Law.push",
+      "CubeTest.Law.push._proof_1"
+    ],
+    [
+      "CubeTest.Law.push",
+      "CubeTest.Law.push._proof_2"
+    ],
+    [
+      "CubeTest.Law.push._proof_1",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.Law.push._proof_2",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.Law.push._proof_2",
+      "CubeTest.Law.sum"
+    ],
+    [
+      "CubeTest.Law.rigidity",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.Law.rigidity",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Raw.failure_eq"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Raw.trim_fails"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Raw.trim_marginal"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Raw.trim_matched"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Raw.trim_proper"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Replacement.Proper.once"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Replacement.Tight.cap"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.Weights.nonneg"
+    ],
+    [
+      "CubeTest.Raw.cap",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Raw.failure_eq",
+      "CubeTest.support_E"
+    ],
+    [
+      "CubeTest.Raw.mk.injEq",
+      "CubeTest.Raw.mk.inj"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Raw.trim_fails"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Raw.trim_marginal"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Raw.trim_matched"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Raw.trim_proper"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Replacement.Proper.once"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Replacement.binary_marginal"
+    ],
+    [
+      "CubeTest.Raw.threshold",
+      "CubeTest.Replacement.order_bound"
+    ],
+    [
+      "CubeTest.Raw.trim_fails",
+      "CubeTest.event_pos"
+    ],
+    [
+      "CubeTest.Raw.trim_marginal",
+      "CubeTest.Weights.trim_E"
+    ],
+    [
+      "CubeTest.Raw.trim_matched",
+      "CubeTest.Weights.trim_E"
+    ],
+    [
+      "CubeTest.Raw.trim_proper",
+      "CubeTest.Raw.trim_proper._simp_1_4"
+    ],
+    [
+      "CubeTest.Raw.trim_proper",
+      "CubeTest.Raw.trim_proper._simp_1_5"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_cells",
+      "CubeTest.Law.available"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_cells",
+      "CubeTest.Replacement.Coding.mate"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_cells",
+      "CubeTest.Replacement.Coding.old_one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_cells",
+      "CubeTest.Replacement.Coding.opposite_bits"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Gate.cuts_eq"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Gate.failure_iff"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Replacement.Coding.all_special._simp_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Replacement.Coding.all_special._simp_1_2"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Replacement.Coding.gate"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Replacement.Coding.special_cut"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "CubeTest.Replacement.Proper.twice"
+    ],
+    [
+      "CubeTest.Replacement.Coding.all_special",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Replacement.Coding.antipodal",
+      "CubeTest.Replacement.Coding.mate"
+    ],
+    [
+      "CubeTest.Replacement.Coding.antipodal",
+      "CubeTest.Replacement.Coding.opposite_bits"
+    ],
+    [
+      "CubeTest.Replacement.Coding.block_new",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.block_new",
+      "CubeTest.Replacement.Coding.location"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complementary",
+      "CubeTest.Replacement.Coding.cover"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complementary",
+      "CubeTest.Replacement.Coding.dichotomy"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complementary",
+      "CubeTest.Replacement.Coding.mate"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complementary",
+      "CubeTest.Replacement.Coding.old_one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complementary",
+      "CubeTest.Replacement.Coding.old_selector"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complete",
+      "CubeTest.Replacement.Coding.even"
+    ],
+    [
+      "CubeTest.Replacement.Coding.complete",
+      "CubeTest.parity_erase"
+    ],
+    [
+      "CubeTest.Replacement.Coding.cover",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.Replacement.Coding.cover",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.Replacement.Coding.cover",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.cover",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.Coding.dichotomy",
+      "CubeTest.Replacement.Coding.Selector.one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.dichotomy",
+      "CubeTest.Replacement.Coding.complete"
+    ],
+    [
+      "CubeTest.Replacement.Coding.dichotomy",
+      "CubeTest.Replacement.Coding.global_agreement"
+    ],
+    [
+      "CubeTest.Replacement.Coding.dichotomy",
+      "CubeTest.Replacement.Coding.pair"
+    ],
+    [
+      "CubeTest.Replacement.Coding.distinct",
+      "CubeTest.Replacement.Coding.all_cells"
+    ],
+    [
+      "CubeTest.Replacement.Coding.distinct",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.even",
+      "CubeTest.Replacement.Coding.even._proof_1_2"
+    ],
+    [
+      "CubeTest.Replacement.Coding.even",
+      "CubeTest.Replacement.Coding.group_size"
+    ],
+    [
+      "CubeTest.Replacement.Coding.even",
+      "CubeTest.parity_unit"
+    ],
+    [
+      "CubeTest.Replacement.Coding.exact_product",
+      "CubeTest.Law.add"
+    ],
+    [
+      "CubeTest.Replacement.Coding.exact_product",
+      "CubeTest.Replacement.Coding.all_special"
+    ],
+    [
+      "CubeTest.Replacement.Coding.exact_product",
+      "Fintype.prod_sum"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Law.available"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.Coding.dichotomy"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.Coding.new_selector"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.Coding.old_selector"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.Reading.reads"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.four_types",
+      "CubeTest.Replacement.other_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.gate",
+      "CubeTest.Replacement.Coding.antipodal"
+    ],
+    [
+      "CubeTest.Replacement.Coding.gate",
+      "CubeTest.Replacement.Coding.block_new"
+    ],
+    [
+      "CubeTest.Replacement.Coding.gate",
+      "CubeTest.Replacement.Coding.group_size"
+    ],
+    [
+      "CubeTest.Replacement.Coding.gate",
+      "CubeTest.Replacement.Proper.once"
+    ],
+    [
+      "CubeTest.Replacement.Coding.gate",
+      "CubeTest.Replacement.Reading.block_old"
+    ],
+    [
+      "CubeTest.Replacement.Coding.gate",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.global_agreement",
+      "CubeTest.Replacement.Coding.propagate"
+    ],
+    [
+      "CubeTest.Replacement.Coding.group_size",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.group_size",
+      "CubeTest.Replacement.Coding.group_size._proof_1_4"
+    ],
+    [
+      "CubeTest.Replacement.Coding.group_size",
+      "CubeTest.Replacement.Coding.group_size._simp_1_2"
+    ],
+    [
+      "CubeTest.Replacement.Coding.group_size",
+      "CubeTest.Replacement.Coding.group_size._simp_1_3"
+    ],
+    [
+      "CubeTest.Replacement.Coding.location",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Law.add"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.Coding.all_cells"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.Coding.distinct"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.Coding.four_types"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.Reading.direct"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mass_split",
+      "CubeTest.Replacement.newMass.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mate",
+      "CubeTest.Replacement.Coding.even"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mate",
+      "CubeTest.Replacement.Coding.group_size"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mate",
+      "CubeTest.Replacement.Coding.mate._proof_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Coding.mk.injEq",
+      "CubeTest.Replacement.Coding.mk.inj"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.location"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.new_selector._proof_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.new_selector._proof_1_2"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.new_selector._proof_1_3"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.new_selector._simp_1_4"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Coding.new_selector._simp_1_5"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.Tight.same_or_opposite"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.Replacement.other_block"
+    ],
+    [
+      "CubeTest.Replacement.Coding.new_selector",
+      "CubeTest.parity_unit"
+    ],
+    [
+      "CubeTest.Replacement.Coding.old_one",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.old_selector",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.old_selector",
+      "CubeTest.Replacement.Coding.old_one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.opposite_bits",
+      "CubeTest.Replacement.Coding.old_one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.opposite_bits",
+      "CubeTest.Replacement.Reading.onto"
+    ],
+    [
+      "CubeTest.Replacement.Coding.opposite_bits",
+      "CubeTest.Replacement.Reading.reads"
+    ],
+    [
+      "CubeTest.Replacement.Coding.pair",
+      "CubeTest.Replacement.Coding.even"
+    ],
+    [
+      "CubeTest.Replacement.Coding.pair",
+      "CubeTest.Replacement.Coding.group_size"
+    ],
+    [
+      "CubeTest.Replacement.Coding.pair",
+      "CubeTest.Replacement.Coding.pair._proof_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Coding.pair",
+      "CubeTest.Replacement.Coding.pair._proof_1_3"
+    ],
+    [
+      "CubeTest.Replacement.Coding.pair",
+      "Finset.card_eq_two"
+    ],
+    [
+      "CubeTest.Replacement.Coding.positive_special",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.Replacement.Coding.positive_special",
+      "CubeTest.Replacement.Coding.face"
+    ],
+    [
+      "CubeTest.Replacement.Coding.positive_special",
+      "CubeTest.Replacement.Coding.location"
+    ],
+    [
+      "CubeTest.Replacement.Coding.propagate",
+      "CubeTest.Replacement.Coding.Selector.one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.propagate",
+      "CubeTest.Replacement.Coding.Selector.two"
+    ],
+    [
+      "CubeTest.Replacement.Coding.propagate",
+      "CubeTest.Replacement.Coding.complete"
+    ],
+    [
+      "CubeTest.Replacement.Coding.propagate",
+      "CubeTest.Replacement.Coding.cover"
+    ],
+    [
+      "CubeTest.Replacement.Coding.propagate",
+      "CubeTest.Replacement.Coding.old_one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.propagate",
+      "CubeTest.Replacement.Coding.pair"
+    ],
+    [
+      "CubeTest.Replacement.Coding.rates",
+      "CubeTest.Law.nonneg"
+    ],
+    [
+      "CubeTest.Replacement.Coding.rates",
+      "CubeTest.Replacement.Coding.mass_split"
+    ],
+    [
+      "CubeTest.Replacement.Coding.rates",
+      "CubeTest.Replacement.Coding.positive_special"
+    ],
+    [
+      "CubeTest.Replacement.Coding.reading",
+      "CubeTest.Law.available"
+    ],
+    [
+      "CubeTest.Replacement.Coding.reading",
+      "CubeTest.Replacement.Coding.complementary"
+    ],
+    [
+      "CubeTest.Replacement.Coding.reading",
+      "CubeTest.Replacement.Coding.dichotomy"
+    ],
+    [
+      "CubeTest.Replacement.Coding.reading",
+      "CubeTest.Replacement.Coding.old_one"
+    ],
+    [
+      "CubeTest.Replacement.Coding.reading",
+      "CubeTest.Replacement.Coding.old_selector"
+    ],
+    [
+      "CubeTest.Replacement.Coding.special_cut",
+      "CubeTest.Replacement.Coding.distinct"
+    ],
+    [
+      "CubeTest.Replacement.Coding.special_cut",
+      "CubeTest.Replacement.Coding.four_types"
+    ],
+    [
+      "CubeTest.Replacement.Coding.special_cut",
+      "CubeTest.Replacement.Coding.special_ne"
+    ],
+    [
+      "CubeTest.Replacement.Coding.special_cut",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Coding.special_ne",
+      "CubeTest.Replacement.Coding.all_cells"
+    ],
+    [
+      "CubeTest.Replacement.Coding.special_ne",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Proper.once",
+      "CubeTest.Replacement.Proper.once._simp_1_2"
+    ],
+    [
+      "CubeTest.Replacement.Proper.once",
+      "CubeTest.Replacement.Proper.once._simp_1_3"
+    ],
+    [
+      "CubeTest.Replacement.Proper.once",
+      "CubeTest.Replacement.Proper.once._simp_1_4"
+    ],
+    [
+      "CubeTest.Replacement.Proper.once",
+      "CubeTest.Replacement.Proper.once._simp_1_5"
+    ],
+    [
+      "CubeTest.Replacement.Reading.bits",
+      "CubeTest.Replacement.Reading.onto"
+    ],
+    [
+      "CubeTest.Replacement.Reading.block_old",
+      "CubeTest.Replacement.Reading.onto"
+    ],
+    [
+      "CubeTest.Replacement.Reading.block_old",
+      "CubeTest.Replacement.Reading.reads"
+    ],
+    [
+      "CubeTest.Replacement.Reading.block_old",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.Reading.direct",
+      "CubeTest.Replacement.Reading.reads"
+    ],
+    [
+      "CubeTest.Replacement.Reading.factorization",
+      "CubeTest.Replacement.Reading.onto"
+    ],
+    [
+      "CubeTest.Replacement.Reading.factorization",
+      "CubeTest.Replacement.Reading.reads"
+    ],
+    [
+      "CubeTest.Replacement.Reading.mk.injEq",
+      "CubeTest.Replacement.Reading.mk.inj"
+    ],
+    [
+      "CubeTest.Replacement.Reading.prescribed",
+      "CubeTest.Replacement.Reading.direct"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.Law.add"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.Law.smul"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.Replacement.Tight.cases_card"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.Replacement.centered"
+    ],
+    [
+      "CubeTest.Replacement.Tight.balance",
+      "CubeTest.orthogonal"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cap",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cap",
+      "CubeTest.Replacement.Tight.incidence"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cap",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cap",
+      "CubeTest.Replacement.hit_rate"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cap",
+      "CubeTest.Replacement.tensor_event"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cases_card",
+      "CubeTest.Replacement.Tight.cases_card._proof_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.cases_card",
+      "CubeTest.Replacement.Tight.unit"
+    ],
+    [
+      "CubeTest.Replacement.Tight.coding",
+      "CubeTest.Replacement.Tight.double"
+    ],
+    [
+      "CubeTest.Replacement.Tight.coding",
+      "CubeTest.Replacement.Tight.flip"
+    ],
+    [
+      "CubeTest.Replacement.Tight.coding",
+      "CubeTest.parity.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.conditional",
+      "CubeTest.Replacement.Tight.balance"
+    ],
+    [
+      "CubeTest.Replacement.Tight.conditional",
+      "CubeTest.Replacement.Tight.double_positive"
+    ],
+    [
+      "CubeTest.Replacement.Tight.conditional",
+      "CubeTest.Replacement.Tight.incidence"
+    ],
+    [
+      "CubeTest.Replacement.Tight.conditional",
+      "CubeTest.Replacement.Tight.size"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double",
+      "CubeTest.Replacement.Tight.fails"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double",
+      "CubeTest.Replacement.Tight.reverse"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double",
+      "CubeTest.Replacement.Tight.unit"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double",
+      "CubeTest.Replacement.nonzero"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double_positive",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double_positive",
+      "CubeTest.Replacement.Tight.double"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double_positive",
+      "CubeTest.Replacement.Tight.double_positive._proof_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double_test",
+      "CubeTest.Replacement.Tight.cases_card"
+    ],
+    [
+      "CubeTest.Replacement.Tight.double_test",
+      "CubeTest.Replacement.tensor_event"
+    ],
+    [
+      "CubeTest.Replacement.Tight.flip",
+      "CubeTest.Replacement.Tight.reverse"
+    ],
+    [
+      "CubeTest.Replacement.Tight.flip",
+      "CubeTest.Replacement.Tight.signed"
+    ],
+    [
+      "CubeTest.Replacement.Tight.flip",
+      "CubeTest.contrast._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.flip",
+      "CubeTest.contrast.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.flip",
+      "CubeTest.rest_omits"
+    ],
+    [
+      "CubeTest.Replacement.Tight.flip",
+      "CubeTest.tensor_split"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.Replacement.Tight.double_test"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.Replacement.Tight.sign_test"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.Replacement.centered"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.Replacement.sign.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.incidence",
+      "CubeTest.corr_contrast"
+    ],
+    [
+      "CubeTest.Replacement.Tight.reverse",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Tight.reverse",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Tight.reverse",
+      "CubeTest.Replacement.Tight.unit"
+    ],
+    [
+      "CubeTest.Replacement.Tight.reverse",
+      "CubeTest.Replacement.centered"
+    ],
+    [
+      "CubeTest.Replacement.Tight.reverse",
+      "CubeTest.opposite"
+    ],
+    [
+      "CubeTest.Replacement.Tight.risk",
+      "CubeTest.Replacement.Tight.cases_card"
+    ],
+    [
+      "CubeTest.Replacement.Tight.same_or_opposite",
+      "CubeTest.Replacement.Tight.same_or_opposite._proof_1_1"
+    ],
+    [
+      "CubeTest.Replacement.Tight.same_or_opposite",
+      "CubeTest.Replacement.Tight.signed"
+    ],
+    [
+      "CubeTest.Replacement.Tight.same_or_opposite",
+      "CubeTest.Replacement.Tight.unit"
+    ],
+    [
+      "CubeTest.Replacement.Tight.same_or_opposite",
+      "CubeTest.rest_omits"
+    ],
+    [
+      "CubeTest.Replacement.Tight.same_or_opposite",
+      "CubeTest.tensor_split"
+    ],
+    [
+      "CubeTest.Replacement.Tight.sign_test",
+      "CubeTest.Replacement.Tight.risk"
+    ],
+    [
+      "CubeTest.Replacement.Tight.sign_test",
+      "CubeTest.Replacement.Tight.signed"
+    ],
+    [
+      "CubeTest.Replacement.Tight.sign_test",
+      "CubeTest.Replacement.Tight.unit"
+    ],
+    [
+      "CubeTest.Replacement.Tight.signed",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Tight.signed",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Tight.signed",
+      "CubeTest.Replacement.Tight.size"
+    ],
+    [
+      "CubeTest.Replacement.Tight.signed",
+      "CubeTest.Replacement.saturation"
+    ],
+    [
+      "CubeTest.Replacement.Tight.unit",
+      "CubeTest.Replacement.Tight.matched"
+    ],
+    [
+      "CubeTest.Replacement.Tight.unit",
+      "CubeTest.Replacement.Tight.once"
+    ],
+    [
+      "CubeTest.Replacement.Tight.unit",
+      "CubeTest.Replacement.Tight.size"
+    ],
+    [
+      "CubeTest.Replacement.Tight.unit",
+      "CubeTest.Replacement.saturation"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.Law.available"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.Replacement.active_bound._simp_1_1"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.Replacement.active_bound._simp_1_2"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.Replacement.centered"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.Replacement.decomposition"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.Replacement.nonzero"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "CubeTest.interval_duality"
+    ],
+    [
+      "CubeTest.Replacement.active_bound",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Replacement.axis_fee",
+      "CubeTest.Law.add"
+    ],
+    [
+      "CubeTest.Replacement.axis_fee",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.Replacement.axis_fee",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.Replacement.axis_fee",
+      "CubeTest.Replacement.matched_test"
+    ],
+    [
+      "CubeTest.Replacement.binary_marginal",
+      "CubeTest.Replacement.Coding.reading"
+    ],
+    [
+      "CubeTest.Replacement.binary_marginal",
+      "CubeTest.Replacement.Proper.once"
+    ],
+    [
+      "CubeTest.Replacement.binary_marginal",
+      "CubeTest.Replacement.Proper.original"
+    ],
+    [
+      "CubeTest.Replacement.binary_marginal",
+      "CubeTest.Replacement.Proper.twice"
+    ],
+    [
+      "CubeTest.Replacement.binary_marginal",
+      "CubeTest.Replacement.Reading.factorization"
+    ],
+    [
+      "CubeTest.Replacement.binary_marginal",
+      "CubeTest.Replacement.Tight.coding"
+    ],
+    [
+      "CubeTest.Replacement.centered",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.Replacement.centered",
+      "CubeTest.Replacement.transfer"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Coding.exact_product"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Coding.four_types"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Coding.gate"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Coding.rates"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Coding.reading"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Proper.once"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Proper.original"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Proper.twice"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Reading.prescribed"
+    ],
+    [
+      "CubeTest.Replacement.classification",
+      "CubeTest.Replacement.Tight.coding"
+    ],
+    [
+      "CubeTest.Replacement.decomposition",
+      "CubeTest.Replacement.sum_formula"
+    ],
+    [
+      "CubeTest.Replacement.energy",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.Replacement.energy",
+      "CubeTest.Replacement.stage_base"
+    ],
+    [
+      "CubeTest.Replacement.energy",
+      "CubeTest.Replacement.stage_end"
+    ],
+    [
+      "CubeTest.Replacement.energy",
+      "CubeTest.corr_bound"
+    ],
+    [
+      "CubeTest.Replacement.energy",
+      "CubeTest.integer_square"
+    ],
+    [
+      "CubeTest.Replacement.energy",
+      "CubeTest.realError.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.hit_rate",
+      "Fintype.prod_sum"
+    ],
+    [
+      "CubeTest.Replacement.layer",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.layer_bound",
+      "CubeTest.Replacement.layer_bound._simp_1_1"
+    ],
+    [
+      "CubeTest.Replacement.layer_bound",
+      "CubeTest.Replacement.rest_bound"
+    ],
+    [
+      "CubeTest.Replacement.layer_bound",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.layer_bound",
+      "CubeTest.budget_first"
+    ],
+    [
+      "CubeTest.Replacement.layer_bound",
+      "CubeTest.budget_step"
+    ],
+    [
+      "CubeTest.Replacement.layer_omits",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.layer_omits",
+      "CubeTest.rest_omits"
+    ],
+    [
+      "CubeTest.Replacement.matched_test",
+      "CubeTest.Law.abs"
+    ],
+    [
+      "CubeTest.Replacement.matched_test",
+      "CubeTest.Replacement.transfer_gap"
+    ],
+    [
+      "CubeTest.Replacement.matched_test",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Replacement.missing_bound",
+      "CubeTest.Law.available"
+    ],
+    [
+      "CubeTest.Replacement.missing_bound",
+      "CubeTest.Replacement.axis_fee"
+    ],
+    [
+      "CubeTest.Replacement.missing_bound",
+      "CubeTest.corr_bound"
+    ],
+    [
+      "CubeTest.Replacement.missing_bound",
+      "CubeTest.pull_avg"
+    ],
+    [
+      "CubeTest.Replacement.mk.injEq",
+      "CubeTest.Replacement.mk.inj"
+    ],
+    [
+      "CubeTest.Replacement.noisy",
+      "CubeTest.Replacement.energy"
+    ],
+    [
+      "CubeTest.Replacement.noisy",
+      "CubeTest.Replacement.path_bound"
+    ],
+    [
+      "CubeTest.Replacement.noisy",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.noisy",
+      "CubeTest.budget.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.order_bound",
+      "CubeTest.Replacement.centered"
+    ],
+    [
+      "CubeTest.Replacement.order_bound",
+      "CubeTest.Replacement.decomposition"
+    ],
+    [
+      "CubeTest.Replacement.order_bound",
+      "CubeTest.Replacement.nonzero"
+    ],
+    [
+      "CubeTest.Replacement.order_bound",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.order_bound",
+      "CubeTest.integer_duality"
+    ],
+    [
+      "CubeTest.Replacement.other_block",
+      "CubeTest.Replacement.in_block"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.Replacement.layer_bound"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.Replacement.layer_omits"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.Replacement.missing_bound"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.Replacement.spent.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.Replacement.stage_step"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.average_path"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.path_bound",
+      "CubeTest.corr_sub"
+    ],
+    [
+      "CubeTest.Replacement.rest_bound",
+      "CubeTest.Replacement.rest_bound._simp_1_1"
+    ],
+    [
+      "CubeTest.Replacement.rest_bound",
+      "CubeTest.Replacement.rest_bound._simp_1_2"
+    ],
+    [
+      "CubeTest.Replacement.rest_bound",
+      "CubeTest.Replacement.rest_bound._simp_1_3"
+    ],
+    [
+      "CubeTest.Replacement.rest_bound",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.rest_bound",
+      "CubeTest.rest.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.rest_bound",
+      "Finset.prod_le_prod₀"
+    ],
+    [
+      "CubeTest.Replacement.return_formula",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.Law.rigidity"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.Replacement.centered"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.Replacement.decomposition"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.Replacement.sign_le"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.contrast_identity"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.integer_square"
+    ],
+    [
+      "CubeTest.Replacement.saturation",
+      "CubeTest.unit_error"
+    ],
+    [
+      "CubeTest.Replacement.sign_le",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.sign_le",
+      "CubeTest.contrast._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.sign_le",
+      "CubeTest.tensor_bound"
+    ],
+    [
+      "CubeTest.Replacement.stage",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.stage_base",
+      "CubeTest.Replacement.sum_formula"
+    ],
+    [
+      "CubeTest.Replacement.stage_base",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.stage_end",
+      "CubeTest.Replacement.stage_end._simp_1_2"
+    ],
+    [
+      "CubeTest.Replacement.stage_end",
+      "CubeTest.bit_bounds"
+    ],
+    [
+      "CubeTest.Replacement.stage_end",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.stage_end",
+      "CubeTest.tensor_bound"
+    ],
+    [
+      "CubeTest.Replacement.stage_step",
+      "CubeTest.Replacement.stage_step._simp_1_3"
+    ],
+    [
+      "CubeTest.Replacement.stage_step",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.Replacement.stage_step",
+      "CubeTest.shift_step"
+    ],
+    [
+      "CubeTest.Replacement.sum_formula",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Replacement.tensor_event",
+      "Finset.prod_boole"
+    ],
+    [
+      "CubeTest.Replacement.transfer",
+      "CubeTest.Replacement.transfer_gap"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.Law.mul_const"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.Law.sub"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.Law.sum"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.Replacement.return_formula"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.Replacement.sum_formula"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.avg.eq_1"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.rest_omits"
+    ],
+    [
+      "CubeTest.Replacement.transfer_gap",
+      "CubeTest.tensor_split"
+    ],
+    [
+      "CubeTest.Weights.mk.injEq",
+      "CubeTest.Weights.mk.inj"
+    ],
+    [
+      "CubeTest.Weights.sum_atoms",
+      "CubeTest.Weights.nonneg"
+    ],
+    [
+      "CubeTest.Weights.sum_atoms",
+      "Finset.sum_subtype"
+    ],
+    [
+      "CubeTest.Weights.trim",
+      "CubeTest.Weights.trim._proof_1"
+    ],
+    [
+      "CubeTest.Weights.trim",
+      "CubeTest.Weights.trim._proof_2"
+    ],
+    [
+      "CubeTest.Weights.trim._proof_2",
+      "CubeTest.Weights.sum_atoms"
+    ],
+    [
+      "CubeTest.Weights.trim._proof_2",
+      "CubeTest.Weights.total"
+    ],
+    [
+      "CubeTest.Weights.trim_E",
+      "CubeTest.Weights.sum_atoms"
+    ],
+    [
+      "CubeTest.abs_positive",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.average_path",
+      "CubeTest.average_path._proof_1_1"
+    ],
+    [
+      "CubeTest.average_path",
+      "CubeTest.average_path._simp_1_2"
+    ],
+    [
+      "CubeTest.budget",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.budget_first",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.budget_step",
+      "CubeTest.budget._proof_1"
+    ],
+    [
+      "CubeTest.contrast",
+      "CubeTest.contrast._proof_1"
+    ],
+    [
+      "CubeTest.contrast_bound",
+      "CubeTest.contrast_identity"
+    ],
+    [
+      "CubeTest.contrast_bound",
+      "CubeTest.corr_bound"
+    ],
+    [
+      "CubeTest.contrast_bound",
+      "CubeTest.tensor_bound"
+    ],
+    [
+      "CubeTest.contrast_eq",
+      "CubeTest.contrast._proof_1"
+    ],
+    [
+      "CubeTest.contrast_identity",
+      "CubeTest.contrast_identity._simp_1_1"
+    ],
+    [
+      "CubeTest.contrast_identity",
+      "CubeTest.corr_contrast"
+    ],
+    [
+      "CubeTest.contrast_identity",
+      "CubeTest.corr_smul"
+    ],
+    [
+      "CubeTest.contrast_identity",
+      "CubeTest.corr_sum"
+    ],
+    [
+      "CubeTest.contrast_identity",
+      "CubeTest.orthogonal"
+    ],
+    [
+      "CubeTest.corr_bound",
+      "CubeTest.Law.abs"
+    ],
+    [
+      "CubeTest.corr_bound",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.corr_bound",
+      "CubeTest.Law.mul_const"
+    ],
+    [
+      "CubeTest.corr_contrast",
+      "CubeTest.contrast_eq"
+    ],
+    [
+      "CubeTest.corr_contrast",
+      "CubeTest.corr_shift"
+    ],
+    [
+      "CubeTest.corr_contrast",
+      "CubeTest.corr_smul"
+    ],
+    [
+      "CubeTest.corr_shift",
+      "CubeTest.corr_smul"
+    ],
+    [
+      "CubeTest.corr_shift",
+      "CubeTest.corr_sub"
+    ],
+    [
+      "CubeTest.corr_shift",
+      "CubeTest.orthogonal"
+    ],
+    [
+      "CubeTest.corr_shift",
+      "CubeTest.rest_omits"
+    ],
+    [
+      "CubeTest.corr_shift",
+      "CubeTest.shift_step"
+    ],
+    [
+      "CubeTest.corr_smul",
+      "CubeTest.Law.smul"
+    ],
+    [
+      "CubeTest.corr_sub",
+      "CubeTest.Law.sub"
+    ],
+    [
+      "CubeTest.corr_sum",
+      "CubeTest.Law.sum"
+    ],
+    [
+      "CubeTest.event_pos",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.event_pos",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.event_pos",
+      "CubeTest.support_E"
+    ],
+    [
+      "CubeTest.integer_duality",
+      "CubeTest.interval_duality"
+    ],
+    [
+      "CubeTest.interval_duality",
+      "CubeTest.Law.mono"
+    ],
+    [
+      "CubeTest.interval_duality",
+      "CubeTest.abs_positive"
+    ],
+    [
+      "CubeTest.interval_duality",
+      "CubeTest.contrast_bound"
+    ],
+    [
+      "CubeTest.interval_duality",
+      "CubeTest.integer_square"
+    ],
+    [
+      "CubeTest.joint",
+      "CubeTest.joint._proof_1"
+    ],
+    [
+      "CubeTest.joint",
+      "CubeTest.joint._proof_2"
+    ],
+    [
+      "CubeTest.joint._proof_1",
+      "CubeTest.Law.pos"
+    ],
+    [
+      "CubeTest.joint._proof_2",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.joint._proof_2",
+      "Fintype.prod_sum"
+    ],
+    [
+      "CubeTest.limits",
+      "CubeTest.Raw.threshold"
+    ],
+    [
+      "CubeTest.limits",
+      "CubeTest.limits._proof_1_1"
+    ],
+    [
+      "CubeTest.limits",
+      "Nat.le_log_of_pow_le"
+    ],
+    [
+      "CubeTest.log_bound",
+      "CubeTest.limits"
+    ],
+    [
+      "CubeTest.mass_pos",
+      "CubeTest.Weights.nonneg"
+    ],
+    [
+      "CubeTest.opposite",
+      "CubeTest.Law.positive"
+    ],
+    [
+      "CubeTest.opposite",
+      "CubeTest.Law.smul"
+    ],
+    [
+      "CubeTest.optimal_failure",
+      "CubeTest.Cyclic.largest_failure"
+    ],
+    [
+      "CubeTest.optimal_failure",
+      "CubeTest.Cyclic.marginal"
+    ],
+    [
+      "CubeTest.optimal_failure",
+      "CubeTest.Cyclic.matched"
+    ],
+    [
+      "CubeTest.optimal_failure",
+      "CubeTest.Cyclic.proper"
+    ],
+    [
+      "CubeTest.optimal_failure",
+      "CubeTest.Raw.cap"
+    ],
+    [
+      "CubeTest.optimal_failure",
+      "CubeTest.threshold_iff"
+    ],
+    [
+      "CubeTest.orthogonal",
+      "CubeTest.Law.const"
+    ],
+    [
+      "CubeTest.orthogonal",
+      "CubeTest.pull_avg"
+    ],
+    [
+      "CubeTest.parity_erase",
+      "Finset.mul_prod_erase"
+    ],
+    [
+      "CubeTest.parity_unit",
+      "CubeTest.parity.eq_1"
+    ],
+    [
+      "CubeTest.parity_unit",
+      "CubeTest.parity_unit._proof_1_2"
+    ],
+    [
+      "CubeTest.parity_unit",
+      "CubeTest.parity_unit._proof_1_3"
+    ],
+    [
+      "CubeTest.pull_avg",
+      "CubeTest.Law.total"
+    ],
+    [
+      "CubeTest.pull_avg",
+      "CubeTest.exchange_twice"
+    ],
+    [
+      "CubeTest.pull_avg",
+      "CubeTest.exchange_weight"
+    ],
+    [
+      "CubeTest.pull_avg",
+      "CubeTest.pull_avg._simp_1_3"
+    ],
+    [
+      "CubeTest.pull_avg",
+      "CubeTest.pull_avg._simp_1_4"
+    ],
+    [
+      "CubeTest.q_iff",
+      "CubeTest.limits"
+    ],
+    [
+      "CubeTest.q_iff",
+      "CubeTest.log_bound"
+    ],
+    [
+      "CubeTest.q_iff",
+      "CubeTest.q_iff._proof_1_1"
+    ],
+    [
+      "CubeTest.q_iff",
+      "CubeTest.q_iff._proof_1_2"
+    ],
+    [
+      "CubeTest.q_iff",
+      "CubeTest.q_iff._proof_1_3"
+    ],
+    [
+      "CubeTest.q_iff",
+      "CubeTest.threshold_iff"
+    ],
+    [
+      "CubeTest.q_iff",
+      "Nat.log_pow"
+    ],
+    [
+      "CubeTest.q_iff",
+      "Nat.sSup_mem"
+    ],
+    [
+      "CubeTest.shift_step",
+      "CubeTest.tensor_split"
+    ],
+    [
+      "CubeTest.support_E",
+      "CubeTest.Weights.nonneg"
+    ],
+    [
+      "CubeTest.support_E",
+      "CubeTest.mass_pos"
+    ],
+    [
+      "CubeTest.support_E",
+      "Finset.sum_bij"
+    ],
+    [
+      "CubeTest.tensor_bound",
+      "CubeTest.tensor.eq_1"
+    ],
+    [
+      "CubeTest.tensor_bound",
+      "Finset.prod_le_prod₀"
+    ],
+    [
+      "CubeTest.tensor_split",
+      "Finset.mul_prod_erase"
+    ],
+    [
+      "CubeTest.threshold_iff",
+      "CubeTest.Cyclic.failure_pos"
+    ],
+    [
+      "CubeTest.threshold_iff",
+      "CubeTest.Cyclic.marginal"
+    ],
+    [
+      "CubeTest.threshold_iff",
+      "CubeTest.Cyclic.matched"
+    ],
+    [
+      "CubeTest.threshold_iff",
+      "CubeTest.Cyclic.proper"
+    ],
+    [
+      "CubeTest.threshold_iff",
+      "CubeTest.Raw.threshold"
+    ],
+    [
+      "CubeTest.unit_error",
+      "CubeTest.integer_square"
+    ]
+  ],
+  "print_axioms": {
+    "CubeTest.pull_avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.corr_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.corr_contrast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.contrast_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.contrast_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.interval_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.integer_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.transfer_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.centered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.order_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.active_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.saturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.average_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.axis_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.layer_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.path_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.noisy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.coding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.group_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Proper.once": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Proper.twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.propagate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.complementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.reading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Reading.factorization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.binary_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Weights.trim_E": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.mass_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.support_E": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.event_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.trim_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.trim_matched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.trim_proper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.trim_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.propagate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.mixed_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.no_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.matched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.proper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.failure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Cyclic.largest_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.threshold_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.incidence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.failure_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Raw.cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.optimal_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Tight.same_or_opposite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.new_selector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.four_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.opposite_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.mass_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.rates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.gate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Gate.failure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Gate.realized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.all_special": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.Coding.exact_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Replacement.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.log_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.q_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Bias.max_dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Bias.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Bias.moments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CubeTest.Bias.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "AxisLaw": [
+      "replaying AxisLaw"
+    ],
+    "Midpoint": [
+      "replaying Midpoint"
+    ],
+    "IntegerDual": [
+      "replaying IntegerDual"
+    ],
+    "Replacement": [
+      "replaying Replacement"
+    ],
+    "Equality": [
+      "replaying Equality"
+    ],
+    "AveragePath": [
+      "replaying AveragePath"
+    ],
+    "NoisyTransfer": [
+      "replaying NoisyTransfer"
+    ],
+    "NoisyPath": [
+      "replaying NoisyPath"
+    ],
+    "NoisyBound": [
+      "replaying NoisyBound"
+    ],
+    "Flip": [
+      "replaying Flip"
+    ],
+    "Words": [
+      "replaying Words"
+    ],
+    "Selectors": [
+      "replaying Selectors"
+    ],
+    "Rigidity": [
+      "replaying Rigidity"
+    ],
+    "BinaryMarginal": [
+      "replaying BinaryMarginal"
+    ],
+    "SupportAtoms": [
+      "replaying SupportAtoms"
+    ],
+    "RawObstruction": [
+      "replaying RawObstruction"
+    ],
+    "Cyclic": [
+      "replaying Cyclic"
+    ],
+    "Construction": [
+      "replaying Construction"
+    ],
+    "Attainment": [
+      "replaying Attainment"
+    ],
+    "Incidence": [
+      "replaying Incidence"
+    ],
+    "OptimalFailure": [
+      "replaying OptimalFailure"
+    ],
+    "FourTypes": [
+      "replaying FourTypes"
+    ],
+    "Biases": [
+      "replaying Biases"
+    ],
+    "Switch": [
+      "replaying Switch"
+    ],
+    "AnyGate": [
+      "replaying AnyGate"
+    ],
+    "Classification": [
+      "replaying Classification"
+    ],
+    "CubeOrder": [
+      "replaying CubeOrder"
+    ],
+    "Odds": [
+      "replaying Odds"
+    ],
+    "BiasLaw": [
+      "replaying BiasLaw"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "Mathlib source check",
+      "exit": 0
+    },
+    {
+      "stage": "dependency plausible",
+      "exit": 0
+    },
+    {
+      "stage": "dependency LeanSearchClient",
+      "exit": 0
+    },
+    {
+      "stage": "dependency importGraph",
+      "exit": 0
+    },
+    {
+      "stage": "dependency proofwidgets",
+      "exit": 0
+    },
+    {
+      "stage": "dependency aesop",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Qq",
+      "exit": 0
+    },
+    {
+      "stage": "dependency batteries",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Cli",
+      "exit": 0
+    },
+    {
+      "stage": "compile AxisLaw",
+      "exit": 0
+    },
+    {
+      "stage": "compile Midpoint",
+      "exit": 0
+    },
+    {
+      "stage": "compile IntegerDual",
+      "exit": 0
+    },
+    {
+      "stage": "compile Replacement",
+      "exit": 0
+    },
+    {
+      "stage": "compile Equality",
+      "exit": 0
+    },
+    {
+      "stage": "compile AveragePath",
+      "exit": 0
+    },
+    {
+      "stage": "compile NoisyTransfer",
+      "exit": 0
+    },
+    {
+      "stage": "compile NoisyPath",
+      "exit": 0
+    },
+    {
+      "stage": "compile NoisyBound",
+      "exit": 0
+    },
+    {
+      "stage": "compile Flip",
+      "exit": 0
+    },
+    {
+      "stage": "compile Words",
+      "exit": 0
+    },
+    {
+      "stage": "compile Selectors",
+      "exit": 0
+    },
+    {
+      "stage": "compile Rigidity",
+      "exit": 0
+    },
+    {
+      "stage": "compile BinaryMarginal",
+      "exit": 0
+    },
+    {
+      "stage": "compile SupportAtoms",
+      "exit": 0
+    },
+    {
+      "stage": "compile RawObstruction",
+      "exit": 0
+    },
+    {
+      "stage": "compile Cyclic",
+      "exit": 0
+    },
+    {
+      "stage": "compile Construction",
+      "exit": 0
+    },
+    {
+      "stage": "compile Attainment",
+      "exit": 0
+    },
+    {
+      "stage": "compile Incidence",
+      "exit": 0
+    },
+    {
+      "stage": "compile OptimalFailure",
+      "exit": 0
+    },
+    {
+      "stage": "compile FourTypes",
+      "exit": 0
+    },
+    {
+      "stage": "compile Biases",
+      "exit": 0
+    },
+    {
+      "stage": "compile Switch",
+      "exit": 0
+    },
+    {
+      "stage": "compile AnyGate",
+      "exit": 0
+    },
+    {
+      "stage": "compile Classification",
+      "exit": 0
+    },
+    {
+      "stage": "compile CubeOrder",
+      "exit": 0
+    },
+    {
+      "stage": "compile Odds",
+      "exit": 0
+    },
+    {
+      "stage": "compile BiasLaw",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel AxisLaw",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Midpoint",
+      "exit": 0
+    },
+    {
+      "stage": "kernel IntegerDual",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Replacement",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Equality",
+      "exit": 0
+    },
+    {
+      "stage": "kernel AveragePath",
+      "exit": 0
+    },
+    {
+      "stage": "kernel NoisyTransfer",
+      "exit": 0
+    },
+    {
+      "stage": "kernel NoisyPath",
+      "exit": 0
+    },
+    {
+      "stage": "kernel NoisyBound",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Flip",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Words",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Selectors",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Rigidity",
+      "exit": 0
+    },
+    {
+      "stage": "kernel BinaryMarginal",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SupportAtoms",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RawObstruction",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Cyclic",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Construction",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Attainment",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Incidence",
+      "exit": 0
+    },
+    {
+      "stage": "kernel OptimalFailure",
+      "exit": 0
+    },
+    {
+      "stage": "kernel FourTypes",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Biases",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Switch",
+      "exit": 0
+    },
+    {
+      "stage": "kernel AnyGate",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Classification",
+      "exit": 0
+    },
+    {
+      "stage": "kernel CubeOrder",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Odds",
+      "exit": 0
+    },
+    {
+      "stage": "kernel BiasLaw",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@CubeTest.pull_avg : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] (W : CubeTest.Axes X) (j : J) (F : CubeTest.Point X → ℝ)",
+    "  {G : CubeTest.Point X → ℝ}, CubeTest.Omits j G → CubeTest.corr W (CubeTest.avg W j F) G = CubeTest.corr W F G",
+    "@CubeTest.orthogonal : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {W : CubeTest.Axes X} {F G : CubeTest.Point X → ℝ} {j : J},",
+    "  CubeTest.Centered W F → CubeTest.Omits j G → CubeTest.corr W F G = 0",
+    "@CubeTest.corr_shift : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {W : CubeTest.Axes X} {F : CubeTest.Point X → ℝ},",
+    "  CubeTest.Centered W F →",
+    "    ∀ (S : Finset J) (c : J → ℝ) (h : CubeTest.Factors X),",
+    "      CubeTest.corr W F (CubeTest.tensor (CubeTest.shift S c h)) = CubeTest.corr W F (CubeTest.tensor h)",
+    "@CubeTest.corr_contrast : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {W : CubeTest.Axes X} {F : CubeTest.Point X → ℝ},",
+    "  CubeTest.Centered W F →",
+    "    ∀ (c : J → ℝ) (h : CubeTest.Factors X),",
+    "      CubeTest.corr W F (CubeTest.tensor (CubeTest.contrast c h)) =",
+    "        2 ^ Fintype.card J * CubeTest.corr W F (CubeTest.tensor h)",
+    "@CubeTest.contrast_identity : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {W : CubeTest.Axes X} {F : CubeTest.Point X → ℝ} {I A : Type} [inst_3 : Fintype I]",
+    "  [inst_4 : Fintype A],",
+    "  CubeTest.Centered W F →",
+    "    ∀ (L : A → CubeTest.Point X → ℝ),",
+    "      (∀ (a : A), ∃ j, CubeTest.Omits j (L a)) →",
+    "        ∀ (c : I → ℝ) (h : I → CubeTest.Factors X),",
+    "          (∀ (x : CubeTest.Point X), F x = ∑ a, L a x + ∑ i, c i * CubeTest.tensor (h i) x) →",
+    "            ∀ (d : I → J → ℝ),",
+    "              (2 ^ Fintype.card J * (CubeTest.joint W).E fun x => F x ^ 2) =",
+    "                ∑ i, c i * CubeTest.corr W F (CubeTest.tensor (CubeTest.contrast (d i) (h i)))",
+    "@CubeTest.contrast_bound : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {I A : Type} [inst_3 : Fintype I] [inst_4 : Fintype A] {W : CubeTest.Axes X}",
+    "  {F : CubeTest.Point X → ℝ},",
+    "  CubeTest.Centered W F →",
+    "    ∀ (L : A → CubeTest.Point X → ℝ),",
+    "      (∀ (a : A), ∃ j, CubeTest.Omits j (L a)) →",
+    "        ∀ (c : I → ℝ) (h : I → CubeTest.Factors X),",
+    "          (∀ (x : CubeTest.Point X), F x = ∑ a, L a x + ∑ i, c i * CubeTest.tensor (h i) x) →",
+    "            ∀ (d r : I → J → ℝ),",
+    "              (∀ (i : I) (j : J) (a : X j), |2 * h i j a - d i j| ≤ r i j) →",
+    "                (2 ^ Fintype.card J * (CubeTest.joint W).E fun x => F x ^ 2) ≤",
+    "                  (∑ i, |c i| * ∏ j, r i j) * (CubeTest.joint W).E fun x => |F x|",
+    "@CubeTest.interval_duality : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {I A : Type} [inst_3 : Fintype I] [inst_4 : Fintype A] (W : CubeTest.Axes X)",
+    "  (F : CubeTest.Point X → ℤ),",
+    "  (∃ x, F x ≠ 0) →",
+    "    CubeTest.Centered W (CubeTest.realError F) →",
+    "      ∀ (L : A → CubeTest.Point X → ℝ),",
+    "        (∀ (a : A), ∃ j, CubeTest.Omits j (L a)) →",
+    "          ∀ (c : I → ℝ) (h : I → CubeTest.Factors X),",
+    "            (∀ (x : CubeTest.Point X), CubeTest.realError F x = ∑ a, L a x + ∑ i, c i * CubeTest.tensor (h i) x) →",
+    "              ∀ (lo hi : I → J → ℝ),",
+    "                (∀ (i : I) (j : J) (a : X j), lo i j ≤ h i j a ∧ h i j a ≤ hi i j) →",
+    "                  have ratio :=",
+    "                    (2 ^ Fintype.card J * (CubeTest.joint W).E fun x => CubeTest.realError F x ^ 2) /",
+    "                      (CubeTest.joint W).E fun x => |CubeTest.realError F x|;",
+    "                  2 ^ Fintype.card J ≤ ratio ∧ ratio ≤ ∑ i, |c i| * ∏ j, (hi i j - lo i j)",
+    "@CubeTest.integer_duality : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] {I A : Type} [inst_3 : Fintype I] [inst_4 : Fintype A] (W : CubeTest.Axes X)",
+    "  (F : CubeTest.Point X → ℤ),",
+    "  (∃ x, F x ≠ 0) →",
+    "    CubeTest.Centered W (CubeTest.realError F) →",
+    "      ∀ (L : A → CubeTest.Point X → ℝ),",
+    "        (∀ (a : A), ∃ j, CubeTest.Omits j (L a)) →",
+    "          ∀ (c : I → ℝ) (h : I → CubeTest.Factors X),",
+    "            (∀ (x : CubeTest.Point X), CubeTest.realError F x = ∑ a, L a x + ∑ i, c i * CubeTest.tensor (h i) x) →",
+    "              (∀ (i : I) (j : J) (a : X j), 0 ≤ h i j a ∧ h i j a ≤ 1) →",
+    "                have ratio :=",
+    "                  (2 ^ Fintype.card J * (CubeTest.joint W).E fun x => CubeTest.realError F x ^ 2) /",
+    "                    (CubeTest.joint W).E fun x => |CubeTest.realError F x|;",
+    "                2 ^ Fintype.card J ≤ ratio ∧ ratio ≤ ∑ i, |c i|",
+    "@CubeTest.Replacement.transfer_gap : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) (j : J) (x : CubeTest.Point X),",
+    "  CubeTest.avg R.fresh j (CubeTest.realError R.err) x - (R.old j).E (R.rollback j x) =",
+    "    ∑ i, ((R.fresh j).E (R.H i j) - (R.old j).E fun b => CubeTest.bit i (R.B j b)) * CubeTest.rest (R.H i) j x",
+    "@CubeTest.Replacement.transfer : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y),",
+    "  R.Matched →",
+    "    ∀ (j : J) (x : CubeTest.Point X), CubeTest.avg R.fresh j (CubeTest.realError R.err) x = (R.old j).E (R.rollback j x)",
+    "@CubeTest.Replacement.centered : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y),",
+    "  R.Matched → R.Once → CubeTest.Centered R.fresh (CubeTest.realError R.err)",
+    "@CubeTest.Replacement.order_bound : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) [Nonempty J],",
+    "  R.Matched → R.Once → R.Fails → 2 ^ Fintype.card J ≤ Fintype.card I",
+    "@CubeTest.Replacement.active_bound : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) [Nonempty J],",
+    "  R.Matched → R.Once → R.Fails → 2 ^ Fintype.card J ≤ R.activeLabels.card",
+    "@CubeTest.Replacement.saturation : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) [Nonempty J],",
+    "  R.Matched →",
+    "    R.Once →",
+    "      Fintype.card I = 2 ^ Fintype.card J →",
+    "        (∀ (x : CubeTest.Point X), R.err x = 0 ∨ R.err x = 1 ∨ R.err x = -1) ∧",
+    "          ∀ (x : CubeTest.Point X), R.err x ≠ 0 → ∀ (i : I), R.sign i x = CubeTest.realError R.err x",
+    "@CubeTest.average_path : ∀ {J : Type} [inst : DecidableEq J] (D : Finset J → ℝ) (e : J → ℝ) (B : ℕ → ℝ),",
+    "  D ∅ = 0 →",
+    "    B 0 = 0 →",
+    "      (∀ (S : Finset J), ∀ j ∉ S, D (insert j S) ≤ D S + (B (S.card + 1) - B S.card) * e j) →",
+    "        ∀ (S : Finset J), ↑S.card * D S ≤ B S.card * ∑ j ∈ S, e j",
+    "@CubeTest.Replacement.axis_fee : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) (j : J),",
+    "  ((CubeTest.joint R.fresh).E fun x => |CubeTest.avg R.fresh j (CubeTest.realError R.err) x|) ≤",
+    "    R.oldDelta j + R.mismatch j",
+    "@CubeTest.Replacement.layer_bound : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) (T : Finset J),",
+    "  ∀ j ∉ T,",
+    "    ∀ (x : CubeTest.Point X),",
+    "      |R.layer T j x| ≤ CubeTest.budget (↑(Fintype.card I)) (T.card + 1) - CubeTest.budget (↑(Fintype.card I)) T.card",
+    "@CubeTest.Replacement.path_bound : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) (T : Finset J),",
+    "  ↑T.card * R.spent T ≤ CubeTest.budget (↑(Fintype.card I)) T.card * ∑ j ∈ T, (R.oldDelta j + R.mismatch j)",
+    "@CubeTest.Replacement.noisy : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] (R : CubeTest.Replacement I X Y) [Nonempty J],",
+    "  (1 - ↑(Fintype.card I) / 2 ^ Fintype.card J) * R.delta ≤",
+    "    (max 1 (↑(Fintype.card I) / 2 - 1) + ↑(Fintype.card I) * (1 / 2 - (1 / 2) ^ Fintype.card J)) *",
+    "      ((∑ j, (R.oldDelta j + R.mismatch j)) / ↑(Fintype.card J))",
+    "@CubeTest.Replacement.Tight.flip : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J],",
+    "  R.Tight →",
+    "    ∀ (x : CubeTest.Point X),",
+    "      R.err x ≠ 0 → ∀ (j : J), ∃ b, R.err (Function.update x j b) = -R.err x ∧ R.S j b = (R.S j (x j))ᶜ",
+    "@CubeTest.Replacement.Tight.coding : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J], R.Tight → Nonempty R.Coding",
+    "@CubeTest.Replacement.Coding.group_size : ∀ {J : Type} [inst : Fintype J] {I : Type} [inst_1 : DecidableEq I]",
+    "  [inst_2 : Fintype I] {X Y : J → Type} [inst_3 : (j : J) → Fintype (X j)] [inst_4 : (j : J) → Fintype (Y j)]",
+    "  {R : CubeTest.Replacement I X Y} (C : R.Coding) (w : J → Bool), ↑(C.group w).card = 1 + CubeTest.parity w",
+    "@CubeTest.Replacement.Proper.once : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y}, R.Proper → R.Once",
+    "@CubeTest.Replacement.Proper.twice : ∀ {J : Type} [DecidableEq J] {I : Type} {X Y : J → Type}",
+    "  [inst : (j : J) → Fintype (X j)] [inst_1 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y},",
+    "  R.Proper → R.Twice",
+    "@CubeTest.Replacement.Coding.propagate : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} {C : R.Coding} {j : J} {A D : Finset I},",
+    "  R.Matched →",
+    "    R.Once →",
+    "      C.Selector j A →",
+    "        C.Selector j D → ∀ (l : J) {v w : J → Bool}, (∀ (a : J), a ≠ l → v a = w a) → C.agree j A D v → C.agree j A D w",
+    "@CubeTest.Replacement.Coding.dichotomy : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} {C : R.Coding} {j : J} {A D : Finset I},",
+    "  R.Matched → R.Once → C.Selector j A → C.Selector j D → D = A ∨ D = Aᶜ",
+    "@CubeTest.Replacement.Coding.complementary : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} (C : R.Coding),",
+    "  R.Matched → R.Once → R.Twice → ∀ (j : J) (b : Y j), ∃ c, R.B j c = (R.B j b)ᶜ",
+    "@CubeTest.Replacement.Coding.reading : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} (C : R.Coding),",
+    "  R.Matched → R.Once → R.Twice → R.Original → Nonempty R.Reading",
+    "@CubeTest.Replacement.Reading.factorization : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] {X Y : J → Type} [inst_3 : (j : J) → Fintype (X j)] [inst_4 : (j : J) → Fintype (Y j)]",
+    "  {R : CubeTest.Replacement I X Y} (D : R.Reading), ∃ W, ∀ (i : I), R.marginal i = (CubeTest.joint W).w (D.code i)",
+    "@CubeTest.Replacement.binary_marginal : ∀ {J : Type} [inst : Fintype J] [DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J] (p : I → ℝ),",
+    "  (∀ (i : I), p i = R.marginal i) →",
+    "    R.Matched → R.Proper → R.Fails → Fintype.card I = 2 ^ Fintype.card J → ∃ f W, ∀ (i : I), p i = ∏ j, (W j).w (f i j)",
+    "@CubeTest.Weights.trim_E : ∀ {A : Type} [inst : Fintype A] (p : CubeTest.Weights A) (f : A → ℝ),",
+    "  (p.trim.E fun a => f ↑a) = ∑ a, p.w a * f a",
+    "@CubeTest.mass_pos : ∀ {J : Type} [inst : Fintype J] {X : J → Type} [inst_1 : (j : J) → Fintype (X j)]",
+    "  (p : CubeTest.RawAxes X) (x : CubeTest.Point X), 0 < CubeTest.mass p x ↔ ∀ (j : J), 0 < (p j).w (x j)",
+    "@CubeTest.support_E : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] (p : CubeTest.RawAxes X) (f : CubeTest.Point X → ℝ),",
+    "  ((CubeTest.joint (CubeTest.support p)).E fun y => f (CubeTest.forgetAtoms p y)) = ∑ x, CubeTest.mass p x * f x",
+    "@CubeTest.event_pos : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] (p : CubeTest.RawAxes X) (E : CubeTest.Point X → Prop) [inst_3 : DecidablePred E],",
+    "  (0 < ∑ x, CubeTest.mass p x * if E x then 1 else 0) ↔ ∃ y, E (CubeTest.forgetAtoms p y)",
+    "@CubeTest.Raw.trim_marginal : ∀ {J : Type} [inst : Fintype J] {I : Type} [inst_1 : DecidableEq I] {X Y : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] [inst_3 : (j : J) → Fintype (Y j)] (R : CubeTest.Raw I X Y) (i : I),",
+    "  R.trim.marginal i = R.marginal i",
+    "@CubeTest.Raw.trim_matched : ∀ {J I : Type} [inst : DecidableEq I] {X Y : J → Type} [inst_1 : (j : J) → Fintype (X j)]",
+    "  [inst_2 : (j : J) → Fintype (Y j)] (R : CubeTest.Raw I X Y), R.trim.Matched ↔ R.Matched",
+    "@CubeTest.Raw.trim_proper : ∀ {J I : Type} {X Y : J → Type} [inst : (j : J) → Fintype (X j)]",
+    "  [inst_1 : (j : J) → Fintype (Y j)] (R : CubeTest.Raw I X Y), R.trim.Proper ↔ R.Proper",
+    "@CubeTest.Raw.trim_fails : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type} [inst_2 : DecidableEq I]",
+    "  [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)] [inst_5 : (j : J) → Fintype (Y j)]",
+    "  (R : CubeTest.Raw I X Y), R.trim.Fails ↔ 0 < R.failure",
+    "@CubeTest.Raw.threshold : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type} [inst_2 : DecidableEq I]",
+    "  [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)] [inst_5 : (j : J) → Fintype (Y j)]",
+    "  (R : CubeTest.Raw I X Y) [Nonempty J] (p : I → ℝ),",
+    "  (∀ (i : I), p i = R.marginal i) →",
+    "    R.Matched →",
+    "      R.Proper →",
+    "        0 < R.failure →",
+    "          2 ^ Fintype.card J ≤ Fintype.card I ∧",
+    "            (Fintype.card I = 2 ^ Fintype.card J → ∃ f W, ∀ (i : I), p i = ∏ j, (W j).w (f i j))",
+    "@CubeTest.Cyclic.propagate : ∀ {J : Type} [inst : Fintype J] (Q : J → Prop) (a : J),",
+    "  Q a → (∀ (j : J), Q (CubeTest.Cyclic.next j) → Q j) → ∀ (j : J), Q j",
+    "@CubeTest.Cyclic.mixed_bijective : ∀ {J : Type} [inst : Fintype J] (d : J → Bool) (a : J),",
+    "  d a = false → Function.Bijective (CubeTest.Cyclic.mixed d)",
+    "@CubeTest.Cyclic.no_singleton : ∀ {J : Type} [inst : Fintype J] [Nonempty J] (w : J → Bool),",
+    "  ¬∃! x, CubeTest.Cyclic.mixed (fun x => true) x = w",
+    "@CubeTest.Cyclic.marginal : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool) (r : (j : J) → CubeTest.Cyclic.Rate (W j)) (i : I),",
+    "  (CubeTest.Cyclic.model f W r).marginal i = ∏ j, (W j).w (f i j)",
+    "@CubeTest.Cyclic.matched : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool) (r : (j : J) → CubeTest.Cyclic.Rate (W j)),",
+    "  (CubeTest.Cyclic.model f W r).Matched",
+    "@CubeTest.Cyclic.proper : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq J] (f : I ≃ (J → Bool))",
+    "  (W : J → CubeTest.Law Bool) (r : (j : J) → CubeTest.Cyclic.Rate (W j)), (CubeTest.Cyclic.model f W r).Proper",
+    "@CubeTest.Cyclic.failure_iff : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool) (r : (j : J) → CubeTest.Cyclic.Rate (W j)) [Nonempty J]",
+    "  (x : J → CubeTest.Cyclic.Draw),",
+    "  {i | ∀ (j : J), i ∈ (CubeTest.Cyclic.model f W r).S j (x j)}.card ≠ 1 ↔ ∀ (j : J), (x j).1 = true",
+    "@CubeTest.Cyclic.failure : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  [inst_3 : DecidableEq J] (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool) (r : (j : J) → CubeTest.Cyclic.Rate (W j))",
+    "  [Nonempty J], (CubeTest.Cyclic.model f W r).failure = ∏ j, 2 * (r j).θ",
+    "@CubeTest.Cyclic.largest_failure : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  [inst_3 : DecidableEq J] (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool) [Nonempty J],",
+    "  ∃ i,",
+    "    (∀ (u : I),",
+    "        (CubeTest.Cyclic.model f W fun j => CubeTest.Cyclic.largest (W j)).marginal i ≤",
+    "          (CubeTest.Cyclic.model f W fun j => CubeTest.Cyclic.largest (W j)).marginal u) ∧",
+    "      (CubeTest.Cyclic.model f W fun j => CubeTest.Cyclic.largest (W j)).failure =",
+    "        2 ^ Fintype.card J * (CubeTest.Cyclic.model f W fun j => CubeTest.Cyclic.largest (W j)).marginal i",
+    "@CubeTest.threshold_iff : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  [inst_3 : DecidableEq J] [Nonempty J] (p : I → ℝ),",
+    "  Fintype.card I = 2 ^ Fintype.card J → (CubeTest.Obstruction J p ↔ ∃ f W, ∀ (i : I), p i = ∏ j, (W j).w (f i j))",
+    "@CubeTest.Replacement.Tight.balance : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J], R.Tight → R.failure = 2 * R.doubles",
+    "@CubeTest.Replacement.Tight.incidence : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J],",
+    "  R.Tight → ∀ (i : I), R.failure = 2 ^ Fintype.card J * R.hit i",
+    "@CubeTest.Replacement.Tight.conditional : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J],",
+    "  R.Tight → ∀ (i : I), R.hit i / R.doubles = 2 / ↑(Fintype.card I)",
+    "@CubeTest.Replacement.Tight.cap : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J],",
+    "  R.Tight → ∀ (i : I), R.failure ≤ 2 ^ Fintype.card J * R.marginal i",
+    "@CubeTest.Raw.failure_eq : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type} [inst_2 : DecidableEq I]",
+    "  [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)] [inst_5 : (j : J) → Fintype (Y j)]",
+    "  (R : CubeTest.Raw I X Y), R.trim.failure = R.failure",
+    "@CubeTest.Raw.cap : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type} [inst_2 : DecidableEq I]",
+    "  [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)] [inst_5 : (j : J) → Fintype (Y j)]",
+    "  (R : CubeTest.Raw I X Y) [Nonempty J],",
+    "  R.Matched → R.Proper → Fintype.card I = 2 ^ Fintype.card J → ∀ (i : I), R.failure ≤ 2 ^ Fintype.card J * R.marginal i",
+    "@CubeTest.optimal_failure : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  [inst_3 : DecidableEq J] [Nonempty J] (p : I → ℝ),",
+    "  Fintype.card I = 2 ^ Fintype.card J →",
+    "    CubeTest.Obstruction J p → ∃ i, (∀ (u : I), p i ≤ p u) ∧ IsGreatest (CubeTest.risks J p) (2 ^ Fintype.card J * p i)",
+    "@CubeTest.Replacement.Tight.same_or_opposite : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J],",
+    "  R.Tight →",
+    "    ∀ (x : CubeTest.Point X),",
+    "      R.err x ≠ 0 →",
+    "        ∀ (j : J) (a : X j), R.err (Function.update x j a) ≠ 0 → R.S j a = R.S j (x j) ∨ R.S j a = (R.S j (x j))ᶜ",
+    "@CubeTest.Replacement.Coding.new_selector : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J] (C : R.Coding),",
+    "  R.Tight → ∀ (j : J) (a : X j), (¬∃ b, R.S j a = CubeTest.Replacement.block C.v j b) → C.Selector j (R.S j a)",
+    "@CubeTest.Replacement.Coding.four_types : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nonempty J] (C : R.Coding),",
+    "  R.Tight →",
+    "    R.Twice →",
+    "      ∀ (D : R.Reading) (j : J) (a : X j),",
+    "        (∃ b, R.S j a = CubeTest.Replacement.block (⇑D.code) j b) ∨ ∃ b, R.S j a = CubeTest.Replacement.block C.v j b",
+    "@CubeTest.Replacement.Coding.opposite_bits : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} (C : R.Coding) (D : R.Reading),",
+    "  R.Once → ∀ {i u : I}, C.v u = C.v i → u ≠ i → ∀ (j : J), D.code u j ≠ D.code i j",
+    "@CubeTest.Replacement.Coding.mass_split : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} (C : R.Coding) (D : R.Reading) [Nontrivial J],",
+    "  R.Tight →",
+    "    R.Twice →",
+    "      ∀ (j : J) (b d : Bool),",
+    "        R.newMass j (CubeTest.Replacement.block (⇑D.code) j b) + R.newMass j (CubeTest.Replacement.block C.v j d) =",
+    "          (D.bits j).w b",
+    "@CubeTest.Replacement.Coding.rates : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} (C : R.Coding) (D : R.Reading) [Nontrivial J],",
+    "  R.Tight →",
+    "    R.Twice →",
+    "      ∀ (j : J),",
+    "        ∃ r,",
+    "          ∀ (b : Bool),",
+    "            R.newMass j (CubeTest.Replacement.block (⇑D.code) j b) = (D.bits j).w b - r.θ ∧",
+    "              R.newMass j (CubeTest.Replacement.block C.v j b) = r.θ",
+    "@CubeTest.Replacement.Coding.gate : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] [DecidableEq J]",
+    "  [inst_3 : DecidableEq I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)] [inst_5 : (j : J) → Fintype (Y j)]",
+    "  {R : CubeTest.Replacement I X Y} (C : R.Coding) (D : R.Reading), R.Proper → CubeTest.Gate D.code C.v",
+    "@CubeTest.Gate.failure_iff : ∀ {J I : Type} [inst : Fintype J] [inst_1 : Fintype I] [inst_2 : DecidableEq I]",
+    "  {f : I ≃ (J → Bool)} {v : I → J → Bool},",
+    "  CubeTest.Gate f v →",
+    "    ∀ (d w : J → Bool),",
+    "      {i | ∀ (j : J), i ∈ CubeTest.Replacement.block (CubeTest.splice (⇑f) v d) j (w j)}.card ≠ 1 ↔",
+    "        ∀ (j : J), d j = true",
+    "@CubeTest.Gate.realized : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]",
+    "  [inst_3 : DecidableEq J] {f : I ≃ (J → Bool)} {v : I → J → Bool} (g : CubeTest.Gate f v) (W : J → CubeTest.Law Bool)",
+    "  (r : (j : J) → CubeTest.Cyclic.Rate (W j)),",
+    "  (g.system W r).Matched ∧",
+    "    (g.system W r).Proper ∧",
+    "      (∀ (i : I), (g.system W r).marginal i = ∏ j, (W j).w (f i j)) ∧",
+    "        (g.system W r).failure = ∏ j, 2 * (r j).θ ∧ 0 < (g.system W r).failure",
+    "@CubeTest.Replacement.Coding.all_special : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nontrivial J] (C : R.Coding) (D : R.Reading),",
+    "  R.Tight → R.Proper → ∀ (x : CubeTest.Point X), (if (R.common x).card ≠ 1 then 1 else 0) = ∏ j, C.special j (x j)",
+    "@CubeTest.Replacement.Coding.exact_product : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nontrivial J] (C : R.Coding) (D : R.Reading),",
+    "  R.Tight →",
+    "    R.Proper →",
+    "      ∀ (r : (j : J) → CubeTest.Cyclic.Rate (D.bits j)),",
+    "        (∀ (j : J) (b : Bool), R.newMass j (CubeTest.Replacement.block C.v j b) = (r j).θ) →",
+    "          R.failure = ∏ j, 2 * (r j).θ",
+    "@CubeTest.Replacement.classification : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {I : Type}",
+    "  [inst_2 : DecidableEq I] [inst_3 : Fintype I] {X Y : J → Type} [inst_4 : (j : J) → Fintype (X j)]",
+    "  [inst_5 : (j : J) → Fintype (Y j)] {R : CubeTest.Replacement I X Y} [Nontrivial J],",
+    "  R.Matched →",
+    "    R.Proper →",
+    "      R.Fails →",
+    "        Fintype.card I = 2 ^ Fintype.card J →",
+    "          ∃ D v r,",
+    "            CubeTest.Gate D.code v ∧",
+    "              (∀ (i : I), R.marginal i = ∏ j, (D.bits j).w (D.code i j)) ∧",
+    "                (∀ (j : J) (a : X j),",
+    "                    (∃ b, R.S j a = CubeTest.Replacement.block (⇑D.code) j b) ∨",
+    "                      ∃ b, R.S j a = CubeTest.Replacement.block v j b) ∧",
+    "                  (∀ (j : J) (b : Bool),",
+    "                      R.newMass j (CubeTest.Replacement.block (⇑D.code) j b) = (D.bits j).w b - (r j).θ ∧",
+    "                        R.newMass j (CubeTest.Replacement.block v j b) = (r j).θ) ∧",
+    "                    R.failure = ∏ j, 2 * (r j).θ",
+    "@CubeTest.limits : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ),",
+    "  2 ≤ Fintype.card I → ∀ k ∈ CubeTest.orders p, k ≤ Nat.log 2 (Fintype.card I)",
+    "@CubeTest.log_bound : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ),",
+    "  2 ≤ Fintype.card I → CubeTest.q p ≤ Nat.log 2 (Fintype.card I)",
+    "@CubeTest.q_iff : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (p : I → ℝ) {k : ℕ},",
+    "  2 ≤ k → Fintype.card I = 2 ^ k → (CubeTest.q p = k ↔ ∃ f W, ∀ (i : I), p i = ∏ j, (W j).w (f i j))",
+    "@CubeTest.Bias.max_dominates : ∀ {J K : Type} (A : Finset J) (B : Finset K) (x : J → ℝ) (y : K → ℝ),",
+    "  (∀ (s : ℕ), ∏ j ∈ A, (1 + x j ^ s) = ∏ j ∈ B, (1 + y j ^ s)) →",
+    "    (∀ (j : J), 0 < x j) →",
+    "      (∀ (j : J), x j ≤ 1) → (∀ (j : K), 0 < y j) → ∀ (i : J), (∀ j ∈ A, x j ≤ x i) → ∀ l ∈ B, y l ≤ x i",
+    "@CubeTest.Bias.recover : ∀ {J K : Type} (x : J → ℝ) (y : K → ℝ),",
+    "  (∀ (j : J), 0 < x j) →",
+    "    (∀ (j : J), x j ≤ 1) →",
+    "      (∀ (j : K), 0 < y j) →",
+    "        (∀ (j : K), y j ≤ 1) →",
+    "          ∀ (A : Finset J) (B : Finset K),",
+    "            (∀ (s : ℕ), ∏ j ∈ A, (1 + x j ^ s) = ∏ j ∈ B, (1 + y j ^ s)) →",
+    "              ∀ (r : ℝ), {j ∈ A | x j = r}.card = {j ∈ B | y j = r}.card",
+    "@CubeTest.Bias.moments : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq J] (p : I → ℝ)",
+    "  (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool),",
+    "  (∀ (i : I), p i = ∏ j, (W j).w (f i j)) →",
+    "    ∀ (s : ℕ), ∑ i, p i ^ s = (∏ j, CubeTest.Bias.high (W j)) ^ s * ∏ j, (1 + CubeTest.Bias.ratio (W j) ^ s)",
+    "@CubeTest.Bias.unique : ∀ {I J K : Type} [Fintype I] [inst : Fintype J] [DecidableEq J] [inst_2 : Fintype K]",
+    "  [DecidableEq K] (p : I → ℝ) (f : I ≃ (J → Bool)) (W : J → CubeTest.Law Bool),",
+    "  (∀ (i : I), p i = ∏ j, (W j).w (f i j)) →",
+    "    ∀ (g : I ≃ (K → Bool)) (V : K → CubeTest.Law Bool),",
+    "      (∀ (i : I), p i = ∏ j, (V j).w (g i j)) →",
+    "        ∀ (a : ℝ), {j | CubeTest.Bias.low (W j) = a}.card = {j | CubeTest.Bias.low (V j) = a}.card"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Axes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.bit_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Odds",
+      "CubeTest.Bias.envelope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.high",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.high.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.high_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.largest",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.low",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.low.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Odds",
+      "CubeTest.Bias.max_dominates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.moments",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.ratio.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.ratio_cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.ratio_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.ratio_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Odds",
+      "CubeTest.Bias.recover",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.unique",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BiasLaw",
+      "CubeTest.Bias.unique._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Centered",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Draw",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.Rate.θ",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.changed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.changed._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.changed._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.changed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.changed_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.direct_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure_iff._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.failure_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.largest",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.largest._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.largest._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Cyclic.largest_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.matched",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.matched._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.matched._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.mixed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.mixed.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.mixed_bijective",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.model",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.model.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.next",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.next.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.no_singleton",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.old_rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.old_rate._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.old_rate._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.original",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.original._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.original.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.propagate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.proper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.read",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Cyclic",
+      "CubeTest.Cyclic.read.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.read_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.unique_label",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.unique_label._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Cyclic.unique_label._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.Factors",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.antipodal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.compatible",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.cuts",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.cuts.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.cuts_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.cuts_eq._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.exact_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.exact_failure._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.exact_failure._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.failure_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.failure_iff._proof_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.failure_iff._proof_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.failure_iff._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.failure_iff._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.failure_iff._simp_1_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.marginal._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.matched",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.matched._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.proper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.realized",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Gate.size",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.system",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AnyGate",
+      "CubeTest.Gate.system.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.E.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.abs",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Law.add",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.available",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.const",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Law.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mono",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.mul_const",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Law.push",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Law.push._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Law.push._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Law.push.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.rigidity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.smul",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.sub",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Law.w",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.Obstruction",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Omits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.Point",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.B",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.Matched",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.Matched.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.Proper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.Proper.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.S",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Raw.cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Raw.failure_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.fresh",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.old",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.threshold",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim_fails",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim_matched",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim_proper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim_proper._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Raw.trim_proper._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.RawAxes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.Active",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.Active.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.B",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.Selector.two",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.agree",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Coding.all_cells",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.all_special",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.all_special._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.all_special._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Replacement.Coding.antipodal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Replacement.Coding.block_new",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.complementary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.complete",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.cover",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.dichotomy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Coding.distinct",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.even",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.even._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.exact_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.face",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.fits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.fits.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.four_types",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Replacement.Coding.gate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.global_agreement",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.group",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.group.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.group_size",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.group_size._proof_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.group_size._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.group_size._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.location",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Coding.mass_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.mate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.mate._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.new_selector",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.new_selector._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.new_selector._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.new_selector._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.new_selector._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Coding.new_selector._simp_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.old_one",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Coding.old_selector",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Coding.opposite_bits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.pair",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.pair._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.pair._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Coding.positive_special",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Rigidity",
+      "CubeTest.Replacement.Coding.propagate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Coding.rates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Coding.reading",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.special",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.special.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.special_cut",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.Coding.special_ne",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Coding.v",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.Fails",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.H",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.H.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.H.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.Matched",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.Once",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Once.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Original",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.Replacement.Proper.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.once",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.once._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.once._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.once._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.once._simp_1_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.original",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Proper.twice",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Reading.bits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Reading.bits.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.Replacement.Reading.block_old",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.code",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Reading.direct",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.factorization",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.onto",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.Reading.prescribed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.reads",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.Reading.test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.S",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.balance",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.cap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.cases_card",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.cases_card._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.Replacement.Tight.coding",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.conditional",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.double",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.double_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.double_positive._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.double_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.fails",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.flip",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.incidence",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.matched",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.once",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.reverse",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.risk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Tight.same_or_opposite",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.Tight.same_or_opposite._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.Tight.sign_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.signed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.size",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.Replacement.Tight.unit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.Twice",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.activeLabels",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.activeLabels.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.active_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.active_bound._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.active_bound._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.axis_fee",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.binary_marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.block.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.centered",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.classification",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.common",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.common.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.decomposition",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.delta",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.doubles",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyBound",
+      "CubeTest.Replacement.energy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.err",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.err.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.err.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.exact_mismatch",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Classification",
+      "CubeTest.Replacement.failure.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.fresh",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.hit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.hit_rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.in_block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.layer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.layer.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.layer_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.layer_bound._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.layer_omits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "BinaryMarginal",
+      "CubeTest.Replacement.marginal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.matched_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.mismatch",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.missing_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.newMass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "CubeTest.Replacement.newMass.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyBound",
+      "CubeTest.Replacement.noisy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.nonzero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.old",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyTransfer",
+      "CubeTest.Replacement.oldDelta",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.order_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "FourTypes",
+      "CubeTest.Replacement.other_block",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyBound",
+      "CubeTest.Replacement.path_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.rest_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.rest_bound._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.rest_bound._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.rest_bound._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.return_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.returned",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.returned.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Selectors",
+      "CubeTest.Replacement.returned.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.rollback",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.rollback.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.saturation",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.sign",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.sign.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.sign.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.Replacement.sign_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyBound",
+      "CubeTest.Replacement.spent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyBound",
+      "CubeTest.Replacement.spent.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyBound",
+      "CubeTest.Replacement.stage.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage_base",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage_end",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage_end._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage_step",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.Replacement.stage_step._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.sum_formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Incidence",
+      "CubeTest.Replacement.tensor_event",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.transfer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.Replacement.transfer_gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.Atom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Construction",
+      "CubeTest.Weights.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.sum_atoms",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.trim",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.trim._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.trim._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.trim_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.Weights.w",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.abs_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.atoms",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AveragePath",
+      "CubeTest.average_path",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AveragePath",
+      "CubeTest.average_path._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AveragePath",
+      "CubeTest.average_path._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.avg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.avg.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.avg.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.bit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RawObstruction",
+      "CubeTest.bit.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.bit.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.bit_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.budget",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.budget._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.budget.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.budget_first",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "NoisyPath",
+      "CubeTest.budget_step",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.contrast",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.contrast._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.contrast.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.contrast_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.contrast_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.contrast_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.contrast_identity._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.corr",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Equality",
+      "CubeTest.corr.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.corr.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.corr_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.corr_contrast",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.corr_shift",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.corr_smul",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.corr_sub",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.corr_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.event_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.exchange",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.exchange.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.exchange_twice",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.exchange_weight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.forgetAtoms",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.integer_duality",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.integer_square",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.interval_duality",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.joint",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.joint._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.joint._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.limits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.limits._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.log_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.mass_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Flip",
+      "CubeTest.opposite",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "OptimalFailure",
+      "CubeTest.optimal_failure",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.orders",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.orthogonal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.parity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.parity.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.parity_erase",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.parity_unit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.parity_unit._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Words",
+      "CubeTest.parity_unit._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.pull_avg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.pull_avg._simp_1_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "AxisLaw",
+      "CubeTest.pull_avg._simp_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.q_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.q_iff._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.q_iff._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "CubeOrder",
+      "CubeTest.q_iff._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.realError",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.realError.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.rest",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.rest.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Replacement",
+      "CubeTest.rest.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.rest_omits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "OptimalFailure",
+      "CubeTest.risks",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.shift",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.shift.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.shift.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.shift_step",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.singleton_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.splice",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Switch",
+      "CubeTest.splice.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SupportAtoms",
+      "CubeTest.support_E",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.tensor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.tensor.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.tensor_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Midpoint",
+      "CubeTest.tensor_split",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Attainment",
+      "CubeTest.threshold_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerDual",
+      "CubeTest.unit_error",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Biases",
+      "Nonempty.some.congr_simp",
+      "Classical.choice"
+    ]
+  ],
+  "reproduction": {
+    "runs": 2,
+    "separate_empty_build_directories": true,
+    "first": "Source hash and dependency verification; fresh source builds; coverage, declaration and axiom audit; leanchecker for every proof module.",
+    "second": "Literal README.md PowerShell commands; independent fresh build with immediate leanchecker per module and final Check.lean.",
+    "second_kernel": [
+      "AxisLaw",
+      "Midpoint",
+      "IntegerDual",
+      "Replacement",
+      "Equality",
+      "AveragePath",
+      "NoisyTransfer",
+      "NoisyPath",
+      "NoisyBound",
+      "Flip",
+      "Words",
+      "Selectors",
+      "Rigidity",
+      "BinaryMarginal",
+      "SupportAtoms",
+      "RawObstruction",
+      "Cyclic",
+      "Construction",
+      "Attainment",
+      "Incidence",
+      "OptimalFailure",
+      "FourTypes",
+      "Biases",
+      "Switch",
+      "AnyGate",
+      "Classification",
+      "CubeOrder",
+      "Odds",
+      "BiasLaw"
+    ],
+    "second_log_sha256": "84b3daacca9abfc987b47d217269ecddda44579a53ac3b6d973306e4d19768b4",
+    "identical": [
+      "source hashes",
+      "theorem signatures",
+      "print_axioms",
+      "module set",
+      "declaration audit",
+      "proof_edges"
+    ],
+    "readme_line_targets_verified": 50,
+    "required_direct_edges": 38
+  }
+}
