@@ -13,6 +13,15 @@
 - [指数小的第三层](Thin.md)
 - [整数倒数上的五层定理](Knot.md)
 
+### 从局部二选一到确定表
+
+- [分工比较的总错量与熵锐界](PairOracle.md)
+- [等权样本与两次平方](Empirical.md)
+- [两轴的代数次数与混合次序](OracleEquality.md)
+- [哪些条件概率能真的实现](OracleTangent.md)
+- [任意正格表的同时配平](Marginals.md)
+- [禁格支撑与三轴提升](Faces.md)
+
 ### 随机与固定的价格
 
 - [调和数决定的最坏价格](Harmonic.md)
@@ -68,6 +77,7 @@
 - [不保出现率时的退回一轴检验](BlindSpot.md)
 - [放开比例后的二的幂门槛](Relaxed.md)
 - [同时修复两种误差与过渡宽度](Target.md)
+- [由单轴二列表反推整表修复费](PairRepair.md)
 
 ### 记录数、标号数与逼近精度
 
@@ -148,6 +158,7 @@
 
 - [κ 的命中率问题与最短判据](kappa/Guide.md)
 - [κ 小于 π 的显式手验证书](kappa/Coarse.md)
+- [κ 的整尾手验下界](kappa/Lower.md)
 - [第二临界点右侧的真解](kappa/README.md)
 - [七个实方程与延拓边界](kappa/Continuation.md)
 - [第三临界点只添一条新行](kappa/Boundary.md)
@@ -175,6 +186,7 @@
 - [独立周期化与首个有限修正](kappa/Return.md)
 - [把渐近式变成精确的解析取整](kappa/Gluing.md)
 - [用固定临界数据递推任意阶系数](kappa/Jets.md)
+- [首个修正的严格符号与半径增益](kappa/Sign.md)
 
 ## 附录
 
