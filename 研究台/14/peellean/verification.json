@@ -1,0 +1,5401 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependencies": {
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703"
+  },
+  "source": "Desk 14: PairOracle sections 6 and 7. Both lower inequalities (6), identity (8), exact extraction, compact attainment, constructive completion, minimax sharpness fixing only u and epsilon, necessity and sufficiency at equality, explicit certified finite gain above the bound. Not the comparison-tournament upper bound (7).",
+  "prior": {
+    "modules": {},
+    "verified_against": []
+  },
+  "imports": {
+    "LogSum.lean": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "Marginals.lean": [
+      "LogSum"
+    ],
+    "Ledger.lean": [
+      "Marginals"
+    ],
+    "Extraction.lean": [
+      "Ledger"
+    ],
+    "Reinsert.lean": [
+      "Extraction"
+    ],
+    "Maximum.lean": [
+      "Reinsert",
+      "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog"
+    ],
+    "Certificate.lean": [
+      "Maximum"
+    ],
+    "Blank.lean": [
+      "Certificate"
+    ],
+    "Variations.lean": [
+      "Certificate"
+    ],
+    "Criterion.lean": [
+      "Variations"
+    ],
+    "Direct.lean": [
+      "Criterion"
+    ],
+    "SharpEntropy.lean": [
+      "Blank"
+    ],
+    "LiveLabels.lean": [
+      "SharpEntropy"
+    ],
+    "PeelTheorem.lean": [
+      "Direct",
+      "LiveLabels"
+    ],
+    "Gain.lean": [
+      "Variations"
+    ],
+    "SafeStep.lean": [
+      "Gain"
+    ],
+    "Diagnostic.lean": [
+      "PeelTheorem",
+      "SafeStep"
+    ],
+    "Check.lean": [
+      "Diagnostic",
+      "Lean"
+    ]
+  },
+  "mathlib_references": {
+    "Fintype.prod_sum": [
+      "Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+      308,
+      "lemma prod_sum "
+    ],
+    "Finset.prod_le_prod₀": [
+      "Mathlib/Algebra/Order/BigOperators/GroupWithZero/Finset.lean",
+      41,
+      "lemma prod_le_prod₀ "
+    ],
+    "Finset.prod_boole": [
+      "Mathlib/Algebra/BigOperators/GroupWithZero/Finset.lean",
+      44,
+      "lemma prod_boole "
+    ],
+    "Finset.sum_subtype": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      470,
+      "theorem prod_subtype "
+    ],
+    "Real.log_le_sub_one_of_pos": [
+      "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      306,
+      "theorem log_le_sub_one_of_pos "
+    ],
+    "Real.log_lt_sub_one_of_pos": [
+      "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      259,
+      "theorem log_lt_sub_one_of_pos "
+    ],
+    "Real.log_prod": [
+      "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      407,
+      "theorem log_prod "
+    ],
+    "Real.continuous_mul_log": [
+      "Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean",
+      44,
+      "lemma continuous_mul_log "
+    ],
+    "Real.hasDerivAt_mul_log": [
+      "Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean",
+      70,
+      "lemma hasDerivAt_mul_log "
+    ],
+    "IsLocalMax.hasDerivAt_eq_zero": [
+      "Mathlib/Analysis/Calculus/LocalExtr/Basic.lean",
+      247,
+      "theorem IsLocalMax.hasDerivAt_eq_zero "
+    ],
+    "IsCompact.exists_isMaxOn": [
+      "Mathlib/Topology/Order/Compact.lean",
+      273,
+      "theorem IsCompact.exists_isMaxOn "
+    ]
+  },
+  "mathlib_import_olean_sha256": {
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic": "4e1fa86ea3d8a3528243ce4dec399b46f305ca4bdad8d7b70fb1b03ba964ac33",
+    "Mathlib.Algebra.BigOperators.Ring.Finset": "b52d267868cba593139f03b0fe336b4a76c25d607e00aff01ad83540d91acbc9",
+    "Mathlib.Data.Fintype.BigOperators": "0064738fc1b3b099237401af336fdb516b661981a83c70ab411f747aa6d0180a",
+    "Mathlib.Data.Fintype.Pi": "51139e0a8ce43a04cc0bfcff179b548bd034c1e6fd35894aac9cddf3192ac650",
+    "Mathlib.Data.Finset.Max": "50ab7519f950080b47a518a6ee1346135a6f32576254554064fb641ed28dad73",
+    "Mathlib.Tactic.Linarith": "93dc12bfc3fc322fc4ed054e013bdaba10b97da70f02f3eb2f177512e6a3f373",
+    "Mathlib.Tactic.Ring": "a8692039dfd1a85e1a1f422f0f9d6ec69ccc4ba24e829b034f94c2e435e815f4",
+    "Mathlib.Tactic.FieldSimp": "976875a59edb69c0d2f58e092b94e312a5b8d2176dac9eff3eeb7553c52693a1",
+    "Mathlib.Tactic.Positivity": "a16d40cb1dde8f4c177e7f9f0ab169aed3a9e29c8015070c8a1bca294ac8abd1",
+    "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog": "2fd5e3f00bc67b529e964a4a963ced253acc2cd0474895a06266c335af246b21"
+  },
+  "sha256": {
+    "LogSum.lean": "62b63f035d170dc7b2b3ab6a778319d29749b80bbb952fa8985482f803def147",
+    "Marginals.lean": "2d5a1f7296b62a94c88688089007aa32b30a7231087440cfa2c44db9d75f5e7c",
+    "Ledger.lean": "1ebc8f8441f33681f1746e912b2eeaf3bb87c5695b793a9af6456145916a1c8f",
+    "Extraction.lean": "9d77be50beeac2f36dad7b133248cc1880ef2348120bb42bb6cbd7b2aa485fbb",
+    "Reinsert.lean": "d27d3d0119c590fa841213c5d6cb3b51fe19c47943886adbfb15c64b0b4bde52",
+    "Maximum.lean": "32361515c5476cd0d6ea47d5a1dbf79953875c24e58f7d8bdd291392a438ebd4",
+    "Certificate.lean": "661ecfe1421fe85fe6183b3238d71591aefd05b1d6f05f21e0db03c3bb96c2c2",
+    "Blank.lean": "1fec0df06cc43660f07331246441da94101819a21d27b06616e8fbb3e3f6ce75",
+    "Variations.lean": "e9217a5bcbe192eb1c8c465c9cca11f60a3c0881b29c42ef6ca375dac78ee943",
+    "Criterion.lean": "3a7052033b764b4a61bf387afd90e5d2dc69154f130cdd060481df01b75c9a1d",
+    "Direct.lean": "fcdccb8e6e40920d9e6ef594ea03968e8e824c773a1ef743eb69d1af83ddf936",
+    "SharpEntropy.lean": "4399ffb762558640c345746955cf0a0b48f6f33d9a85d6ba63524bc4d7c84cff",
+    "LiveLabels.lean": "780f94bb5dd27be932623bab093458aa3745e7ab62e49be09af75f0b0dead5bd",
+    "PeelTheorem.lean": "e5459b332801a5d3b8c100eecf61f470ee093147ee5d49db99c0737d1ac28a4d",
+    "Gain.lean": "180def9b10d92d82b21760c76064bcdb77b9fb72519dbffac1a95f1804101113",
+    "SafeStep.lean": "dd0add6ffb65d33022a32fe86f1a189d71efa0313f92c6bd5534f7274da0b660",
+    "Diagnostic.lean": "a90f335645ea223ba7d989996583f3a87889e0fba158374a5d9d99d5e7cb4d5e",
+    "Check.lean": "fbba7b33c3f4b6c1122304ad6271c923ab55f1a53f502594371eac4193f68838"
+  },
+  "lean_flags": [
+    "-j2",
+    "--tstack=131072",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "counts": {
+    "Marginals": 60,
+    "Certificate": 18,
+    "SafeStep": 19,
+    "Variations": 13,
+    "Ledger": 17,
+    "Gain": 15,
+    "Criterion": 14,
+    "LiveLabels": 25,
+    "Reinsert": 18,
+    "Maximum": 13,
+    "Direct": 10,
+    "Extraction": 38,
+    "PeelTheorem": 6,
+    "Blank": 39,
+    "SharpEntropy": 13,
+    "Diagnostic": 11,
+    "LogSum": 12
+  },
+  "declarations": 341,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "Peel.Model.Fits.ac",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.Fits.award_bound",
+      "Peel.Model.Fits.gain"
+    ],
+    [
+      "Peel.Model.Fits.award_bound",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.award_bound",
+      "Peel.safe"
+    ],
+    [
+      "Peel.Model.Fits.award_bound",
+      "Peel.step_bound"
+    ],
+    [
+      "Peel.Model.Fits.cell",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.Fits.columns",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.Fits.eventually_move",
+      "Peel.Model.Fits.move_fits"
+    ],
+    [
+      "Peel.Model.Fits.eventually_move",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.fixed_score",
+      "Peel.Model.Fits.fixed_score._simp_1_1"
+    ],
+    [
+      "Peel.Model.Fits.fixed_score",
+      "Peel.Model.Fits.log_ratio"
+    ],
+    [
+      "Peel.Model.Fits.fixed_score",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Fits.fixed_score",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.Fits.gain",
+      "Peel.Model.Fits.move_fits"
+    ],
+    [
+      "Peel.Model.Fits.gain",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.gain",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.Fits.gain",
+      "Peel.Model.move_conditional"
+    ],
+    [
+      "Peel.Model.Fits.gain",
+      "Peel.conditional.eq_1"
+    ],
+    [
+      "Peel.Model.Fits.gain",
+      "Peel.finite_gain"
+    ],
+    [
+      "Peel.Model.Fits.local_posterior",
+      "Peel.Model.Fits.stationary"
+    ],
+    [
+      "Peel.Model.Fits.local_posterior",
+      "Peel.Model.probe_fixed"
+    ],
+    [
+      "Peel.Model.Fits.local_posterior",
+      "Peel.Model.probe_sum"
+    ],
+    [
+      "Peel.Model.Fits.local_posterior",
+      "Peel.Model.probe_supported"
+    ],
+    [
+      "Peel.Model.Fits.local_posterior",
+      "Peel.Model.probe_total"
+    ],
+    [
+      "Peel.Model.Fits.log_ratio",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.Fits.log_ratio",
+      "Peel.Model.Q.eq_1"
+    ],
+    [
+      "Peel.Model.Fits.log_ratio",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.Fits.log_ratio",
+      "Peel.Model.nu.eq_1"
+    ],
+    [
+      "Peel.Model.Fits.log_ratio",
+      "Real.log_prod"
+    ],
+    [
+      "Peel.Model.Fits.move_fits",
+      "Peel.Model.Fits.move_fits._simp_1_3"
+    ],
+    [
+      "Peel.Model.Fits.move_fits",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.move_fits",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Fits.move_fits",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.Fits.move_fits",
+      "Peel.Model.move.eq_1"
+    ],
+    [
+      "Peel.Model.Fits.positive_column",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.Model.Fits.positive_column"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.Model.Fits.score_bound._simp_1_1"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.Model.Fits.score_bound._simp_1_2"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.gap"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.term.eq_1"
+    ],
+    [
+      "Peel.Model.Fits.score_bound",
+      "Peel.term_zero"
+    ],
+    [
+      "Peel.Model.Fits.score_exact",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.score_exact",
+      "Peel.Model.Fits.positive_column"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "IsLocalMax.hasDerivAt_eq_zero"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "Peel.Model.Fits.eventually_move"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "Peel.Model.Fits.positive_column"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "Peel.Model.move_conditional"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "Peel.conditional.eq_1"
+    ],
+    [
+      "Peel.Model.Fits.stationary",
+      "Peel.ent_derivative"
+    ],
+    [
+      "Peel.Model.Fits.support",
+      "Peel.Model.Fits.cell"
+    ],
+    [
+      "Peel.Model.Fits.support",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.support",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Fits.total_mass",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Fits.total_mass",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.Fits.trim",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.Fits.trim",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Fits.trim",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.Fits.score_bound"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.Fits.upper._simp_1_1"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.Fits.upper._simp_1_3"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.hp"
+    ],
+    [
+      "Peel.Model.Fits.upper",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.Local.fixed",
+      "Peel.Model.Fits.ac"
+    ],
+    [
+      "Peel.Model.Local.fixed",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.Local.fixed",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.Local.fixed",
+      "Peel.Model.Local.fixed._simp_1_1"
+    ],
+    [
+      "Peel.Model.M_le",
+      "Peel.Model.maximum"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.Fits.local_posterior"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.Local.sub"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.local_reference"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.additivity_forced",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.available",
+      "Peel.Model.nu_total"
+    ],
+    [
+      "Peel.Model.axis_from_u",
+      "Peel.Model.Fits.columns"
+    ],
+    [
+      "Peel.Model.axis_from_u",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.axis_total",
+      "Peel.Model.axis_total._simp_1_1"
+    ],
+    [
+      "Peel.Model.axis_total",
+      "Peel.Model.norm"
+    ],
+    [
+      "Peel.Model.axis_total",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.blank",
+      "Peel.Model.blank._proof_1"
+    ],
+    [
+      "Peel.Model.blank",
+      "Peel.Model.blank._proof_2"
+    ],
+    [
+      "Peel.Model.blank",
+      "Peel.Model.blank._proof_3"
+    ],
+    [
+      "Peel.Model.blank",
+      "Peel.Model.blank._proof_4"
+    ],
+    [
+      "Peel.Model.blank",
+      "Peel.Model.output_total"
+    ],
+    [
+      "Peel.Model.blank._proof_1",
+      "Peel.Model.eps_range"
+    ],
+    [
+      "Peel.Model.blank._proof_1",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.blank._proof_2",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.blank._proof_3",
+      "Peel.Model.axis_total"
+    ],
+    [
+      "Peel.Model.blank._proof_4",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.blank._proof_4",
+      "Peel.Model.output_axis"
+    ],
+    [
+      "Peel.Model.blank_additive",
+      "Peel.Model.blank_peel"
+    ],
+    [
+      "Peel.Model.blank_additive",
+      "Peel.Model.blank_some"
+    ],
+    [
+      "Peel.Model.blank_additive",
+      "Peel.Model.rho.congr_simp"
+    ],
+    [
+      "Peel.Model.blank_axis",
+      "Peel.Model.output_axis"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.Fits.score_exact"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.blank_additive"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.blank_flat"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.blank_rho"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.equality_forces"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.equality_of_tests"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.flag_cost"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.flag_exact"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.blank_binary",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.blank_eps",
+      "Peel.Model.blank_peel"
+    ],
+    [
+      "Peel.Model.blank_eps",
+      "Peel.Model.eps.eq_1"
+    ],
+    [
+      "Peel.Model.blank_eps",
+      "Peel.Model.reveal_peel"
+    ],
+    [
+      "Peel.Model.blank_eta",
+      "Peel.Model.blank_binary"
+    ],
+    [
+      "Peel.Model.blank_eta",
+      "Peel.Model.residual_entropy"
+    ],
+    [
+      "Peel.Model.blank_eta",
+      "Peel.Model.sharp"
+    ],
+    [
+      "Peel.Model.blank_flat",
+      "Peel.Model.blank_none"
+    ],
+    [
+      "Peel.Model.blank_flat",
+      "Peel.Model.blank_nu"
+    ],
+    [
+      "Peel.Model.blank_flat",
+      "Peel.Model.blank_peel"
+    ],
+    [
+      "Peel.Model.blank_flat",
+      "Peel.Model.reveal_peel"
+    ],
+    [
+      "Peel.Model.blank_nu",
+      "Peel.Model.blank_axis"
+    ],
+    [
+      "Peel.Model.blank_nu",
+      "Peel.Model.nu.eq_1"
+    ],
+    [
+      "Peel.Model.blank_peel",
+      "Peel.Model.blank_none"
+    ],
+    [
+      "Peel.Model.blank_peel",
+      "Peel.Model.blank_nu"
+    ],
+    [
+      "Peel.Model.blank_peel",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.blank_peel",
+      "Peel.Model.peeled.eq_1"
+    ],
+    [
+      "Peel.Model.blank_rho",
+      "Peel.Model.blank_eps"
+    ],
+    [
+      "Peel.Model.blank_rho",
+      "Peel.Model.blank_nu"
+    ],
+    [
+      "Peel.Model.blank_rho",
+      "Peel.Model.blank_u"
+    ],
+    [
+      "Peel.Model.blank_rho",
+      "Peel.Model.rho.eq_1"
+    ],
+    [
+      "Peel.Model.blank_some",
+      "Finset.prod_boole"
+    ],
+    [
+      "Peel.Model.blank_some",
+      "Peel.Model.Q.eq_1"
+    ],
+    [
+      "Peel.Model.blank_some",
+      "Peel.Model.blank_some._simp_1_4"
+    ],
+    [
+      "Peel.Model.blank_some",
+      "Peel.Model.blank_some._simp_1_5"
+    ],
+    [
+      "Peel.Model.blank_some",
+      "Peel.Model.blank_some._simp_1_6"
+    ],
+    [
+      "Peel.Model.blank_some",
+      "Peel.Model.rho.congr_simp"
+    ],
+    [
+      "Peel.Model.blank_u",
+      "Peel.Model.blank_none"
+    ],
+    [
+      "Peel.Model.blank_u",
+      "Peel.Model.blank_some"
+    ],
+    [
+      "Peel.Model.blank_u",
+      "Peel.Model.blank_u._simp_1_1"
+    ],
+    [
+      "Peel.Model.blank_u",
+      "Peel.Model.mix"
+    ],
+    [
+      "Peel.Model.blank_u",
+      "Peel.Model.u.eq_1"
+    ],
+    [
+      "Peel.Model.blank_u",
+      "Peel.column.eq_1"
+    ],
+    [
+      "Peel.Model.cert_identity",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.cert_identity",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.cert_identity",
+      "Peel.Model.residual_support"
+    ],
+    [
+      "Peel.Model.cert_local",
+      "Peel.Model.Local.sub"
+    ],
+    [
+      "Peel.Model.cert_local",
+      "Peel.Model.cert.eq_1"
+    ],
+    [
+      "Peel.Model.cert_local",
+      "Peel.Model.local_reference"
+    ],
+    [
+      "Peel.Model.cert_local",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.cert_local",
+      "Peel.Model.residual_support"
+    ],
+    [
+      "Peel.Model.cert_nonneg",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.cert_nonneg",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.cert_nonneg",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.cert_nonneg",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.cert_pos",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.cert_pos",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.cert_pos",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.cert_pos",
+      "Peel.Model.residual_support"
+    ],
+    [
+      "Peel.Model.cert_sub",
+      "Peel.Model.cert_identity"
+    ],
+    [
+      "Peel.Model.cert_sub",
+      "Peel.Model.eps_range"
+    ],
+    [
+      "Peel.Model.cert_sub",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.cert_sub",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.cert_sub",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.column_kl",
+      "Peel.Model.eps_range"
+    ],
+    [
+      "Peel.Model.column_kl",
+      "Peel.Model.mix"
+    ],
+    [
+      "Peel.Model.column_kl",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.column_kl",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.column_kl",
+      "Peel.common_logsum"
+    ],
+    [
+      "Peel.Model.column_kl",
+      "Peel.term_scale"
+    ],
+    [
+      "Peel.Model.compact",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.compact",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.compact",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.compact",
+      "Peel.Model.hp"
+    ],
+    [
+      "Peel.Model.compact",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.continuous_conditional",
+      "Real.continuous_mul_log"
+    ],
+    [
+      "Peel.Model.criterion",
+      "Peel.Model.additivity_forced"
+    ],
+    [
+      "Peel.Model.criterion",
+      "Peel.Model.equality_forces"
+    ],
+    [
+      "Peel.Model.criterion",
+      "Peel.Model.equality_of_tests"
+    ],
+    [
+      "Peel.Model.detect",
+      "Peel.Model.Local.sub"
+    ],
+    [
+      "Peel.Model.detect",
+      "Peel.Model.local_reference"
+    ],
+    [
+      "Peel.Model.detect",
+      "Peel.Model.probe_sum"
+    ],
+    [
+      "Peel.Model.direct_if_equal",
+      "Peel.Model.equality_of_tests"
+    ],
+    [
+      "Peel.Model.direct_if_equal",
+      "Peel.Model.reference"
+    ],
+    [
+      "Peel.Model.direct_if_equal",
+      "Peel.Model.same_rho"
+    ],
+    [
+      "Peel.Model.direct_if_equal",
+      "Peel.term_same"
+    ],
+    [
+      "Peel.Model.direct_pos",
+      "Peel.Model.direct_if_equal"
+    ],
+    [
+      "Peel.Model.direct_pos",
+      "Peel.Model.original_strict"
+    ],
+    [
+      "Peel.Model.direct_pos",
+      "Peel.Model.peeling"
+    ],
+    [
+      "Peel.Model.direct_pos",
+      "Peel.Model.reference"
+    ],
+    [
+      "Peel.Model.direct_zero",
+      "Peel.Model.criterion"
+    ],
+    [
+      "Peel.Model.direct_zero",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.direct_zero",
+      "Peel.Model.reference"
+    ],
+    [
+      "Peel.Model.eps_full",
+      "Peel.Model.peeled_le"
+    ],
+    [
+      "Peel.Model.eps_full",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.eps_range",
+      "Peel.Model.peeled_le"
+    ],
+    [
+      "Peel.Model.eps_range",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.eps_range",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.equality_forces",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.equality_forces",
+      "Peel.Model.lower_at_star"
+    ],
+    [
+      "Peel.Model.equality_forces",
+      "Peel.Model.star_exact"
+    ],
+    [
+      "Peel.Model.equality_forces",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.Fits.ac"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.Fits.score_bound"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.Fits.score_exact"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.Local.fixed"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.M_le"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.cert_identity"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.cert_local"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.cert_nonneg"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.cert_pos"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.cert_sub"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.star_exact"
+    ],
+    [
+      "Peel.Model.equality_of_tests",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.equality_rectangle",
+      "Peel.Model.criterion"
+    ],
+    [
+      "Peel.Model.equality_rectangle",
+      "Peel.Model.rect_iff"
+    ],
+    [
+      "Peel.Model.extend_fits",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.extend_fits",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.extend_fits",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.extend_fits",
+      "Peel.Model.hp"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Finset.prod_le_prod₀"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.Q.eq_1"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.available"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.hP"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.hp"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.min_ratio"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.nu.eq_1"
+    ],
+    [
+      "Peel.Model.factor_min",
+      "Peel.Model.peeled.eq_1"
+    ],
+    [
+      "Peel.Model.feasible",
+      "Fintype.prod_sum"
+    ],
+    [
+      "Peel.Model.feasible",
+      "Peel.Model.feasible._simp_1_2"
+    ],
+    [
+      "Peel.Model.feasible",
+      "Peel.Model.hP"
+    ],
+    [
+      "Peel.Model.feasible",
+      "Peel.Model.hp"
+    ],
+    [
+      "Peel.Model.feasible",
+      "Peel.Model.norm"
+    ],
+    [
+      "Peel.Model.feasible",
+      "Peel.product_test"
+    ],
+    [
+      "Peel.Model.fits_iff_cells",
+      "Peel.Model.Fits.cell"
+    ],
+    [
+      "Peel.Model.fits_iff_cells",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.fits_iff_cells",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.fits_iff_cells",
+      "Peel.Model.fits_iff_cells._simp_1_1"
+    ],
+    [
+      "Peel.Model.flag_cost",
+      "Peel.Model.flag.eq_2"
+    ],
+    [
+      "Peel.Model.flag_cost",
+      "Peel.Model.flag_cost._simp_1_4"
+    ],
+    [
+      "Peel.Model.flag_cost",
+      "Peel.Model.flag_exact"
+    ],
+    [
+      "Peel.Model.flag_cost",
+      "Peel.Model.rho_total"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.blank_none"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.blank_nu"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.blank_peel"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.blank_rho"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.blank_some"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.flag.eq_1"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.keep.eq_1"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.reveal_peel"
+    ],
+    [
+      "Peel.Model.flag_exact",
+      "Peel.Model.star.eq_1"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.eps.eq_1"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.keep_nonneg"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.restore"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.Model.row_kl"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.common_strict"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.divg.eq_1"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.term_same"
+    ],
+    [
+      "Peel.Model.flat_iff_kl",
+      "Peel.term_scale"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.Fits.fixed_score"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.Fits.upper"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.M_le"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.full._simp_1_1"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.full_product"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.peeling"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.rho.eq_1"
+    ],
+    [
+      "Peel.Model.full",
+      "Peel.Model.u_full"
+    ],
+    [
+      "Peel.Model.full_product",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.full_product",
+      "Peel.Model.eps_full"
+    ],
+    [
+      "Peel.Model.full_product",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.full_product",
+      "Peel.Model.min_le"
+    ],
+    [
+      "Peel.Model.full_product",
+      "Peel.Model.nu_total"
+    ],
+    [
+      "Peel.Model.greatest_peel",
+      "Peel.Model.min_le"
+    ],
+    [
+      "Peel.Model.greatest_peel",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.Fits.award_bound"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.slack_identity"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.improvement",
+      "Peel.Model.unpeeled"
+    ],
+    [
+      "Peel.Model.keep_nonneg",
+      "Peel.Model.min_le"
+    ],
+    [
+      "Peel.Model.kept_mass",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.kept_mass",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.kept_mass",
+      "Peel.Model.kept_mass._simp_1_2"
+    ],
+    [
+      "Peel.Model.kept_mass",
+      "Peel.Model.nu_total"
+    ],
+    [
+      "Peel.Model.le_M",
+      "Peel.Model.maximum"
+    ],
+    [
+      "Peel.Model.ledger",
+      "Peel.Model.Fits.fixed_score"
+    ],
+    [
+      "Peel.Model.local_reference",
+      "Peel.Model.Fits.log_ratio"
+    ],
+    [
+      "Peel.Model.local_reference",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.lower_at_star",
+      "Peel.Model.ledger"
+    ],
+    [
+      "Peel.Model.lower_at_star",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.lower_at_star",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.lower_at_star",
+      "Peel.Model.total_kl"
+    ],
+    [
+      "Peel.Model.maximum",
+      "IsCompact.exists_isMaxOn"
+    ],
+    [
+      "Peel.Model.maximum",
+      "Peel.Model.M.eq_1"
+    ],
+    [
+      "Peel.Model.maximum",
+      "Peel.Model.compact"
+    ],
+    [
+      "Peel.Model.maximum",
+      "Peel.Model.continuous_conditional"
+    ],
+    [
+      "Peel.Model.maximum",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.min_le",
+      "Peel.Model.min_ratio"
+    ],
+    [
+      "Peel.Model.min_le",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.min_ratio",
+      "Peel.Model.available"
+    ],
+    [
+      "Peel.Model.min_zero",
+      "Peel.Model.min_ratio"
+    ],
+    [
+      "Peel.Model.min_zero",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.minimax",
+      "Peel.Model.peeling"
+    ],
+    [
+      "Peel.Model.minimax",
+      "Peel.Model.same_nu"
+    ],
+    [
+      "Peel.Model.minimax",
+      "Peel.Model.same_residual"
+    ],
+    [
+      "Peel.Model.minimax",
+      "Peel.Model.sharp_positive"
+    ],
+    [
+      "Peel.Model.minimizer",
+      "Peel.Model.minimizer._proof_1"
+    ],
+    [
+      "Peel.Model.minimizer._proof_1",
+      "Peel.Model.available"
+    ],
+    [
+      "Peel.Model.mix",
+      "Peel.Model.rho.eq_1"
+    ],
+    [
+      "Peel.Model.mix",
+      "Peel.Model.u_full"
+    ],
+    [
+      "Peel.Model.mk.injEq",
+      "Peel.Model.mk.inj"
+    ],
+    [
+      "Peel.Model.move_conditional",
+      "Peel.Model.move_column"
+    ],
+    [
+      "Peel.Model.move_conditional",
+      "Peel.Model.move_conditional._simp_1_2"
+    ],
+    [
+      "Peel.Model.nu_axes",
+      "Peel.Model.axis_total"
+    ],
+    [
+      "Peel.Model.nu_axes",
+      "Peel.product_test"
+    ],
+    [
+      "Peel.Model.nu_pos",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.nu_total",
+      "Fintype.prod_sum"
+    ],
+    [
+      "Peel.Model.nu_total",
+      "Peel.Model.axis_total"
+    ],
+    [
+      "Peel.Model.original_lower",
+      "Peel.Model.column_kl"
+    ],
+    [
+      "Peel.Model.original_lower",
+      "Peel.divg.eq_1"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.Model.column_kl"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.Model.eps_range"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.Model.mix"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.Model.u_full"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.common_strict"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.divg.eq_1"
+    ],
+    [
+      "Peel.Model.original_strict",
+      "Peel.term_scale"
+    ],
+    [
+      "Peel.Model.output_axis",
+      "Peel.Model.output_axis._simp_1_1"
+    ],
+    [
+      "Peel.Model.output_axis",
+      "Peel.Model.output_axis._simp_1_6"
+    ],
+    [
+      "Peel.Model.output_axis",
+      "Peel.Model.rho_axes"
+    ],
+    [
+      "Peel.Model.output_total",
+      "Peel.Model.output_total._simp_1_3"
+    ],
+    [
+      "Peel.Model.output_total",
+      "Peel.Model.rho_total"
+    ],
+    [
+      "Peel.Model.peeled_le",
+      "Peel.Model.keep_nonneg"
+    ],
+    [
+      "Peel.Model.peeled_le",
+      "Peel.Model.kept_mass"
+    ],
+    [
+      "Peel.Model.peeled_nonneg",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.peeled_nonneg",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.peeled_nonneg",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.peeling",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.peeling",
+      "Peel.Model.lower_at_star"
+    ],
+    [
+      "Peel.Model.peeling",
+      "Peel.Model.original_lower"
+    ],
+    [
+      "Peel.Model.peeling",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.probe_fixed",
+      "Peel.Model.probe_sum"
+    ],
+    [
+      "Peel.Model.probe_gain",
+      "Peel.Model.improvement"
+    ],
+    [
+      "Peel.Model.probe_gain",
+      "Peel.Model.probe_fixed"
+    ],
+    [
+      "Peel.Model.probe_gain",
+      "Peel.Model.probe_supported"
+    ],
+    [
+      "Peel.Model.probe_gain",
+      "Peel.Model.probe_total"
+    ],
+    [
+      "Peel.Model.probe_sum",
+      "Peel.Model.atom_sum"
+    ],
+    [
+      "Peel.Model.probe_supported",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.probe_supported",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.probe_total",
+      "Peel.Model.probe_sum"
+    ],
+    [
+      "Peel.Model.rect_iff",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.rect_iff",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.rect_iff",
+      "Peel.Model.hP"
+    ],
+    [
+      "Peel.Model.rect_iff",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.rect_iff",
+      "Peel.Model.rect_iff._simp_1_1"
+    ],
+    [
+      "Peel.Model.rect_iff",
+      "Peel.Model.residual_support"
+    ],
+    [
+      "Peel.Model.reference",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.reference",
+      "Peel.Model.ledger"
+    ],
+    [
+      "Peel.Model.reference",
+      "Peel.term_same"
+    ],
+    [
+      "Peel.Model.residual_entropy",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.residual_entropy",
+      "Peel.Model.rho_axes"
+    ],
+    [
+      "Peel.Model.residual_entropy",
+      "Real.log_prod"
+    ],
+    [
+      "Peel.Model.residual_support",
+      "Peel.Model.Fits.nn"
+    ],
+    [
+      "Peel.Model.residual_support",
+      "Peel.Model.Fits.positive_column"
+    ],
+    [
+      "Peel.Model.residual_support",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.residual_support",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.residual_support",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.reveal_peel",
+      "Peel.Model.blank_some"
+    ],
+    [
+      "Peel.Model.reveal_peel",
+      "Peel.Model.min_zero"
+    ],
+    [
+      "Peel.Model.reveal_peel",
+      "Peel.Model.singleton_full"
+    ],
+    [
+      "Peel.Model.rho_axes",
+      "Peel.Model.Fits.columns"
+    ],
+    [
+      "Peel.Model.rho_axes",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.rho_axes",
+      "Peel.Model.nu_axes"
+    ],
+    [
+      "Peel.Model.rho_axes",
+      "Peel.Model.rho_axes._simp_1_3"
+    ],
+    [
+      "Peel.Model.rho_axes",
+      "Peel.Model.rho_axes._simp_1_4"
+    ],
+    [
+      "Peel.Model.rho_nonneg",
+      "Peel.Model.eps_range"
+    ],
+    [
+      "Peel.Model.rho_nonneg",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.rho_nonneg",
+      "Peel.Model.u_floor"
+    ],
+    [
+      "Peel.Model.rho_total",
+      "Peel.Model.Fits.total_mass"
+    ],
+    [
+      "Peel.Model.rho_total",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.rho_total",
+      "Peel.Model.nu_total"
+    ],
+    [
+      "Peel.Model.rho_total",
+      "Peel.Model.rho_total._simp_1_3"
+    ],
+    [
+      "Peel.Model.rho_total",
+      "Peel.Model.rho_total._simp_1_4"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.Model.keep_nonneg"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.Model.nu_pos"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.Model.restore"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.common_logsum"
+    ],
+    [
+      "Peel.Model.row_kl",
+      "Peel.term_scale"
+    ],
+    [
+      "Peel.Model.same_nu",
+      "Peel.Model.axis_from_u"
+    ],
+    [
+      "Peel.Model.same_residual",
+      "Peel.Model.rho.eq_1"
+    ],
+    [
+      "Peel.Model.same_residual",
+      "Peel.Model.same_nu"
+    ],
+    [
+      "Peel.Model.same_rho",
+      "Peel.Model.full"
+    ],
+    [
+      "Peel.Model.same_rho",
+      "Peel.Model.rho.eq_1"
+    ],
+    [
+      "Peel.Model.sandwich",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.sandwich",
+      "Peel.Model.lower_at_star"
+    ],
+    [
+      "Peel.Model.sandwich",
+      "Peel.Model.minimax"
+    ],
+    [
+      "Peel.Model.sandwich",
+      "Peel.Model.original_lower"
+    ],
+    [
+      "Peel.Model.sandwich",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.blank_additive"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.blank_eps"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.blank_flat"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.blank_nu"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.blank_rho"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.blank_u"
+    ],
+    [
+      "Peel.Model.sharp",
+      "Peel.Model.equality_of_tests"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.blank_axis"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.blank_binary"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.blank_eps"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.blank_u"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.sharp"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.trim_M"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.trim_axis"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.trim_eps"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.trim_eta"
+    ],
+    [
+      "Peel.Model.sharp_positive",
+      "Peel.Model.trim_u"
+    ],
+    [
+      "Peel.Model.singleton_full",
+      "Peel.Model.Fits.row"
+    ],
+    [
+      "Peel.Model.singleton_full",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.singleton_full",
+      "Peel.Model.nu_total"
+    ],
+    [
+      "Peel.Model.singleton_full",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.slack_identity",
+      "Peel.Model.ledger"
+    ],
+    [
+      "Peel.Model.slack_identity",
+      "Peel.Model.slack_identity._simp_1_1"
+    ],
+    [
+      "Peel.Model.slack_identity",
+      "Peel.Model.slack_identity._simp_1_2"
+    ],
+    [
+      "Peel.Model.slack_identity",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.slack_identity",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.slack_nonneg",
+      "Peel.Model.row_kl"
+    ],
+    [
+      "Peel.Model.slack_zero",
+      "Peel.Model.slack_identity"
+    ],
+    [
+      "Peel.Model.slack_zero",
+      "Peel.Model.star_exact"
+    ],
+    [
+      "Peel.Model.star_column",
+      "Peel.Model.mix"
+    ],
+    [
+      "Peel.Model.star_column",
+      "Peel.Model.star_column._simp_1_2"
+    ],
+    [
+      "Peel.Model.star_exact",
+      "Peel.Model.flat_iff_kl"
+    ],
+    [
+      "Peel.Model.star_exact",
+      "Peel.Model.ledger"
+    ],
+    [
+      "Peel.Model.star_exact",
+      "Peel.Model.star_column"
+    ],
+    [
+      "Peel.Model.star_exact",
+      "Peel.Model.star_fits"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.Fits.test"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.keep_nonneg"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.kept_mass"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.nu_axes"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.rho_axes"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.rho_nonneg"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.rho_total"
+    ],
+    [
+      "Peel.Model.star_fits",
+      "Peel.Model.star_fits._simp_1_2"
+    ],
+    [
+      "Peel.Model.sum_live",
+      "Finset.sum_subtype"
+    ],
+    [
+      "Peel.Model.sum_live",
+      "Peel.Model.hp"
+    ],
+    [
+      "Peel.Model.total_kl",
+      "Peel.Model.eps.eq_1"
+    ],
+    [
+      "Peel.Model.total_kl",
+      "Peel.Model.row_kl"
+    ],
+    [
+      "Peel.Model.total_kl",
+      "Peel.divg.eq_1"
+    ],
+    [
+      "Peel.Model.trim",
+      "Peel.Model.trim._proof_1"
+    ],
+    [
+      "Peel.Model.trim",
+      "Peel.Model.trim._proof_2"
+    ],
+    [
+      "Peel.Model.trim",
+      "Peel.Model.trim._proof_3"
+    ],
+    [
+      "Peel.Model.trim",
+      "Peel.Model.trim._proof_4"
+    ],
+    [
+      "Peel.Model.trim",
+      "Peel.Model.trim._proof_5"
+    ],
+    [
+      "Peel.Model.trim._proof_2",
+      "Peel.Model.sum_live"
+    ],
+    [
+      "Peel.Model.trim._proof_2",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.trim._proof_3",
+      "Peel.Model.hP"
+    ],
+    [
+      "Peel.Model.trim._proof_4",
+      "Peel.Model.norm"
+    ],
+    [
+      "Peel.Model.trim._proof_5",
+      "Peel.Model.live"
+    ],
+    [
+      "Peel.Model.trim._proof_5",
+      "Peel.Model.sum_live"
+    ],
+    [
+      "Peel.Model.trim_M",
+      "Peel.Model.Fits.trim"
+    ],
+    [
+      "Peel.Model.trim_M",
+      "Peel.Model.M_le"
+    ],
+    [
+      "Peel.Model.trim_M",
+      "Peel.Model.extend_fits"
+    ],
+    [
+      "Peel.Model.trim_M",
+      "Peel.Model.le_M"
+    ],
+    [
+      "Peel.Model.trim_M",
+      "Peel.Model.trim_cost"
+    ],
+    [
+      "Peel.Model.trim_axis",
+      "Peel.Model.sum_live"
+    ],
+    [
+      "Peel.Model.trim_columns",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.trim_columns",
+      "Peel.Model.sum_live"
+    ],
+    [
+      "Peel.Model.trim_cost",
+      "Peel.Model.Fits.support"
+    ],
+    [
+      "Peel.Model.trim_cost",
+      "Peel.Model.sum_live"
+    ],
+    [
+      "Peel.Model.trim_cost",
+      "Peel.Model.trim_columns"
+    ],
+    [
+      "Peel.Model.trim_cost",
+      "Peel.conditional.eq_1"
+    ],
+    [
+      "Peel.Model.trim_eps",
+      "Peel.Model.eps.eq_1"
+    ],
+    [
+      "Peel.Model.trim_eps",
+      "Peel.Model.greatest_peel"
+    ],
+    [
+      "Peel.Model.trim_eps",
+      "Peel.Model.peeled_le"
+    ],
+    [
+      "Peel.Model.trim_eps",
+      "Peel.Model.peeled_nonneg"
+    ],
+    [
+      "Peel.Model.trim_eps",
+      "Peel.Model.sum_live"
+    ],
+    [
+      "Peel.Model.trim_eps",
+      "Peel.Model.trim_nu"
+    ],
+    [
+      "Peel.Model.trim_eta",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.trim_eta",
+      "Peel.Model.reference"
+    ],
+    [
+      "Peel.Model.trim_eta",
+      "Peel.Model.trim_Q"
+    ],
+    [
+      "Peel.Model.trim_eta",
+      "Peel.Model.trim_cost"
+    ],
+    [
+      "Peel.Model.trim_eta",
+      "Peel.Model.trim_nu"
+    ],
+    [
+      "Peel.Model.trim_eta",
+      "Peel.Model.trim_u"
+    ],
+    [
+      "Peel.Model.trim_nu",
+      "Peel.Model.nu.eq_1"
+    ],
+    [
+      "Peel.Model.trim_nu",
+      "Peel.Model.trim_axis"
+    ],
+    [
+      "Peel.Model.trim_rho",
+      "Peel.Model.rho.eq_1"
+    ],
+    [
+      "Peel.Model.trim_rho",
+      "Peel.Model.trim_eps"
+    ],
+    [
+      "Peel.Model.trim_rho",
+      "Peel.Model.trim_nu"
+    ],
+    [
+      "Peel.Model.trim_rho",
+      "Peel.Model.trim_u"
+    ],
+    [
+      "Peel.Model.trim_u",
+      "Peel.Model.feasible"
+    ],
+    [
+      "Peel.Model.trim_u",
+      "Peel.Model.trim_Q"
+    ],
+    [
+      "Peel.Model.trim_u",
+      "Peel.Model.trim_columns"
+    ],
+    [
+      "Peel.Model.trim_u",
+      "Peel.Model.u.eq_1"
+    ],
+    [
+      "Peel.Model.u_floor",
+      "Peel.Model.eps.eq_1"
+    ],
+    [
+      "Peel.Model.u_floor",
+      "Peel.Model.min_le"
+    ],
+    [
+      "Peel.Model.u_full",
+      "Peel.Model.full_product"
+    ],
+    [
+      "Peel.Model.u_full",
+      "Peel.Model.total"
+    ],
+    [
+      "Peel.Model.u_full",
+      "Peel.Model.u_full._simp_1_1"
+    ],
+    [
+      "Peel.Model.witness",
+      "Peel.Model.detect"
+    ],
+    [
+      "Peel.Model.witness",
+      "Peel.Model.probe_gain"
+    ],
+    [
+      "Peel.award",
+      "Peel.denom._proof_1"
+    ],
+    [
+      "Peel.cell_gain",
+      "Peel.chi_upper"
+    ],
+    [
+      "Peel.cell_gain",
+      "Peel.gap"
+    ],
+    [
+      "Peel.chi_upper",
+      "Peel.term_zero"
+    ],
+    [
+      "Peel.chi_upper",
+      "Real.log_le_sub_one_of_pos"
+    ],
+    [
+      "Peel.common_logsum",
+      "Peel.gap"
+    ],
+    [
+      "Peel.common_logsum",
+      "Peel.split_slope"
+    ],
+    [
+      "Peel.common_logsum",
+      "Peel.term_same"
+    ],
+    [
+      "Peel.common_strict",
+      "Peel.gap"
+    ],
+    [
+      "Peel.common_strict",
+      "Peel.gap_strict"
+    ],
+    [
+      "Peel.common_strict",
+      "Peel.split_slope"
+    ],
+    [
+      "Peel.common_strict",
+      "Peel.term_same"
+    ],
+    [
+      "Peel.denom",
+      "Peel.denom._proof_1"
+    ],
+    [
+      "Peel.denom_pos",
+      "Peel.cost_positive"
+    ],
+    [
+      "Peel.denom_pos",
+      "Peel.denom._proof_1"
+    ],
+    [
+      "Peel.ent_derivative",
+      "Real.hasDerivAt_mul_log"
+    ],
+    [
+      "Peel.finite_gain",
+      "Peel.cell_gain"
+    ],
+    [
+      "Peel.gap",
+      "Peel.term_zero"
+    ],
+    [
+      "Peel.gap",
+      "Real.log_le_sub_one_of_pos"
+    ],
+    [
+      "Peel.gap_strict",
+      "Peel.term_zero"
+    ],
+    [
+      "Peel.gap_strict",
+      "Real.log_lt_sub_one_of_pos"
+    ],
+    [
+      "Peel.product_test",
+      "Fintype.prod_sum"
+    ],
+    [
+      "Peel.safe",
+      "Peel.denom._proof_1"
+    ],
+    [
+      "Peel.safe",
+      "Peel.denom_pos"
+    ],
+    [
+      "Peel.safe",
+      "Peel.scalar_step"
+    ],
+    [
+      "Peel.safe",
+      "Peel.stepSize.eq_1"
+    ],
+    [
+      "Peel.split_slope",
+      "Peel.term.eq_1"
+    ],
+    [
+      "Peel.split_slope",
+      "Peel.term_zero"
+    ],
+    [
+      "Peel.step_bound",
+      "Peel.denom._proof_1"
+    ],
+    [
+      "Peel.step_bound",
+      "Peel.denom_pos"
+    ],
+    [
+      "Peel.term_scale",
+      "Peel.term.eq_1"
+    ],
+    [
+      "Peel.term_scale",
+      "Peel.term_same"
+    ],
+    [
+      "Peel.term_scale",
+      "Peel.term_zero"
+    ]
+  ],
+  "print_axioms": {
+    "Peel.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.gap_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.common_logsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.common_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.product_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.ent_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.chi_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.cell_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.finite_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.safe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.step_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.fits_iff_cells": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.ac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.fixed_score": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.ledger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.score_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.reference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.greatest_peel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.factor_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.eps_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.full_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.rho_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.rho_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.rho_axes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.star_fits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.star_column": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.row_kl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.total_kl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.flat_iff_kl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.lower_at_star": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.star_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.original_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.original_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.continuous_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.peeling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.equality_forces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.cert_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.cert_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.cert_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.equality_of_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.eventually_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.probe_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.probe_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.probe_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.probe_supported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.local_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.additivity_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.direct_if_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.direct_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.direct_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.equality_rectangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.blank_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.blank_eta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.trim_M": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.trim_eta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.trim_eps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.sharp_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.same_nu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.same_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.minimax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.Fits.award_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.slack_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.slack_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.slack_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.improvement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.probe_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.detect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Peel.Model.witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "LogSum": [
+      "replaying LogSum"
+    ],
+    "Marginals": [
+      "replaying Marginals"
+    ],
+    "Ledger": [
+      "replaying Ledger"
+    ],
+    "Extraction": [
+      "replaying Extraction"
+    ],
+    "Reinsert": [
+      "replaying Reinsert"
+    ],
+    "Maximum": [
+      "replaying Maximum"
+    ],
+    "Certificate": [
+      "replaying Certificate"
+    ],
+    "Blank": [
+      "replaying Blank"
+    ],
+    "Variations": [
+      "replaying Variations"
+    ],
+    "Criterion": [
+      "replaying Criterion"
+    ],
+    "Direct": [
+      "replaying Direct"
+    ],
+    "SharpEntropy": [
+      "replaying SharpEntropy"
+    ],
+    "LiveLabels": [
+      "replaying LiveLabels"
+    ],
+    "PeelTheorem": [
+      "replaying PeelTheorem"
+    ],
+    "Gain": [
+      "replaying Gain"
+    ],
+    "SafeStep": [
+      "replaying SafeStep"
+    ],
+    "Diagnostic": [
+      "replaying Diagnostic"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "Mathlib source check",
+      "exit": 0
+    },
+    {
+      "stage": "dependency plausible",
+      "exit": 0
+    },
+    {
+      "stage": "dependency LeanSearchClient",
+      "exit": 0
+    },
+    {
+      "stage": "dependency importGraph",
+      "exit": 0
+    },
+    {
+      "stage": "dependency proofwidgets",
+      "exit": 0
+    },
+    {
+      "stage": "dependency aesop",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Qq",
+      "exit": 0
+    },
+    {
+      "stage": "dependency batteries",
+      "exit": 0
+    },
+    {
+      "stage": "dependency Cli",
+      "exit": 0
+    },
+    {
+      "stage": "compile LogSum",
+      "exit": 0
+    },
+    {
+      "stage": "compile Marginals",
+      "exit": 0
+    },
+    {
+      "stage": "compile Ledger",
+      "exit": 0
+    },
+    {
+      "stage": "compile Extraction",
+      "exit": 0
+    },
+    {
+      "stage": "compile Reinsert",
+      "exit": 0
+    },
+    {
+      "stage": "compile Maximum",
+      "exit": 0
+    },
+    {
+      "stage": "compile Certificate",
+      "exit": 0
+    },
+    {
+      "stage": "compile Blank",
+      "exit": 0
+    },
+    {
+      "stage": "compile Variations",
+      "exit": 0
+    },
+    {
+      "stage": "compile Criterion",
+      "exit": 0
+    },
+    {
+      "stage": "compile Direct",
+      "exit": 0
+    },
+    {
+      "stage": "compile SharpEntropy",
+      "exit": 0
+    },
+    {
+      "stage": "compile LiveLabels",
+      "exit": 0
+    },
+    {
+      "stage": "compile PeelTheorem",
+      "exit": 0
+    },
+    {
+      "stage": "compile Gain",
+      "exit": 0
+    },
+    {
+      "stage": "compile SafeStep",
+      "exit": 0
+    },
+    {
+      "stage": "compile Diagnostic",
+      "exit": 0
+    },
+    {
+      "stage": "Check.lean",
+      "exit": 0
+    },
+    {
+      "stage": "kernel LogSum",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Marginals",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Ledger",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Extraction",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Reinsert",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Maximum",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Certificate",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Blank",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Variations",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Criterion",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Direct",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SharpEntropy",
+      "exit": 0
+    },
+    {
+      "stage": "kernel LiveLabels",
+      "exit": 0
+    },
+    {
+      "stage": "kernel PeelTheorem",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Gain",
+      "exit": 0
+    },
+    {
+      "stage": "kernel SafeStep",
+      "exit": 0
+    },
+    {
+      "stage": "kernel Diagnostic",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "@Peel.gap : ∀ {a b : ℝ}, 0 ≤ a → 0 ≤ b → (0 < a → 0 < b) → a - b ≤ Peel.term a b",
+    "@Peel.gap_strict : ∀ {a b : ℝ}, 0 ≤ a → 0 < b → a ≠ b → a - b < Peel.term a b",
+    "@Peel.common_logsum : ∀ {a b r : ℝ}, 0 ≤ a → 0 ≤ b → 0 ≤ r → (0 < a → 0 < b) → Peel.term (r + a) (r + b) ≤ Peel.term a b",
+    "@Peel.common_strict : ∀ {a b r : ℝ}, 0 ≤ a → 0 < b → 0 < r → a ≠ b → Peel.term (r + a) (r + b) < Peel.term a b",
+    "@Peel.product_test : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] (K : (j : J) → X j → ℝ),",
+    "  (∀ (j : J), ∑ a, K j a = 1) → ∀ (j : J) (g : X j → ℝ), ∑ c, (∏ l, K l (c l)) * g (c j) = ∑ a, K j a * g a",
+    "@Peel.ent_derivative : ∀ {A : Type} [inst : Fintype A] (v d : A → ℝ),",
+    "  (∀ (a : A), d a ≠ 0 → 0 < v a) →",
+    "    HasDerivAt (fun s => Peel.ent (Peel.shift v d s)) (-∑ a, (Real.log (v a) + 1) * d a) 0",
+    "@Peel.chi_upper : ∀ {a b : ℝ}, 0 ≤ a → 0 < b → Peel.term a b ≤ a - b + (a - b) ^ 2 / b",
+    "@Peel.cell_gain : ∀ {x z t : ℝ},",
+    "  0 ≤ x →",
+    "    x ≤ z →",
+    "      0 ≤ x + t →",
+    "        (t ≠ 0 → 0 < x) →",
+    "          t * (Real.log z - Real.log x) - t ^ 2 / x ≤",
+    "            (z + t) * Real.log (z + t) - z * Real.log z - ((x + t) * Real.log (x + t) - x * Real.log x)",
+    "@Peel.finite_gain : ∀ {A : Type} [inst : Fintype A] (x z d : A → ℝ) (s : ℝ),",
+    "  (∀ (a : A), 0 ≤ x a) →",
+    "    (∀ (a : A), x a ≤ z a) →",
+    "      (∀ (a : A), d a ≠ 0 → 0 < x a) →",
+    "        (∀ (a : A), 0 ≤ Peel.shift x d s a) →",
+    "          s * Peel.slope x z d - s ^ 2 * Peel.cost x d ≤",
+    "            Peel.ent (Peel.shift x d s) - Peel.ent (Peel.shift z d s) - (Peel.ent x - Peel.ent z)",
+    "@Peel.safe : ∀ {A : Type} [inst : Fintype A] (x z d : A → ℝ),",
+    "  (∀ (a : A), 0 ≤ x a) →",
+    "    (∀ (a : A), d a ≠ 0 → 0 < x a) → Peel.slope x z d ≠ 0 → ∀ (a : A), 0 ≤ Peel.shift x d (Peel.stepSize x z d) a",
+    "@Peel.step_bound : ∀ {A : Type} [inst : Fintype A] (x z d : A → ℝ),",
+    "  (∀ (a : A), 0 ≤ x a) →",
+    "    (∀ (a : A), d a ≠ 0 → 0 < x a) →",
+    "      Peel.slope x z d ≠ 0 →",
+    "        0 < Peel.award x z d ∧",
+    "          Peel.award x z d ≤ Peel.stepSize x z d * Peel.slope x z d - Peel.stepSize x z d ^ 2 * Peel.cost x d",
+    "@Peel.Model.feasible : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.Fits B.Q",
+    "@Peel.Model.fits_iff_cells : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X}",
+    "  [inst_4 : (j : J) → DecidableEq (X j)],",
+    "  B.Fits R ↔",
+    "    (∀ (i : I) (c : Peel.Cells X), 0 ≤ R i c) ∧",
+    "      (∀ (i : I), ∑ c, R i c = B.p i) ∧",
+    "        ∀ (i : I) (j : J) (a : X j), (∑ c, if c j = a then R i c else 0) = B.p i * B.P i j a",
+    "@Peel.Model.Fits.support : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R → ∀ {i : I} {c : Peel.Cells X}, R i c ≠ 0 → B.p i ≠ 0 ∧ ∀ (j : J), B.P i j (c j) ≠ 0",
+    "@Peel.Model.Fits.ac : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R → ∀ {i : I} {c : Peel.Cells X}, R i c ≠ 0 → B.Q i c ≠ 0",
+    "@Peel.Model.Fits.fixed_score : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R → ∑ i, ∑ c, R i c * (Real.log (B.Q i c) - Real.log (B.nu c)) = -B.eta",
+    "@Peel.Model.ledger : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R → Peel.conditional R - B.eta = Peel.divg (Peel.column R) B.nu - ∑ i, Peel.divg (R i) (B.Q i)",
+    "@Peel.Model.Fits.score_bound : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R →",
+    "    ∀ (a : Peel.Table I X),",
+    "      (∀ (i : I) (c : Peel.Cells X), 0 ≤ a i c) →",
+    "        (∀ (c : Peel.Cells X), ∑ i, a i c ≤ 1) →",
+    "          (∀ (i : I) (c : Peel.Cells X), 0 < R i c → 0 < a i c) →",
+    "            Peel.conditional R ≤ -∑ i, ∑ c, R i c * Real.log (a i c)",
+    "@Peel.Model.reference : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), Peel.conditional B.Q - B.eta = Peel.divg B.u B.nu",
+    "@Peel.Model.greatest_peel : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) (i : I),",
+    "  IsGreatest {a | ∀ (c : Peel.Cells X), a * B.nu c ≤ B.Q i c} (B.peeled i)",
+    "@Peel.Model.factor_min : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) (i : I),",
+    "  ∃ z,",
+    "    (∀ (j : J) (b : X j), B.P i j (z j) / B.axis j (z j) ≤ B.P i j b / B.axis j b) ∧",
+    "      B.peeled i = B.p i * ∏ j, B.P i j (z j) / B.axis j (z j)",
+    "@Peel.Model.eps_range : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), 0 ≤ B.eps ∧ B.eps ≤ 1",
+    "@Peel.Model.full_product : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.eps = 1 → ∀ (i : I) (c : Peel.Cells X), B.Q i c = B.p i * B.nu c",
+    "@Peel.Model.mix : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) (c : Peel.Cells X),",
+    "  B.u c = B.eps * B.nu c + (1 - B.eps) * B.rho c",
+    "@Peel.Model.rho_nonneg : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) (c : Peel.Cells X), 0 ≤ B.rho c",
+    "@Peel.Model.rho_total : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), ∑ c, B.rho c = 1",
+    "@Peel.Model.rho_axes : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.SameAxes B.rho",
+    "@Peel.Model.star_fits : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.Fits B.star",
+    "@Peel.Model.star_column : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), Peel.column B.star = B.rho",
+    "@Peel.Model.row_kl : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) (i : I) (c : Peel.Cells X),",
+    "  Peel.term (B.star i c) (B.Q i c) ≤ B.peeled i * Peel.term (B.rho c) (B.nu c)",
+    "@Peel.Model.total_kl : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  ∑ i, Peel.divg (B.star i) (B.Q i) ≤ B.eps * Peel.divg B.rho B.nu",
+    "@Peel.Model.flat_iff_kl : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.FlatOnChange ↔ ∑ i, Peel.divg (B.star i) (B.Q i) = B.eps * Peel.divg B.rho B.nu",
+    "@Peel.Model.lower_at_star : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  (1 - B.eps) * Peel.divg B.rho B.nu ≤ Peel.conditional B.star - B.eta",
+    "@Peel.Model.star_exact : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  Peel.conditional B.star - B.eta = (1 - B.eps) * Peel.divg B.rho B.nu ↔ B.FlatOnChange",
+    "@Peel.Model.original_lower : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  Peel.divg B.u B.nu ≤ (1 - B.eps) * Peel.divg B.rho B.nu",
+    "@Peel.Model.original_strict : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  0 < B.eps → B.u ≠ B.nu → Peel.divg B.u B.nu < (1 - B.eps) * Peel.divg B.rho B.nu",
+    "@Peel.Model.compact : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), IsCompact {R | B.Fits R}",
+    "@Peel.Model.continuous_conditional : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)], Continuous Peel.conditional",
+    "@Peel.Model.maximum : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), IsGreatest {z | ∃ R, B.Fits R ∧ Peel.conditional R = z} B.M",
+    "@Peel.Model.peeling : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  Peel.divg B.u B.nu ≤ (1 - B.eps) * Peel.divg B.rho B.nu ∧ (1 - B.eps) * Peel.divg B.rho B.nu ≤ B.M - B.eta",
+    "@Peel.Model.full : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.eps = 1 → B.u = B.nu ∧ B.rho = B.nu ∧ B.M = B.eta ∧ B.eta = Peel.ent B.p",
+    "@Peel.Model.equality_forces : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.M - B.eta = (1 - B.eps) * Peel.divg B.rho B.nu → B.FlatOnChange ∧ Peel.conditional B.star = B.M",
+    "@Peel.Model.cert_identity : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.FlatOnChange → ∀ (i : I) (c : Peel.Cells X), B.star i c = B.rho c * B.cert i c",
+    "@Peel.Model.cert_sub : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.FlatOnChange → ∀ (c : Peel.Cells X), ∑ i, B.cert i c ≤ 1",
+    "@Peel.Model.cert_local : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.AdditiveResidual → ∀ (i : I), B.Local i fun c => Real.log (B.cert i c)",
+    "@Peel.Model.equality_of_tests : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.FlatOnChange → B.AdditiveResidual → B.M - B.eta = (1 - B.eps) * Peel.divg B.rho B.nu",
+    "@Peel.Model.sharp : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [inst_4 : (j : J) → DecidableEq (X j)],",
+    "  B.blank.u = B.u ∧",
+    "    B.blank.eps = B.eps ∧ B.blank.nu = B.nu ∧ B.blank.M - B.blank.eta = (1 - B.eps) * Peel.divg B.rho B.nu",
+    "@Peel.Model.Fits.eventually_move : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X} [inst_4 : DecidableEq I],",
+    "  B.Fits R →",
+    "    ∀ (i : I) (d : Peel.Cells X → ℝ),",
+    "      (∀ (c : Peel.Cells X), d c ≠ 0 → 0 < R i c) →",
+    "        ∑ c, d c = 0 →",
+    "          (∀ (j : J) (g : X j → ℝ), ∑ c, d c * g (c j) = 0) → ∀ᶠ (s : ℝ) in nhds 0, B.Fits (Peel.Model.move R i d s)",
+    "@Peel.Model.Fits.stationary : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R →",
+    "    Peel.conditional R = B.M →",
+    "      ∀ (i : I) (d : Peel.Cells X → ℝ),",
+    "        (∀ (c : Peel.Cells X), d c ≠ 0 → 0 < R i c) →",
+    "          ∑ c, d c = 0 →",
+    "            (∀ (j : J) (g : X j → ℝ), ∑ c, d c * g (c j) = 0) →",
+    "              ∑ c, d c * (Real.log (Peel.column R c) - Real.log (R i c)) = 0",
+    "@Peel.Model.probe_sum : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] [inst_3 : DecidableEq (Peel.Cells X)] (x y : Peel.Cells X) (g : Peel.Cells X → ℝ),",
+    "  ∑ z, Peel.Model.probe x y z * g z = g y - g x - ∑ j, (g (Function.update x j (y j)) - g x)",
+    "@Peel.Model.probe_total : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] [inst_3 : DecidableEq (Peel.Cells X)] (x y : Peel.Cells X),",
+    "  ∑ z, Peel.Model.probe x y z = 0",
+    "@Peel.Model.probe_fixed : ∀ {J : Type} [inst : Fintype J] [inst_1 : DecidableEq J] {X : J → Type}",
+    "  [inst_2 : (j : J) → Fintype (X j)] [inst_3 : DecidableEq (Peel.Cells X)] (x y : Peel.Cells X) (j : J) (g : X j → ℝ),",
+    "  ∑ z, Peel.Model.probe x y z * g (z j) = 0",
+    "@Peel.Model.probe_supported : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} [inst_4 : DecidableEq (Peel.Cells X)] (i : I)",
+    "  {x y : Peel.Cells X}, B.Q i x ≠ 0 → B.Q i y ≠ 0 → ∀ (z : Peel.Cells X), Peel.Model.probe x y z ≠ 0 → B.Q i z ≠ 0",
+    "@Peel.Model.Fits.local_posterior : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R →",
+    "    Peel.conditional R = B.M →",
+    "      ∀ (i : I),",
+    "        (∀ (c : Peel.Cells X), B.Q i c ≠ 0 → 0 < R i c) →",
+    "          B.Local i fun c => Real.log (R i c) - Real.log (Peel.column R c)",
+    "@Peel.Model.additivity_forced : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  Peel.conditional B.star = B.M → B.AdditiveResidual",
+    "@Peel.Model.criterion : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  B.M - B.eta = (1 - B.eps) * Peel.divg B.rho B.nu ↔ B.FlatOnChange ∧ B.AdditiveResidual",
+    "@Peel.Model.direct_if_equal : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.u = B.nu → Peel.conditional B.Q = B.M",
+    "@Peel.Model.direct_pos : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), 0 < B.eps → (Peel.conditional B.Q = B.M ↔ B.u = B.nu)",
+    "@Peel.Model.direct_zero : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.eps = 0 → (Peel.conditional B.Q = B.M ↔ B.AdditiveResidual)",
+    "@Peel.Model.equality_rectangle : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [Nonempty J],",
+    "  (∀ (i : I), 0 < B.p i) → (B.M - B.eta = (1 - B.eps) * Peel.divg B.rho B.nu ↔ B.FlatOnChange ∧ B.RectTest)",
+    "@Peel.Model.blank_binary : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [inst_4 : (j : J) → DecidableEq (X j)],",
+    "  B.blank.M = Peel.h2 B.eps",
+    "@Peel.Model.blank_eta : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [inst_4 : (j : J) → DecidableEq (X j)],",
+    "  B.blank.eta = Peel.h2 B.eps + (1 - B.eps) * (Peel.ent B.rho - ∑ j, Peel.ent (B.axis j))",
+    "@Peel.Model.trim_M : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.trim.M = B.M",
+    "@Peel.Model.trim_eta : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.trim.eta = B.eta",
+    "@Peel.Model.trim_eps : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.trim.eps = B.eps",
+    "@Peel.Model.sharp_positive : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  ∃ A x T,",
+    "    (∀ (i : A), 0 < T.p i) ∧",
+    "      T.axis = B.axis ∧",
+    "        T.u = B.u ∧ T.eps = B.eps ∧ T.M = Peel.h2 B.eps ∧ T.M - T.eta = (1 - B.eps) * Peel.divg B.rho B.nu",
+    "@Peel.Model.same_nu : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) {A : Type} [inst_4 : Fintype A] (T : Peel.Model A X),",
+    "  T.u = B.u → T.nu = B.nu",
+    "@Peel.Model.same_residual : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) {A : Type} [inst_4 : Fintype A]",
+    "  (T : Peel.Model A X), T.u = B.u → T.eps = B.eps → T.rho = B.rho",
+    "@Peel.Model.minimax : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), IsLeast B.gaps ((1 - B.eps) * Peel.divg B.rho B.nu)",
+    "@Peel.Model.sandwich : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  Peel.divg B.u B.nu ≤ (1 - B.eps) * Peel.divg B.rho B.nu ∧",
+    "    (1 - B.eps) * Peel.divg B.rho B.nu ≤ Peel.conditional B.star - B.eta ∧",
+    "      Peel.conditional B.star - B.eta ≤ B.M - B.eta ∧ IsLeast B.gaps ((1 - B.eps) * Peel.divg B.rho B.nu)",
+    "@Peel.Model.Fits.gain : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R →",
+    "    ∀ (i : I) (d : Peel.Cells X → ℝ),",
+    "      ∑ c, d c = 0 →",
+    "        (∀ (j : J) (g : X j → ℝ), ∑ c, d c * g (c j) = 0) →",
+    "          (∀ (c : Peel.Cells X), d c ≠ 0 → 0 < R i c) →",
+    "            ∀ (s : ℝ),",
+    "              (∀ (c : Peel.Cells X), 0 ≤ Peel.shift (R i) d s c) →",
+    "                s * Peel.slope (R i) (Peel.column R) d - s ^ 2 * Peel.cost (R i) d ≤ B.M - Peel.conditional R",
+    "@Peel.Model.Fits.award_bound : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] {B : Peel.Model I X} {R : Peel.Table I X},",
+    "  B.Fits R →",
+    "    ∀ (i : I) (v : Peel.Cells X → ℝ),",
+    "      ∑ c, v c = 0 →",
+    "        (∀ (j : J) (g : X j → ℝ), ∑ c, v c * g (c j) = 0) →",
+    "          (∀ (c : Peel.Cells X), v c ≠ 0 → 0 < R i c) →",
+    "            Peel.slope (R i) (Peel.column R) v ≠ 0 →",
+    "              0 < Peel.award (R i) (Peel.column R) v ∧ Peel.award (R i) (Peel.column R) v ≤ B.M - Peel.conditional R",
+    "@Peel.Model.slack_nonneg : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), 0 ≤ B.slack",
+    "@Peel.Model.slack_identity : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J]",
+    "  {X : J → Type} [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X),",
+    "  Peel.conditional B.star - B.eta = (1 - B.eps) * Peel.divg B.rho B.nu + B.slack",
+    "@Peel.Model.slack_zero : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X), B.slack = 0 ↔ B.FlatOnChange",
+    "@Peel.Model.improvement : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) (i : I),",
+    "  B.peeled i = 0 →",
+    "    ∀ (d : Peel.Cells X → ℝ),",
+    "      ∑ c, d c = 0 →",
+    "        (∀ (j : J) (g : X j → ℝ), ∑ c, d c * g (c j) = 0) →",
+    "          (∀ (c : Peel.Cells X), d c ≠ 0 → B.Q i c ≠ 0) →",
+    "            Peel.slope (B.Q i) B.rho d ≠ 0 →",
+    "              0 < Peel.award (B.Q i) B.rho d ∧",
+    "                (1 - B.eps) * Peel.divg B.rho B.nu + B.slack + Peel.award (B.Q i) B.rho d ≤ B.M - B.eta",
+    "@Peel.Model.probe_gain : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [inst_4 : DecidableEq (Peel.Cells X)] (i : I),",
+    "  B.peeled i = 0 →",
+    "    ∀ (x y : Peel.Cells X),",
+    "      B.Q i x ≠ 0 →",
+    "        B.Q i y ≠ 0 →",
+    "          Peel.slope (B.Q i) B.rho (Peel.Model.probe x y) ≠ 0 →",
+    "            0 < Peel.award (B.Q i) B.rho (Peel.Model.probe x y) ∧",
+    "              (1 - B.eps) * Peel.divg B.rho B.nu + B.slack + Peel.award (B.Q i) B.rho (Peel.Model.probe x y) ≤",
+    "                B.M - B.eta",
+    "@Peel.Model.detect : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [inst_4 : DecidableEq (Peel.Cells X)] (i : I)",
+    "  (x : Peel.Cells X),",
+    "  (¬B.Local i fun c => Real.log (B.rho c) - Real.log (B.nu c)) →",
+    "    ∃ y, B.Q i y ≠ 0 ∧ Peel.slope (B.Q i) B.rho (Peel.Model.probe x y) ≠ 0",
+    "@Peel.Model.witness : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq J] {X : J → Type}",
+    "  [inst_3 : (j : J) → Fintype (X j)] (B : Peel.Model I X) [inst_4 : DecidableEq (Peel.Cells X)] (i : I),",
+    "  B.peeled i = 0 →",
+    "    ∀ (x : Peel.Cells X),",
+    "      B.Q i x ≠ 0 →",
+    "        (¬B.Local i fun c => Real.log (B.rho c) - Real.log (B.nu c)) →",
+    "          ∃ y,",
+    "            B.Q i y ≠ 0 ∧",
+    "              0 < Peel.award (B.Q i) B.rho (Peel.Model.probe x y) ∧",
+    "                (1 - B.eps) * Peel.divg B.rho B.nu + B.slack + Peel.award (B.Q i) B.rho (Peel.Model.probe x y) ≤",
+    "                  B.M - B.eta"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Cells",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.AdditiveResidual",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.ac",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.Model.Fits.award_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.cell",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.columns",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.Fits.eventually_move",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.fixed_score",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.fixed_score._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.Model.Fits.gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.Fits.local_posterior",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.log_ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.Fits.move_fits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.Fits.move_fits._simp_1_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.nn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.positive_column",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.row",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.score_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.score_bound._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.score_bound._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.Fits.score_exact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.Fits.stationary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Fits.total_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.Fits.trim",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.upper._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.Fits.upper._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.FlatOnChange",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.Live",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.Local",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.Local.fixed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.Local.fixed._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.Local.sub",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.M.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.M.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.M_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.P",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.Q.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.RectTest",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.SameAxes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model._sizeOf_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model._sizeOf_inst",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.additivity_forced",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.atom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.atom.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.atom.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.atom_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.available",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.axis",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.axis.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PeelTheorem",
+      "Peel.Model.axis_from_u",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.axis_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.axis_total._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank._proof_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank._proof_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_additive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_axis",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.blank_binary",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_eps",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.blank_eta",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_flat",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_none",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_nu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_peel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_rho",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_some",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_some._simp_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_some._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_some._simp_1_6",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_u",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.blank_u._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.casesOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert_local",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.cert_sub",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.column_kl",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.compact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.continuous_conditional",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.criterion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.ctorIdx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.cut",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.cut.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.detect",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.direct_if_equal",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.direct_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.direct_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.eps",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.eps.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.eps.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.eps_full",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.eps_range",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.equality_forces",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.equality_of_tests",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.equality_rectangle",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.eta",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.extend",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.extend.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.extend_fits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.factor_min",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.feasible",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.feasible._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.fits_iff_cells",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.fits_iff_cells._simp_1_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag.eq_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag.match_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag_cost._simp_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.flag_exact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.flat_iff_kl",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.full",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.full._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.full_product",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PeelTheorem",
+      "Peel.Model.gaps",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.greatest_peel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.hP",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.hp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.improvement",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.information",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.keep",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.keep.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.keep.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.keep_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.kept_mass",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.kept_mass._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.le_M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.ledger",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.live",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.local_reference",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.lower_at_star",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.maximum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.min_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.min_ratio",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.min_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PeelTheorem",
+      "Peel.Model.minimax",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.minimizer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.minimizer._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.minimizer.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.mix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.mk",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.mk._flat_ctor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.mk.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.mk.inj",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.mk.injEq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.mk.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.mk.sizeOf_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.move",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.move.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.move.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.move_column",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.move_conditional",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.Model.move_conditional._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.noConfusion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.noConfusionType",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.norm",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.nu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.nu.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.nu_axes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.nu_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.nu_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.original_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.original_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.output_axis",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.output_axis._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.output_axis._simp_1_6",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.output_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.output_total._simp_1_3",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.p",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.peeled",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.peeled.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.peeled.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.peeled_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.peeled_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "Peel.Model.peeling",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.prior",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.prior.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.prior.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.prior.eq_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.prior.match_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe_fixed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.probe_gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe_sum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe_supported",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Criterion",
+      "Peel.Model.probe_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.rec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.recOn",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.rect_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.rect_iff._simp_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.reference",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.report",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.report.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.report.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.report.eq_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.Model.residual_entropy",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.residual_support",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.restore",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.reveal_peel",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.rho.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_axes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_axes._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_axes._simp_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_total._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.rho_total._simp_1_4",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.row_kl",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PeelTheorem",
+      "Peel.Model.same_nu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PeelTheorem",
+      "Peel.Model.same_residual",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.Model.same_rho",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "PeelTheorem",
+      "Peel.Model.sandwich",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.sharp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.sharp_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Blank",
+      "Peel.Model.singleton_full",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.slack",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.slack_identity",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.slack_identity._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.slack_identity._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.slack_nonneg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.slack_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Certificate",
+      "Peel.Model.star.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star_column",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star_column._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star_exact",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star_fits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.star_fits._simp_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.sum_live",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.total",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Reinsert",
+      "Peel.Model.total_kl",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim._proof_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim._proof_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim._proof_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim._proof_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim._proof_5",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_M",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_Q",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_axis",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_columns",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_eps",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_eta",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_nu",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_rho",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LiveLabels",
+      "Peel.Model.trim_u",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Model.u",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.Model.u.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.u_floor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.u_full",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "Peel.Model.u_full._simp_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.unpeeled",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Diagnostic",
+      "Peel.Model.witness",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.Table",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.award",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.cell_gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.chi_upper._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.column",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.column.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.common_logsum",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.common_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.conditional",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Direct",
+      "Peel.conditional.congr_simp",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.conditional.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.cost",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.cost.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.cost_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.denom",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.denom._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.denom_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.divg",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.divg.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.ent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Ledger",
+      "Peel.ent.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.ent_derivative",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.finite_gain",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.gap_strict",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.h2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SharpEntropy",
+      "Peel.h2.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Marginals",
+      "Peel.product_test",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.safe",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.scalar_step",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.shift",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Variations",
+      "Peel.shift.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Gain",
+      "Peel.slope.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.speed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.split_slope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.stepSize",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.stepSize.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_5",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_6",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "SafeStep",
+      "Peel.step_bound._simp_1_7",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.term",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.term.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.term_same",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.term_scale",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "LogSum",
+      "Peel.term_zero",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Extraction",
+      "_private.Extraction.0.Peel.Model.sum_div",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "_private.Maximum.0.Peel.Model.entry",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "Maximum",
+      "_private.Maximum.0.Peel.closed_all",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ],
+  "reproduction": {
+    "runs": 2,
+    "separate_empty_build_directories": true,
+    "first": "Source hash and dependency verification; fresh source builds; coverage, declaration and axiom audit; leanchecker for every proof module.",
+    "second": "Literal README.md PowerShell commands; independent fresh build with immediate leanchecker per module and final Check.lean.",
+    "second_kernel": [
+      "LogSum",
+      "Marginals",
+      "Ledger",
+      "Extraction",
+      "Reinsert",
+      "Maximum",
+      "Certificate",
+      "Blank",
+      "Variations",
+      "Criterion",
+      "Direct",
+      "SharpEntropy",
+      "LiveLabels",
+      "PeelTheorem",
+      "Gain",
+      "SafeStep",
+      "Diagnostic"
+    ],
+    "second_log_sha256": "793034c04a5a63d0fcc89f9ab20a55dcf3c5d8f6f41b0c325d90efb6167f91c0",
+    "identical": [
+      "source hashes",
+      "theorem signatures",
+      "print_axioms",
+      "module set",
+      "declaration audit",
+      "proof_edges"
+    ],
+    "readme_line_targets_verified": 36,
+    "required_direct_edges": 40
+  }
+}

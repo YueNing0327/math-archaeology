@@ -1,6 +1,16 @@
 # 研究台 · 合流数学札记
 
-[数学考古首页](../README.md) · [第十三辑](13/README.md) · [全站取材](13/Sources.md) · [证明范围](13/Checks.md) · [版本与许可](SOURCES.md)
+[数学考古首页](../README.md) · [第十四辑](14/README.md) · [全站取材](14/Sources.md) · [证明范围](14/Checks.md) · [版本与许可](SOURCES.md)
+
+## 第十四辑：看得一样，能否拼成同一张表？
+
+三盏灯分别记录了亮灭和正确答案，谁和谁同时亮却没有记。怎样拼成一张最难猜的表？[总论](14/README.md)里，一张表让答案剩下的熵最大，换成直接猜三类答案，另一张表却能让人少猜中一次。[通用拼法](14/Universal.md)解释了为什么只在两种行动之间选择时，无论怎样计分，第一张表都是最难决策的拼法。
+
+如果必须先交策略，等对手看完才拼表呢？[查询定理](14/Lamps.md)给出一个事先可查的分表条件。在这个条件下，同一份最坏拼法适用于所有查询预算。给定预算，预先定好查哪几盏灯就能保住最优命中量，无须边看边改或掷硬币。在总论的三灯例子里，查任意两盏就能保住全看的成绩。
+
+把分表里的每一项都锁定，再要求总表由有限条等权记录组成，能逼近最优值到什么精度？[代数次数定理](14/Precision.md)说明答案取决于最优名次概率里的无理方向。另一种离散化来自取整：[整数半径上真正少一阶的情形](14/IntegerRadii.md)有无限多次，占比却趋于零。
+
+[全辑目录](14/CONTENTS.md) · [来源与前人结果](14/Sources.md) · [三组 Lean 证明与未覆盖的部分](14/Checks.md)
 
 ## 第十三辑：纸上的最优，做得到吗？
 
@@ -26,6 +36,7 @@
 
 | 辑 | 从问题进入 |
 |---|---|
+| [ⅩⅣ](14/README.md) | [查几盏灯才够？](14/Lamps.md) · [指定表长](14/Fibres.md) · [确定化判据](14/JetsOfTables.md) · [整数半径](14/IntegerRadii.md) |
 | [ⅩⅢ](13/README.md) | [纸上的最优，做得到吗？](13/README.md) · [二元补全](13/Parity.md) · [可逆配对](13/pairing/README.md) · [临界门槛](13/kappa/Guide.md) |
 | [Ⅻ](12/README.md) | [小交换能管住全局吗？](12/Compass.md) · [信息费用的全局形状](12/Surface.md) · [整数对数附近的精确公式](12/Corner.md) |
 | [Ⅺ](11/README.md) | [一半的观测，能不能省？](11/Partial.md) |
@@ -40,7 +51,7 @@
 | [Ⅱ](02/README.md) | 多少次检查才够？ · [改变操作顺序的代价](02/switch/Tickets.md) |
 | [Ⅰ](01/README.md) | [同一张解码表能否共用？](01/decoder/README.md) · [同样的报表能差多少？](01/eighth/README.md) |
 
-**沿 κ 读下去**：[临界阶数](04/threshold/README.md) → [双侧界](05/kappa/README.md) → [可计算性](06/kappa/Computable.md) → [极值势唯一性](07/kappa/README.md) → [第一段精确曲线](08/kappa/README.md) → [第一次换形](09/kappa/README.md) → [第二次换形](10/kappa/README.md) → [右侧展开](11/kappa/README.md) → [有限幂次的精确取整](13/kappa/Gluing.md)。
+**沿 κ 读下去**：[临界阶数](04/threshold/README.md) → [双侧界](05/kappa/README.md) → [可计算性](06/kappa/Computable.md) → [极值势唯一性](07/kappa/README.md) → [第一段精确曲线](08/kappa/README.md) → [第一次换形](09/kappa/README.md) → [第二次换形](10/kappa/README.md) → [右侧展开](11/kappa/README.md) → [有限幂次的精确取整](13/kappa/Gluing.md) → [整数半径上的降阶](14/IntegerRadii.md) → [从有限修正识别谱信息](14/Inverse.md)。
 
 ## 怎样核对
 

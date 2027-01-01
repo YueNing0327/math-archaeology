@@ -1,0 +1,632 @@
+{
+  "ok": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sha256": {
+    "OrderScalars": "e46a83d610b305d37df116ecc107226f9f11748bf6f5aa1e706c9ae714a0559c",
+    "OrderProjection": "b62d1e498446241a00434f186c0bdc92df38f463ebcecc4d1f10834d8bb01f2e",
+    "OrderPanels": "583d90cfd24f91dfc2bd2e33aedc0e93ff6e4c97ccf650b9dc32c796282de2cd",
+    "OrderShape": "8f074b711607b62da81af831584bf29b3d4a86a21870647ca9a550ac1918bc1f",
+    "OrderTournament": "30c076576e788ea576ecf83f6956e7c29e7fbfacf0417e18daae3bca1c746b97",
+    "OrderEntropy": "2b40da390bcb6b5780221b8066ef30d26f3d4aed9805bf5e702601ee6344c099",
+    "OrderCost": "755560ed2cc27bda1a40b57d112782beca098ab5815db8e740525a2c2f22cb61",
+    "OrderLaw": "b7f4b7d8560e909032a74b56d9dab36146c8710cc439301d04f47cac2fd5fe6c",
+    "OrderForced": "4fd0c37246b0e12e6f050de94fe110a1c3834a8febe457497fc8153d966f6015",
+    "EmpiricalFive": "8d492090db7d28d4b468fe7f8d54afea6a15163f2ca4caf48160a65d729f5d21",
+    "OrderUniform": "63a97bf7d785dabbb7b2d01ce2ce13d7a31c1a28b33f9ffece063e315051f6dd",
+    "OrderCanonical": "bf47c6f9da9f1fd7caad04558d9cbe5f1e59b982f745d28aefc68c241aa7d958",
+    "AuditOrder": "7aadb7946155fe74625ca1436096b3c4ae55417a761885dba9d2ce4d155ce033"
+  },
+  "declarations": 351,
+  "counts": {
+    "OrderEntropy": 26,
+    "OrderForced": 9,
+    "OrderLaw": 19,
+    "OrderShape": 39,
+    "OrderScalars": 47,
+    "OrderUniform": 27,
+    "OrderTournament": 22,
+    "OrderProjection": 71,
+    "OrderPanels": 31,
+    "EmpiricalFive": 29,
+    "OrderCost": 26,
+    "OrderCanonical": 5
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "endpoints": {
+    "Target.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.equality_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.projected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.three_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.need_three": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.forced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Target.fixed_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Achiever.pointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Achiever.no_ties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Reports.Optimal.conserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Uniform.attain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "direct_edges": [
+    [
+      "Achiever.match_cells",
+      "Table.decomposition"
+    ],
+    [
+      "Achiever.match_cells",
+      "Table.row_match"
+    ],
+    [
+      "Achiever.match_cells",
+      "Table.row_nonneg"
+    ],
+    [
+      "Achiever.no_ties",
+      "Achiever.strict"
+    ],
+    [
+      "Achiever.optimal",
+      "Achiever.best_possible"
+    ],
+    [
+      "Achiever.optimal",
+      "Achiever.no_ties"
+    ],
+    [
+      "Achiever.per_permutation",
+      "Achiever.match_cells"
+    ],
+    [
+      "Achiever.per_permutation",
+      "Ranked.permutation_prob"
+    ],
+    [
+      "Achiever.per_permutation",
+      "Table.conditional_constant"
+    ],
+    [
+      "Achiever.pointwise",
+      "Achiever.forced"
+    ],
+    [
+      "Achiever.ranked",
+      "Achiever.match_cells"
+    ],
+    [
+      "Achiever.ranked",
+      "Table.ranked_of_match"
+    ],
+    [
+      "Achiever.unique",
+      "Achiever.per_permutation"
+    ],
+    [
+      "Achiever.unique",
+      "Ranked.impossible"
+    ],
+    [
+      "Budget.gap_irr",
+      "Budget.nonsquare"
+    ],
+    [
+      "Budget.gap_irr",
+      "Budget.rational"
+    ],
+    [
+      "Budget.gap_irr",
+      "Budget.sq"
+    ],
+    [
+      "Budget.geometry",
+      "Budget.bot_pos"
+    ],
+    [
+      "Budget.geometry",
+      "Budget.mid_pos"
+    ],
+    [
+      "Budget.geometry",
+      "Budget.sq"
+    ],
+    [
+      "Profile.insertion",
+      "Q.zero_of_product"
+    ],
+    [
+      "Profile.pin",
+      "Profile.outerQ"
+    ],
+    [
+      "Profile.pin",
+      "Q.zero_of_product"
+    ],
+    [
+      "Ranked.axes",
+      "Ranked.no_shared"
+    ],
+    [
+      "Ranked.balanced",
+      "Profile.insertion"
+    ],
+    [
+      "Ranked.balanced",
+      "Ranked.insertions"
+    ],
+    [
+      "Ranked.balanced",
+      "Ranked.left_signal"
+    ],
+    [
+      "Ranked.balanced",
+      "Table.complement"
+    ],
+    [
+      "Ranked.impossible",
+      "Ranked.represented"
+    ],
+    [
+      "Ranked.insertions",
+      "Table.partition"
+    ],
+    [
+      "Ranked.left_signal",
+      "Profile.lose_signal"
+    ],
+    [
+      "Ranked.left_signal",
+      "Ranked.loser"
+    ],
+    [
+      "Ranked.loser",
+      "Table.conditional_switch"
+    ],
+    [
+      "Ranked.no_shared",
+      "Profile.midIrr"
+    ],
+    [
+      "Ranked.no_shared",
+      "Ranked.joint_order"
+    ],
+    [
+      "Ranked.no_shared",
+      "RationalPanel.compress"
+    ],
+    [
+      "Ranked.permutation_prob",
+      "Ranked.identify"
+    ],
+    [
+      "Ranked.permutation_prob",
+      "Ranked.uniform"
+    ],
+    [
+      "Ranked.uniform",
+      "Profile.pin"
+    ],
+    [
+      "Ranked.uniform",
+      "Profile.win_signal"
+    ],
+    [
+      "Ranked.uniform",
+      "Ranked.balanced"
+    ],
+    [
+      "Ranked.uniform",
+      "Ranked.winner"
+    ],
+    [
+      "Ranked.winner",
+      "Table.conditional_switch"
+    ],
+    [
+      "RationalPanel.compress",
+      "Table.joint_pull"
+    ],
+    [
+      "Reports.Optimal.conserved",
+      "Reports.Optimal.realizes"
+    ],
+    [
+      "Reports.Optimal.conserved",
+      "Table.expected_triple"
+    ],
+    [
+      "Reports.Optimal.realizes",
+      "Reports.Optimal.axis"
+    ],
+    [
+      "Reports.Optimal.realizes",
+      "Reports.Optimal.vote"
+    ],
+    [
+      "Reports.Optimal.realizes",
+      "Table.cost_duel"
+    ],
+    [
+      "Reports.Optimal.total_iff",
+      "Reports.Optimal.cost"
+    ],
+    [
+      "Reports.compress",
+      "RationalPanel.compress"
+    ],
+    [
+      "Table.cost_duel",
+      "Table.edge_sum"
+    ],
+    [
+      "Table.decomposition",
+      "Geometric.entropy_affine"
+    ],
+    [
+      "Table.decomposition",
+      "Table.gap_id"
+    ],
+    [
+      "Table.expected_triple",
+      "Table.loss_triple"
+    ],
+    [
+      "Table.mean_log",
+      "Profile.rate_info"
+    ],
+    [
+      "Table.ref_le",
+      "Table.total_ref"
+    ],
+    [
+      "Table.ref_le",
+      "Table.unique_source"
+    ],
+    [
+      "Table.row_match",
+      "Table.ref_le"
+    ],
+    [
+      "Table.row_match",
+      "strict_tangent"
+    ],
+    [
+      "Table.total_ref",
+      "Table.total_loss"
+    ],
+    [
+      "Target.cost",
+      "Reports.Optimal.total_iff"
+    ],
+    [
+      "Target.equality_iff",
+      "Achiever.match_cells"
+    ],
+    [
+      "Target.equality_iff",
+      "Table.decomposition"
+    ],
+    [
+      "Target.fixed_unique",
+      "Target.same_panels"
+    ],
+    [
+      "Target.fixed_unique",
+      "Target.unique"
+    ],
+    [
+      "Target.forced",
+      "Achiever.forced"
+    ],
+    [
+      "Target.need_three",
+      "Ranked.three_required"
+    ],
+    [
+      "Target.parameters",
+      "RationalEdges.expected"
+    ],
+    [
+      "Target.parameters",
+      "Reports.compress"
+    ],
+    [
+      "Target.parameters",
+      "Target.cost"
+    ],
+    [
+      "Target.projected",
+      "Achiever.per_permutation"
+    ],
+    [
+      "Target.projected",
+      "Reports.compress"
+    ],
+    [
+      "Target.same_panels",
+      "Reports.Optimal.conserved"
+    ],
+    [
+      "Target.same_panels",
+      "Reports.Optimal.total_iff"
+    ],
+    [
+      "Target.three_bits",
+      "Ranked.axes"
+    ],
+    [
+      "Target.three_bits",
+      "Ranked.joint_edge"
+    ],
+    [
+      "Target.three_bits",
+      "Ranked.prior"
+    ],
+    [
+      "Target.three_bits",
+      "Ranked.uniform"
+    ],
+    [
+      "Target.unique",
+      "Achiever.unique"
+    ],
+    [
+      "Target.unique",
+      "Reports.compress"
+    ],
+    [
+      "Target.unique",
+      "Target.achiever"
+    ],
+    [
+      "Target.upper",
+      "Budget.geometry"
+    ],
+    [
+      "Target.upper",
+      "Table.upper"
+    ],
+    [
+      "Uniform.attain",
+      "Achiever.optimal"
+    ],
+    [
+      "Uniform.attain",
+      "Uniform.achieved"
+    ],
+    [
+      "Uniform.attain",
+      "Uniform.rational"
+    ],
+    [
+      "Uniform.attain",
+      "Uniform.recovered"
+    ],
+    [
+      "Uniform.attain",
+      "binary_fields"
+    ],
+    [
+      "Uniform.entries",
+      "Uniform.pair"
+    ],
+    [
+      "Uniform.entries",
+      "Uniform.triple"
+    ],
+    [
+      "Uniform.pair",
+      "Uniform.relabel_r"
+    ],
+    [
+      "Uniform.rational",
+      "Uniform.entries"
+    ],
+    [
+      "Uniform.triple",
+      "Ranked.insertions"
+    ],
+    [
+      "Uniform.triple",
+      "Uniform.relabel_t"
+    ]
+  ],
+  "kernel": {
+    "OrderScalars": [
+      "replaying OrderScalars"
+    ],
+    "OrderProjection": [
+      "replaying OrderProjection"
+    ],
+    "OrderPanels": [
+      "replaying OrderPanels"
+    ],
+    "OrderShape": [
+      "replaying OrderShape"
+    ],
+    "OrderTournament": [
+      "replaying OrderTournament"
+    ],
+    "OrderEntropy": [
+      "replaying OrderEntropy"
+    ],
+    "OrderCost": [
+      "replaying OrderCost"
+    ],
+    "OrderLaw": [
+      "replaying OrderLaw"
+    ],
+    "OrderForced": [
+      "replaying OrderForced"
+    ],
+    "EmpiricalFive": [
+      "replaying EmpiricalFive"
+    ],
+    "OrderUniform": [
+      "replaying OrderUniform"
+    ],
+    "OrderCanonical": [
+      "replaying OrderCanonical"
+    ]
+  },
+  "calls": [
+    [
+      "mathlib",
+      0
+    ],
+    [
+      "lean",
+      0
+    ],
+    [
+      "compile OrderScalars",
+      0
+    ],
+    [
+      "compile OrderProjection",
+      0
+    ],
+    [
+      "compile OrderPanels",
+      0
+    ],
+    [
+      "compile OrderShape",
+      0
+    ],
+    [
+      "compile OrderTournament",
+      0
+    ],
+    [
+      "compile OrderEntropy",
+      0
+    ],
+    [
+      "compile OrderCost",
+      0
+    ],
+    [
+      "compile OrderLaw",
+      0
+    ],
+    [
+      "compile OrderForced",
+      0
+    ],
+    [
+      "compile EmpiricalFive",
+      0
+    ],
+    [
+      "compile OrderUniform",
+      0
+    ],
+    [
+      "compile OrderCanonical",
+      0
+    ],
+    [
+      "inspect",
+      0
+    ],
+    [
+      "kernel OrderScalars",
+      0
+    ],
+    [
+      "kernel OrderProjection",
+      0
+    ],
+    [
+      "kernel OrderPanels",
+      0
+    ],
+    [
+      "kernel OrderShape",
+      0
+    ],
+    [
+      "kernel OrderTournament",
+      0
+    ],
+    [
+      "kernel OrderEntropy",
+      0
+    ],
+    [
+      "kernel OrderCost",
+      0
+    ],
+    [
+      "kernel OrderLaw",
+      0
+    ],
+    [
+      "kernel OrderForced",
+      0
+    ],
+    [
+      "kernel EmpiricalFive",
+      0
+    ],
+    [
+      "kernel OrderUniform",
+      0
+    ],
+    [
+      "kernel OrderCanonical",
+      0
+    ]
+  ]
+}

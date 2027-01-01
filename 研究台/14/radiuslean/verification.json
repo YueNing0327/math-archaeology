@@ -1,0 +1,3248 @@
+{
+  "passed": true,
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependencies": {
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+  },
+  "source": "Desk 14 IntegerRadii.md: constructive phase and sharp constants; rational progression; uniform bounded remainder for all distinct integer radii from inverse cuts with an expansion and a settled critical tie; single-step and inverse staircase adapter. No analytic inversion, irrational distribution or denominator-free bound claimed.",
+  "prior": {
+    "modules": {},
+    "verified_against": []
+  },
+  "imports": {
+    "RadiusPhase.lean": [
+      "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+      "Mathlib.Algebra.Order.Floor.Ring",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "RadiusSharp.lean": [
+      "RadiusPhase"
+    ],
+    "RadiusProgression.lean": [
+      "RadiusPhase",
+      "Mathlib.Data.Rat.Cast.Order"
+    ],
+    "RadiusTail.lean": [
+      "RadiusProgression",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Data.Set.Finite.Range",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Topology.Order.Basic"
+    ],
+    "RadiusCounting.lean": [
+      "RadiusTail",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ],
+    "RadiusFamily.lean": [
+      "RadiusCounting"
+    ],
+    "RadiusClasses.lean": [
+      "RadiusFamily"
+    ],
+    "RadiusLift.lean": [
+      "RadiusClasses"
+    ],
+    "RadiusDisjoint.lean": [
+      "RadiusLift"
+    ],
+    "RadiusAsymptotic.lean": [
+      "RadiusDisjoint"
+    ],
+    "RadiusReflection.lean": [
+      "RadiusAsymptotic"
+    ],
+    "RadiusRounding.lean": [
+      "RadiusReflection"
+    ],
+    "RadiusStairs.lean": [
+      "RadiusRounding"
+    ],
+    "IntegerRadii.lean": [
+      "RadiusStairs"
+    ],
+    "Check.lean": [
+      "RadiusSharp",
+      "IntegerRadii",
+      "Lean"
+    ]
+  },
+  "mathlib_references": {
+    "Nat.floor_lt": [
+      "Mathlib/Algebra/Order/Floor/Semiring.lean",
+      41,
+      "theorem floor_lt "
+    ],
+    "Nat.floor_le": [
+      "Mathlib/Algebra/Order/Floor/Semiring.lean",
+      47,
+      "theorem floor_le "
+    ],
+    "Nat.lt_floor_add_one": [
+      "Mathlib/Algebra/Order/Floor/Semiring.lean",
+      63,
+      "theorem lt_floor_add_one "
+    ],
+    "Nat.card_Ico": [
+      "Mathlib/Order/Interval/Finset/Nat.lean",
+      87,
+      "lemma card_Ico "
+    ],
+    "Nat.card_Ioc": [
+      "Mathlib/Order/Interval/Finset/Nat.lean",
+      88,
+      "lemma card_Ioc "
+    ],
+    "Set.infinite_range_of_injective": [
+      "Mathlib/Data/Set/Finite/Basic.lean",
+      912,
+      "theorem infinite_range_of_injective "
+    ],
+    "Filter.eventually_all_finite": [
+      "Mathlib/Order/Filter/Finite.lean",
+      252,
+      "theorem eventually_all_finite "
+    ],
+    "Real.sqrt_lt_sqrt_iff": [
+      "Mathlib/Analysis/Real/Sqrt.lean",
+      201,
+      "theorem sqrt_lt_sqrt_iff "
+    ],
+    "Real.sqrt_le_sqrt_iff": [
+      "Mathlib/Analysis/Real/Sqrt.lean",
+      197,
+      "theorem sqrt_le_sqrt_iff "
+    ],
+    "Finset.card_biUnion": [
+      "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+      1005,
+      "theorem card_biUnion "
+    ],
+    "Finset.abs_sum_le_sum_abs": [
+      "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+      374,
+      "theorem abs_sum_le_sum_abs "
+    ],
+    "Int.fract_add_floor": [
+      "Mathlib/Algebra/Order/Floor/Ring.lean",
+      315,
+      "theorem fract_add_floor "
+    ],
+    "Nat.ceil_add_natCast": [
+      "Mathlib/Algebra/Order/Floor/Semiring.lean",
+      339,
+      "theorem ceil_add_natCast "
+    ],
+    "Nat.le_floor_iff": [
+      "Mathlib/Algebra/Order/Floor/Defs.lean",
+      146,
+      "theorem le_floor_iff "
+    ],
+    "Nat.lt_ceil": [
+      "Mathlib/Algebra/Order/Floor/Defs.lean",
+      165,
+      "theorem lt_ceil "
+    ],
+    "Filter.tendsto_atTop_mono": [
+      "Mathlib/Order/Filter/AtTopBot/Tendsto.lean",
+      72,
+      "theorem tendsto_atTop_mono "
+    ]
+  },
+  "mathlib_import_olean_sha256": {
+    "Mathlib.Algebra.Order.Archimedean.Real.Basic": "6986ad382da2352fdcf72c581b569341d822ee395f0f68a5d9693354258f9308",
+    "Mathlib.Algebra.Order.Floor.Ring": "5a0d11f600c53638b60758c25339ccf74b9be68dcf6e336b82217f13026a580c",
+    "Mathlib.Analysis.Real.Sqrt": "551f067dfa263ae364ac6da23175973b6f61cdd13c9d8d8c754aaab296d21ee3",
+    "Mathlib.Data.Rat.Cast.Order": "f02412e57cf573eb291ddd6c31f497a9935a894600deb86d511b18ad00114b51",
+    "Mathlib.Data.Set.Finite.Range": "25523cfb5603f20128cc20ee8174730cb2c5ed5edb2320741b9fb3b6e6e48bed",
+    "Mathlib.Order.Filter.AtTopBot.Basic": "98d38cf68cade4890a3b3b6416ae11a05fdf0cf012affbb22775f419fb441dcc",
+    "Mathlib.Order.Interval.Finset.Nat": "a6ff3a2a6bfb9873e0ba1f77e14448e181f68ff96d3bdf73554993c182fb6a45",
+    "Mathlib.Tactic.Linarith": "93dc12bfc3fc322fc4ed054e013bdaba10b97da70f02f3eb2f177512e6a3f373",
+    "Mathlib.Tactic.Positivity": "a16d40cb1dde8f4c177e7f9f0ab169aed3a9e29c8015070c8a1bca294ac8abd1",
+    "Mathlib.Tactic.Ring": "a8692039dfd1a85e1a1f422f0f9d6ec69ccc4ba24e829b034f94c2e435e815f4",
+    "Mathlib.Topology.Order.Basic": "fe0723c7e96005ee79b7498dd477adad06f81a59f21e348ce7eda0a667dd08ce"
+  },
+  "sha256": {
+    "RadiusPhase.lean": "e117820094333ba175873d5527f3f3efa0a5e088b487e4cbba5aac071d7c16a8",
+    "RadiusSharp.lean": "83cd711fb1292f0402b3febc8a65bfb3574aed1bf75aa86f5a9e165398f02d1a",
+    "RadiusProgression.lean": "3aa680607ad5415bb327c54409730d5641720d710bf08087838a53054369d31e",
+    "RadiusTail.lean": "b8c448cdfa092eeda314034526efa2fc194c60735c65a55ed5688141feb251b8",
+    "RadiusCounting.lean": "fcf8ff0cd4cd2a9f1f7a8e1dc6da2aa6f1ece37cce814082ea458e5bd09bff3e",
+    "RadiusFamily.lean": "e0f65726371ae30fbe96396bbfe75beea1a622db76abe5909790ae6d7cd0a68d",
+    "RadiusClasses.lean": "e46cbd2d56ad60f24bb8986f6ecd5d744ee20898efc0e3ad2c07fdd329cc5e1b",
+    "RadiusLift.lean": "70515b22ca9f3969937bc23b38840ab003c08490b1fd178329ca8f50f3d6b9c9",
+    "RadiusDisjoint.lean": "5bc27c228ca39495b75fa078a1f59d01a1d3ca84db0f4bc958bf66fc0e0ab041",
+    "RadiusAsymptotic.lean": "13cd97267268a136897761dc8ca2739b0b8ae78bc5ad9d374f3c8e483378aaa4",
+    "RadiusReflection.lean": "eab9213b211fda2bd0b0a247f92bc8c862ecda2c43728914f2fb002596ff0910",
+    "RadiusRounding.lean": "70a82c50a7f299c91698b1ea13fe9bba43cd9d4c5d3c2b5ee91dccadb366b233",
+    "RadiusStairs.lean": "89059f385032d48d23a1b564c0ec8e77087de7814edbdede4393c379a30f5032",
+    "IntegerRadii.lean": "1b7de289a1780286577c9e1ff81772a568894be25e0fd98dde8d69532e1c505a",
+    "Check.lean": "1f9b54fcc72d2bb03b78e3ad99140fd46964bc004ee6069334e5148a0ce8e8a9"
+  },
+  "lean_flags": [
+    "-j1",
+    "--tstack=131072",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false"
+  ],
+  "counts": {
+    "RadiusClasses": 20,
+    "RadiusStairs": 12,
+    "RadiusTail": 10,
+    "RadiusCounting": 17,
+    "IntegerRadii": 9,
+    "RadiusPhase": 19,
+    "RadiusSharp": 8,
+    "RadiusLift": 14,
+    "RadiusDisjoint": 4,
+    "RadiusAsymptotic": 8,
+    "RadiusFamily": 6,
+    "RadiusRounding": 13,
+    "RadiusProgression": 13,
+    "RadiusReflection": 8
+  },
+  "declarations": 161,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_edges": [
+    [
+      "RadiusPhase.actual_drop_infinite",
+      "Filter.tendsto_atTop_mono"
+    ],
+    [
+      "RadiusPhase.actual_drop_infinite",
+      "RadiusPhase.drop_iff"
+    ],
+    [
+      "RadiusPhase.actual_drop_infinite",
+      "RadiusPhase.eventual_hit"
+    ],
+    [
+      "RadiusPhase.actual_drop_infinite",
+      "RadiusPhase.radius_grows"
+    ],
+    [
+      "RadiusPhase.actual_drop_infinite",
+      "RadiusPhase.ratio_data"
+    ],
+    [
+      "RadiusPhase.below_original",
+      "RadiusPhase.envelope._proof_1"
+    ],
+    [
+      "RadiusPhase.below_original",
+      "RadiusPhase.envelope._proof_2"
+    ],
+    [
+      "RadiusPhase.below_original",
+      "RadiusPhase.envelope._proof_3"
+    ],
+    [
+      "RadiusPhase.below_original",
+      "RadiusPhase.envelope._proof_4"
+    ],
+    [
+      "RadiusPhase.below_original",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.best_constant",
+      "RadiusPhase.minimum_ninth"
+    ],
+    [
+      "RadiusPhase.best_intercept",
+      "RadiusPhase.minimum_ninth"
+    ],
+    [
+      "RadiusPhase.bounded_prefix",
+      "RadiusPhase.bounded_prefix._proof_1_1"
+    ],
+    [
+      "RadiusPhase.candidate_mem",
+      "Nat.le_floor_iff"
+    ],
+    [
+      "RadiusPhase.candidate_mem",
+      "RadiusPhase.candidate_mem._simp_1_2"
+    ],
+    [
+      "RadiusPhase.candidate_mem",
+      "RadiusPhase.candidate_mem._simp_1_3"
+    ],
+    [
+      "RadiusPhase.candidate_mem",
+      "RadiusPhase.candidate_mem._simp_1_4"
+    ],
+    [
+      "RadiusPhase.class_iff",
+      "RadiusPhase.Accept.le"
+    ],
+    [
+      "RadiusPhase.class_iff",
+      "RadiusPhase.candidate_mem"
+    ],
+    [
+      "RadiusPhase.class_iff",
+      "RadiusPhase.classes.eq_1"
+    ],
+    [
+      "RadiusPhase.class_unique",
+      "RadiusPhase.Accept.le"
+    ],
+    [
+      "RadiusPhase.class_unique",
+      "RadiusPhase.class_iff"
+    ],
+    [
+      "RadiusPhase.class_unique",
+      "RadiusPhase.decode_class"
+    ],
+    [
+      "RadiusPhase.class_unique",
+      "RadiusPhase.formula"
+    ],
+    [
+      "RadiusPhase.class_unique",
+      "RadiusPhase.no_overlap"
+    ],
+    [
+      "RadiusPhase.classes_positive",
+      "RadiusPhase.class_iff"
+    ],
+    [
+      "RadiusPhase.classes_positive",
+      "RadiusPhase.seed_lt_period"
+    ],
+    [
+      "RadiusPhase.classes_positive",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.count_approx",
+      "RadiusPhase.count_lower"
+    ],
+    [
+      "RadiusPhase.count_approx",
+      "RadiusPhase.count_upper"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "Nat.card_Ico"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "Nat.floor_le"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "Nat.le_floor_iff"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "Nat.lt_floor_add_one"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "RadiusPhase.count_lower._proof_1_1"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "RadiusPhase.count_lower._proof_1_2"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "RadiusPhase.count_lower._proof_1_3"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "RadiusPhase.count_lower._proof_1_4"
+    ],
+    [
+      "RadiusPhase.count_lower",
+      "RadiusPhase.window_scaled"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "Nat.card_Ico"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "Nat.floor_le"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "Nat.le_floor_iff"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "Nat.lt_floor_add_one"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "RadiusPhase.count_upper._proof_1_1"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "RadiusPhase.count_upper._proof_1_2"
+    ],
+    [
+      "RadiusPhase.count_upper",
+      "RadiusPhase.window_scaled"
+    ],
+    [
+      "RadiusPhase.decision",
+      "RadiusPhase.Accept.le"
+    ],
+    [
+      "RadiusPhase.drop_iff",
+      "Nat.lt_floor_add_one"
+    ],
+    [
+      "RadiusPhase.drop_iff",
+      "RadiusPhase.bounded_prefix"
+    ],
+    [
+      "RadiusPhase.drop_iff",
+      "RadiusPhase.predicted_le"
+    ],
+    [
+      "RadiusPhase.drop_iff",
+      "RadiusPhase.threshold_escapes"
+    ],
+    [
+      "RadiusPhase.enough",
+      "RadiusPhase.below_original"
+    ],
+    [
+      "RadiusPhase.enough",
+      "RadiusPhase.ratio_data"
+    ],
+    [
+      "RadiusPhase.enough",
+      "RadiusPhase.window_lower"
+    ],
+    [
+      "RadiusPhase.envelope",
+      "RadiusPhase.envelope._proof_1"
+    ],
+    [
+      "RadiusPhase.envelope",
+      "RadiusPhase.envelope._proof_2"
+    ],
+    [
+      "RadiusPhase.envelope",
+      "RadiusPhase.envelope._proof_3"
+    ],
+    [
+      "RadiusPhase.envelope",
+      "RadiusPhase.envelope._proof_4"
+    ],
+    [
+      "RadiusPhase.envelope",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.eventual_hit",
+      "RadiusPhase.eventual_margin"
+    ],
+    [
+      "RadiusPhase.eventual_hit",
+      "RadiusPhase.index_positive"
+    ],
+    [
+      "RadiusPhase.eventual_hit",
+      "RadiusPhase.margin_pos"
+    ],
+    [
+      "RadiusPhase.eventual_hit",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.eventual_margin",
+      "RadiusPhase.index_tendsto"
+    ],
+    [
+      "RadiusPhase.eventual_margin",
+      "RadiusPhase.margin._proof_1"
+    ],
+    [
+      "RadiusPhase.eventual_margin",
+      "RadiusPhase.margin_pos"
+    ],
+    [
+      "RadiusPhase.eventual_margin",
+      "RadiusPhase.radius_eq"
+    ],
+    [
+      "RadiusPhase.exact_count",
+      "Finset.abs_sum_le_sum_abs"
+    ],
+    [
+      "RadiusPhase.exact_count",
+      "RadiusPhase.coefficient.eq_1"
+    ],
+    [
+      "RadiusPhase.exact_count",
+      "RadiusPhase.per_class"
+    ],
+    [
+      "RadiusPhase.exact_count",
+      "RadiusPhase.sum_classes"
+    ],
+    [
+      "RadiusPhase.explicit_witness",
+      "RadiusPhase.below_original"
+    ],
+    [
+      "RadiusPhase.explicit_witness",
+      "RadiusPhase.height_pos"
+    ],
+    [
+      "RadiusPhase.explicit_witness",
+      "RadiusPhase.index_pos"
+    ],
+    [
+      "RadiusPhase.explicit_witness",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.floor_idempotent",
+      "Nat.floor_le"
+    ],
+    [
+      "RadiusPhase.floor_idempotent",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.floor_idempotent",
+      "Nat.lt_floor_add_one"
+    ],
+    [
+      "RadiusPhase.floor_idempotent",
+      "RadiusPhase.floor_idempotent._proof_1_1"
+    ],
+    [
+      "RadiusPhase.formula",
+      "RadiusPhase.repeat_gap"
+    ],
+    [
+      "RadiusPhase.height_interval",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.height_interval",
+      "RadiusPhase.Accept.le"
+    ],
+    [
+      "RadiusPhase.height_interval",
+      "RadiusPhase.candidate_mem"
+    ],
+    [
+      "RadiusPhase.height_interval",
+      "RadiusPhase.le_rounded"
+    ],
+    [
+      "RadiusPhase.height_pos",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.in_original_strip",
+      "RadiusPhase.below_original"
+    ],
+    [
+      "RadiusPhase.in_original_strip",
+      "RadiusPhase.phase_repeats"
+    ],
+    [
+      "RadiusPhase.in_original_strip",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.index_positive",
+      "RadiusPhase.index_pos"
+    ],
+    [
+      "RadiusPhase.index_tendsto",
+      "Filter.tendsto_atTop_mono"
+    ],
+    [
+      "RadiusPhase.infinitely_many",
+      "RadiusPhase.eventual_hit"
+    ],
+    [
+      "RadiusPhase.infinitely_many",
+      "RadiusPhase.radius_grows"
+    ],
+    [
+      "RadiusPhase.infinitely_many",
+      "Set.infinite_range_of_injective"
+    ],
+    [
+      "RadiusPhase.integer_radii",
+      "RadiusPhase.coefficient_eq"
+    ],
+    [
+      "RadiusPhase.integer_radii",
+      "RadiusPhase.exact_count"
+    ],
+    [
+      "RadiusPhase.integer_radii",
+      "RadiusPhase.match_window"
+    ],
+    [
+      "RadiusPhase.integer_radii",
+      "RadiusPhase.positive_weight"
+    ],
+    [
+      "RadiusPhase.integer_radii",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.integer_radii",
+      "RadiusPhase.single_step"
+    ],
+    [
+      "RadiusPhase.kappa_count",
+      "RadiusPhase.below_original"
+    ],
+    [
+      "RadiusPhase.kappa_count",
+      "RadiusPhase.exact_count"
+    ],
+    [
+      "RadiusPhase.kappa_count",
+      "RadiusPhase.rate"
+    ],
+    [
+      "RadiusPhase.kappa_count",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.le_rounded",
+      "Nat.le_floor_iff"
+    ],
+    [
+      "RadiusPhase.le_rounded",
+      "RadiusPhase.le_rounded._proof_1_4"
+    ],
+    [
+      "RadiusPhase.le_rounded",
+      "RadiusPhase.le_rounded._simp_1_2"
+    ],
+    [
+      "RadiusPhase.le_rounded",
+      "RadiusPhase.le_rounded._simp_1_3"
+    ],
+    [
+      "RadiusPhase.le_rounded",
+      "RadiusPhase.rounded.eq_1"
+    ],
+    [
+      "RadiusPhase.le_rounded._simp_1_3",
+      "Nat.lt_ceil"
+    ],
+    [
+      "RadiusPhase.lift_integer",
+      "RadiusPhase.formula"
+    ],
+    [
+      "RadiusPhase.margin",
+      "RadiusPhase.margin._proof_1"
+    ],
+    [
+      "RadiusPhase.margin_pos",
+      "RadiusPhase.margin._proof_1"
+    ],
+    [
+      "RadiusPhase.match_window",
+      "RadiusPhase.amount.eq_1"
+    ],
+    [
+      "RadiusPhase.match_window",
+      "RadiusPhase.drop_iff"
+    ],
+    [
+      "RadiusPhase.match_window",
+      "RadiusPhase.window_mem"
+    ],
+    [
+      "RadiusPhase.minimum_ninth",
+      "RadiusPhase.minimum_ninth._proof_1_1"
+    ],
+    [
+      "RadiusPhase.minimum_ninth",
+      "RadiusPhase.square_obstruction"
+    ],
+    [
+      "RadiusPhase.no_overlap",
+      "RadiusPhase.bounded_prefix"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.Accept.le"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.class_iff"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.count_lower"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.count_upper"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.formula"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.idx.eq_1"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.quadratic_spacing"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.slack_spec"
+    ],
+    [
+      "RadiusPhase.per_class",
+      "RadiusPhase.strict_valAt"
+    ],
+    [
+      "RadiusPhase.phase_average",
+      "RadiusPhase.phaseWeight.eq_1"
+    ],
+    [
+      "RadiusPhase.phase_average",
+      "RadiusPhase.phase_count"
+    ],
+    [
+      "RadiusPhase.phase_bounds",
+      "RadiusPhase.floor_idempotent"
+    ],
+    [
+      "RadiusPhase.phase_bounds",
+      "RadiusPhase.polynomial_estimate"
+    ],
+    [
+      "RadiusPhase.phase_bounds",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.phase_count",
+      "Nat.card_Ioc"
+    ],
+    [
+      "RadiusPhase.phase_count",
+      "RadiusPhase.candidates.eq_1"
+    ],
+    [
+      "RadiusPhase.phase_count",
+      "RadiusPhase.height_interval"
+    ],
+    [
+      "RadiusPhase.phase_count",
+      "RadiusPhase.subtract_base"
+    ],
+    [
+      "RadiusPhase.phase_repeats",
+      "RadiusPhase.repeat_gap"
+    ],
+    [
+      "RadiusPhase.polynomial_estimate",
+      "RadiusPhase.envelope._proof_1"
+    ],
+    [
+      "RadiusPhase.polynomial_estimate",
+      "RadiusPhase.envelope._proof_2"
+    ],
+    [
+      "RadiusPhase.polynomial_estimate",
+      "RadiusPhase.envelope._proof_3"
+    ],
+    [
+      "RadiusPhase.polynomial_estimate",
+      "RadiusPhase.envelope._proof_4"
+    ],
+    [
+      "RadiusPhase.polynomial_estimate",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.positive_weight",
+      "RadiusPhase.two_classes"
+    ],
+    [
+      "RadiusPhase.predicted_le",
+      "RadiusPhase.predicted.eq_1"
+    ],
+    [
+      "RadiusPhase.progression_count",
+      "RadiusPhase.count_approx"
+    ],
+    [
+      "RadiusPhase.progression_count",
+      "RadiusPhase.eventual_hit"
+    ],
+    [
+      "RadiusPhase.progression_count",
+      "RadiusPhase.radius_grows"
+    ],
+    [
+      "RadiusPhase.progression_count",
+      "RadiusPhase.seed_spacing"
+    ],
+    [
+      "RadiusPhase.radius_eq",
+      "RadiusPhase.phase_repeats"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.envelope._proof_1"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.envelope._proof_2"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.envelope._proof_3"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.envelope._proof_4"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.phase_bounds"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.radius_eq"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.radius_floor._proof_1_1"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.radius_positive"
+    ],
+    [
+      "RadiusPhase.radius_floor",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.radius_grows",
+      "RadiusPhase.index_grows"
+    ],
+    [
+      "RadiusPhase.radius_grows",
+      "RadiusPhase.radius_eq"
+    ],
+    [
+      "RadiusPhase.radius_positive",
+      "RadiusPhase.height_pos"
+    ],
+    [
+      "RadiusPhase.rate",
+      "RadiusPhase.classes_positive"
+    ],
+    [
+      "RadiusPhase.rational_hits",
+      "RadiusPhase.below_original"
+    ],
+    [
+      "RadiusPhase.rational_hits",
+      "RadiusPhase.infinitely_many"
+    ],
+    [
+      "RadiusPhase.rational_hits",
+      "RadiusPhase.ratio_data"
+    ],
+    [
+      "RadiusPhase.reflected_gap",
+      "RadiusPhase.reflected_gap._proof_1_1"
+    ],
+    [
+      "RadiusPhase.seedHeight",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.seed_lt_period",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.seed_lt_period",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.seed_lt_period",
+      "RadiusPhase.seed_lt_period._proof_1_1"
+    ],
+    [
+      "RadiusPhase.seed_lt_period._proof_1_1",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.envelope._proof_1"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.envelope._proof_2"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.envelope._proof_3"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.envelope._proof_4"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.indexAt.eq_1"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.phase_bounds"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.quadratic_spacing"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.radius_eq"
+    ],
+    [
+      "RadiusPhase.seed_spacing",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.seed_window",
+      "RadiusPhase.phase_bounds"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.envelope._proof_1"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.envelope._proof_2"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.envelope._proof_3"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.envelope._proof_4"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.minimum_ninth"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.phase_bounds"
+    ],
+    [
+      "RadiusPhase.sharp_ninth",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.simultaneous",
+      "Filter.eventually_all_finite"
+    ],
+    [
+      "RadiusPhase.simultaneous",
+      "RadiusPhase.decision"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "RadiusPhase.no_overlap"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "RadiusPhase.predicted_le"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "RadiusPhase.single_step._proof_1_1"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "RadiusPhase.single_step._proof_1_2"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "RadiusPhase.single_step._proof_1_3"
+    ],
+    [
+      "RadiusPhase.single_step",
+      "RadiusPhase.threshold_escapes"
+    ],
+    [
+      "RadiusPhase.square_obstruction",
+      "RadiusPhase.square_obstruction._proof_1_1"
+    ],
+    [
+      "RadiusPhase.square_obstruction",
+      "RadiusPhase.square_obstruction._proof_1_2"
+    ],
+    [
+      "RadiusPhase.strict_valAt",
+      "RadiusPhase.formula"
+    ],
+    [
+      "RadiusPhase.subtract_base",
+      "Int.fract_add_floor"
+    ],
+    [
+      "RadiusPhase.subtract_base",
+      "Nat.ceil_add_natCast"
+    ],
+    [
+      "RadiusPhase.subtract_base",
+      "RadiusPhase.rounded.eq_1"
+    ],
+    [
+      "RadiusPhase.subtract_base",
+      "RadiusPhase.subtract_base._proof_1_2"
+    ],
+    [
+      "RadiusPhase.subtract_base",
+      "RadiusPhase.subtract_base._proof_1_3"
+    ],
+    [
+      "RadiusPhase.sum_classes",
+      "Finset.card_biUnion"
+    ],
+    [
+      "RadiusPhase.sum_classes",
+      "RadiusPhase.class_unique"
+    ],
+    [
+      "RadiusPhase.sum_classes",
+      "RadiusPhase.tail_equiv"
+    ],
+    [
+      "RadiusPhase.sum_classes",
+      "RadiusPhase.window_mem"
+    ],
+    [
+      "RadiusPhase.tail_classes",
+      "RadiusPhase.candidate_mem"
+    ],
+    [
+      "RadiusPhase.tail_classes",
+      "RadiusPhase.class_iff"
+    ],
+    [
+      "RadiusPhase.tail_classes",
+      "RadiusPhase.formula"
+    ],
+    [
+      "RadiusPhase.tail_classes",
+      "RadiusPhase.lift_integer"
+    ],
+    [
+      "RadiusPhase.tail_classes",
+      "RadiusPhase.simultaneous"
+    ],
+    [
+      "RadiusPhase.tail_equiv",
+      "RadiusPhase.Accept.le"
+    ],
+    [
+      "RadiusPhase.tail_equiv",
+      "RadiusPhase.bounded_prefix"
+    ],
+    [
+      "RadiusPhase.tail_equiv",
+      "RadiusPhase.class_iff"
+    ],
+    [
+      "RadiusPhase.tail_equiv",
+      "RadiusPhase.formula"
+    ],
+    [
+      "RadiusPhase.tail_equiv",
+      "RadiusPhase.tail_classes"
+    ],
+    [
+      "RadiusPhase.threshold_escapes",
+      "Nat.lt_floor_add_one"
+    ],
+    [
+      "RadiusPhase.tie_rule",
+      "Nat.floor_le"
+    ],
+    [
+      "RadiusPhase.tie_rule",
+      "Nat.lt_ceil"
+    ],
+    [
+      "RadiusPhase.tie_rule",
+      "Nat.lt_floor_add_one"
+    ],
+    [
+      "RadiusPhase.tie_rule",
+      "RadiusPhase.tie_rule._proof_1_2"
+    ],
+    [
+      "RadiusPhase.twice_seed_lt",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.twice_seed_lt",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.twice_seed_lt",
+      "RadiusPhase.twice_seed_lt._proof_1_1"
+    ],
+    [
+      "RadiusPhase.twice_seed_lt._proof_1_1",
+      "RadiusPhase.seedHeight._proof_1"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.class_iff"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.index_pos"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.reflected_gap"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.seed_lt_period"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.seed_window"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.twice_seed_lt"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.two_classes._proof_1_1"
+    ],
+    [
+      "RadiusPhase.two_classes",
+      "RadiusPhase.two_classes._proof_1_2"
+    ],
+    [
+      "RadiusPhase.two_rate",
+      "RadiusPhase.two_classes"
+    ],
+    [
+      "RadiusPhase.window_lower",
+      "RadiusPhase.amount_mono"
+    ],
+    [
+      "RadiusPhase.window_lower",
+      "RadiusPhase.progression_count"
+    ],
+    [
+      "RadiusPhase.window_mem",
+      "Nat.floor_lt"
+    ],
+    [
+      "RadiusPhase.window_mem",
+      "Nat.le_floor_iff"
+    ],
+    [
+      "RadiusPhase.window_mem",
+      "RadiusPhase.window.eq_1"
+    ],
+    [
+      "RadiusPhase.window_scaled",
+      "RadiusPhase.window_mem"
+    ],
+    [
+      "RadiusPhase.window_scaled",
+      "Real.sqrt_le_sqrt_iff"
+    ],
+    [
+      "RadiusPhase.window_scaled",
+      "Real.sqrt_lt_sqrt_iff"
+    ]
+  ],
+  "print_axioms": {
+    "RadiusPhase.height_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.index_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.floor_idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.polynomial_estimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.phase_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.below_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.seed_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.explicit_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.square_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.minimum_ninth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.sharp_ninth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.best_intercept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.best_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.repeat_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.phase_repeats": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.radius_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.index_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.radius_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.index_grows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.radius_grows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.in_original_strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.radius_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.ratio_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.index_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.margin_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.eventual_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.eventual_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.infinitely_many": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.rational_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.window_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.window_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.amount_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.count_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.count_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.count_approx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.quadratic_spacing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.seed_spacing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.progression_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.window_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.Accept.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.candidate_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.class_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.seed_lt_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.classes_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.decision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.simultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.strict_valAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.lift_integer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.tail_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.bounded_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.tail_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.no_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.decode_class": [
+      "propext"
+    ],
+    "RadiusPhase.class_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.sum_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.slack_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.per_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.exact_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.kappa_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.twice_seed_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.reflected_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.two_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.two_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.le_rounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.tie_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.subtract_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.height_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.phase_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.predicted_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.threshold_escapes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.drop_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.actual_drop_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.single_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.phase_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.positive_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.coefficient_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.match_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.integer_radii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RadiusPhase.remainder_adapter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "kernel": {
+    "RadiusPhase": [
+      "replaying RadiusPhase"
+    ],
+    "RadiusSharp": [
+      "replaying RadiusSharp"
+    ],
+    "RadiusProgression": [
+      "replaying RadiusProgression"
+    ],
+    "RadiusTail": [
+      "replaying RadiusTail"
+    ],
+    "RadiusCounting": [
+      "replaying RadiusCounting"
+    ],
+    "RadiusFamily": [
+      "replaying RadiusFamily"
+    ],
+    "RadiusClasses": [
+      "replaying RadiusClasses"
+    ],
+    "RadiusLift": [
+      "replaying RadiusLift"
+    ],
+    "RadiusDisjoint": [
+      "replaying RadiusDisjoint"
+    ],
+    "RadiusAsymptotic": [
+      "replaying RadiusAsymptotic"
+    ],
+    "RadiusReflection": [
+      "replaying RadiusReflection"
+    ],
+    "RadiusRounding": [
+      "replaying RadiusRounding"
+    ],
+    "RadiusStairs": [
+      "replaying RadiusStairs"
+    ],
+    "IntegerRadii": [
+      "replaying IntegerRadii"
+    ]
+  },
+  "calls": [
+    {
+      "stage": "Lean",
+      "exit": 0
+    },
+    {
+      "stage": "aesop",
+      "exit": 0
+    },
+    {
+      "stage": "batteries",
+      "exit": 0
+    },
+    {
+      "stage": "Cli",
+      "exit": 0
+    },
+    {
+      "stage": "importGraph",
+      "exit": 0
+    },
+    {
+      "stage": "LeanSearchClient",
+      "exit": 0
+    },
+    {
+      "stage": "mathlib",
+      "exit": 0
+    },
+    {
+      "stage": "plausible",
+      "exit": 0
+    },
+    {
+      "stage": "proofwidgets",
+      "exit": 0
+    },
+    {
+      "stage": "Qq",
+      "exit": 0
+    },
+    {
+      "stage": "Mathlib source check",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusPhase",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusPhase",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusSharp",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusSharp",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusProgression",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusProgression",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusTail",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusTail",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusCounting",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusCounting",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusFamily",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusFamily",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusClasses",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusClasses",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusLift",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusLift",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusDisjoint",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusDisjoint",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusAsymptotic",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusAsymptotic",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusReflection",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusReflection",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusRounding",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusRounding",
+      "exit": 0
+    },
+    {
+      "stage": "compile RadiusStairs",
+      "exit": 0
+    },
+    {
+      "stage": "kernel RadiusStairs",
+      "exit": 0
+    },
+    {
+      "stage": "compile IntegerRadii",
+      "exit": 0
+    },
+    {
+      "stage": "kernel IntegerRadii",
+      "exit": 0
+    },
+    {
+      "stage": "Check",
+      "exit": 0
+    }
+  ],
+  "signatures": [
+    "RadiusPhase.height_pos : ∀ (β : ℝ), 0 < RadiusPhase.seedHeight β",
+    "RadiusPhase.index_pos : ∀ (β : ℝ), 0 < RadiusPhase.seedIndex β",
+    "@RadiusPhase.floor_idempotent : ∀ {β : ℝ},",
+    "  1 / 10 < β →",
+    "    β < 1 / 8 →",
+    "      have u := ↑⌊9 * β⌋₊;",
+    "      0 ≤ u ∧ u ≤ 1 ∧ u * u = u ∧ u ≤ 9 * β ∧ 9 * β < u + 1",
+    "@RadiusPhase.polynomial_estimate : ∀ {β u : ℝ},",
+    "  1 / 10 < β →",
+    "    β < 1 / 8 →",
+    "      0 ≤ u →",
+    "        u ≤ 1 →",
+    "          u * u = u →",
+    "            u ≤ 9 * β → 9 * β < u + 1 → 0 < u + 1 - β * (u + 3) ^ 2 ∧ u + 1 - β * (u + 3) ^ 2 ≤ RadiusPhase.envelope β",
+    "@RadiusPhase.phase_bounds : ∀ {β : ℝ},",
+    "  1 / 10 < β → β < 1 / 8 → 0 < RadiusPhase.phase β ∧ RadiusPhase.phase β ≤ RadiusPhase.envelope β",
+    "RadiusPhase.below_original : ∀ (β : ℝ), RadiusPhase.envelope β < 11 / 8 - 10 * β",
+    "@RadiusPhase.seed_window : ∀ {β L : ℝ},",
+    "  1 / 10 < β → β < 1 / 8 → RadiusPhase.envelope β < L → 0 < RadiusPhase.phase β ∧ RadiusPhase.phase β < L",
+    "@RadiusPhase.explicit_witness : ∀ {β L : ℝ},",
+    "  1 / 10 < β →",
+    "    β < 1 / 8 →",
+    "      11 / 8 - 10 * β < L →",
+    "        ∃ j d, 0 < j ∧ 0 < d ∧ d = ⌊9 * β⌋₊ + 1 ∧ j = d + 2 ∧ 0 < ↑d - β * ↑j ^ 2 ∧ ↑d - β * ↑j ^ 2 < L",
+    "RadiusPhase.square_obstruction : ∀ (j d : ℤ), 9 * d - j ^ 2 ≠ 1",
+    "@RadiusPhase.minimum_ninth : ∀ {j d : ℕ}, 0 < RadiusPhase.gap (1 / 9) j d → 2 / 9 ≤ RadiusPhase.gap (1 / 9) j d",
+    "RadiusPhase.sharp_ninth : RadiusPhase.phase (1 / 9) = 2 / 9",
+    "@RadiusPhase.best_intercept : ∀ {C : ℝ},",
+    "  (∀ (β : ℝ), 1 / 10 < β → β < 1 / 8 → ∃ j d, 0 < RadiusPhase.gap β j d ∧ RadiusPhase.gap β j d ≤ C - 10 * β) →",
+    "    4 / 3 ≤ C",
+    "@RadiusPhase.best_constant : ∀ {C : ℝ},",
+    "  (∀ (β : ℝ), 1 / 10 < β → β < 1 / 8 → ∃ j d, 0 < RadiusPhase.gap β j d ∧ RadiusPhase.gap β j d ≤ C) → 2 / 9 ≤ C",
+    "@RadiusPhase.repeat_gap : ∀ {β : ℝ} {P Q : ℕ},",
+    "  β * ↑Q = ↑P → ∀ (j d t : ℕ), RadiusPhase.gap β (j + Q * t) (d + P * t * (2 * j + Q * t)) = RadiusPhase.gap β j d",
+    "@RadiusPhase.phase_repeats : ∀ {β : ℝ} {P Q : ℕ},",
+    "  β * ↑Q = ↑P →",
+    "    ∀ (t : ℕ), RadiusPhase.gap β (RadiusPhase.indexAt β Q t) (RadiusPhase.radiusAt β P Q t) = RadiusPhase.phase β",
+    "@RadiusPhase.radius_eq : ∀ {β : ℝ} {P Q : ℕ},",
+    "  β * ↑Q = ↑P → ∀ (t : ℕ), ↑(RadiusPhase.radiusAt β P Q t) = β * ↑(RadiusPhase.indexAt β Q t) ^ 2 + RadiusPhase.phase β",
+    "RadiusPhase.index_positive : ∀ (β : ℝ) (Q t : ℕ), 0 < RadiusPhase.indexAt β Q t",
+    "RadiusPhase.radius_positive : ∀ (β : ℝ) (P Q t : ℕ), 0 < RadiusPhase.radiusAt β P Q t",
+    "RadiusPhase.index_grows : ∀ (β : ℝ) {Q : ℕ}, 0 < Q → StrictMono (RadiusPhase.indexAt β Q)",
+    "@RadiusPhase.radius_grows : ∀ {β : ℝ} {P Q : ℕ}, 0 < β → 0 < Q → β * ↑Q = ↑P → StrictMono (RadiusPhase.radiusAt β P Q)",
+    "@RadiusPhase.in_original_strip : ∀ {β : ℝ} {P Q : ℕ},",
+    "  β * ↑Q = ↑P →",
+    "    1 / 10 < β →",
+    "      β < 1 / 8 →",
+    "        ∀ (t : ℕ),",
+    "          0 < ↑(RadiusPhase.radiusAt β P Q t) - β * ↑(RadiusPhase.indexAt β Q t) ^ 2 ∧",
+    "            ↑(RadiusPhase.radiusAt β P Q t) - β * ↑(RadiusPhase.indexAt β Q t) ^ 2 < 11 / 8 - 10 * β",
+    "@RadiusPhase.radius_floor : ∀ {β : ℝ} {P Q : ℕ},",
+    "  β * ↑Q = ↑P →",
+    "    1 / 10 < β → β < 1 / 8 → ∀ (t : ℕ), RadiusPhase.radiusAt β P Q t = ⌊β * ↑(RadiusPhase.indexAt β Q t) ^ 2⌋₊ + 1",
+    "@RadiusPhase.ratio_data : ∀ {β : ℝ}, 0 < β → (∃ r, ↑r = β) → ∃ P Q, 0 < Q ∧ β * ↑Q = ↑P",
+    "RadiusPhase.index_tendsto : ∀ (β : ℝ) {Q : ℕ},",
+    "  0 < Q → Filter.Tendsto (RadiusPhase.indexAt β Q) Filter.atTop Filter.atTop",
+    "@RadiusPhase.margin_pos : ∀ {β L : ℝ}, 0 < RadiusPhase.phase β ∧ RadiusPhase.phase β < L → 0 < RadiusPhase.margin β L",
+    "@RadiusPhase.eventual_margin : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      0 < RadiusPhase.phase β ∧ RadiusPhase.phase β < L →",
+    "        RadiusPhase.Expansion β L R →",
+    "          ∀ᶠ (t : ℕ) in Filter.atTop,",
+    "            β * ↑(RadiusPhase.indexAt β Q t) ^ 2 + RadiusPhase.margin β L ≤ ↑(RadiusPhase.radiusAt β P Q t) ∧",
+    "              ↑(RadiusPhase.radiusAt β P Q t) + RadiusPhase.margin β L < R (RadiusPhase.indexAt β Q t)",
+    "@RadiusPhase.eventual_hit : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 →",
+    "          RadiusPhase.envelope β < L →",
+    "            RadiusPhase.Expansion β L R → ∀ᶠ (t : ℕ) in Filter.atTop, RadiusPhase.Hit β R (RadiusPhase.radiusAt β P Q t)",
+    "@RadiusPhase.infinitely_many : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 → RadiusPhase.envelope β < L → RadiusPhase.Expansion β L R → {N | RadiusPhase.Hit β R N}.Infinite",
+    "@RadiusPhase.rational_hits : ∀ {β L : ℝ} {R : ℕ → ℝ},",
+    "  (∃ r, ↑r = β) →",
+    "    1 / 10 < β →",
+    "      β < 1 / 8 →",
+    "        11 / 8 - 10 * β < L → RadiusPhase.Expansion β L R → {N | ∃ n, 0 < n ∧ β * ↑n ^ 2 < ↑N ∧ ↑N < R n}.Infinite",
+    "@RadiusPhase.window_mem : ∀ {X Y : ℝ},",
+    "  0 ≤ X → X ≤ Y → ∀ (good : ℕ → Prop) (N : ℕ), N ∈ RadiusPhase.window good X Y ↔ (X < ↑N ∧ ↑N ≤ Y) ∧ good N",
+    "@RadiusPhase.window_scaled : ∀ {X Y a : ℝ},",
+    "  0 ≤ X →",
+    "    X ≤ Y →",
+    "      0 < a →",
+    "        ∀ (good : ℕ → Prop) (N : ℕ), N ∈ RadiusPhase.window good X Y ↔ (√X / a < √↑N / a ∧ √↑N / a ≤ √Y / a) ∧ good N",
+    "@RadiusPhase.amount_mono : ∀ {A B : ℕ → Prop},",
+    "  (∀ (N : ℕ), A N → B N) → ∀ (X Y : ℝ), RadiusPhase.amount A X Y ≤ RadiusPhase.amount B X Y",
+    "@RadiusPhase.count_lower : ∀ {f : ℕ → ℕ} {a X Y : ℝ} {good : ℕ → Prop} {K T : ℕ},",
+    "  0 < a →",
+    "    0 ≤ X →",
+    "      X ≤ Y →",
+    "        Function.Injective f →",
+    "          RadiusPhase.Spaced f a K →",
+    "            (∀ (t : ℕ), T ≤ t → good (f t)) →",
+    "              (√Y - √X) / a - (↑T + ↑K + 2) ≤ RadiusPhase.amount (RadiusPhase.selected good f) X Y",
+    "@RadiusPhase.count_upper : ∀ {f : ℕ → ℕ} {a X Y : ℝ} {K : ℕ},",
+    "  0 < a →",
+    "    0 ≤ X →",
+    "      X ≤ Y →",
+    "        RadiusPhase.Spaced f a K →",
+    "          ∀ (good : ℕ → Prop), RadiusPhase.amount (RadiusPhase.selected good f) X Y ≤ (√Y - √X) / a + (↑K + 2)",
+    "@RadiusPhase.count_approx : ∀ {f : ℕ → ℕ} {a : ℝ} {good : ℕ → Prop} {K : ℕ},",
+    "  0 < a →",
+    "    Function.Injective f →",
+    "      RadiusPhase.Spaced f a K →",
+    "        (∀ᶠ (t : ℕ) in Filter.atTop, good (f t)) →",
+    "          ∃ C,",
+    "            0 ≤ C ∧",
+    "              ∀ (X Y : ℝ), 0 ≤ X → X ≤ Y → |RadiusPhase.amount (RadiusPhase.selected good f) X Y - (√Y - √X) / a| ≤ C",
+    "@RadiusPhase.quadratic_spacing : ∀ {β c : ℝ} {Q j M : ℕ} {f : ℕ → ℕ},",
+    "  0 < β →",
+    "    0 < Q →",
+    "      0 ≤ c → c ≤ β * ↑M ^ 2 → (∀ (t : ℕ), ↑(f t) = β * (↑j + ↑Q * ↑t) ^ 2 + c) → RadiusPhase.Spaced f (↑Q * √β) (j + M)",
+    "@RadiusPhase.seed_spacing : ∀ {β : ℝ} {P Q : ℕ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β → β < 1 / 8 → RadiusPhase.Spaced (RadiusPhase.radiusAt β P Q) (↑Q * √β) (RadiusPhase.seedIndex β + 2)",
+    "@RadiusPhase.progression_count : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 →",
+    "          RadiusPhase.envelope β < L →",
+    "            RadiusPhase.Expansion β L R →",
+    "              ∃ C,",
+    "                0 ≤ C ∧",
+    "                  ∀ (X Y : ℝ),",
+    "                    0 ≤ X →",
+    "                      X ≤ Y →",
+    "                        |RadiusPhase.amount (RadiusPhase.selected (RadiusPhase.Hit β R) (RadiusPhase.radiusAt β P Q)) X",
+    "                                Y -",
+    "                              (√Y - √X) / (↑Q * √β)| ≤",
+    "                          C",
+    "@RadiusPhase.window_lower : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 →",
+    "          RadiusPhase.envelope β < L →",
+    "            RadiusPhase.Expansion β L R →",
+    "              ∃ C,",
+    "                0 ≤ C ∧",
+    "                  ∀ (X Y : ℝ), 0 ≤ X → X ≤ Y → (√Y - √X) / (↑Q * √β) - C ≤ RadiusPhase.amount (RadiusPhase.Hit β R) X Y",
+    "@RadiusPhase.enough : ∀ {β L : ℝ} {R : ℕ → ℝ},",
+    "  (∃ r, ↑r = β) →",
+    "    1 / 10 < β →",
+    "      β < 1 / 8 →",
+    "        11 / 8 - 10 * β < L →",
+    "          RadiusPhase.Expansion β L R →",
+    "            ∀ (M : ℕ),",
+    "              ∃ D,",
+    "                0 < D ∧",
+    "                  ∀ (X Y : ℝ), 0 ≤ X → X ≤ Y → D ≤ √Y - √X → M ≤ (RadiusPhase.window (RadiusPhase.Hit β R) X Y).card",
+    "@RadiusPhase.Accept.le : ∀ {L : ℝ} {keep : Prop} {δ : ℝ}, RadiusPhase.Accept L keep δ → δ ≤ L",
+    "@RadiusPhase.candidate_mem : ∀ {β L : ℝ} {Q : ℕ} {c : ℕ × ℕ},",
+    "  0 < β → 0 < L → c.1 < Q → RadiusPhase.gap β c.1 c.2 ≤ L + 1 → c ∈ RadiusPhase.candidates β L Q",
+    "@RadiusPhase.class_iff : ∀ {β L : ℝ} {Q : ℕ} {keep : Prop} {c : ℕ × ℕ},",
+    "  0 < β →",
+    "    0 < L →",
+    "      (c ∈ RadiusPhase.classes β L Q keep ↔",
+    "        c.1 < Q ∧ 0 < RadiusPhase.gap β c.1 c.2 ∧ RadiusPhase.Accept L keep (RadiusPhase.gap β c.1 c.2))",
+    "@RadiusPhase.seed_lt_period : ∀ {β : ℝ} {P Q : ℕ},",
+    "  0 < Q → β * ↑Q = ↑P → 1 / 10 < β → β < 1 / 8 → RadiusPhase.seedIndex β < Q",
+    "@RadiusPhase.classes_positive : ∀ {β L : ℝ} {P Q : ℕ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β → β < 1 / 8 → RadiusPhase.envelope β < L → ∀ (keep : Prop), 0 < (RadiusPhase.classes β L Q keep).card",
+    "@RadiusPhase.decision : ∀ {β L : ℝ} {R : ℕ → ℝ} {keep : Prop},",
+    "  RadiusPhase.Expansion β L R →",
+    "    RadiusPhase.Settles β L R keep →",
+    "      ∀ (δ : ℝ), ∀ᶠ (n : ℕ) in Filter.atTop, β * ↑n ^ 2 + δ ≤ R n ↔ RadiusPhase.Accept L keep δ",
+    "@RadiusPhase.simultaneous : ∀ {β L : ℝ} {R : ℕ → ℝ} {keep : Prop},",
+    "  RadiusPhase.Expansion β L R →",
+    "    RadiusPhase.Settles β L R keep →",
+    "      ∀ (Q : ℕ),",
+    "        ∀ᶠ (n : ℕ) in Filter.atTop,",
+    "          R n < β * ↑n ^ 2 + (L + 1) ∧",
+    "            ∀ c ∈ RadiusPhase.candidates β L Q,",
+    "              β * ↑n ^ 2 + RadiusPhase.gap β c.1 c.2 ≤ R n ↔ RadiusPhase.Accept L keep (RadiusPhase.gap β c.1 c.2)",
+    "@RadiusPhase.formula : ∀ {β : ℝ} {P Q : ℕ},",
+    "  β * ↑Q = ↑P →",
+    "    ∀ (c : ℕ × ℕ) (t : ℕ), ↑(RadiusPhase.valAt P Q c t) = β * ↑(RadiusPhase.idx Q c t) ^ 2 + RadiusPhase.gap β c.1 c.2",
+    "@RadiusPhase.strict_valAt : ∀ {β : ℝ} {P Q : ℕ},",
+    "  0 < β → 0 < Q → β * ↑Q = ↑P → ∀ (c : ℕ × ℕ), StrictMono (RadiusPhase.valAt P Q c)",
+    "@RadiusPhase.lift_integer : ∀ {β : ℝ} {P Q : ℕ},",
+    "  0 < β →",
+    "    0 < Q →",
+    "      β * ↑Q = ↑P →",
+    "        ∀ {n N : ℕ}, β * ↑n ^ 2 < ↑N → ∃ c t, c.1 < Q ∧ n = RadiusPhase.idx Q c t ∧ N = RadiusPhase.valAt P Q c t",
+    "@RadiusPhase.tail_classes : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ} {keep : Prop},",
+    "  0 < β →",
+    "    0 < L →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          RadiusPhase.Expansion β L R →",
+    "            RadiusPhase.Settles β L R keep →",
+    "              ∀ᶠ (n : ℕ) in Filter.atTop,",
+    "                0 < n ∧",
+    "                  ∀ (N : ℕ),",
+    "                    β * ↑n ^ 2 < ↑N ∧ ↑N ≤ R n ↔",
+    "                      ∃ c ∈ RadiusPhase.classes β L Q keep,",
+    "                        ∃ t, n = RadiusPhase.idx Q c t ∧ N = RadiusPhase.valAt P Q c t",
+    "RadiusPhase.bounded_prefix : ∀ (F : ℕ → ℝ) (T : ℕ), ∃ B, 0 ≤ B ∧ ∀ n < T, F n ≤ B",
+    "@RadiusPhase.tail_equiv : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ} {keep : Prop},",
+    "  0 < β →",
+    "    0 < L →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          RadiusPhase.Expansion β L R →",
+    "            RadiusPhase.Settles β L R keep →",
+    "              ∃ X₀,",
+    "                0 ≤ X₀ ∧",
+    "                  ∀ (N : ℕ),",
+    "                    X₀ < ↑N →",
+    "                      (RadiusPhase.HitClosed β R N ↔ ∃ c ∈ RadiusPhase.classes β L Q keep, RadiusPhase.trace P Q c N)",
+    "@RadiusPhase.no_overlap : ∀ {β : ℝ},",
+    "  0 < β →",
+    "    ∀ (L : ℝ),",
+    "      ∃ X₀,",
+    "        0 ≤ X₀ ∧",
+    "          ∀ (N n m : ℕ), X₀ < ↑N → β * ↑n ^ 2 < ↑N → ↑N ≤ β * ↑n ^ 2 + L → β * ↑m ^ 2 < ↑N → ↑N ≤ β * ↑m ^ 2 + L → n = m",
+    "@RadiusPhase.decode_class : ∀ {P Q : ℕ} {c d : ℕ × ℕ} {t u : ℕ},",
+    "  0 < Q →",
+    "    c.1 < Q →",
+    "      d.1 < Q →",
+    "        RadiusPhase.idx Q c t = RadiusPhase.idx Q d u → RadiusPhase.valAt P Q c t = RadiusPhase.valAt P Q d u → c = d",
+    "@RadiusPhase.class_unique : ∀ {β L : ℝ} {P Q : ℕ},",
+    "  0 < β →",
+    "    0 < L →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          ∀ (keep : Prop),",
+    "            ∃ X₀,",
+    "              0 ≤ X₀ ∧",
+    "                ∀ (N : ℕ),",
+    "                  X₀ < ↑N →",
+    "                    ∀ c ∈ RadiusPhase.classes β L Q keep,",
+    "                      ∀ d ∈ RadiusPhase.classes β L Q keep,",
+    "                        RadiusPhase.trace P Q c N → RadiusPhase.trace P Q d N → c = d",
+    "@RadiusPhase.sum_classes : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ} {keep : Prop},",
+    "  0 < β →",
+    "    0 < L →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          RadiusPhase.Expansion β L R →",
+    "            RadiusPhase.Settles β L R keep →",
+    "              ∃ X₀,",
+    "                0 ≤ X₀ ∧",
+    "                  ∀ (X Y : ℝ),",
+    "                    X₀ ≤ X →",
+    "                      X ≤ Y →",
+    "                        RadiusPhase.amount (RadiusPhase.HitClosed β R) X Y =",
+    "                          ∑ c ∈ RadiusPhase.classes β L Q keep, RadiusPhase.amount (RadiusPhase.trace P Q c) X Y",
+    "@RadiusPhase.slack_spec : ∀ {β L : ℝ}, 0 < β → 0 < L → L ≤ β * ↑(RadiusPhase.slack β L) ^ 2",
+    "@RadiusPhase.per_class : ∀ {β L : ℝ} {P Q : ℕ} {keep : Prop},",
+    "  0 < β →",
+    "    0 < L →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          ∀ {X Y : ℝ},",
+    "            0 ≤ X →",
+    "              X ≤ Y →",
+    "                ∀ {c : ℕ × ℕ},",
+    "                  c ∈ RadiusPhase.classes β L Q keep →",
+    "                    |RadiusPhase.amount (RadiusPhase.trace P Q c) X Y - (√Y - √X) / (↑Q * √β)| ≤",
+    "                      ↑(c.1 + RadiusPhase.slack β L) + 2",
+    "@RadiusPhase.exact_count : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ} {keep : Prop},",
+    "  0 < β →",
+    "    0 < L →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          RadiusPhase.Expansion β L R →",
+    "            RadiusPhase.Settles β L R keep →",
+    "              ∃ X₀ C,",
+    "                0 ≤ X₀ ∧",
+    "                  0 ≤ C ∧",
+    "                    ∀ (X Y : ℝ),",
+    "                      X₀ ≤ X →",
+    "                        X ≤ Y →",
+    "                          |RadiusPhase.amount (RadiusPhase.HitClosed β R) X Y -",
+    "                                RadiusPhase.coefficient β L Q keep * (√Y - √X)| ≤",
+    "                            C",
+    "@RadiusPhase.rate : ∀ {β L : ℝ} {P Q : ℕ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 →",
+    "          RadiusPhase.envelope β < L →",
+    "            ∀ (keep : Prop),",
+    "              1 / (↑Q * √β) ≤ RadiusPhase.coefficient β L Q keep ∧",
+    "                ∃ r, 0 < r ∧ RadiusPhase.coefficient β L Q keep = ↑r / √β",
+    "@RadiusPhase.kappa_count : ∀ {β L : ℝ} {P Q : ℕ} {R : ℕ → ℝ} {keep : Prop} {κ : ℝ},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          1 / 10 < β →",
+    "            β < 1 / 8 →",
+    "              11 / 8 - 10 * β < L →",
+    "                RadiusPhase.Expansion β L R →",
+    "                  RadiusPhase.Settles β L R keep →",
+    "                    ∃ r,",
+    "                      0 < r ∧",
+    "                        ∃ X₀ C,",
+    "                          0 ≤ X₀ ∧",
+    "                            0 ≤ C ∧",
+    "                              ∀ (X Y : ℝ),",
+    "                                X₀ ≤ X →",
+    "                                  X ≤ Y → |RadiusPhase.amount (RadiusPhase.HitClosed β R) X Y - κ * ↑r * (√Y - √X)| ≤ C",
+    "@RadiusPhase.twice_seed_lt : ∀ {β : ℝ} {P Q : ℕ},",
+    "  0 < Q → β * ↑Q = ↑P → 1 / 10 < β → β < 1 / 8 → 2 * RadiusPhase.seedIndex β < Q",
+    "@RadiusPhase.reflected_gap : ∀ {β : ℝ} {P Q j : ℕ} (d : ℕ),",
+    "  β * ↑Q = ↑P → 2 * j ≤ Q → RadiusPhase.gap β (Q - j) (d + P * (Q - 2 * j)) = RadiusPhase.gap β j d",
+    "@RadiusPhase.two_classes : ∀ {β L : ℝ} {P Q : ℕ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β → β < 1 / 8 → RadiusPhase.envelope β < L → ∀ (keep : Prop), 2 ≤ (RadiusPhase.classes β L Q keep).card",
+    "@RadiusPhase.two_rate : ∀ {β L : ℝ} {P Q : ℕ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 → RadiusPhase.envelope β < L → ∀ (keep : Prop), 2 / (↑Q * √β) ≤ RadiusPhase.coefficient β L Q keep",
+    "@RadiusPhase.le_rounded : ∀ {x : ℝ},",
+    "  0 < x → ∀ (d : ℕ) (keep : Prop), d ≤ RadiusPhase.rounded keep x ↔ ↑d < x ∨ ↑d = x ∧ keep",
+    "@RadiusPhase.tie_rule : ∀ {x : ℝ},",
+    "  0 < x → ∀ (keep : Prop), RadiusPhase.rounded keep x = ⌊x⌋₊ - if ¬keep ∧ ∃ m, ↑m = x then 1 else 0",
+    "@RadiusPhase.subtract_base : ∀ {x L : ℝ},",
+    "  0 ≤ x → 0 < L → ∀ (keep : Prop), RadiusPhase.rounded keep (x + L) - ⌊x⌋₊ = RadiusPhase.rounded keep (Int.fract x + L)",
+    "@RadiusPhase.height_interval : ∀ {β L : ℝ} {Q : ℕ} {keep : Prop},",
+    "  0 < β →",
+    "    0 < L →",
+    "      ∀ {j : ℕ},",
+    "        j < Q →",
+    "          {d ∈ Finset.range (⌊β * ↑Q ^ 2 + L + 1⌋₊ + 1) |",
+    "              0 < RadiusPhase.gap β j d ∧ RadiusPhase.Accept L keep (RadiusPhase.gap β j d)} =",
+    "            Finset.Ioc ⌊β * ↑j ^ 2⌋₊ (RadiusPhase.rounded keep (β * ↑j ^ 2 + L))",
+    "@RadiusPhase.phase_count : ∀ {β L : ℝ},",
+    "  0 < β →",
+    "    0 < L →",
+    "      ∀ (Q : ℕ) (keep : Prop),",
+    "        (RadiusPhase.classes β L Q keep).card =",
+    "          ∑ j ∈ Finset.range Q, RadiusPhase.rounded keep (Int.fract (β * ↑j ^ 2) + L)",
+    "@RadiusPhase.predicted_le : ∀ {β κ : ℝ},",
+    "  0 < κ → β = 1 / κ ^ 2 → ∀ (N n : ℕ), RadiusPhase.predicted κ N ≤ n ↔ ↑N ≤ β * ↑n ^ 2",
+    "@RadiusPhase.threshold_escapes : ∀ {R : ℕ → ℝ} {D : ℕ → ℕ},",
+    "  RadiusPhase.Inverts D R → ∀ (T : ℕ), ∀ᶠ (N : ℕ) in Filter.atTop, T < D N",
+    "@RadiusPhase.drop_iff : ∀ {β κ : ℝ} {R : ℕ → ℝ} {D : ℕ → ℕ},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      RadiusPhase.Inverts D R → ∀ᶠ (N : ℕ) in Filter.atTop, RadiusPhase.Drops κ D N ↔ RadiusPhase.HitClosed β R N",
+    "@RadiusPhase.actual_drop_infinite : ∀ {β L κ : ℝ} {R : ℕ → ℝ} {D : ℕ → ℕ},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      (∃ r, ↑r = β) →",
+    "        1 / 10 < β →",
+    "          β < 1 / 8 →",
+    "            RadiusPhase.envelope β < L →",
+    "              RadiusPhase.Expansion β L R → RadiusPhase.Inverts D R → {N | RadiusPhase.Drops κ D N}.Infinite",
+    "@RadiusPhase.single_step : ∀ {β L κ : ℝ} {R : ℕ → ℝ} {D : ℕ → ℕ},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      RadiusPhase.Expansion β L R →",
+    "        RadiusPhase.Inverts D R →",
+    "          ∀ᶠ (N : ℕ) in Filter.atTop, RadiusPhase.Drops κ D N → RadiusPhase.predicted κ N = D N + 1",
+    "@RadiusPhase.phase_average : ∀ {β L : ℝ},",
+    "  0 < β →",
+    "    0 < L →",
+    "      ∀ (Q : ℕ) (keep : Prop),",
+    "        RadiusPhase.phaseWeight β L Q keep =",
+    "          (∑ j ∈ Finset.range Q, ↑(RadiusPhase.rounded keep (Int.fract (β * ↑j ^ 2) + L))) / ↑Q",
+    "@RadiusPhase.positive_weight : ∀ {β L : ℝ} {P Q : ℕ},",
+    "  0 < Q →",
+    "    β * ↑Q = ↑P →",
+    "      1 / 10 < β →",
+    "        β < 1 / 8 →",
+    "          RadiusPhase.envelope β < L → ∀ (keep : Prop), 0 < 2 / ↑Q ∧ 2 / ↑Q ≤ RadiusPhase.phaseWeight β L Q keep",
+    "@RadiusPhase.coefficient_eq : ∀ {β κ : ℝ},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      ∀ (L : ℝ) (Q : ℕ) (keep : Prop), RadiusPhase.coefficient β L Q keep = κ * ↑(RadiusPhase.phaseWeight β L Q keep)",
+    "@RadiusPhase.match_window : ∀ {β κ : ℝ} {R : ℕ → ℝ} {D : ℕ → ℕ},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      RadiusPhase.Inverts D R →",
+    "        ∃ T,",
+    "          ∀ (X Y : ℝ),",
+    "            ↑T ≤ X →",
+    "              X ≤ Y →",
+    "                RadiusPhase.amount (RadiusPhase.Drops κ D) X Y = RadiusPhase.amount (RadiusPhase.HitClosed β R) X Y",
+    "@RadiusPhase.integer_radii : ∀ {β L κ : ℝ} {P Q : ℕ} {R : ℕ → ℝ} {D : ℕ → ℕ} {keep : Prop},",
+    "  0 < κ →",
+    "    β = 1 / κ ^ 2 →",
+    "      0 < Q →",
+    "        β * ↑Q = ↑P →",
+    "          1 / 10 < β →",
+    "            β < 1 / 8 →",
+    "              RadiusPhase.envelope β < L →",
+    "                RadiusPhase.Expansion β L R →",
+    "                  RadiusPhase.Settles β L R keep →",
+    "                    RadiusPhase.Inverts D R →",
+    "                      (0 < 2 / ↑Q ∧ 2 / ↑Q ≤ RadiusPhase.phaseWeight β L Q keep) ∧",
+    "                        (∀ᶠ (N : ℕ) in Filter.atTop, RadiusPhase.Drops κ D N → RadiusPhase.predicted κ N = D N + 1) ∧",
+    "                          ∃ X₀ C,",
+    "                            0 ≤ X₀ ∧",
+    "                              0 ≤ C ∧",
+    "                                ∀ (X Y : ℝ),",
+    "                                  X₀ ≤ X →",
+    "                                    X ≤ Y →",
+    "                                      |RadiusPhase.amount (RadiusPhase.Drops κ D) X Y -",
+    "                                            κ * ↑(RadiusPhase.phaseWeight β L Q keep) * (√Y - √X)| ≤",
+    "                                        C",
+    "@RadiusPhase.remainder_adapter : ∀ {keep : Prop} (β L : ℝ) (r : ℕ → ℝ),",
+    "  Filter.Tendsto r Filter.atTop (nhds 0) →",
+    "    (∀ᶠ (n : ℕ) in Filter.atTop, 0 ≤ r n ↔ keep) →",
+    "      have R := fun n => β * ↑n ^ 2 + L + r n;",
+    "      RadiusPhase.Expansion β L R ∧ RadiusPhase.Settles β L R keep"
+  ],
+  "audit": [
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.Accept",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.Accept.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.Accept.le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.Drops",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.Expansion",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.Hit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.HitClosed",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.Inverts",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.Settles",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.Settles.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.Spaced",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.actual_drop_infinite",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.amount",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.amount.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.amount_mono",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.below_original",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.best_constant",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.best_intercept",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.bounded_prefix",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.bounded_prefix._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.candidate_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.candidate_mem._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.candidate_mem._simp_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.candidate_mem._simp_1_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.candidates",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.candidates.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.class_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusDisjoint",
+      "RadiusPhase.class_unique",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.classes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.classes.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.classes_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.coefficient",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.coefficient.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.coefficient_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_approx",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_lower._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_lower._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_lower._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_lower._proof_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_upper",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_upper._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.count_upper._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.decision",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusDisjoint",
+      "RadiusPhase.decode_class",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.drop_iff",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusFamily",
+      "RadiusPhase.enough",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.envelope",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.envelope._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.envelope._proof_2",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.envelope._proof_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.envelope._proof_4",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.eventual_hit",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.eventual_margin",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.exact_count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.explicit_witness",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.floor_idempotent",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.floor_idempotent._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.formula",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.gap.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.height_interval",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.height_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.idx",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.idx.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.in_original_strip",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.indexAt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusFamily",
+      "RadiusPhase.indexAt.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.index_grows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.index_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.index_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.index_tendsto",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.infinitely_many",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.integer_radii",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.kappa_count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.le_rounded",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.le_rounded._proof_1_4",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.le_rounded._simp_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.le_rounded._simp_1_3",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.lift_integer",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.margin",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.margin._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.margin_pos",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.match_window",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.minimum_ninth",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.minimum_ninth._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusDisjoint",
+      "RadiusPhase.no_overlap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.offset",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.per_class",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.phase",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.phaseWeight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.phaseWeight.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.phase_average",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.phase_bounds",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.phase_count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.phase_repeats",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.polynomial_estimate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.positive_weight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.predicted",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.predicted.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.predicted_le",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusFamily",
+      "RadiusPhase.progression_count",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusFamily",
+      "RadiusPhase.quadratic_spacing",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.radiusAt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.radius_eq",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.radius_floor",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.radius_floor._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.radius_grows",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.radius_positive",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.ratio_data",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusTail",
+      "RadiusPhase.rational_hits",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.reflected_gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.reflected_gap._proof_1_1",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "IntegerRadii",
+      "RadiusPhase.remainder_adapter",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusProgression",
+      "RadiusPhase.repeat_gap",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.rounded",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.rounded.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.seedHeight",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.seedHeight._proof_1",
+      "propext"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.seedIndex",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.seed_lt_period",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.seed_lt_period._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusFamily",
+      "RadiusPhase.seed_spacing",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusPhase",
+      "RadiusPhase.seed_window",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.selected",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.sharp_ninth",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusClasses",
+      "RadiusPhase.simultaneous",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.single_step",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.single_step._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.single_step._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.single_step._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.slack",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusAsymptotic",
+      "RadiusPhase.slack_spec",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.square_obstruction",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.square_obstruction._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusSharp",
+      "RadiusPhase.square_obstruction._proof_1_2",
+      "propext,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.strict_valAt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.subtract_base",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.subtract_base._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.subtract_base._proof_1_3",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusDisjoint",
+      "RadiusPhase.sum_classes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.tail_classes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.tail_equiv",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusStairs",
+      "RadiusPhase.threshold_escapes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.tie_rule",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusRounding",
+      "RadiusPhase.tie_rule._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.trace",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.twice_seed_lt",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.twice_seed_lt._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.two_classes",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.two_classes._proof_1_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.two_classes._proof_1_2",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusReflection",
+      "RadiusPhase.two_rate",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.valAt",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusLift",
+      "RadiusPhase.valAt.eq_1",
+      ""
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.window",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.window.eq_1",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusFamily",
+      "RadiusPhase.window_lower",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.window_mem",
+      "propext,Classical.choice,Quot.sound"
+    ],
+    [
+      "AXIOMS",
+      "RadiusCounting",
+      "RadiusPhase.window_scaled",
+      "propext,Classical.choice,Quot.sound"
+    ]
+  ],
+  "reproduction": {
+    "runs": 2,
+    "separate_empty_build_directories": true,
+    "first": "Source checks, fresh sequential builds with one worker, immediate kernel replay, all local axioms and selected Mathlib/theorem proof graph.",
+    "second": "Literal PowerShell from README.md, in a new empty directory with the same Mathlib cache; leanchecker -v after every module.",
+    "second_kernel": [
+      "RadiusPhase",
+      "RadiusSharp",
+      "RadiusProgression",
+      "RadiusTail",
+      "RadiusCounting",
+      "RadiusFamily",
+      "RadiusClasses",
+      "RadiusLift",
+      "RadiusDisjoint",
+      "RadiusAsymptotic",
+      "RadiusReflection",
+      "RadiusRounding",
+      "RadiusStairs",
+      "IntegerRadii"
+    ],
+    "second_log_sha256": "d0b271e535af6756cfac3a5312413b799e2c9a9299598e4e263c65617631e061",
+    "identical": [
+      "source hashes",
+      "module set",
+      "theorem signatures",
+      "print_axioms",
+      "declaration audit",
+      "proof_edges",
+      "kernel replay list"
+    ],
+    "readme_line_targets_verified": 26
+  }
+}
